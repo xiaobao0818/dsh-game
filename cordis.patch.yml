@@ -1,4 +1,4 @@
 - insert:
-    - id: dsh-game-studio
-      name: 'dsh-game-studio'
+    - id: dsh-xiaobao-game-engine
+      name: 'dsh-xiaobao-game-engine'
       config: {}

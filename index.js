@@ -1,5 +1,5 @@
 /**
- * dsh-game-studio —— 小宝游戏引擎 Host 插件
+ * dsh-xiaobao-game-engine —— 小宝游戏引擎 Host 插件
  *
  * 设计：插件本体只做「工具面 + 随包 skill」的稳定外壳；真正的生成引擎在
  * engine/ 下，每次调用以独立子进程运行（node engine/forge.mjs ...）。
@@ -16,7 +16,7 @@ import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const name = 'dsh-game-studio';
+export const name = 'dsh-xiaobao-game-engine';
 export const inject = ['tools'];
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -224,7 +224,7 @@ export function apply(ctx) {
   ];
 
   for (const def of definitions) {
-    ctx.effect(() => ctx.tools.register(def), 'dsh-game-studio: ' + def.name);
+    ctx.effect(() => ctx.tools.register(def), 'dsh-xiaobao-game-engine: ' + def.name);
   }
 
   // 随包 skill：与工具配套的「游戏开发方法论 + 流水线作业指导」
@@ -233,7 +233,7 @@ export function apply(ctx) {
       if (!c.skills || typeof c.skills.registerProvider !== 'function') return;
       c.skills.registerProvider(() => skillProvider());
     } catch (e) {
-      try { ctx.logger?.warn?.('game-studio skill 注册失败: ' + String(e && e.message || e)); } catch (err) { /* ignore */ }
+      try { ctx.logger?.warn?.('xiaobao-game-engine skill 注册失败: ' + String(e && e.message || e)); } catch (err) { /* ignore */ }
     }
   };
   try {
@@ -245,7 +245,7 @@ export function apply(ctx) {
 /* ---------------------------- 随包 skill ---------------------------- */
 import { readFileSync } from 'node:fs';
 
-const SKILL_FILE = path.join(HERE, 'skills', 'game-studio', 'SKILL.md');
+const SKILL_FILE = path.join(HERE, 'skills', 'xiaobao-game-engine', 'SKILL.md');
 let cached = null;
 function readSkill() {
   if (cached !== null) return cached;
@@ -268,16 +268,16 @@ function readSkill() {
 }
 function skillProvider() {
   const skill = readSkill();
-  if (!skill) throw new Error('game-studio skill 文件缺失或 frontmatter 非法');
+  if (!skill) throw new Error('xiaobao-game-engine skill 文件缺失或 frontmatter 非法');
   const base = { kind: 'directory', path: path.dirname(skill.file).split(path.sep).join('/') };
   const candidate = {
     name: skill.name, description: skill.description,
     invocation: { modelInvocable: true, userInvocable: true },
-    source: 'bundled', provider: 'dsh-game-studio', rank: 620,
+    source: 'bundled', provider: 'dsh-xiaobao-game-engine', rank: 620,
     resourceBase: base, path: skill.file, locator: skill.file,
   };
   return {
-    name: 'dsh-game-studio',
+    name: 'dsh-xiaobao-game-engine',
     list: async () => [candidate],
     get: async () => ({ ...candidate, content: skill.content }),
   };

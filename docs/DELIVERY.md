@@ -87,5 +87,5 @@ Cocos 工程内：`bash tools/build-web.sh` 构建，`node tools/cocos-smoke.mjs
 ## 6. 相关文档
 
 - [游戏开发方法论](PLAYBOOK.md)（14 个项目 + Cocos 双运行时经验）
-- [作业手册（随包 skill）](../skills/game-studio/SKILL.md)
+- [作业手册（随包 skill）](../skills/xiaobao-game-engine/SKILL.md)
 - [演示索引](../examples/README.md)

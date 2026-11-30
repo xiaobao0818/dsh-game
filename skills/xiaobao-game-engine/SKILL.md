@@ -1,5 +1,5 @@
 ---
-name: game-studio
+name: xiaobao-game-engine
 description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTML5 游戏或 Cocos Creator 3.8 工程，或按已沉淀的流水线手工开发/迭代游戏。用于"做一个小游戏/复刻某玩法/把原型做成完整游戏/要 Cocos 工程做多端发行/加关卡加美术加音效/游戏上线前自检"，也用于审查游戏工程质量与移动端体验。
 ---
 

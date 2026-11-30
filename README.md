@@ -97,7 +97,7 @@ engine/                 生成引擎（独立子进程运行，改引擎无需�
   cocos/                Cocos 运行时模板：GameRoot 宿主、CanvasSurface 桥、场景/项目配置、构建与冒烟脚本
   rules/                6 个玩法基因的规则实现
   tools/                预览/构建/无头仿真/浏览器冒烟/自检 模板
-skills/game-studio/     随包 skill：游戏开发方法论与流水线作业手册
+skills/xiaobao-game-engine/     随包 skill：游戏开发方法论与流水线作业手册
 docs/PLAYBOOK.md        从 14 个已交付游戏项目提炼的方法论
 examples/               6 款一句话生成的完整游戏（含单文件与截图）
 locale/ icon.svg        插件展示元数据
@@ -107,7 +107,7 @@ locale/ icon.svg        插件展示元数据
 
 - [交付说明（v1.1.1 双运行时）](docs/DELIVERY.md)
 - [游戏开发方法论（从 14 个项目提炼）](docs/PLAYBOOK.md)
-- [作业手册（随包 skill）](skills/game-studio/SKILL.md)
+- [作业手册（随包 skill）](skills/xiaobao-game-engine/SKILL.md)
 - [演示游戏索引](examples/README.md)
 - [更新日志](CHANGELOG.md)
 

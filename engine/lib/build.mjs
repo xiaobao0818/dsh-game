@@ -86,7 +86,7 @@ export function writeProject({ dir, content, plan, ruleId }) {
   };
   writeIfChanged(path.join(dir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   const manifest = {
-    generator: 'dsh-game-studio',
+    generator: 'dsh-xiaobao-game-engine',
     version: 1,
     slug, title, subtitle: content.subtitle, tagline: content.tagline,
     genre: content.genre, theme: content.theme.id, themeName: content.theme.name,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- 插件英文标识改为 **dsh-xiaobao-game-engine**（包名 / bundle 入口 / skill id 统一为 `xiaobao-game-engine`）；工具名 `game_*` 保持不变，已安装用户按 README 迁移即可。
+- 生成物 `generator` 字段、文档路径与示例工程同步更新。
+- 中文名仍为「小宝游戏引擎」，英文名 **Xiaobao Game Engine**。
+
 ## 1.1.1
 
 - 插件中文名正式定为 **小宝游戏引擎**（英文名 Xiaobao Game Engine）；更新 locale、README、文档与生成物中的品牌名。

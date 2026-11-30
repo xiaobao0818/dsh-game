@@ -183,7 +183,7 @@
 4. **交付闸内置**：数据/无头仿真/单文件/浏览器冒烟/截图，生成即验收；机器人策略让"能不能通关"可自动证明。
 
 「小宝游戏引擎」插件正是这四点的实现：`game_forge` 一句话 → 工程 + 单文件 + 自检；
-`game_build` / `game_check` 支持后续手工迭代；`game-studio` skill 承载本方法论的作业手册。
+`game_build` / `game_check` 支持后续手工迭代；`xiaobao-game-engine` skill 承载本方法论的作业手册。
 
 
 ---

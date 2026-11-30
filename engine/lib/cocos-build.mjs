@@ -118,7 +118,7 @@ export function writeCocosProject({ dir, content, plan, ruleId }) {
   write(path.join(dir, 'README.md'), renderReadme({ content, plan, W, H }));
   write(path.join(dir, 'docs/DESIGN.md'), renderDesign({ content }));
   write(path.join(dir, 'game.json'), JSON.stringify({
-    generator: 'dsh-game-studio', engine: 'cocos', creator: '3.8.8', version: 1,
+    generator: 'dsh-xiaobao-game-engine', engine: 'cocos', creator: '3.8.8', version: 1,
     slug, title: content.title, subtitle: content.subtitle, tagline: content.tagline,
     genre: content.genre, theme: content.theme.id, orientation: content.orientation,
     levels: content.levels.length, seed: plan.seed, brief: plan.brief, plan: plan.reason || null,
