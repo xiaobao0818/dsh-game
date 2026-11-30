@@ -72,7 +72,7 @@ export function writeCocosProject({ dir, content, plan, ruleId }) {
     creator: { version: '3.8.8' },
     uuid: projUuid,
     version: '1.0.0',
-    description: content.title + ' · Cocos Creator 3.8 版（游戏工坊生成）',
+    description: content.title + ' · Cocos Creator 3.8 版（小宝游戏引擎生成）',
     scripts: { 'build:web': 'bash tools/build-web.sh', smoke: 'node tools/cocos-smoke.mjs --project .' },
   }, null, 2) + '\n');
   write(path.join(dir, 'tsconfig.json'), readCocos('tsconfig.json'));
@@ -130,7 +130,7 @@ export function writeCocosProject({ dir, content, plan, ruleId }) {
 
 /** 内容对象 → 静态 TS 模块（可手改） */
 function contentToTs(content) {
-  return `/* 全部玩法内容（由游戏工坊生成，可直接手改；改完重新构建） */\nexport const CONTENT = ${JSON.stringify(content, null, 2)};\n`;
+  return `/* 全部玩法内容（由小宝游戏引擎生成，可直接手改；改完重新构建） */\nexport const CONTENT = ${JSON.stringify(content, null, 2)};\n`;
 }
 
 function renderReadme({ content, plan, W, H }) {

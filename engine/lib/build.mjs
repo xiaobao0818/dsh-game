@@ -47,7 +47,7 @@ function writeIfChanged(file, content) {
 /** 序列化为可读的静态 JS 数据（不是 JSON，便于手改） */
 export function contentToJs(content) {
   const body = JSON.stringify(content, null, 2);
-  return `/* =========================================================================\n * content.js —— 全部玩法内容数据（由「游戏工坊」生成，可直接手改）\n * 主题：${content.theme.name} · 基因：${content.genre} · 关卡：${content.levels.length}\n * 改完运行：node tools/build-single.mjs && node tools/check.mjs\n * ========================================================================= */\n\nexport const CONTENT = ${body};\n`;
+  return `/* =========================================================================\n * content.js —— 全部玩法内容数据（由「小宝游戏引擎」生成，可直接手改）\n * 主题：${content.theme.name} · 基因：${content.genre} · 关卡：${content.levels.length}\n * 改完运行：node tools/build-single.mjs && node tools/check.mjs\n * ========================================================================= */\n\nexport const CONTENT = ${body};\n`;
 }
 
 export function writeProject({ dir, content, plan, ruleId }) {

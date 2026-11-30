@@ -1,4 +1,4 @@
-# 交付说明（v1.1.0 · HTML5 / Cocos Creator 双运行时）
+# 交付说明（v1.1.1 · HTML5 / Cocos Creator 双运行时）
 
 > 一句话生成完整可玩的游戏：HTML5 单文件离线版，或 Cocos Creator 3.8 工程（可构建 Web / Android / iOS / 鸿蒙）。
 > 两种目标共用同一套玩法逻辑与内容数据，并自带自动验收。

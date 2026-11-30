@@ -1,9 +1,9 @@
-# 游戏工坊 · DSH Game Studio
+# 小宝游戏引擎 · Xiaobao Game Engine
 
 > 一句话生成一款**完整可玩**的游戏：HTML5（单文件离线、双击即玩）或 **Cocos Creator 3.8 工程**（可构建 Web/Android/iOS/鸿蒙）。
 > 两种目标共用同一套玩法逻辑与内容数据，并自带自动验收：机器人逐关仿真 / Cocos CLI 构建 / 无头 Chrome 截图与冒烟。
 
-这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle）：注册 5 个模型工具与一个随包 skill。
+这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 5 个模型工具与一个随包 skill。
 
 - **HTML5 目标**：不依赖任何引擎、外部素材或网络；Canvas 程序化美术 + WebAudio 合成音乐音效 + localStorage 存档，单文件 120~170KB，双击即玩。
 - **Cocos 目标**：标准 Cocos Creator 3.8.8 工程（场景 / TS 脚本 / 项目配置），`CanvasSurface` 把同一套 Canvas2D 绘制代码桥接到 Cocos Graphics + Label，
@@ -105,7 +105,7 @@ locale/ icon.svg        插件展示元数据
 
 ## 文档
 
-- [交付说明（v1.1.0 双运行时）](docs/DELIVERY.md)
+- [交付说明（v1.1.1 双运行时）](docs/DELIVERY.md)
 - [游戏开发方法论（从 14 个项目提炼）](docs/PLAYBOOK.md)
 - [作业手册（随包 skill）](skills/game-studio/SKILL.md)
 - [演示游戏索引](examples/README.md)

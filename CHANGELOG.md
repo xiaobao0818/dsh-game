@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- 插件中文名正式定为 **小宝游戏引擎**（英文名 Xiaobao Game Engine）；更新 locale、README、文档与生成物中的品牌名。
+- 无功能与产物变化。
+
 ## 1.1.0
 
 - 新增 Cocos Creator 3.8 运行时：生成可打开的 Cocos 工程（场景 / TS 脚本 / 项目配置 / 构建与冒烟脚本）。

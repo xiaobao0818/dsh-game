@@ -1,5 +1,5 @@
 /**
- * dsh-game-studio —— 游戏工坊 Host 插件
+ * dsh-game-studio —— 小宝游戏引擎 Host 插件
  *
  * 设计：插件本体只做「工具面 + 随包 skill」的稳定外壳；真正的生成引擎在
  * engine/ 下，每次调用以独立子进程运行（node engine/forge.mjs ...）。
@@ -119,7 +119,7 @@ export function apply(ctx) {
   const definitions = [
     {
       name: 'game_genres',
-      description: '列出游戏工坊内置玩法基因（塔防/割草/合成/排序/钩爪/放置…）、支持的引擎（html / cocos）与各自适配的一句话关键词。做新游戏前可先看这里，或直接 game_forge。',
+      description: '列出小宝游戏引擎内置玩法基因（塔防/割草/合成/排序/钩爪/放置…）、支持的引擎（html / cocos）与各自适配的一句话关键词。做新游戏前可先看这里，或直接 game_forge。',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
