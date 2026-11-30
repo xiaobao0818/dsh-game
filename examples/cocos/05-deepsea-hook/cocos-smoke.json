@@ -1,25 +1,23 @@
 {
   "ok": true,
-  "project": "/Volumes/张小宝/202611/.studio-dev/cocos-games/05-deepsea-hook",
-  "build": "/Volumes/张小宝/202611/.studio-dev/cocos-games/05-deepsea-hook/build/web-mobile",
+  "project": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/05-deepsea-hook",
+  "build": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/05-deepsea-hook/build/web-mobile",
   "shots": {
     "cocos-title": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/05-deepsea-hook/shots/cocos-title.png",
-      "bytes": 33612
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/05-deepsea-hook/shots/cocos-title.png",
+      "bytes": 33568
     },
     "cocos-play": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/05-deepsea-hook/shots/cocos-play.png",
-      "bytes": 56319
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/05-deepsea-hook/shots/cocos-play.png",
+      "bytes": 56749
     },
     "cocos-result": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/05-deepsea-hook/shots/cocos-result.png",
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/05-deepsea-hook/shots/cocos-result.png",
       "bytes": 24055
     }
   },
   "errors": [],
-  "warnings": [
-    "FPS 偏低（无头软件渲染）：14"
-  ],
+  "warnings": [],
   "checks": [
     {
       "name": "boot",
@@ -34,7 +32,7 @@
       "info": {
         "scene": "play",
         "level": 3,
-        "fps": 14,
+        "fps": 58,
         "rule": {
           "phase": "shop",
           "status": "playing",
@@ -67,7 +65,7 @@
           "win": true,
           "stars": 2
         },
-        "fps": 39
+        "fps": 60
       }
     },
     {
@@ -80,7 +78,7 @@
   ],
   "boot": {
     "scene": "title",
-    "fps": 29,
+    "fps": 60,
     "W": 720,
     "H": 1280,
     "gs": {
@@ -91,7 +89,7 @@
   "play": {
     "scene": "play",
     "level": 3,
-    "fps": 14,
+    "fps": 58,
     "rule": {
       "phase": "shop",
       "status": "playing",
@@ -114,6 +112,7 @@
       "board": 2063
     }
   },
+  "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
   "fastForward": "won",
   "result": {
     "scene": "result",
@@ -121,7 +120,7 @@
       "win": true,
       "stars": 2
     },
-    "fps": 39
+    "fps": 60
   },
-  "durationMs": 14043
+  "durationMs": 13383
 }

@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "project": "/Volumes/张小宝/202611/.studio-dev/cocos-games/03-hotpot-merge",
-  "build": "/Volumes/张小宝/202611/.studio-dev/cocos-games/03-hotpot-merge/build/web-mobile",
+  "project": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/03-hotpot-merge",
+  "build": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/03-hotpot-merge/build/web-mobile",
   "shots": {
     "cocos-title": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/03-hotpot-merge/shots/cocos-title.png",
-      "bytes": 29423
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/03-hotpot-merge/shots/cocos-title.png",
+      "bytes": 29420
     },
     "cocos-play": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/03-hotpot-merge/shots/cocos-play.png",
-      "bytes": 40267
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/03-hotpot-merge/shots/cocos-play.png",
+      "bytes": 40154
     },
     "cocos-result": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/03-hotpot-merge/shots/cocos-result.png",
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/03-hotpot-merge/shots/cocos-result.png",
       "bytes": 18627
     }
   },
@@ -32,7 +32,7 @@
       "info": {
         "scene": "play",
         "level": 3,
-        "fps": 27,
+        "fps": 60,
         "rule": {
           "gold": 50,
           "baseHp": 98,
@@ -73,7 +73,7 @@
           "win": true,
           "stars": 3
         },
-        "fps": 53
+        "fps": 60
       }
     },
     {
@@ -86,7 +86,7 @@
   ],
   "boot": {
     "scene": "title",
-    "fps": 24,
+    "fps": 60,
     "W": 720,
     "H": 1280,
     "gs": {
@@ -97,7 +97,7 @@
   "play": {
     "scene": "play",
     "level": 3,
-    "fps": 27,
+    "fps": 60,
     "rule": {
       "gold": 50,
       "baseHp": 98,
@@ -136,7 +136,7 @@
       "win": true,
       "stars": 3
     },
-    "fps": 53
+    "fps": 60
   },
-  "durationMs": 13832
+  "durationMs": 13288
 }

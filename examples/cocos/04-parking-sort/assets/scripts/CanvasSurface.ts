@@ -1,7 +1,7 @@
 /**
  * CanvasSurface —— 把 Canvas2D 子集映射到 Cocos Creator 3.8 的 Graphics + Label 池。
  *
- * 目的：让「小宝游戏引擎」生成的同一套游戏逻辑/绘制代码（app/render/art/rules）
+ * 目的：让「游戏工坊」生成的同一套游戏逻辑/绘制代码（app/render/art/rules）
  * 原样跑在 Cocos 引擎里，而不是维护两套玩法实现。
  *
  * 支持的 Canvas2D 能力（游戏代码实际用到的子集）：

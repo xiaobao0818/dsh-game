@@ -47,7 +47,7 @@ function writeIfChanged(file, content) {
 /** 序列化为可读的静态 JS 数据（不是 JSON，便于手改） */
 export function contentToJs(content) {
   const body = JSON.stringify(content, null, 2);
-  return `/* =========================================================================\n * content.js —— 全部玩法内容数据（由「小宝游戏引擎」生成，可直接手改）\n * 主题：${content.theme.name} · 基因：${content.genre} · 关卡：${content.levels.length}\n * 改完运行：node tools/build-single.mjs && node tools/check.mjs\n * ========================================================================= */\n\nexport const CONTENT = ${body};\n`;
+  return `/* =========================================================================\n * content.js —— 全部玩法内容数据（由「游戏工坊」生成，可直接手改）\n * 主题：${content.theme.name} · 基因：${content.genre} · 关卡：${content.levels.length}\n * 改完运行：node tools/build-single.mjs && node tools/check.mjs\n * ========================================================================= */\n\nexport const CONTENT = ${body};\n`;
 }
 
 export function writeProject({ dir, content, plan, ruleId }) {
@@ -86,7 +86,7 @@ export function writeProject({ dir, content, plan, ruleId }) {
   };
   writeIfChanged(path.join(dir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
   const manifest = {
-    generator: 'dsh-xiaobao-game-engine',
+    generator: 'dsh-game-studio',
     version: 1,
     slug, title, subtitle: content.subtitle, tagline: content.tagline,
     genre: content.genre, theme: content.theme.id, themeName: content.theme.name,
@@ -108,7 +108,7 @@ export function writeProject({ dir, content, plan, ruleId }) {
 function renderReadme({ content, plan, slug }) {
   const c = content;
   const controls = (c.help.controls || []).map((x) => '- ' + x).join('\n');
-  return `# ${c.title}\n\n> ${c.tagline}\n\n**${c.subtitle}** · ${c.theme.name} · ${c.levels.length} 关 · ${c.orientation === 'portrait' ? '竖屏' : '横屏'}\n\n## 一句话\n\n${plan.brief}\n\n## 直接玩\n\n- 单文件离线版：\`dist/${c.title}.html\`（双击打开，零外部请求）\n- 工程版：\`node tools/serve.mjs 8080\` → http://127.0.0.1:8080\n\n## 操作\n\n${controls}\n\n## 目标\n\n${c.help.goal}\n\n## 工程结构\n\n\`\`\`\nindex.html            入口\ncss/style.css         基础样式\njs/core.js            纯逻辑：数学/随机/存档（可在 Node 跑）\njs/platform.js        布局/WebAudio/粒子/输入\njs/render.js          绘制工具\njs/art.js             程序化美术（主题调色板）\njs/app.js             外壳：场景/主循环/存档/暂停\njs/content.js         全部内容数据（可手改）\njs/rules/${c.genre}.js 玩法规则（可手改）\ntools/                预览/构建/无头仿真/浏览器冒烟/自检\ndocs/                 设计说明与测试报告\n\`\`\`\n\n## 自检\n\n\`\`\`bash\nnode tools/build-single.mjs   # 单文件构建\nnode tools/sim.mjs            # 无头仿真（机器人全关通关）\nnode tools/check.mjs          # 数据+仿真+单文件+浏览器冒烟\n\`\`\`\n\n## 说明\n\n全部美术为 Canvas 程序化绘制，音乐音效为 WebAudio 实时合成，无第三方素材；存档只写本机 localStorage。\n\n生成信息：基因 \`${c.genre}\`、主题 \`${c.theme.id}\`、种子 \`${plan.seed}\`、工程 \`${slug}\`。\n`;
+  return `# ${c.title}\n\n> ${c.tagline}\n\n**${c.subtitle}** · ${c.theme.name} · ${c.levels.length} 关 · ${c.orientation === 'portrait' ? '竖屏' : '横屏'}\n\n## 一句话\n\n${plan.brief}\n\n## 直接玩\n\n- 单文件离线版：\`dist/${c.title}.html\`（双击打开，零外部请求）\n- 工程版：\`node tools/serve.mjs 8080\` → http://127.0.0.1:8080\n\n## 操作\n\n${controls}\n\n## 目标\n\n${c.help.goal}\n\n## 工程结构\n\n\`\`\`\nindex.html            入口\ncss/style.css         基础样式\njs/core.js            纯逻辑：数学/随机/存档（可在 Node 跑）\njs/platform.js        布局/WebAudio/粒子/输入\njs/render.js          绘制工具\njs/art.js             程序化美术（主题调色板）\njs/app.js             外壳：场景/主循环/存档/暂停\njs/content.js         全部内容数据（可手改）\njs/rules/${c.genre}.js 玩法规则（可手改）\ntools/                预览/构建/无头仿真/浏览器冒烟/自检\ndocs/                 设计说明与测试报告\nproduction/           工作室文档包（一页纸/支柱/GDD/关卡/经济/UX/无障碍/测试/发布/GATES）\n\`\`\`\n\n## 自检\n\n\`\`\`bash\nnode tools/build-single.mjs   # 单文件构建\nnode tools/sim.mjs            # 无头仿真（机器人全关通关）\nnode tools/check.mjs          # 数据+仿真+单文件+浏览器冒烟\n\`\`\`\n\n## 说明\n\n全部美术为 Canvas 程序化绘制，音乐音效为 WebAudio 实时合成，无第三方素材；存档只写本机 localStorage。\n\n生成信息：基因 \`${c.genre}\`、主题 \`${c.theme.id}\`、种子 \`${plan.seed}\`、工程 \`${slug}\`。\n`;
 }
 
 function renderDesign({ content }) {

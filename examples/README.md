@@ -27,12 +27,12 @@
 
 | # | 目录 | 说明 |
 |---|---|---|
-| 1 | `cocos/01-zombie-defense/` | 1280×720，Cocos CLI 构建通过；无头冒烟 启动/战斗/结算通过 |
-| 2 | `cocos/02-star-survivor/` | 1280×720，同上（无头 43fps） |
-| 3 | `cocos/03-hotpot-merge/` | 720×1280，同上 |
-| 4 | `cocos/04-parking-sort/` | 720×1280，同上 |
-| 5 | `cocos/05-deepsea-hook/` | 720×1280，同上；有头 GPU 实测 60fps |
-| 6 | `cocos/06-streamer-idle/` | 720×1280，同上；有头 GPU 实测 58fps |
+| 1 | `cocos/01-zombie-defense/` | 1280×720，构建通过；无头冒烟 启动/战斗/结算通过，60fps |
+| 2 | `cocos/02-star-survivor/` | 1280×720，同上（无头 60fps） |
+| 3 | `cocos/03-hotpot-merge/` | 720×1280，同上（无头 60fps） |
+| 4 | `cocos/04-parking-sort/` | 720×1280，同上（无头 60fps） |
+| 5 | `cocos/05-deepsea-hook/` | 720×1280，同上（无头 58fps；有头 GPU 60fps） |
+| 6 | `cocos/06-streamer-idle/` | 720×1280，同上（无头 46fps；有头 GPU 58fps） |
 
 Cocos 工程可直接用 Cocos Creator 3.8.8 打开；`bash tools/build-web.sh` 构建 Web Mobile，
 `node tools/cocos-smoke.mjs --project .` 跑无头冒烟与截图。

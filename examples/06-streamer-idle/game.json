@@ -1,5 +1,5 @@
 {
-  "generator": "dsh-xiaobao-game-engine",
+  "generator": "dsh-game-studio",
   "version": 1,
   "slug": "idle-dev",
   "title": "三十天开播",
@@ -20,7 +20,8 @@
     "title": "三十天开播",
     "levels": 24,
     "orientation": "portrait",
-    "engine": "html"
+    "engine": "html",
+    "scope": "standard"
   },
-  "createdAt": "2026-11-27T10:58:50.661Z"
+  "createdAt": "2026-11-30T09:36:31.085Z"
 }

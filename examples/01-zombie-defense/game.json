@@ -1,5 +1,5 @@
 {
-  "generator": "dsh-xiaobao-game-engine",
+  "generator": "dsh-game-studio",
   "version": 1,
   "slug": "horde-i3z5x2",
   "title": "僵尸围山门",
@@ -20,7 +20,8 @@
     "title": "僵尸围山门",
     "levels": 30,
     "orientation": "landscape",
-    "engine": "html"
+    "engine": "html",
+    "scope": "standard"
   },
-  "createdAt": "2026-11-27T10:58:00.006Z"
+  "createdAt": "2026-11-30T09:35:33.292Z"
 }

@@ -1,5 +1,5 @@
 {
-  "generator": "dsh-xiaobao-game-engine",
+  "generator": "dsh-game-studio",
   "version": 1,
   "slug": "survivor-dev",
   "title": "星海幸存者",
@@ -20,7 +20,8 @@
     "title": "星海幸存者",
     "levels": 24,
     "orientation": "landscape",
-    "engine": "html"
+    "engine": "html",
+    "scope": "standard"
   },
-  "createdAt": "2026-11-27T10:58:10.140Z"
+  "createdAt": "2026-11-30T09:35:45.208Z"
 }

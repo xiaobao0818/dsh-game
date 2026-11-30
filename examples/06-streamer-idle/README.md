@@ -39,6 +39,7 @@ js/content.js         全部内容数据（可手改）
 js/rules/idle.js 玩法规则（可手改）
 tools/                预览/构建/无头仿真/浏览器冒烟/自检
 docs/                 设计说明与测试报告
+production/           工作室文档包（一页纸/支柱/GDD/关卡/经济/UX/无障碍/测试/发布/GATES）
 ```
 
 ## 自检

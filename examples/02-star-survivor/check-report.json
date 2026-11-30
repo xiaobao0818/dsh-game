@@ -26,7 +26,7 @@
       "ok": true,
       "info": {
         "file": "星海幸存者.html",
-        "kb": 131.9,
+        "kb": 132.4,
         "external": 0
       }
     },
@@ -42,7 +42,7 @@
         "W": 1280,
         "H": 720,
         "rule": {
-          "time": 2.87,
+          "time": 2.88,
           "hp": 112,
           "maxHp": 112,
           "lvl": 1,
@@ -89,7 +89,7 @@
     },
     "singlefile": {
       "file": "星海幸存者.html",
-      "kb": 131.9,
+      "kb": 132.4,
       "external": 0
     },
     "browser": {
@@ -101,7 +101,7 @@
       "W": 1280,
       "H": 720,
       "rule": {
-        "time": 2.87,
+        "time": 2.88,
         "hp": 112,
         "maxHp": 112,
         "lvl": 1,

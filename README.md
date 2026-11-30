@@ -3,11 +3,13 @@
 > 一句话生成一款**完整可玩**的游戏：HTML5（单文件离线、双击即玩）或 **Cocos Creator 3.8 工程**（可构建 Web/Android/iOS/鸿蒙）。
 > 两种目标共用同一套玩法逻辑与内容数据，并自带自动验收：机器人逐关仿真 / Cocos CLI 构建 / 无头 Chrome 截图与冒烟。
 
-这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 5 个模型工具与一个随包 skill。
+这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 6 个模型工具与一个随包 skill。
 
 - **HTML5 目标**：不依赖任何引擎、外部素材或网络；Canvas 程序化美术 + WebAudio 合成音乐音效 + localStorage 存档，单文件 120~170KB，双击即玩。
 - **Cocos 目标**：标准 Cocos Creator 3.8.8 工程（场景 / TS 脚本 / 项目配置），`CanvasSurface` 把同一套 Canvas2D 绘制代码桥接到 Cocos Graphics + Label，
   因此**玩法/内容完全同源**，可直接用 Cocos 生态做多端发行。
+
+两个目标都会自动生成 **AI 游戏工作室层**：`production/` 下 18 份项目文档（一页纸、支柱、系统 GDD、关卡与难度、经济、UX/HUD、美术/声音圣经、无障碍、测试计划、发布清单、风险、本地化、玩家旅程、复盘、团队角色）+ `GATES.md` 20 道交付门禁。
 
 ![僵尸围山门 · 标题页](examples/01-zombie-defense/shots/title.png)
 ![僵尸围山门 · 战斗](examples/01-zombie-defense/shots/play.png)
@@ -17,12 +19,12 @@
 
 | # | 游戏 | 一句话需求 | 玩法基因 | 题材 | 方向 | 单文件 |
 |---|---|---|---|---|---|---|
-| 1 | [僵尸围山门](examples/01-zombie-defense/) | 僵尸围山门的塔防，30 关横屏 | 自走塔防 | 中式僵尸 | 横屏 | 166.3 KB |
-| 2 | [星海幸存者](examples/02-star-survivor/) | 太空割草生存，24 关横屏 | 割草生存 | 太空科幻 | 横屏 | 130.1 KB |
-| 3 | [火锅店合成记](examples/03-hotpot-merge/) | 厨房合成塔防，24 关竖屏 | 合成塔防 | 厨房餐厅 | 竖屏 | 151.2 KB |
-| 4 | [老小区归位](examples/04-parking-sort/) | 小区停车排序解谜，25 关竖屏 | 排序解谜 | 都市夜景 | 竖屏 | 138.9 KB |
-| 5 | [深海打捞](examples/05-deepsea-hook/) | 海底钩爪打捞，24 关竖屏 | 钩爪打捞 | 海底打捞 | 竖屏 | 129.4 KB |
-| 6 | [三十天开播](examples/06-streamer-idle/) | 主播放置经营，24 关竖屏 | 放置经营 | 都市夜景 | 竖屏 | 129.8 KB |
+| 1 | [僵尸围山门](examples/01-zombie-defense/) | 僵尸围山门的塔防，30 关横屏 | 自走塔防 | 中式僵尸 | 横屏 | 166.7 KB |
+| 2 | [星海幸存者](examples/02-star-survivor/) | 太空割草生存，24 关横屏 | 割草生存 | 太空科幻 | 横屏 | 132.4 KB |
+| 3 | [火锅店合成记](examples/03-hotpot-merge/) | 厨房合成塔防，24 关竖屏 | 合成塔防 | 厨房餐厅 | 竖屏 | 153.4 KB |
+| 4 | [老小区归位](examples/04-parking-sort/) | 小区停车排序解谜，25 关竖屏 | 排序解谜 | 都市夜景 | 竖屏 | 141.1 KB |
+| 5 | [深海打捞](examples/05-deepsea-hook/) | 海底钩爪打捞，24 关竖屏 | 钩爪打捞 | 海底打捞 | 竖屏 | 131.6 KB |
+| 6 | [三十天开播](examples/06-streamer-idle/) | 主播放置经营，24 关竖屏 | 放置经营 | 都市夜景 | 竖屏 | 132.0 KB |
 
 每款都带 HTML 单文件、`check-report.json` / `cocos-check.json`、`shots/` 截图与可编辑工程；
 Cocos 版工程在 [examples/cocos/](examples/cocos/)（打开方式见各目录 README）。详见 [examples/README.md](examples/README.md)。
@@ -51,7 +53,8 @@ plugin_manager { action: "install_bundle", target: "<此目录绝对路径>" }
 | `game_plan` | 解析一句话 → 题材、玩法基因、标题、关卡数、横竖屏（不落盘） |
 | `game_forge` | **核心**：一句话 → 完整工程 + 构建产物 + 自检；`engine: "html" \| "cocos"` |
 | `game_build` | 重新构建单文件 |
-| `game_check` | 数据 / 无头仿真 / 单文件 / 浏览器冒烟自检 |
+| `game_check` | 数据 / 无头仿真 / 单文件 / 浏览器冒烟自检 + 工作室门禁 |
+| `game_docs` | 刷新 `production/` 项目文档包（一页纸/支柱/GDD/关卡/经济/UX/无障碍/测试/发布…）并重算 20 道门禁 |
 
 ### 不进 DSH 也能用（CLI）
 
@@ -83,7 +86,7 @@ node engine/forge.mjs check --dir /tmp/my-game
 - **构建（Cocos）**：Cocos Creator CLI 3.8.8 构建 Web Mobile 成功，产物 `build/web-mobile/index.html`；
 - **浏览器冒烟**：无头 Chrome 无运行时错误、自动截图到 `shots/`；Cocos 档用 WebGL 软件渲染跑启动/战斗/结算。
 
-本仓库 6 款演示实测：仿真 24/24~30/30 全通关、摆烂 0 通关、单文件 129~165KB、浏览器 60fps。
+本仓库 6 款演示实测：仿真 24/24~30/30 全通关、摆烂 0 通关、单文件 129~167KB、浏览器 60fps。
 
 ## 仓库结构
 
@@ -105,7 +108,9 @@ locale/ icon.svg        插件展示元数据
 
 ## 文档
 
-- [交付说明（v1.1.1 双运行时）](docs/DELIVERY.md)
+- [AI 游戏工作室层（角色 × 7 阶段 × 20 门禁）](docs/AI-STUDIO.md)
+- [第三方方法与许可归属](docs/LICENSE-ATTRIBUTION.md)
+- [交付说明（v1.3.0 工作室版）](docs/DELIVERY.md)
 - [游戏开发方法论（从 14 个项目提炼）](docs/PLAYBOOK.md)
 - [作业手册（随包 skill）](skills/xiaobao-game-engine/SKILL.md)
 - [演示游戏索引](examples/README.md)

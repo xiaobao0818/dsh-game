@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "Xiaobao Game Engine — Turn one sentence into a complete playable game: an offline single-file HTML5 build or a Cocos Creator 3.8 project (buildable to Web/Android/iOS/HarmonyOS). Both targets share the same gameplay and content, with bot playthrough simulation, Cocos CLI builds and headless-browser screenshot checks. Say \"make a tower defense\" or \"make it in Cocos\" to trigger game_forge.",
+    "description": "Xiaobao Game Engine — turn one sentence into a complete playable game (offline single-file HTML5 or a Cocos Creator 3.8 project), and automatically produce an AI-studio documentation pack (one-pager, pillars, systems GDD, levels, economy, UX, accessibility, test plan, release checklist) plus 20 delivery gates, with bot playthrough simulation, Cocos CLI builds and headless-browser checks.",
     "detail": "docs/PREVIEW.md"
   }
 }

@@ -68,6 +68,11 @@ function compactForge(data) {
     singlefile: data.checks.stats?.singlefile,
     build: data.checks.stats?.build,
     browser: isCocos ? data.checks.stats?.browser && { play: data.checks.stats.browser.play, result: data.checks.stats.browser.result } : data.checks.stats?.browser,
+    quality: data.checks.quality ? {
+      fingerprint: data.checks.quality.fingerprint,
+      gates: (data.checks.quality.gates || []).map((g) => g.id + ':' + g.status),
+      lowContrast: data.checks.quality.lowContrast,
+    } : null,
     failures: (data.checks.failures || []).slice(0, 10),
     warnings: (data.checks.warnings || []).slice(0, 10),
   } : null;
@@ -89,6 +94,7 @@ function compactForge(data) {
     singleFile: data.singleFile ?? null,
     singleFileKB: data.singleFileKB ?? null,
     plan: data.plan,
+    production: data.production || null,
     checks,
     warnings: data.warnings || [],
     error: data.error,
@@ -101,6 +107,7 @@ function compactForge(data) {
       '打开 ' + (data.singleFile ? path.join(data.dir, 'dist', data.singleFile) : path.join(data.dir, 'dist')) + ' 试玩（双击即玩）',
       '要改玩法/数值：编辑 ' + path.join(data.dir, 'js', 'content.js') + ' 与 ' + path.join(data.dir, 'js', 'rules', data.genre + '.js') + '，再跑 game_build / game_check',
       '截图与自检明细：' + path.join(data.dir, 'shots') + '、' + path.join(data.dir, 'check-report.json'),
+      '项目文档（一页纸/支柱/系统/关卡/经济/UX/无障碍/测试/发布…）：' + path.join(data.dir, 'production') + '（game_docs 可刷新）',
     ]) : ['根据 error/failures 修复后重试，或改用 game_plan 调整选型'],
   };
 }
@@ -217,9 +224,25 @@ export function apply(ctx) {
       timeoutMs: 600000,
       execute: async (args) => {
         const data = await engineCall(['check', '--dir', String(args.dir), ...(args.browser === false ? ['--no-browser'] : [])], 600000);
-        if (data && data.report) return { ok: data.ok, report: data.report };
+        if (data && data.report) return { ok: data.ok, report: data.report, quality: data.quality || data.report.quality || null, production: data.production || null };
         return data;
       },
+    },
+    {
+      name: 'game_docs',
+      description: '为已生成工程刷新「AI 工作室」文档包（production/）并重算 20 道交付门禁：一页纸、概念、支柱、系统 GDD、关卡与难度、经济模型、UX/HUD、美术/声音圣经、无障碍、测试计划、发布清单、风险、本地化、玩家旅程、复盘、团队角色、GATES。读取工程里的 content 自动填表，不重新构建。',
+      parameters: {
+        type: 'object',
+        properties: {
+          dir: { type: 'string', description: '游戏工程目录（game_forge 返回的 dir）' },
+        },
+        required: ['dir'],
+        additionalProperties: false,
+      },
+      output: { schema: outSchema, render },
+      isConcurrencySafe: () => true,
+      timeoutMs: 120000,
+      execute: async (args) => engineCall(['docs', '--dir', String(args.dir)], 120000),
     },
   ];
 

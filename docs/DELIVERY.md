@@ -1,7 +1,7 @@
-# 交付说明（v1.1.1 · HTML5 / Cocos Creator 双运行时）
+# 交付说明（v1.3.0 · HTML5 / Cocos Creator / AI 工作室层）
 
-> 一句话生成完整可玩的游戏：HTML5 单文件离线版，或 Cocos Creator 3.8 工程（可构建 Web / Android / iOS / 鸿蒙）。
-> 两种目标共用同一套玩法逻辑与内容数据，并自带自动验收。
+> 一句话生成完整可玩的游戏：HTML5 单文件离线版，或 Cocos Creator 3.8 工程（可构建 Web / Android / iOS / 鸿蒙），
+> 并自动产出 AI 游戏工作室层的 18 份项目文档与 20 道交付门禁。两种运行时共用同一套玩法逻辑与内容数据。
 
 ## 1. 插件能力
 
@@ -11,7 +11,8 @@
 | `game_plan` | 只解析：题材、基因、标题、关卡数、横竖屏、引擎 |
 | `game_forge` | **核心**：一句话 → 完整工程 → 构建 → 自检；`engine: "html" \| "cocos"` |
 | `game_build` | HTML → 单文件 `dist/<名>.html`；Cocos → `build/web-mobile/index.html` |
-| `game_check` | HTML 档跑数据/机器人仿真/单文件/浏览器；Cocos 档跑结构/CLI 构建/无头 WebGL 冒烟 |
+| `game_check` | HTML 档跑数据/机器人仿真/单文件/浏览器；Cocos 档跑结构/CLI 构建/无头 WebGL 冒烟；两者都重算 20 道门禁 |
+| `game_docs` | 刷新 `production/` 项目文档包并重算门禁（不重新构建） |
 
 描述里出现「Cocos」会自动选 Cocos 工程；否则默认 HTML5。
 
@@ -21,28 +22,43 @@
 
 | 游戏 | 玩法 | 机器人仿真 | 摆烂 | 单文件 | 浏览器 |
 |---|---|---|---|---|---|
-| 僵尸围山门 | 自走塔防 | 30/30 | 0/30 | 166.3 KB | 60fps |
-| 星海幸存者 | 割草生存 | 24/24 | 0/24 | 130.1 KB | 60fps |
-| 火锅店合成记 | 合成塔防 | 24/24 | 0/24 | 151.2 KB | 60fps |
-| 老小区归位 | 排序解谜 | 25/25 | 0/25 | 138.9 KB | 60fps |
-| 深海打捞 | 钩爪打捞 | 24/24 | 0/24 | 129.4 KB | 60fps |
-| 三十天开播 | 放置经营 | 24/24 | 0/24 | 129.8 KB | 60fps |
+| 僵尸围山门 | 自走塔防 | 30/30 | 0/30 | 166.7 KB | 60fps |
+| 星海幸存者 | 割草生存 | 24/24 | 0/24 | 132.4 KB | 60fps |
+| 火锅店合成记 | 合成塔防 | 24/24 | 0/24 | 153.4 KB | 60fps |
+| 老小区归位 | 排序解谜 | 25/25 | 0/25 | 141.1 KB | 60fps |
+| 深海打捞 | 钩爪打捞 | 24/24 | 0/24 | 131.6 KB | 60fps |
+| 三十天开播 | 放置经营 | 24/24 | 0/24 | 132.0 KB | 60fps |
 
 ### Cocos Creator 3.8（`examples/cocos/`，可直接用编辑器打开）
 
 | 工程 | 分辨率 | CLI 构建 | 无头冒烟（软件渲染） | 有头 GPU |
 |---|---|---|---|---|
-| `01-zombie-defense` | 1280×720 | 通过 | 启动/战斗/结算通过，26fps | — |
-| `02-star-survivor` | 1280×720 | 通过 | 43fps | — |
-| `03-hotpot-merge` | 720×1280 | 通过 | 27fps | — |
-| `04-parking-sort` | 720×1280 | 通过 | 24fps | — |
-| `05-deepsea-hook` | 720×1280 | 通过 | 14fps | **60fps**（390×844） |
-| `06-streamer-idle` | 720×1280 | 通过 | 19fps | **58fps**（390×844） |
+| `01-zombie-defense` | 1280×720 | 通过 | 启动/战斗/结算通过，60fps | — |
+| `02-star-survivor` | 1280×720 | 通过 | 60fps | — |
+| `03-hotpot-merge` | 720×1280 | 通过 | 60fps | — |
+| `04-parking-sort` | 720×1280 | 通过 | 60fps | — |
+| `05-deepsea-hook` | 720×1280 | 通过 | 58fps | **60fps**（390×844） |
+| `06-streamer-idle` | 720×1280 | 通过 | 46fps | **58fps**（390×844） |
 
 > 无头 Chrome 用 swiftshader 软件渲染，FPS 只用于回归；真机/有头 GPU 实测 58~60fps。
 
 ![Cocos 版僵尸围山门](examples/cocos/01-zombie-defense/shots/cocos-play.png)
 ![HTML 版僵尸围山门](examples/01-zombie-defense/shots/play.png)
+
+## 2.5 AI 工作室层（v1.3.0）
+
+每个工程自动生成 `production/`：
+
+| 类别 | 文档 |
+|---|---|
+| 设计 | 00-一页纸、01-概念、02-支柱、03-系统 GDD、04-关卡与难度、05-经济模型 |
+| 表现/体验 | 06-UX 与 HUD、07-美术圣经、08-音频圣经、09-无障碍、14-玩家旅程 |
+| 交付 | 10-测试计划、11-发布清单、12-风险登记、13-本地化、15-复盘、16-团队角色、GATES |
+
+- 20 道门禁自动判定（通过 / 有保留 / 不通过 / 未评估），证据来自 check-report / cocos-check。
+- 三档流程：minimal（≤10 关，默认）/ standard（11–30）/ full（>30）。
+- 默认只读 3 份：一页纸、支柱、GATES。
+- 方法改编自 Donchitos/Claude-Code-Game-Studios（MIT），详见 [AI-STUDIO.md](AI-STUDIO.md) 与 [LICENSE-ATTRIBUTION.md](LICENSE-ATTRIBUTION.md)。
 
 ## 3. 架构
 

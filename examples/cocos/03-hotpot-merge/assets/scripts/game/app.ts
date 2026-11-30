@@ -25,6 +25,7 @@ export class App {
     this.audio = new Sound(content.theme || {});
     this.fx = new Fx();
     this.save = makeSave(content.slug || 'game', content.saveDefaults || {});
+    this.fx.setLowFx(this.save.settings.lowfx); // P0 无障碍：减少动态效果
     this.ctx = canvas.getContext('2d');
     this.scene = 'title';
     this.sceneT = 0;
@@ -445,7 +446,8 @@ export class App {
     let y = 140;
     this.toggle(ctx, x, y, w, 62, '音乐', this.save.settings.music, (v) => { this.save.setSetting('music', v); this.audio.setMuted('music', !v); }); y += 74;
     this.toggle(ctx, x, y, w, 62, '音效', this.save.settings.sfx, (v) => { this.save.setSetting('sfx', v); this.audio.setMuted('sfx', !v); }); y += 74;
-    this.toggle(ctx, x, y, w, 62, '震动反馈', this.save.settings.haptic, (v) => this.save.setSetting('haptic', v)); y += 90;
+    this.toggle(ctx, x, y, w, 62, '震动反馈', this.save.settings.haptic, (v) => this.save.setSetting('haptic', v)); y += 74;
+    this.toggle(ctx, x, y, w, 62, '低动态效果', this.save.settings.lowfx, (v) => { this.save.setSetting('lowfx', v); this.fx.setLowFx(v); }); y += 90;
     this.mkButton(ctx, { x, y, w, h: 56 }, '清除存档', () => { if (typeof confirm === 'function' && confirm('确定清空本机进度？')) { this.save.reset(); this.toast('已清除'); } }, {
       fill1: 'rgba(255,93,93,.35)', fill2: 'rgba(200,40,60,.35)', color: '#fff', stroke: 'rgba(255,120,120,.5)', size: 22,
     });

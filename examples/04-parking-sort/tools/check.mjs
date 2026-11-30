@@ -157,7 +157,7 @@ async function checkBrowser() {
 }
 
 /* ------------------------------ 主流程 ------------------------------ */
-console.log('小宝游戏引擎 · 交付自检');
+console.log('游戏工坊 · 交付自检');
 console.log('1) 数据校验…'); checkData();
 console.log('2) 无头仿真…'); checkSim();
 console.log('3) 单文件构建…'); await checkBuild();

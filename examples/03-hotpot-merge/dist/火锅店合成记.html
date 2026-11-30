@@ -363,7 +363,8 @@ class Sound {
 
 /* ------------------------------ 粒子 / 表演 ------------------------------ */
 class Fx {
-  constructor() { this.parts = []; this.texts = []; this.rings = []; this.shakeAmt = 0; this.flashAmt = 0; this.quality = 1; this.rng = new RNG(99); }
+  constructor() { this.parts = []; this.texts = []; this.rings = []; this.shakeAmt = 0; this.flashAmt = 0; this.quality = 1; this.lowfx = false; this.rng = new RNG(99); }
+  setLowFx(v) { this.lowfx = !!v; this.quality = this.lowfx ? 0.45 : 1; if (this.lowfx) { this.shakeAmt = 0; this.flashAmt = 0; } }
   burst(x, y, n = 8, opts = {}) {
     const color = opts.color || '#fff';
     const speed = opts.speed || 180;
@@ -385,8 +386,8 @@ class Fx {
   }
   ring(x, y, color = '#fff', r = 10, opts = {}) { this.rings.push({ x, y, color, r, r0: r, life: 0, max: opts.max || 0.45, grow: opts.grow || 120 }); }
   beam() { /* 预留给技能连接线 */ }
-  shake(n) { this.shakeAmt = Math.min(26, this.shakeAmt + n); }
-  flash(a) { this.flashAmt = Math.max(this.flashAmt, a); }
+  shake(n) { if (this.lowfx) return; this.shakeAmt = Math.min(26, this.shakeAmt + n); }
+  flash(a) { if (this.lowfx) return; this.flashAmt = Math.max(this.flashAmt, a); }
   update(dt) {
     for (let i = this.parts.length - 1; i >= 0; i--) {
       const p = this.parts[i]; p.life += dt;
@@ -438,6 +439,7 @@ class Fx {
     ctx.globalAlpha = 1;
   }
   flashDraw(ctx, W, H) {
+    if (this.lowfx) return;
     if (this.flashAmt > 0.01) { ctx.fillStyle = `rgba(255,255,255,${this.flashAmt * 0.5})`; ctx.fillRect(0, 0, W, H); }
   }
 }
@@ -960,6 +962,7 @@ class App {
     this.audio = new Sound(content.theme || {});
     this.fx = new Fx();
     this.save = makeSave(content.slug || 'game', content.saveDefaults || {});
+    this.fx.setLowFx(this.save.settings.lowfx); // P0 无障碍：减少动态效果
     this.ctx = canvas.getContext('2d');
     this.scene = 'title';
     this.sceneT = 0;
@@ -1380,7 +1383,8 @@ class App {
     let y = 140;
     this.toggle(ctx, x, y, w, 62, '音乐', this.save.settings.music, (v) => { this.save.setSetting('music', v); this.audio.setMuted('music', !v); }); y += 74;
     this.toggle(ctx, x, y, w, 62, '音效', this.save.settings.sfx, (v) => { this.save.setSetting('sfx', v); this.audio.setMuted('sfx', !v); }); y += 74;
-    this.toggle(ctx, x, y, w, 62, '震动反馈', this.save.settings.haptic, (v) => this.save.setSetting('haptic', v)); y += 90;
+    this.toggle(ctx, x, y, w, 62, '震动反馈', this.save.settings.haptic, (v) => this.save.setSetting('haptic', v)); y += 74;
+    this.toggle(ctx, x, y, w, 62, '低动态效果', this.save.settings.lowfx, (v) => { this.save.setSetting('lowfx', v); this.fx.setLowFx(v); }); y += 90;
     this.mkButton(ctx, { x, y, w, h: 56 }, '清除存档', () => { if (typeof confirm === 'function' && confirm('确定清空本机进度？')) { this.save.reset(); this.toast('已清除'); } }, {
       fill1: 'rgba(255,93,93,.35)', fill2: 'rgba(200,40,60,.35)', color: '#fff', stroke: 'rgba(255,120,120,.5)', size: 22,
     });
@@ -1442,7 +1446,7 @@ return { App };
 })();
 __m["js/content.js"] = (function(){
 /* =========================================================================
- * content.js —— 全部玩法内容数据（由「小宝游戏引擎」生成，可直接手改）
+ * content.js —— 全部玩法内容数据（由「游戏工坊」生成，可直接手改）
  * 主题：厨房餐厅 · 基因：merge · 关卡：24
  * 改完运行：node tools/build-single.mjs && node tools/check.mjs
  * ========================================================================= */

@@ -35,6 +35,7 @@ assets/scripts/game/            与 HTML 版同源的游戏模块（core/app/art
 tools/build-web.sh              Cocos CLI 构建
 tools/cocos-smoke.mjs           无头 Chrome 冒烟（启动/战斗/结算/截图）
 settings/                       Cocos 3.8 项目配置（设计分辨率 1280×720）
+production/                     工作室文档包（一页纸/支柱/GDD/关卡/经济/UX/无障碍/测试/发布/GATES）
 ```
 
 ## 说明

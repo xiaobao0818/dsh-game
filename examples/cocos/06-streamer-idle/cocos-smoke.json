@@ -1,25 +1,23 @@
 {
   "ok": true,
-  "project": "/Volumes/张小宝/202611/.studio-dev/cocos-games/06-streamer-idle",
-  "build": "/Volumes/张小宝/202611/.studio-dev/cocos-games/06-streamer-idle/build/web-mobile",
+  "project": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/06-streamer-idle",
+  "build": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/06-streamer-idle/build/web-mobile",
   "shots": {
     "cocos-title": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/06-streamer-idle/shots/cocos-title.png",
-      "bytes": 28164
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/06-streamer-idle/shots/cocos-title.png",
+      "bytes": 28160
     },
     "cocos-play": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/06-streamer-idle/shots/cocos-play.png",
-      "bytes": 59573
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/06-streamer-idle/shots/cocos-play.png",
+      "bytes": 59587
     },
     "cocos-result": {
-      "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/06-streamer-idle/shots/cocos-result.png",
+      "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/06-streamer-idle/shots/cocos-result.png",
       "bytes": 20688
     }
   },
   "errors": [],
-  "warnings": [
-    "FPS 偏低（无头软件渲染）：19"
-  ],
+  "warnings": [],
   "checks": [
     {
       "name": "boot",
@@ -34,7 +32,7 @@
       "info": {
         "scene": "play",
         "level": 3,
-        "fps": 19,
+        "fps": 46,
         "rule": {
           "status": "playing",
           "phase": "plan",
@@ -48,7 +46,7 @@
           "staff": 0,
           "venue": 1,
           "inc": 2.22,
-          "time": 4.3,
+          "time": 5,
           "kills": 0,
           "win": false,
           "stars": 0,
@@ -70,7 +68,7 @@
           "win": true,
           "stars": 3
         },
-        "fps": 28
+        "fps": 60
       }
     },
     {
@@ -83,7 +81,7 @@
   ],
   "boot": {
     "scene": "title",
-    "fps": 30,
+    "fps": 60,
     "W": 720,
     "H": 1280,
     "gs": {
@@ -94,7 +92,7 @@
   "play": {
     "scene": "play",
     "level": 3,
-    "fps": 19,
+    "fps": 46,
     "rule": {
       "status": "playing",
       "phase": "plan",
@@ -108,7 +106,7 @@
       "staff": 0,
       "venue": 1,
       "inc": 2.22,
-      "time": 4.3,
+      "time": 5,
       "kills": 0,
       "win": false,
       "stars": 0,
@@ -120,6 +118,7 @@
       "showUses": 0
     }
   },
+  "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
   "fastForward": "won",
   "result": {
     "scene": "result",
@@ -127,7 +126,7 @@
       "win": true,
       "stars": 3
     },
-    "fps": 28
+    "fps": 60
   },
-  "durationMs": 14102
+  "durationMs": 13391
 }

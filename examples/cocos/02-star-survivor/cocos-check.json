@@ -15,7 +15,7 @@
       "name": "build",
       "ok": true,
       "info": {
-        "ms": 12237,
+        "ms": 14426,
         "out": "build/web-mobile/index.html"
       }
     },
@@ -25,7 +25,7 @@
       "info": {
         "boot": {
           "scene": "title",
-          "fps": 18,
+          "fps": 55,
           "W": 1280,
           "H": 720,
           "gs": {
@@ -36,16 +36,16 @@
         "play": {
           "scene": "play",
           "level": 3,
-          "fps": 43,
+          "fps": 60,
           "rule": {
-            "time": 4.15,
+            "time": 4.55,
             "hp": 112,
             "maxHp": 112,
             "lvl": 1,
             "xp": 0,
             "xpNeed": 4,
             "kills": 1,
-            "enemies": 2,
+            "enemies": 3,
             "gems": 1,
             "atk": 13,
             "rate": 0.42,
@@ -56,7 +56,7 @@
             "phase": "play",
             "bossHp": 0,
             "bossKilled": false,
-            "spawned": 3,
+            "spawned": 4,
             "status": "playing"
           }
         },
@@ -66,23 +66,23 @@
             "win": true,
             "stars": 3
           },
-          "fps": 27
+          "fps": 60
         },
         "shots": {
           "cocos-title": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/02-star-survivor/shots/cocos-title.png",
-            "bytes": 70347
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/02-star-survivor/shots/cocos-title.png",
+            "bytes": 70571
           },
           "cocos-play": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/02-star-survivor/shots/cocos-play.png",
-            "bytes": 33148
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/02-star-survivor/shots/cocos-play.png",
+            "bytes": 32871
           },
           "cocos-result": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/02-star-survivor/shots/cocos-result.png",
-            "bytes": 38661
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/02-star-survivor/shots/cocos-result.png",
+            "bytes": 38294
           }
         },
-        "durationMs": 14148
+        "durationMs": 13418
       }
     }
   ],
@@ -91,12 +91,12 @@
   "stats": {
     "build": {
       "ok": true,
-      "ms": 12237
+      "ms": 14426
     },
     "browser": {
       "boot": {
         "scene": "title",
-        "fps": 18,
+        "fps": 55,
         "W": 1280,
         "H": 720,
         "gs": {
@@ -107,16 +107,16 @@
       "play": {
         "scene": "play",
         "level": 3,
-        "fps": 43,
+        "fps": 60,
         "rule": {
-          "time": 4.15,
+          "time": 4.55,
           "hp": 112,
           "maxHp": 112,
           "lvl": 1,
           "xp": 0,
           "xpNeed": 4,
           "kills": 1,
-          "enemies": 2,
+          "enemies": 3,
           "gems": 1,
           "atk": 13,
           "rate": 0.42,
@@ -127,7 +127,7 @@
           "phase": "play",
           "bossHp": 0,
           "bossKilled": false,
-          "spawned": 3,
+          "spawned": 4,
           "status": "playing"
         }
       },
@@ -137,23 +137,23 @@
           "win": true,
           "stars": 3
         },
-        "fps": 27
+        "fps": 60
       },
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/02-star-survivor/shots/cocos-title.png",
-          "bytes": 70347
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/02-star-survivor/shots/cocos-title.png",
+          "bytes": 70571
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/02-star-survivor/shots/cocos-play.png",
-          "bytes": 33148
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/02-star-survivor/shots/cocos-play.png",
+          "bytes": 32871
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/02-star-survivor/shots/cocos-result.png",
-          "bytes": 38661
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/02-star-survivor/shots/cocos-result.png",
+          "bytes": 38294
         }
       },
-      "durationMs": 14148
+      "durationMs": 13418
     }
   }
 }

@@ -1,5 +1,5 @@
 // @ts-nocheck
-/* 全部玩法内容（由小宝游戏引擎生成，可直接手改；改完重新构建） */
+/* 全部玩法内容（由游戏工坊生成，可直接手改；改完重新构建） */
 export const CONTENT = {
   "slug": "sort-dev",
   "genre": "sort",

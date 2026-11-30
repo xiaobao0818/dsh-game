@@ -178,7 +178,8 @@ export class Sound {
 
 /* ------------------------------ 粒子 / 表演 ------------------------------ */
 export class Fx {
-  constructor() { this.parts = []; this.texts = []; this.rings = []; this.shakeAmt = 0; this.flashAmt = 0; this.quality = 1; this.rng = new RNG(99); }
+  constructor() { this.parts = []; this.texts = []; this.rings = []; this.shakeAmt = 0; this.flashAmt = 0; this.quality = 1; this.lowfx = false; this.rng = new RNG(99); }
+  setLowFx(v) { this.lowfx = !!v; this.quality = this.lowfx ? 0.45 : 1; if (this.lowfx) { this.shakeAmt = 0; this.flashAmt = 0; } }
   burst(x, y, n = 8, opts = {}) {
     const color = opts.color || '#fff';
     const speed = opts.speed || 180;
@@ -200,8 +201,8 @@ export class Fx {
   }
   ring(x, y, color = '#fff', r = 10, opts = {}) { this.rings.push({ x, y, color, r, r0: r, life: 0, max: opts.max || 0.45, grow: opts.grow || 120 }); }
   beam() { /* 预留给技能连接线 */ }
-  shake(n) { this.shakeAmt = Math.min(26, this.shakeAmt + n); }
-  flash(a) { this.flashAmt = Math.max(this.flashAmt, a); }
+  shake(n) { if (this.lowfx) return; this.shakeAmt = Math.min(26, this.shakeAmt + n); }
+  flash(a) { if (this.lowfx) return; this.flashAmt = Math.max(this.flashAmt, a); }
   update(dt) {
     for (let i = this.parts.length - 1; i >= 0; i--) {
       const p = this.parts[i]; p.life += dt;
@@ -253,6 +254,7 @@ export class Fx {
     ctx.globalAlpha = 1;
   }
   flashDraw(ctx, W, H) {
+    if (this.lowfx) return;
     if (this.flashAmt > 0.01) { ctx.fillStyle = `rgba(255,255,255,${this.flashAmt * 0.5})`; ctx.fillRect(0, 0, W, H); }
   }
 }

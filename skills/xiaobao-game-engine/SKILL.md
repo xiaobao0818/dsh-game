@@ -5,7 +5,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 
 # 小宝游戏引擎 · 作业手册
 
-一句话 → 完整游戏。本技能配套 5 个工具：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_check`。
+一句话 → 完整游戏。本技能配套 6 个工具：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_check` / `game_docs`。
 支持两种运行时：
 
 - **HTML5（默认）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；
@@ -20,6 +20,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 |---|---|
 | "做一个小游戏：……" / "复刻这个玩法" | 直接 `game_forge({brief, dir})`，一句话即可；不要先写代码 |
 | "要 Cocos 工程 / 要能打包安卓鸿蒙 / 用 Cocos 做" | `game_forge({brief, dir, engine: "cocos"})`；描述里出现 Cocos 也会自动选 Cocos |
+| "补项目文档 / 设计文档 / GDD / 发布清单 / 门禁报告" | `game_docs({dir})`；`game_check` 会顺带刷新并给出 20 道门禁判定 |
 | "先看看你会做成什么" / 描述很模糊 | `game_plan({brief})` 确认题材/基因/标题/关卡数，再 forge |
 | "换个题材/换风格/改关卡数" | 重新 `game_forge`（新 dir），或改 `js/content.js` 的 theme/levels 后 `game_build` |
 | "改玩法/加机制/修 bug" | 编辑工程 `js/rules/<genre>.js` 或 `js/content.js` → `game_build` → `game_check` |
@@ -40,6 +41,26 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 | 性能 | 60fps（本机） | 真机/有 GPU 60fps；无头软件渲染约 20~26fps，勿据此判死 |
 
 选型原则：**先用 HTML 验证玩法与数值**（快、可视化验收成本最低），玩法成立后再 `engine: "cocos"` 出工程做多端与美术升级。
+
+## 1.6 AI 工作室层（项目文档 + 20 门禁 + 三档流程）
+
+`game_forge` 会同时生成 `production/` 文档包（18 份 + GATES + studio.json），`game_docs` 可随时刷新；
+`game_check` 会重算 20 道门禁（通过 / 有保留 / 不通过 / 未评估）。
+
+**三档流程（默认最轻）**：
+
+| 档位 | 关卡数 | 文档 | 用法 |
+|---|---|---|---|
+| minimal | ≤10 | 一页纸 + 支柱 + GATES | jam / 验证想法 |
+| standard | 11–30 | 全部 18 份 | 要发布的小游戏 |
+| full | >30 | 全部 + 更细的表 | 交接 / 外包 / 长线 |
+
+**默认只读 3 份**：`00-一页纸`、`02-游戏支柱`、`GATES`。其余按需取用。
+**门禁不是拦你**：`warn` 要把风险写进 `12-风险登记`；`未评估` 不能当通过。
+**看一眼规则**：改了玩家可见的东西，必须真的启动/截图看一次（浏览器冒烟 + shots/）。
+**协作协议**：先问 → 给 2–4 个选项 → 你决定 → 出草稿 → 批准后才落盘。
+**砍范围不降质量**：范围可以少一关，完成度不能打折。
+完整说明见 `docs/AI-STUDIO.md`（上游 MIT 归属见 `docs/LICENSE-ATTRIBUTION.md`）。
 
 ## 2. 交付闸（六道，缺一不可）
 
@@ -142,6 +163,9 @@ docs/{DESIGN,TESTING}.md        README.md、game.json（生成记录）
 12. Cocos CLI 构建偶发非 0 退出但产物已生成 → 以 `build/web-mobile/index.html` 是否存在为准，按脚本重试 3 次。
 13. Cocos 无头冒烟必须带 WebGL 软件渲染参数（`--enable-unsafe-swiftshader --use-angle=swiftshader`），否则黑屏。
 14. 改 Cocos 工程后不重新构建就发版 → `game_build` 会强制跑一次 Cocos CLI 构建，产物与源码版本一致。
+15. 文档写太多导致停滞 → 默认只读 00/02/GATES，升档只在需要交接/证明/长线时。
+16. 门禁 warn 当通过 → 把风险写进 12-风险登记；fail 必须修。
+17. 改了内容不刷新文档 → `game_docs` / `game_check` 会重算（文档与实现漂移是真实风险）。
 
 ## 11. 生成之后怎么继续做
 

@@ -9,6 +9,7 @@ import { parseBrief, explainPlan } from './brief.mjs';
 import { loadGenreBuilders, GENRE_META } from './genres.mjs';
 import { writeProject, renderHtml, renderCss } from './build.mjs';
 import { writeCocosProject } from './cocos-build.mjs';
+import { writeProduction, loadProjectContent } from './studio.mjs';
 import { checkCocos, buildCocos } from './cocos-check.mjs';
 
 export const ENGINES = ['html', 'cocos'];
@@ -19,7 +20,9 @@ export function planGame(brief, opts = {}) {
   // 引擎选择：显式参数 > 描述里的 cocos 关键词 > 默认 html
   const mentioned = /cocos|Cocos|COCOS|creator\s*3/i.test(String(brief || ''));
   plan.engine = ENGINES.includes(opts.engine) ? opts.engine : (mentioned ? 'cocos' : 'html');
+  plan.scope = plan.levelCount <= 10 ? 'minimal' : plan.levelCount <= 30 ? 'standard' : 'full';
   plan.reason.engine = plan.engine;
+  plan.reason.scope = plan.scope;
   return plan;
 }
 
@@ -86,6 +89,7 @@ export async function forge({ brief, dir, genre, theme, levels, title, seed, eng
       result.build = build;
       if (!build.ok) { result.ok = false; result.error = 'Cocos 构建失败：' + build.log; }
     }
+    result.production = writeStudio(target, content, plan, 'cocos', result.checks);
     return result;
   }
 
@@ -110,7 +114,17 @@ export async function forge({ brief, dir, genre, theme, levels, title, seed, eng
     try { result.checks = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (e) { result.checks = { ok: chk.code === 0, raw: (chk.out + chk.err).slice(-1500) }; }
     if (chk.code !== 0) { result.ok = false; result.warnings.push('自检未全绿，详见 check-report.json'); }
   }
+  result.production = writeStudio(target, content, plan, 'html', result.checks);
   return result;
+}
+
+function writeStudio(target, content, plan, engine, checks) {
+  try {
+    const r = writeProduction({ dir: target, content, plan, engine, checks });
+    return { dir: r.dir, files: r.files.length, gates: r.quality.gates.map((g) => ({ id: g.id, name: g.name, status: g.status })) };
+  } catch (e) {
+    return { error: String(e && e.message || e) };
+  }
 }
 
 function countFiles(root) {
@@ -144,18 +158,47 @@ export async function rebuild(dir) {
 export async function checkProject(dir, { browser = true } = {}) {
   const target = path.resolve(dir);
   const engine = projectEngine(target);
+  let report = null, raw = '';
   if (engine === 'cocos') {
-    const report = await checkCocos(target, { build: true, browser });
+    report = await checkCocos(target, { build: true, browser });
     fs.writeFileSync(path.join(target, 'cocos-check.json'), JSON.stringify(report, null, 2));
-    return { ok: report.ok, engine, report };
+  } else {
+    const reportPath = path.join(target, 'check-report.json');
+    const args = ['--json', reportPath];
+    if (!browser) args.push('--no-browser');
+    const chk = await run(target, 'tools/check.mjs', args, 600000);
+    raw = (chk.out + chk.err).trim().slice(-1500);
+    try { report = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (e) { /* ignore */ }
   }
-  const reportPath = path.join(target, 'check-report.json');
-  const args = ['--json', reportPath];
-  if (!browser) args.push('--no-browser');
-  const chk = await run(target, 'tools/check.mjs', args, 600000);
-  let report = null;
-  try { report = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (e) { /* ignore */ }
-  return { ok: chk.code === 0 && report && report.ok, engine, report, raw: (chk.out + chk.err).trim().slice(-1500) };
+  // 重新生成工作室文档，并把本次自检证据写进门禁
+  let quality = null, production = null;
+  try {
+    const { content } = await loadProjectContent(target);
+    const plan = { reason: { engine, scope: content.levels.length <= 10 ? 'minimal' : content.levels.length <= 30 ? 'standard' : 'full' } };
+    const r = writeProduction({ dir: target, content, plan, engine, checks: report });
+    quality = { gates: r.quality.gates, contrast: r.quality.contrast, lowContrast: r.quality.lowContrast, placeholders: r.quality.placeholders, fingerprint: r.quality.fingerprint };
+    production = { dir: r.dir, files: r.files.length };
+    if (report && typeof report === 'object') {
+      report.quality = quality;
+      const out = path.join(target, engine === 'cocos' ? 'cocos-check.json' : 'check-report.json');
+      try { fs.writeFileSync(out, JSON.stringify(report, null, 2)); } catch (e) { /* ignore */ }
+    }
+  } catch (e) { /* 文档失败不影响自检结论 */ }
+  const ok = !!(report && report.ok) && (!quality || quality.gates.every((g) => g.status !== 'fail'));
+  return { ok, engine, report, quality, production, raw };
+}
+
+/** 只刷新工作室文档（不重跑构建/浏览器） */
+export async function docsProject(dir) {
+  const target = path.resolve(dir);
+  const { content, engine } = await loadProjectContent(target);
+  const a = (await import('./studio.mjs')).analyze;
+  let checks = null;
+  try { checks = JSON.parse(fs.readFileSync(path.join(target, engine === 'cocos' ? 'cocos-check.json' : 'check-report.json'), 'utf8')); } catch (e) { /* 还没跑过自检 */ }
+  const quality = a(content, { engine, checks });
+  const plan = { reason: { engine, scope: content.levels.length <= 10 ? 'minimal' : content.levels.length <= 30 ? 'standard' : 'full' } };
+  const r = writeProduction({ dir: target, content, plan, engine, checks });
+  return { ok: true, dir: target, engine, production: { dir: r.dir, files: r.files.length }, quality: { fingerprint: r.quality.fingerprint, gates: r.quality.gates, contrast: r.quality.contrast, lowContrast: r.quality.lowContrast } };
 }
 
 export function listGenres() {

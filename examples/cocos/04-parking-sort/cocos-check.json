@@ -15,7 +15,7 @@
       "name": "build",
       "ok": true,
       "info": {
-        "ms": 12015,
+        "ms": 14701,
         "out": "build/web-mobile/index.html"
       }
     },
@@ -25,7 +25,7 @@
       "info": {
         "boot": {
           "scene": "title",
-          "fps": 29,
+          "fps": 60,
           "W": 720,
           "H": 1280,
           "gs": {
@@ -36,9 +36,9 @@
         "play": {
           "scene": "play",
           "level": 3,
-          "fps": 24,
+          "fps": 60,
           "rule": {
-            "time": 4.75,
+            "time": 5,
             "score": 0,
             "moves": 0,
             "kills": 0,
@@ -64,23 +64,23 @@
             "win": true,
             "stars": 2
           },
-          "fps": 48
+          "fps": 60
         },
         "shots": {
           "cocos-title": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/04-parking-sort/shots/cocos-title.png",
-            "bytes": 29946
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/04-parking-sort/shots/cocos-title.png",
+            "bytes": 29819
           },
           "cocos-play": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/04-parking-sort/shots/cocos-play.png",
-            "bytes": 46253
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/04-parking-sort/shots/cocos-play.png",
+            "bytes": 46473
           },
           "cocos-result": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/04-parking-sort/shots/cocos-result.png",
-            "bytes": 20599
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/04-parking-sort/shots/cocos-result.png",
+            "bytes": 20584
           }
         },
-        "durationMs": 14066
+        "durationMs": 13284
       }
     }
   ],
@@ -89,12 +89,12 @@
   "stats": {
     "build": {
       "ok": true,
-      "ms": 12015
+      "ms": 14701
     },
     "browser": {
       "boot": {
         "scene": "title",
-        "fps": 29,
+        "fps": 60,
         "W": 720,
         "H": 1280,
         "gs": {
@@ -105,9 +105,9 @@
       "play": {
         "scene": "play",
         "level": 3,
-        "fps": 24,
+        "fps": 60,
         "rule": {
-          "time": 4.75,
+          "time": 5,
           "score": 0,
           "moves": 0,
           "kills": 0,
@@ -133,23 +133,23 @@
           "win": true,
           "stars": 2
         },
-        "fps": 48
+        "fps": 60
       },
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/04-parking-sort/shots/cocos-title.png",
-          "bytes": 29946
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/04-parking-sort/shots/cocos-title.png",
+          "bytes": 29819
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/04-parking-sort/shots/cocos-play.png",
-          "bytes": 46253
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/04-parking-sort/shots/cocos-play.png",
+          "bytes": 46473
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/04-parking-sort/shots/cocos-result.png",
-          "bytes": 20599
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/04-parking-sort/shots/cocos-result.png",
+          "bytes": 20584
         }
       },
-      "durationMs": 14066
+      "durationMs": 13284
     }
   }
 }

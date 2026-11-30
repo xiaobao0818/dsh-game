@@ -15,7 +15,7 @@
       "name": "build",
       "ok": true,
       "info": {
-        "ms": 12359,
+        "ms": 15327,
         "out": "build/web-mobile/index.html"
       }
     },
@@ -25,7 +25,7 @@
       "info": {
         "boot": {
           "scene": "title",
-          "fps": 23,
+          "fps": 54,
           "W": 1280,
           "H": 720,
           "gs": {
@@ -36,15 +36,15 @@
         "play": {
           "scene": "play",
           "level": 3,
-          "fps": 26,
+          "fps": 60,
           "rule": {
             "gold": 150,
             "baseHp": 120,
-            "enemies": 0,
+            "enemies": 1,
             "units": 0,
             "kills": 0,
-            "time": 4.8333333333333215,
-            "spawned": 0,
+            "time": 5.016666666666654,
+            "spawned": 1,
             "schedule": 16,
             "status": "playing"
           }
@@ -55,23 +55,23 @@
             "win": true,
             "stars": 3
           },
-          "fps": 27
+          "fps": 58
         },
         "shots": {
           "cocos-title": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/01-zombie-defense/shots/cocos-title.png",
-            "bytes": 68932
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/01-zombie-defense/shots/cocos-title.png",
+            "bytes": 68893
           },
           "cocos-play": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/01-zombie-defense/shots/cocos-play.png",
-            "bytes": 45145
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/01-zombie-defense/shots/cocos-play.png",
+            "bytes": 45180
           },
           "cocos-result": {
-            "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/01-zombie-defense/shots/cocos-result.png",
+            "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/01-zombie-defense/shots/cocos-result.png",
             "bytes": 39005
           }
         },
-        "durationMs": 14232
+        "durationMs": 13431
       }
     }
   ],
@@ -80,12 +80,12 @@
   "stats": {
     "build": {
       "ok": true,
-      "ms": 12359
+      "ms": 15327
     },
     "browser": {
       "boot": {
         "scene": "title",
-        "fps": 23,
+        "fps": 54,
         "W": 1280,
         "H": 720,
         "gs": {
@@ -96,15 +96,15 @@
       "play": {
         "scene": "play",
         "level": 3,
-        "fps": 26,
+        "fps": 60,
         "rule": {
           "gold": 150,
           "baseHp": 120,
-          "enemies": 0,
+          "enemies": 1,
           "units": 0,
           "kills": 0,
-          "time": 4.8333333333333215,
-          "spawned": 0,
+          "time": 5.016666666666654,
+          "spawned": 1,
           "schedule": 16,
           "status": "playing"
         }
@@ -115,23 +115,23 @@
           "win": true,
           "stars": 3
         },
-        "fps": 27
+        "fps": 58
       },
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/01-zombie-defense/shots/cocos-title.png",
-          "bytes": 68932
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/01-zombie-defense/shots/cocos-title.png",
+          "bytes": 68893
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/01-zombie-defense/shots/cocos-play.png",
-          "bytes": 45145
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/01-zombie-defense/shots/cocos-play.png",
+          "bytes": 45180
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202611/.studio-dev/cocos-games/01-zombie-defense/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202611/.studio-dev/v13-cocos/01-zombie-defense/shots/cocos-result.png",
           "bytes": 39005
         }
       },
-      "durationMs": 14232
+      "durationMs": 13431
     }
   }
 }

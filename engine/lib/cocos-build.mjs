@@ -72,7 +72,7 @@ export function writeCocosProject({ dir, content, plan, ruleId }) {
     creator: { version: '3.8.8' },
     uuid: projUuid,
     version: '1.0.0',
-    description: content.title + ' · Cocos Creator 3.8 版（小宝游戏引擎生成）',
+    description: content.title + ' · Cocos Creator 3.8 版（游戏工坊生成）',
     scripts: { 'build:web': 'bash tools/build-web.sh', smoke: 'node tools/cocos-smoke.mjs --project .' },
   }, null, 2) + '\n');
   write(path.join(dir, 'tsconfig.json'), readCocos('tsconfig.json'));
@@ -118,7 +118,7 @@ export function writeCocosProject({ dir, content, plan, ruleId }) {
   write(path.join(dir, 'README.md'), renderReadme({ content, plan, W, H }));
   write(path.join(dir, 'docs/DESIGN.md'), renderDesign({ content }));
   write(path.join(dir, 'game.json'), JSON.stringify({
-    generator: 'dsh-xiaobao-game-engine', engine: 'cocos', creator: '3.8.8', version: 1,
+    generator: 'dsh-game-studio', engine: 'cocos', creator: '3.8.8', version: 1,
     slug, title: content.title, subtitle: content.subtitle, tagline: content.tagline,
     genre: content.genre, theme: content.theme.id, orientation: content.orientation,
     levels: content.levels.length, seed: plan.seed, brief: plan.brief, plan: plan.reason || null,
@@ -130,7 +130,7 @@ export function writeCocosProject({ dir, content, plan, ruleId }) {
 
 /** 内容对象 → 静态 TS 模块（可手改） */
 function contentToTs(content) {
-  return `/* 全部玩法内容（由小宝游戏引擎生成，可直接手改；改完重新构建） */\nexport const CONTENT = ${JSON.stringify(content, null, 2)};\n`;
+  return `/* 全部玩法内容（由游戏工坊生成，可直接手改；改完重新构建） */\nexport const CONTENT = ${JSON.stringify(content, null, 2)};\n`;
 }
 
 function renderReadme({ content, plan, W, H }) {
@@ -171,6 +171,7 @@ assets/scripts/game/            与 HTML 版同源的游戏模块（core/app/art
 tools/build-web.sh              Cocos CLI 构建
 tools/cocos-smoke.mjs           无头 Chrome 冒烟（启动/战斗/结算/截图）
 settings/                       Cocos 3.8 项目配置（设计分辨率 ${W}×${H}）
+production/                     工作室文档包（一页纸/支柱/GDD/关卡/经济/UX/无障碍/测试/发布/GATES）
 \`\`\`
 
 ## 说明

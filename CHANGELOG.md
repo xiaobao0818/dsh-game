@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- 新增「AI 游戏工作室层」：`production/` 自动生成 18 份项目文档（一页纸、概念、支柱、系统 GDD、关卡与难度、经济、UX/HUD、美术/声音圣经、无障碍、测试计划、发布清单、风险、本地化、玩家旅程、复盘、团队角色）+ GATES。
+- 新增 `game_docs` 工具与 CLI `docs` 命令；`game_forge` 生成即带文档，`game_check` 重算 20 道交付门禁（通过/有保留/不通过/未评估）。
+- 新增三档流程（minimal ≤10 关 / standard 11–30 / full >30），默认 minimal，按需升档。
+- 新增 P0 无障碍设置「低动态效果」（关闭屏幕震动/闪屏，降低粒子量）。
+- 质量门禁：WCAG 对比度实测、关卡覆盖、难度跳变、经济流向、确定性指纹、占位扫描、本地化清单等。
+- 文档：`docs/AI-STUDIO.md`、`docs/LICENSE-ATTRIBUTION.md`（MIT 上游归属）。
+
 ## 1.2.0
 
 - 插件英文标识改为 **dsh-xiaobao-game-engine**（包名 / bundle 入口 / skill id 统一为 `xiaobao-game-engine`）；工具名 `game_*` 保持不变，已安装用户按 README 迁移即可。
