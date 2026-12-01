@@ -10,7 +10,7 @@
     },
     "cocos-play": {
       "file": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/shots-before/cocos-play.png",
-      "bytes": 43320
+      "bytes": 51083
     },
     "cocos-result": {
       "file": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/shots-before/cocos-result.png",
@@ -37,7 +37,7 @@
         "scene": "play",
         "level": 2,
         "status": "playing",
-        "fps": 33,
+        "fps": 29,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -81,7 +81,7 @@
         "scene": "result",
         "level": 2,
         "status": "won",
-        "fps": 31,
+        "fps": 27,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -133,12 +133,12 @@
       }
     }
   ],
-  "durationMs": 12878,
+  "durationMs": 13071,
   "boot": {
     "ok": true,
     "scene": "title",
     "level": 0,
-    "fps": 41,
+    "fps": 37,
     "W": 1280,
     "H": 720,
     "portrait": false,
@@ -160,7 +160,7 @@
     "scene": "play",
     "level": 2,
     "status": "playing",
-    "fps": 33,
+    "fps": 29,
     "W": 1280,
     "H": 720,
     "portrait": false,
@@ -201,7 +201,7 @@
     "scene": "result",
     "level": 2,
     "status": "won",
-    "fps": 31,
+    "fps": 27,
     "W": 1280,
     "H": 720,
     "portrait": false,

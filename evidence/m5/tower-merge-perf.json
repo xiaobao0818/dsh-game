@@ -10,7 +10,7 @@
     },
     "cocos-play": {
       "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/tower-merge-perf-shots/cocos-play.png",
-      "bytes": 44081
+      "bytes": 51365
     },
     "cocos-result": {
       "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/tower-merge-perf-shots/cocos-result.png",
@@ -37,7 +37,7 @@
         "scene": "play",
         "level": 3,
         "status": "playing",
-        "fps": 35,
+        "fps": 43,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -86,64 +86,64 @@
         "samples": [
           {
             "t": 1,
-            "fps": 39,
+            "fps": 41,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 2,
-            "fps": 36,
-            "units": 6,
-            "enemies": 3,
-            "scene": "play"
-          },
-          {
-            "t": 3,
-            "fps": 36,
-            "units": 6,
-            "enemies": 3,
-            "scene": "play"
-          },
-          {
-            "t": 4,
-            "fps": 33,
-            "units": 6,
-            "enemies": 3,
-            "scene": "play"
-          },
-          {
-            "t": 5,
             "fps": 42,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
-            "t": 6,
+            "t": 3,
+            "fps": 43,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 4,
             "fps": 40,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 5,
+            "fps": 40,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 6,
+            "fps": 41,
             "units": 6,
             "enemies": 4,
             "scene": "play"
           },
           {
             "t": 7,
-            "fps": 41,
+            "fps": 40,
             "units": 6,
             "enemies": 6,
             "scene": "play"
           },
           {
             "t": 8,
-            "fps": 34,
+            "fps": 40,
             "units": 6,
             "enemies": 7,
             "scene": "play"
           }
         ],
-        "avgFps": 37.6,
-        "minFps": 33,
-        "maxFps": 42,
+        "avgFps": 40.9,
+        "minFps": 40,
+        "maxFps": 43,
         "keyObjects": {
           "units": 6,
           "enemies": 7
@@ -159,7 +159,7 @@
         "scene": "result",
         "level": 3,
         "status": "won",
-        "fps": 34,
+        "fps": 31,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -211,12 +211,12 @@
       }
     }
   ],
-  "durationMs": 21046,
+  "durationMs": 21123,
   "boot": {
     "ok": true,
     "scene": "title",
     "level": 0,
-    "fps": 44,
+    "fps": 42,
     "W": 1280,
     "H": 720,
     "portrait": false,
@@ -238,7 +238,7 @@
     "scene": "play",
     "level": 3,
     "status": "playing",
-    "fps": 35,
+    "fps": 43,
     "W": 1280,
     "H": 720,
     "portrait": false,
@@ -283,64 +283,64 @@
     "samples": [
       {
         "t": 1,
-        "fps": 39,
+        "fps": 41,
         "units": 6,
         "enemies": 3,
         "scene": "play"
       },
       {
         "t": 2,
-        "fps": 36,
-        "units": 6,
-        "enemies": 3,
-        "scene": "play"
-      },
-      {
-        "t": 3,
-        "fps": 36,
-        "units": 6,
-        "enemies": 3,
-        "scene": "play"
-      },
-      {
-        "t": 4,
-        "fps": 33,
-        "units": 6,
-        "enemies": 3,
-        "scene": "play"
-      },
-      {
-        "t": 5,
         "fps": 42,
         "units": 6,
         "enemies": 3,
         "scene": "play"
       },
       {
-        "t": 6,
+        "t": 3,
+        "fps": 43,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 4,
         "fps": 40,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 5,
+        "fps": 40,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 6,
+        "fps": 41,
         "units": 6,
         "enemies": 4,
         "scene": "play"
       },
       {
         "t": 7,
-        "fps": 41,
+        "fps": 40,
         "units": 6,
         "enemies": 6,
         "scene": "play"
       },
       {
         "t": 8,
-        "fps": 34,
+        "fps": 40,
         "units": 6,
         "enemies": 7,
         "scene": "play"
       }
     ],
-    "avgFps": 37.6,
-    "minFps": 33,
-    "maxFps": 42,
+    "avgFps": 40.9,
+    "minFps": 40,
+    "maxFps": 43,
     "keyObjects": {
       "units": 6,
       "enemies": 7
@@ -352,7 +352,7 @@
     "scene": "result",
     "level": 3,
     "status": "won",
-    "fps": 34,
+    "fps": 31,
     "W": 1280,
     "H": 720,
     "portrait": false,

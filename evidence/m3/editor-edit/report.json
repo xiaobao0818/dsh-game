@@ -1,17 +1,17 @@
 {
-  "runId": "20261201-142151-18443-51d213",
+  "runId": "20261201-144815-26773-e6ae7f",
   "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
   "out": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit",
   "steps": [
     {
       "name": "复制工程",
-      "at": "2026-12-01T06:21:52.591Z",
+      "at": "2026-12-01T06:48:16.649Z",
       "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
       "to": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/work"
     },
     {
       "name": "基线冒烟（改前）",
-      "at": "2026-12-01T06:22:05.516Z",
+      "at": "2026-12-01T06:48:29.797Z",
       "exit": 0,
       "ok": true,
       "shots": [
@@ -22,7 +22,7 @@
     },
     {
       "name": "编辑序列化字段",
-      "at": "2026-12-01T06:22:05.518Z",
+      "at": "2026-12-01T06:48:29.799Z",
       "file": "assets/scenes/Main.scene",
       "field": "GameApp.accentColor",
       "before": {
@@ -43,7 +43,7 @@
     },
     {
       "name": "替换 SpriteFrame",
-      "at": "2026-12-01T06:22:05.520Z",
+      "at": "2026-12-01T06:48:29.800Z",
       "file": "assets/resources/sprites/unit.png",
       "beforeSha": "c90850a8a247c2f819cdd2be4b22212e8193c9a613590dd5eb83474855cbf5d0",
       "afterSha": "f6b048eb8b37c602be74df13a7a27507a36f31cd52ba2719c08a48a332cbe467",
@@ -51,15 +51,15 @@
     },
     {
       "name": "本次构建",
-      "at": "2026-12-01T06:22:21.335Z",
+      "at": "2026-12-01T06:48:41.018Z",
       "exit": 2,
       "ok": true,
-      "runId": "20261201-142205-18656-a8dbbe",
-      "ms": 15765
+      "runId": "20261201-144829-27014-56c2d7",
+      "ms": 11158
     },
     {
       "name": "改后冒烟",
-      "at": "2026-12-01T06:22:34.217Z",
+      "at": "2026-12-01T06:48:53.869Z",
       "exit": 0,
       "ok": true,
       "shots": [
@@ -70,7 +70,7 @@
     },
     {
       "name": "像素对比",
-      "at": "2026-12-01T06:22:34.520Z",
+      "at": "2026-12-01T06:48:54.258Z",
       "exit": 0,
       "result": {
         "title_button_before": [
@@ -110,7 +110,7 @@
       "detail": {
         "ok": true,
         "code": 0,
-        "ms": 15765,
+        "ms": 11158,
         "creatorCodes": [
           {
             "pass": 1,
@@ -121,7 +121,7 @@
           "path": "build/web-mobile",
           "type": "dir"
         },
-        "log": "delivery/runs/20261201-142205-18656-a8dbbe/logs/cocos-build.log",
+        "log": "delivery/runs/20261201-144829-27014-56c2d7/logs/cocos-build.log",
         "completeness": {
           "complete": true,
           "missing": []

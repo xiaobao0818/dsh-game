@@ -36,6 +36,12 @@ export function makeLabel(parent, text, size, hex, dx, dy, opts) {
   label.verticalAlign = Label.VerticalAlign.CENTER;
   label.overflow = Label.Overflow.NONE;
   label.isBold = !!o.bold;
+  // 左/右对齐时把锚点放到对应边，避免文字以中心为基准被裁掉
+  const tf = node.getComponent(UITransform);
+  if (tf) {
+    if (o.align === 'left') tf.setAnchorPoint(0, 0.5);
+    else if (o.align === 'right') tf.setAnchorPoint(1, 0.5);
+  }
   if (dx != null && o.W != null && o.H != null) place(node, dx, dy, o.W, o.H);
   return { node, label };
 }

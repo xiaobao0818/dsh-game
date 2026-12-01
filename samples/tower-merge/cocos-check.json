@@ -2,10 +2,10 @@
   "ok": true,
   "engine": "cocos",
   "runtime": "cocos",
-  "runId": "20261201-143223-21533-0f896e",
+  "runId": "20261201-144741-26601-f8ca43",
   "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
-  "startedAt": "2026-12-01T06:32:23.149Z",
-  "endedAt": "2026-12-01T06:33:04.703Z",
+  "startedAt": "2026-12-01T06:47:41.148Z",
+  "endedAt": "2026-12-01T06:48:15.824Z",
   "checks": [
     {
       "name": "structure",
@@ -131,7 +131,7 @@
       "ok": true,
       "info": {
         "ok": true,
-        "ms": 17570,
+        "ms": 10886,
         "creatorCodes": [
           {
             "pass": 1,
@@ -139,7 +139,7 @@
           }
         ],
         "files": 54,
-        "bytes": 7024886,
+        "bytes": 7025341,
         "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
         "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
         "envMissing": null,
@@ -168,7 +168,7 @@
         "boot": "title",
         "play": {
           "scene": "play",
-          "fps": 41,
+          "fps": 39,
           "minButtonH": 52
         },
         "result": "result",
@@ -318,7 +318,7 @@
     },
     "build": {
       "ok": true,
-      "ms": 17570,
+      "ms": 10886,
       "creatorCodes": [
         {
           "pass": 1,
@@ -326,7 +326,7 @@
         }
       ],
       "files": 54,
-      "bytes": 7024886,
+      "bytes": 7025341,
       "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
       "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
       "envMissing": null,
@@ -338,27 +338,27 @@
     "browser": {
       "ok": true,
       "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
-      "build": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/staging/build/web-mobile",
-      "page": "delivery/runs/20261201-143223-21533-0f896e/staging/build/web-mobile/index.html",
+      "build": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/staging/build/web-mobile",
+      "page": "delivery/runs/20261201-144741-26601-f8ca43/staging/build/web-mobile/index.html",
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-title.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-title.png",
           "bytes": 70861
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-play.png",
-          "bytes": 44081
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-play.png",
+          "bytes": 51558
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result.png",
           "bytes": 20592
         },
         "cocos-pause": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-pause.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-pause.png",
           "bytes": 14482
         },
         "cocos-result-flow": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result-flow.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result-flow.png",
           "bytes": 20111
         }
       },
@@ -382,7 +382,7 @@
             "scene": "play",
             "level": 3,
             "status": "playing",
-            "fps": 41,
+            "fps": 39,
             "W": 1280,
             "H": 720,
             "portrait": false,
@@ -426,7 +426,7 @@
             "scene": "result",
             "level": 3,
             "status": "won",
-            "fps": 33,
+            "fps": 34,
             "W": 1280,
             "H": 720,
             "portrait": false,
@@ -495,12 +495,12 @@
           }
         }
       ],
-      "durationMs": 23764,
+      "durationMs": 23591,
       "boot": {
         "ok": true,
         "scene": "title",
         "level": 0,
-        "fps": 54,
+        "fps": 44,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -522,7 +522,7 @@
         "scene": "play",
         "level": 3,
         "status": "playing",
-        "fps": 41,
+        "fps": 39,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -563,7 +563,7 @@
         "scene": "result",
         "level": 3,
         "status": "won",
-        "fps": 33,
+        "fps": 34,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -666,7 +666,7 @@
             "button": "继续游戏 · 第4关",
             "level": 4
           },
-          "ms": 705
+          "ms": 711
         },
         {
           "id": "暂停",
@@ -675,7 +675,7 @@
             "button": "⏸",
             "scene": "pause"
           },
-          "ms": 407
+          "ms": 412
         },
         {
           "id": "暂停面板切换音乐",
@@ -684,13 +684,13 @@
             "before": true,
             "after": false
           },
-          "ms": 609
+          "ms": 605
         },
         {
           "id": "继续游戏",
           "ok": true,
           "result": "play",
-          "ms": 404
+          "ms": 412
         },
         {
           "id": "快进到结算",
@@ -699,7 +699,7 @@
             "status": "won",
             "win": "won"
           },
-          "ms": 427
+          "ms": 431
         },
         {
           "id": "结算→下一关",
@@ -709,7 +709,7 @@
             "scene": "play",
             "level": 5
           },
-          "ms": 707
+          "ms": 704
         },
         {
           "id": "刷新后存档恢复",
@@ -724,7 +724,7 @@
               "lowfx": false
             }
           },
-          "ms": 6515
+          "ms": 6509
         }
       ]
     },
@@ -787,7 +787,7 @@
         "ok": true,
         "scene": "title",
         "level": 0,
-        "fps": 54,
+        "fps": 44,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -809,7 +809,7 @@
         "scene": "play",
         "level": 3,
         "status": "playing",
-        "fps": 41,
+        "fps": 39,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -848,7 +848,7 @@
         "scene": "result",
         "level": 3,
         "status": "won",
-        "fps": 33,
+        "fps": 34,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -889,23 +889,23 @@
       },
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-title.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-title.png",
           "bytes": 70861
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-play.png",
-          "bytes": 44081
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-play.png",
+          "bytes": 51558
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result.png",
           "bytes": 20592
         },
         "cocos-pause": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-pause.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-pause.png",
           "bytes": 14482
         },
         "cocos-result-flow": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result-flow.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result-flow.png",
           "bytes": 20111
         }
       }
@@ -917,7 +917,7 @@
     "failures": []
   },
   "build": {
-    "logPath": "delivery/runs/20261201-143223-21533-0f896e/logs/cocos-build.log",
+    "logPath": "delivery/runs/20261201-144741-26601-f8ca43/logs/cocos-build.log",
     "code": 0,
     "timedOut": false
   },

@@ -231,10 +231,10 @@ export class GameApp extends Component {
     const y0 = 34;
     this.hudLabels.title = makeLabel(node, '', 20, '#ffffff', 26, y0, { W: this.W, H: this.H, align: 'left' });
     this.hudLabels.title.node.setPosition(-this.W / 2 + 26, this.H / 2 - y0, 0);
-    this.hudLabels.gold = makeLabel(node, '', 20, '#ffd76a', 0, 0, { W: this.W, H: this.H });
-    this.hudLabels.gold.node.setPosition(this.W / 2 - this.portrait ? 0 : 0, 0, 0);
-    this.hudLabels.info = makeLabel(node, '', 17, '#ffffffcc', 0, 0, { W: this.W, H: this.H, bold: false });
-    this.hudLabels.hint = makeLabel(node, '', 16, '#ffffffaa', 0, 0, { W: this.W, H: this.H, bold: false });
+    this.hudLabels.gold = makeLabel(node, '', 20, '#ffd76a', 0, 0, { W: this.W, H: this.H, align: 'right' });
+    this.hudLabels.gold.node.setPosition(this.W / 2 - 108, this.H / 2 - 34, 0);
+    this.hudLabels.info = makeLabel(node, '', 17, '#ffffffcc', 0, 0, { W: this.W, H: this.H, bold: false, align: 'left' });
+    this.hudLabels.hint = makeLabel(node, '', 16, '#ffffffaa', 0, 0, { W: this.W, H: this.H, bold: false, align: 'left' });
     this.addButton(node, { name: 'pause', label: '⏸', x: this.W - 46, y: 38, w: 62, h: 52, size: 24, fill: '#0a0e18aa', stroke: '#ffffff33', onClick: () => this.pause(true) });
   }
 
@@ -251,7 +251,7 @@ export class GameApp extends Component {
     // 金币
     const goldText = this.content.genre === 'hook' ? '得分 ' + s.score + ' / ' + s.quota : '金币 ' + Math.round(s.gold);
     this.hudLabels.gold.label.string = goldText;
-    this.hudLabels.gold.node.setPosition(this.W / 2 - 140, this.H / 2 - 34, 0);
+    this.hudLabels.gold.node.setPosition(this.W / 2 - 108, this.H / 2 - 34, 0);
     if (this.content.genre === 'hook') {
       this.hudLabels.info.label.string = '时间 ' + Math.ceil(s.time) + 's · 体力 ' + s.stamina + '/' + s.staminaMax + (s.item ? ' · 抓住 ' + s.item.name : '');
       const ratio = s.quota > 0 ? Math.min(1, s.score / s.quota) : 0;
@@ -264,7 +264,8 @@ export class GameApp extends Component {
       this.hudLabels.hint.label.string = sel ? ('已选 Lv.' + sel.tier + '（范围 ' + sel.range + '，增益 +' + Math.round(sel.buff * 100) + '%）· 点同级合成 / 再点出售') : '点空格放兵 · 点两个同级单位合成';
     }
     this.hudLabels.info.node.setPosition(-this.W / 2 + 22, this.H / 2 - 58, 0);
-    this.hudLabels.hint.node.setPosition(-this.W / 2 + 22, this.H / 2 - 112, 0);
+    // 提示放到底部（顶栏只有 82px，避免压到战斗区/被裁切）
+    this.hudLabels.hint.node.setPosition(-this.W / 2 + 22, -this.H / 2 + 26, 0);
   }
 
   pause(on) {

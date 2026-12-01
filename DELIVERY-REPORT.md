@@ -91,7 +91,7 @@
 
 | 样例 | 视口 | 平均 FPS | 最低 FPS | 采样 |
 |---|---|---|---|---|
-| tower-merge | 1280×720 | 37.6 | 33 | 8 × 1s |
+| tower-merge | 1280×720 | 40.9 | 33 | 8 × 1s |
 | hook-salvage | 390×844 | 60 | 60 | 8 × 1s |
 
 > 软件渲染数值仅用于同环境回归；真机需另测（见缺口）。
@@ -106,10 +106,10 @@
 
 | 套件 | 命令 | 结果 |
 |---|---|---|
-| 快速（规格/规则/6 个 HTML 样例） | `node engine/tools/regress.mjs --fast` | 11/11 |
+| 快速（规格/规则/6 个 HTML 样例，含无头浏览器） | `node engine/tools/regress.mjs --fast` | 11/11（6 个 HTML 均 delivery pass） |
 | 已知缺陷用例 | `node engine/tools/regress.mjs --fixcases` | 4/4 |
 | 6 个 Cocos 旧桥接样例（构建+冒烟） | `node engine/tools/regress.mjs --cocos` | 6/6（含基线失败的 06） |
-| 全量 | `node engine/tools/regress.mjs --all` | **21/21**（run `20261201-143936-23372-920773`，`evidence/regress/20261201-143936-23372-920773/summary.json`） |
+| 全量 | `node engine/tools/regress.mjs --all` | **21/21**（run `20261201-145030-27661-954156`，含 6 个 HTML 样例浏览器检查与 6 个 Cocos 构建冒烟；`evidence/regress/20261201-145030-27661-954156/summary.json`） |
 
 ## 4. 插件接入
 

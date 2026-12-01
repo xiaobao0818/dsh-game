@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gameId": "深海钩爪-打捞队",
-  "generatedAt": "2026-12-01T06:33:45.355Z",
-  "runId": "20261201-143304-21726-04ddbf",
+  "generatedAt": "2026-12-01T06:47:41.035Z",
+  "runId": "20261201-144705-26388-c03416",
   "rows": [
     {
       "requirementId": "R-101",
@@ -31,7 +31,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -64,7 +64,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -97,7 +97,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -130,7 +130,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -163,7 +163,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -196,7 +196,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -229,7 +229,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -261,7 +261,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -293,7 +293,7 @@
           "evidence": {
             "status": "pass",
             "check": "build",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -326,7 +326,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -359,7 +359,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -399,7 +399,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -432,7 +432,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -462,7 +462,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }
@@ -492,7 +492,7 @@
           "evidence": {
             "status": "pass",
             "check": "build",
-            "runId": "20261201-143304-21726-04ddbf",
+            "runId": "20261201-144705-26388-c03416",
             "evidence": "measured"
           }
         }

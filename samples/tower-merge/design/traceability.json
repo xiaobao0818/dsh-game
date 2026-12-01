@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gameId": "合成塔防-山门阵",
-  "generatedAt": "2026-12-01T06:33:04.704Z",
-  "runId": "20261201-143223-21533-0f896e",
+  "generatedAt": "2026-12-01T06:48:15.825Z",
+  "runId": "20261201-144741-26601-f8ca43",
   "rows": [
     {
       "requirementId": "R-001",
@@ -31,7 +31,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -64,7 +64,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -97,7 +97,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -130,7 +130,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -163,7 +163,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -196,7 +196,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -229,7 +229,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -261,7 +261,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -294,7 +294,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -327,7 +327,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -359,7 +359,7 @@
           "evidence": {
             "status": "pass",
             "check": "build",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -392,7 +392,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -425,7 +425,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -465,7 +465,7 @@
           "evidence": {
             "status": "pass",
             "check": "sim",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -498,7 +498,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -528,7 +528,7 @@
           "evidence": {
             "status": "pass",
             "check": "browser",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }
@@ -558,7 +558,7 @@
           "evidence": {
             "status": "pass",
             "check": "build",
-            "runId": "20261201-143223-21533-0f896e",
+            "runId": "20261201-144741-26601-f8ca43",
             "evidence": "measured"
           }
         }

@@ -1,6 +1,6 @@
 {
-  "runId": "20261201-143447-21919-a96108",
-  "startedAt": "2026-12-01T06:34:47.580Z",
+  "runId": "20261201-144930-27340-aa27b1",
+  "startedAt": "2026-12-01T06:49:30.599Z",
   "samples": {
     "tower-merge": {
       "name": "tower-merge",
@@ -231,61 +231,61 @@
           "h": 720,
           "dpr": 1
         },
-        "avgFps": 37.6,
-        "minFps": 33,
+        "avgFps": 40.9,
+        "minFps": 40,
         "samples": [
           {
             "t": 1,
-            "fps": 39,
+            "fps": 41,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 2,
-            "fps": 36,
-            "units": 6,
-            "enemies": 3,
-            "scene": "play"
-          },
-          {
-            "t": 3,
-            "fps": 36,
-            "units": 6,
-            "enemies": 3,
-            "scene": "play"
-          },
-          {
-            "t": 4,
-            "fps": 33,
-            "units": 6,
-            "enemies": 3,
-            "scene": "play"
-          },
-          {
-            "t": 5,
             "fps": 42,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
-            "t": 6,
+            "t": 3,
+            "fps": 43,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 4,
             "fps": 40,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 5,
+            "fps": 40,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 6,
+            "fps": 41,
             "units": 6,
             "enemies": 4,
             "scene": "play"
           },
           {
             "t": 7,
-            "fps": 41,
+            "fps": 40,
             "units": 6,
             "enemies": 6,
             "scene": "play"
           },
           {
             "t": 8,
-            "fps": 34,
+            "fps": 40,
             "units": 6,
             "enemies": 7,
             "scene": "play"
@@ -391,19 +391,19 @@
         ]
       },
       "editor": {
-        "runId": "20261201-142151-18443-51d213",
+        "runId": "20261201-144815-26773-e6ae7f",
         "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
         "out": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit",
         "steps": [
           {
             "name": "复制工程",
-            "at": "2026-12-01T06:21:52.591Z",
+            "at": "2026-12-01T06:48:16.649Z",
             "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
             "to": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/work"
           },
           {
             "name": "基线冒烟（改前）",
-            "at": "2026-12-01T06:22:05.516Z",
+            "at": "2026-12-01T06:48:29.797Z",
             "exit": 0,
             "ok": true,
             "shots": [
@@ -414,7 +414,7 @@
           },
           {
             "name": "编辑序列化字段",
-            "at": "2026-12-01T06:22:05.518Z",
+            "at": "2026-12-01T06:48:29.799Z",
             "file": "assets/scenes/Main.scene",
             "field": "GameApp.accentColor",
             "before": {
@@ -435,7 +435,7 @@
           },
           {
             "name": "替换 SpriteFrame",
-            "at": "2026-12-01T06:22:05.520Z",
+            "at": "2026-12-01T06:48:29.800Z",
             "file": "assets/resources/sprites/unit.png",
             "beforeSha": "c90850a8a247c2f819cdd2be4b22212e8193c9a613590dd5eb83474855cbf5d0",
             "afterSha": "f6b048eb8b37c602be74df13a7a27507a36f31cd52ba2719c08a48a332cbe467",
@@ -443,15 +443,15 @@
           },
           {
             "name": "本次构建",
-            "at": "2026-12-01T06:22:21.335Z",
+            "at": "2026-12-01T06:48:41.018Z",
             "exit": 2,
             "ok": true,
-            "runId": "20261201-142205-18656-a8dbbe",
-            "ms": 15765
+            "runId": "20261201-144829-27014-56c2d7",
+            "ms": 11158
           },
           {
             "name": "改后冒烟",
-            "at": "2026-12-01T06:22:34.217Z",
+            "at": "2026-12-01T06:48:53.869Z",
             "exit": 0,
             "ok": true,
             "shots": [
@@ -462,7 +462,7 @@
           },
           {
             "name": "像素对比",
-            "at": "2026-12-01T06:22:34.520Z",
+            "at": "2026-12-01T06:48:54.258Z",
             "exit": 0,
             "result": {
               "title_button_before": [
@@ -502,7 +502,7 @@
             "detail": {
               "ok": true,
               "code": 0,
-              "ms": 15765,
+              "ms": 11158,
               "creatorCodes": [
                 {
                   "pass": 1,
@@ -513,7 +513,7 @@
                 "path": "build/web-mobile",
                 "type": "dir"
               },
-              "log": "delivery/runs/20261201-142205-18656-a8dbbe/logs/cocos-build.log",
+              "log": "delivery/runs/20261201-144829-27014-56c2d7/logs/cocos-build.log",
               "completeness": {
                 "complete": true,
                 "missing": []
@@ -552,19 +552,19 @@
         }
       },
       "update": {
-        "runId": "20261201-142910-20709-2633a0",
+        "runId": "20261201-144854-27131-35776e",
         "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
         "out": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update",
         "steps": [
           {
             "name": "复制工程",
-            "at": "2026-12-01T06:29:10.766Z",
+            "at": "2026-12-01T06:48:55.185Z",
             "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
             "to": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update/work"
           },
           {
             "name": "用户手工改动",
-            "at": "2026-12-01T06:29:10.767Z",
+            "at": "2026-12-01T06:48:55.187Z",
             "prefab": {
               "file": "assets/prefabs/Unit.prefab",
               "field": "UITransform._contentSize",
@@ -593,7 +593,7 @@
           },
           {
             "name": "资料侧改动（规格）",
-            "at": "2026-12-01T06:29:10.768Z",
+            "at": "2026-12-01T06:48:55.188Z",
             "rule": {
               "key": "merge.rangeBonus",
               "before": 0.12,
@@ -606,17 +606,16 @@
           },
           {
             "name": "差异预览",
-            "at": "2026-12-01T06:29:10.855Z",
+            "at": "2026-12-01T06:48:55.300Z",
             "exit": 2,
             "diff": {
               "specChanged": true,
               "entries": {
-                "unchanged": 72,
+                "unchanged": 73,
                 "candidate": 2,
-                "merge": 1,
-                "overwrite": 1
+                "merge": 1
               },
-              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+              "preview": "delivery/runs/20261201-144855-27138-083d5d/update-preview.md"
             },
             "contentFields": [
               "levels.0.rangeBonus",
@@ -637,7 +636,7 @@
           },
           {
             "name": "应用更新 + 自检",
-            "at": "2026-12-01T06:29:50.507Z",
+            "at": "2026-12-01T06:49:30.436Z",
             "exit": 0,
             "ok": true,
             "delivery": {
@@ -645,7 +644,7 @@
               "missing": [],
               "failures": []
             },
-            "updated": 2,
+            "updated": 1,
             "keptUser": 2,
             "candidates": 2,
             "conflicts": 2,
@@ -674,7 +673,7 @@
           },
           {
             "name": "同规格再跑",
-            "at": "2026-12-01T06:29:50.614Z",
+            "at": "2026-12-01T06:49:30.553Z",
             "exit": 2,
             "updated": 1,
             "diff": {
@@ -684,7 +683,7 @@
                 "candidate": 2,
                 "merge": 1
               },
-              "preview": "delivery/runs/20261201-142950-21184-5fe6a7/update-preview.md"
+              "preview": "delivery/runs/20261201-144930-27338-ce3f6e/update-preview.md"
             }
           }
         ],
@@ -695,12 +694,11 @@
             "detail": {
               "specChanged": true,
               "entries": {
-                "unchanged": 72,
+                "unchanged": 73,
                 "candidate": 2,
-                "merge": 1,
-                "overwrite": 1
+                "merge": 1
               },
-              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+              "preview": "delivery/runs/20261201-144855-27138-083d5d/update-preview.md"
             }
           },
           {
@@ -1140,19 +1138,19 @@
       },
       "editor": null,
       "update": {
-        "runId": "20261201-142910-20709-2633a0",
+        "runId": "20261201-144854-27131-35776e",
         "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
         "out": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update",
         "steps": [
           {
             "name": "复制工程",
-            "at": "2026-12-01T06:29:10.766Z",
+            "at": "2026-12-01T06:48:55.185Z",
             "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
             "to": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update/work"
           },
           {
             "name": "用户手工改动",
-            "at": "2026-12-01T06:29:10.767Z",
+            "at": "2026-12-01T06:48:55.187Z",
             "prefab": {
               "file": "assets/prefabs/Unit.prefab",
               "field": "UITransform._contentSize",
@@ -1181,7 +1179,7 @@
           },
           {
             "name": "资料侧改动（规格）",
-            "at": "2026-12-01T06:29:10.768Z",
+            "at": "2026-12-01T06:48:55.188Z",
             "rule": {
               "key": "merge.rangeBonus",
               "before": 0.12,
@@ -1194,17 +1192,16 @@
           },
           {
             "name": "差异预览",
-            "at": "2026-12-01T06:29:10.855Z",
+            "at": "2026-12-01T06:48:55.300Z",
             "exit": 2,
             "diff": {
               "specChanged": true,
               "entries": {
-                "unchanged": 72,
+                "unchanged": 73,
                 "candidate": 2,
-                "merge": 1,
-                "overwrite": 1
+                "merge": 1
               },
-              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+              "preview": "delivery/runs/20261201-144855-27138-083d5d/update-preview.md"
             },
             "contentFields": [
               "levels.0.rangeBonus",
@@ -1225,7 +1222,7 @@
           },
           {
             "name": "应用更新 + 自检",
-            "at": "2026-12-01T06:29:50.507Z",
+            "at": "2026-12-01T06:49:30.436Z",
             "exit": 0,
             "ok": true,
             "delivery": {
@@ -1233,7 +1230,7 @@
               "missing": [],
               "failures": []
             },
-            "updated": 2,
+            "updated": 1,
             "keptUser": 2,
             "candidates": 2,
             "conflicts": 2,
@@ -1262,7 +1259,7 @@
           },
           {
             "name": "同规格再跑",
-            "at": "2026-12-01T06:29:50.614Z",
+            "at": "2026-12-01T06:49:30.553Z",
             "exit": 2,
             "updated": 1,
             "diff": {
@@ -1272,7 +1269,7 @@
                 "candidate": 2,
                 "merge": 1
               },
-              "preview": "delivery/runs/20261201-142950-21184-5fe6a7/update-preview.md"
+              "preview": "delivery/runs/20261201-144930-27338-ce3f6e/update-preview.md"
             }
           }
         ],
@@ -1283,12 +1280,11 @@
             "detail": {
               "specChanged": true,
               "entries": {
-                "unchanged": 72,
+                "unchanged": 73,
                 "candidate": 2,
-                "merge": 1,
-                "overwrite": 1
+                "merge": 1
               },
-              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+              "preview": "delivery/runs/20261201-144855-27138-083d5d/update-preview.md"
             }
           },
           {

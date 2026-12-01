@@ -92,10 +92,10 @@ async function fastCases() {
   const htmlSamples = ['01-zombie-defense', '02-star-survivor', '03-hotpot-merge', '04-parking-sort', '05-deepsea-hook', '06-streamer-idle'];
   for (const s of htmlSamples) {
     const dir = await copySample('examples/' + s, 'html-' + s);
-    const v = await runNode(path.join(ENGINE, 'forge.mjs'), ['check', '--dir', dir, '--no-browser'], { timeout: 300000 });
+    const v = await runNode(path.join(ENGINE, 'forge.mjs'), ['check', '--dir', dir], { timeout: 300000 });
     let j = null; try { j = JSON.parse(v.out); } catch (e) { j = null; }
-    const ok = v.code === 0 || v.code === 2; // 2 = 完成但浏览器未评估（--no-browser）
-    record('html.' + s, 'fast', 'forge check --dir <copy> --no-browser', { ...v, code: ok ? 0 : 1 }, {
+    const ok = v.code === 0; // 完整通过（含无头浏览器）
+    record('html.' + s, 'fast', 'forge check --dir <copy>（含无头浏览器）', { ...v, code: ok ? 0 : 1 }, {
       note: j && j.report ? 'checks=' + (j.report.checks || []).map((c) => c.name + ':' + c.status).join(',') + ' delivery=' + (j.report.delivery || {}).status : '无回执',
       workdir: path.relative(REPO, dir),
     });

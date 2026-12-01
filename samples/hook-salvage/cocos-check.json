@@ -2,10 +2,10 @@
   "ok": true,
   "engine": "cocos",
   "runtime": "cocos",
-  "runId": "20261201-143304-21726-04ddbf",
+  "runId": "20261201-144705-26388-c03416",
   "project": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
-  "startedAt": "2026-12-01T06:33:04.764Z",
-  "endedAt": "2026-12-01T06:33:45.354Z",
+  "startedAt": "2026-12-01T06:47:05.372Z",
+  "endedAt": "2026-12-01T06:47:41.034Z",
   "checks": [
     {
       "name": "structure",
@@ -109,7 +109,7 @@
       "ok": true,
       "info": {
         "ok": true,
-        "ms": 16530,
+        "ms": 11410,
         "creatorCodes": [
           {
             "pass": 1,
@@ -117,7 +117,7 @@
           }
         ],
         "files": 54,
-        "bytes": 7017123,
+        "bytes": 7017578,
         "indexSha256": "1556c41430762fc649ab454448aed5d3de96361beb1016c2b18c22c81c65f179",
         "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
         "envMissing": null,
@@ -274,7 +274,7 @@
     },
     "build": {
       "ok": true,
-      "ms": 16530,
+      "ms": 11410,
       "creatorCodes": [
         {
           "pass": 1,
@@ -282,7 +282,7 @@
         }
       ],
       "files": 54,
-      "bytes": 7017123,
+      "bytes": 7017578,
       "indexSha256": "1556c41430762fc649ab454448aed5d3de96361beb1016c2b18c22c81c65f179",
       "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
       "envMissing": null,
@@ -294,28 +294,28 @@
     "browser": {
       "ok": true,
       "project": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
-      "build": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/staging/build/web-mobile",
-      "page": "delivery/runs/20261201-143304-21726-04ddbf/staging/build/web-mobile/index.html",
+      "build": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/staging/build/web-mobile",
+      "page": "delivery/runs/20261201-144705-26388-c03416/staging/build/web-mobile/index.html",
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-title.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-title.png",
           "bytes": 30031
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-play.png",
-          "bytes": 21910
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-play.png",
+          "bytes": 24266
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-result.png",
           "bytes": 10553
         },
         "cocos-pause": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-pause.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-pause.png",
           "bytes": 7542
         },
         "cocos-result-flow": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result-flow.png",
-          "bytes": 10616
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-result-flow.png",
+          "bytes": 10682
         }
       },
       "errors": [],
@@ -447,12 +447,12 @@
           }
         }
       ],
-      "durationMs": 23933,
+      "durationMs": 24144,
       "boot": {
         "ok": true,
         "scene": "title",
         "level": 0,
-        "fps": 59,
+        "fps": 61,
         "W": 720,
         "H": 1280,
         "portrait": true,
@@ -595,7 +595,7 @@
           "id": "回到标题",
           "ok": true,
           "result": "title",
-          "ms": 505
+          "ms": 504
         },
         {
           "id": "标题→开始战斗",
@@ -604,7 +604,7 @@
             "button": "继续游戏 · 第4关",
             "level": 4
           },
-          "ms": 704
+          "ms": 705
         },
         {
           "id": "暂停",
@@ -622,7 +622,7 @@
             "before": true,
             "after": false
           },
-          "ms": 605
+          "ms": 609
         },
         {
           "id": "继续游戏",
@@ -637,7 +637,7 @@
             "status": "won",
             "win": "won"
           },
-          "ms": 405
+          "ms": 409
         },
         {
           "id": "结算→下一关",
@@ -647,7 +647,7 @@
             "scene": "play",
             "level": 5
           },
-          "ms": 704
+          "ms": 703
         },
         {
           "id": "刷新后存档恢复",
@@ -662,7 +662,7 @@
               "lowfx": false
             }
           },
-          "ms": 6509
+          "ms": 6508
         }
       ]
     },
@@ -715,7 +715,7 @@
         "ok": true,
         "scene": "title",
         "level": 0,
-        "fps": 59,
+        "fps": 61,
         "W": 720,
         "H": 1280,
         "portrait": true,
@@ -813,24 +813,24 @@
       },
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-title.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-title.png",
           "bytes": 30031
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-play.png",
-          "bytes": 21910
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-play.png",
+          "bytes": 24266
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-result.png",
           "bytes": 10553
         },
         "cocos-pause": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-pause.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-pause.png",
           "bytes": 7542
         },
         "cocos-result-flow": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result-flow.png",
-          "bytes": 10616
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-144705-26388-c03416/evidence/shots/cocos-result-flow.png",
+          "bytes": 10682
         }
       }
     }
@@ -841,7 +841,7 @@
     "failures": []
   },
   "build": {
-    "logPath": "delivery/runs/20261201-143304-21726-04ddbf/logs/cocos-build.log",
+    "logPath": "delivery/runs/20261201-144705-26388-c03416/logs/cocos-build.log",
     "code": 0,
     "timedOut": false
   },

@@ -1,17 +1,17 @@
 {
-  "runId": "20261201-142910-20709-2633a0",
+  "runId": "20261201-144854-27131-35776e",
   "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
   "out": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update",
   "steps": [
     {
       "name": "复制工程",
-      "at": "2026-12-01T06:29:10.766Z",
+      "at": "2026-12-01T06:48:55.185Z",
       "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
       "to": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update/work"
     },
     {
       "name": "用户手工改动",
-      "at": "2026-12-01T06:29:10.767Z",
+      "at": "2026-12-01T06:48:55.187Z",
       "prefab": {
         "file": "assets/prefabs/Unit.prefab",
         "field": "UITransform._contentSize",
@@ -40,7 +40,7 @@
     },
     {
       "name": "资料侧改动（规格）",
-      "at": "2026-12-01T06:29:10.768Z",
+      "at": "2026-12-01T06:48:55.188Z",
       "rule": {
         "key": "merge.rangeBonus",
         "before": 0.12,
@@ -53,17 +53,16 @@
     },
     {
       "name": "差异预览",
-      "at": "2026-12-01T06:29:10.855Z",
+      "at": "2026-12-01T06:48:55.300Z",
       "exit": 2,
       "diff": {
         "specChanged": true,
         "entries": {
-          "unchanged": 72,
+          "unchanged": 73,
           "candidate": 2,
-          "merge": 1,
-          "overwrite": 1
+          "merge": 1
         },
-        "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+        "preview": "delivery/runs/20261201-144855-27138-083d5d/update-preview.md"
       },
       "contentFields": [
         "levels.0.rangeBonus",
@@ -84,7 +83,7 @@
     },
     {
       "name": "应用更新 + 自检",
-      "at": "2026-12-01T06:29:50.507Z",
+      "at": "2026-12-01T06:49:30.436Z",
       "exit": 0,
       "ok": true,
       "delivery": {
@@ -92,7 +91,7 @@
         "missing": [],
         "failures": []
       },
-      "updated": 2,
+      "updated": 1,
       "keptUser": 2,
       "candidates": 2,
       "conflicts": 2,
@@ -121,7 +120,7 @@
     },
     {
       "name": "同规格再跑",
-      "at": "2026-12-01T06:29:50.614Z",
+      "at": "2026-12-01T06:49:30.553Z",
       "exit": 2,
       "updated": 1,
       "diff": {
@@ -131,7 +130,7 @@
           "candidate": 2,
           "merge": 1
         },
-        "preview": "delivery/runs/20261201-142950-21184-5fe6a7/update-preview.md"
+        "preview": "delivery/runs/20261201-144930-27338-ce3f6e/update-preview.md"
       }
     }
   ],
@@ -142,12 +141,11 @@
       "detail": {
         "specChanged": true,
         "entries": {
-          "unchanged": 72,
+          "unchanged": 73,
           "candidate": 2,
-          "merge": 1,
-          "overwrite": 1
+          "merge": 1
         },
-        "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+        "preview": "delivery/runs/20261201-144855-27138-083d5d/update-preview.md"
       }
     },
     {

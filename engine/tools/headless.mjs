@@ -70,7 +70,7 @@ const ACTUAL_PORT = srv.address().port;
 
 const userData = fs.mkdtempSync('/tmp/gs-chrome-');
 const proc = spawn(CHROME, [
-  '--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${userData}`,
+  '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${userData}`,
   `--window-size=${W},${H}`, '--hide-scrollbars', '--disable-gpu', '--no-first-run',
   '--no-default-browser-check', '--mute-audio', '--autoplay-policy=no-user-gesture-required',
   'about:blank',
@@ -90,13 +90,21 @@ const DIAG_EXPR = `(()=>{const g=window.__game; if(!g) return {ok:false}; const 
 let websocket = null;
 try {
   let target = null;
-  for (let i = 0; i < 100; i++) {
+  let devPort = 0;
+  const portFile = path.join(userData, 'DevToolsActivePort');
+  for (let i = 0; i < 150; i++) {
     try {
-      const list = await (await fetch(`http://127.0.0.1:${DEBUG}/json/list`)).json();
-      target = list.find((t) => t.type === 'page');
-      if (target) break;
+      if (!devPort) {
+        const lines = fs.readFileSync(portFile, 'utf8').trim().split('\n');
+        devPort = parseInt(lines[0], 10) || 0;
+      }
+      if (devPort) {
+        const list = await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json();
+        target = list.find((t) => t.type === 'page');
+        if (target) break;
+      }
     } catch (e) { /* retry */ }
-    await sleep(180);
+    await sleep(120);
   }
   if (!target) throw Object.assign(new Error('CDP target 未就绪'), { env: true });
   const ws = new WebSocket(target.webSocketDebuggerUrl);

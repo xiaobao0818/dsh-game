@@ -1,9 +1,7 @@
 {
-  "generatedAt": "2026-12-01T06:33:04.707Z",
+  "generatedAt": "2026-12-01T06:48:15.827Z",
   "engine": "cocos",
-  "runtime": "cocos-native",
-  "runId": "20261201-143223-21533-0f896e",
-  "runDir": "delivery/runs/20261201-143223-21533-0f896e",
+  "runId": "20261201-144741-26601-f8ca43",
   "fingerprint": "db91c6553704e9de",
   "gates": [
     {
@@ -130,7 +128,7 @@
       "id": "G16",
       "name": "构建与单文件",
       "status": "pass",
-      "evidence": "本次 Cocos 构建 17570ms，产物 54 个文件 / 6860KB，index sha256 d25bdf6a8827",
+      "evidence": "本次 Cocos 构建 10886ms，产物 54 个文件 / 6861KB，index sha256 d25bdf6a8827",
       "owner": "主程序",
       "source": "measured"
     },
@@ -154,7 +152,7 @@
       "id": "G19",
       "name": "浏览器冒烟/截图",
       "status": "pass",
-      "evidence": "本次运行：scene=play fps=41 视口 1280×720；截图 shots/cocos-*.png",
+      "evidence": "本次运行：scene=play fps=39 视口 1280×720；截图 shots/cocos-*.png",
       "owner": "QA",
       "source": "measured"
     },
@@ -176,817 +174,137 @@
     "missing": [],
     "failures": []
   },
-  "evidence": {
-    "runId": "20261201-143223-21533-0f896e",
-    "startedAt": "2026-12-01T06:32:23.149Z",
-    "endedAt": "2026-12-01T06:33:04.703Z",
-    "checks": [
+  "quality": {
+    "levels": 8,
+    "chapters": 2,
+    "strings": 22,
+    "cjkChars": 227,
+    "contrast": [
       {
-        "name": "structure",
-        "status": "pass",
-        "msg": null
+        "label": "正文 text / 深底 ink",
+        "fg": "#ffffff",
+        "bg": "#0d1024",
+        "ratio": 18.81,
+        "bodyPass": true,
+        "largePass": true
       },
       {
-        "name": "sim",
-        "status": "pass",
-        "msg": null
+        "label": "正文 text / 面板 ui",
+        "fg": "#ffffff",
+        "bg": "rgba(14,18,32,.86)",
+        "ratio": 18.65,
+        "bodyPass": true,
+        "largePass": true
       },
       {
-        "name": "build",
-        "status": "pass",
-        "msg": null
+        "label": "强调 accent / 深底 ink",
+        "fg": "#ffcf5c",
+        "bg": "#0d1024",
+        "ratio": 12.83,
+        "bodyPass": true,
+        "largePass": true
       },
       {
-        "name": "runtime-sim",
-        "status": "pass",
-        "msg": null
+        "label": "危险 danger / 面板 ui",
+        "fg": "#ff5d5d",
+        "bg": "rgba(14,18,32,.86)",
+        "ratio": 6.19,
+        "bodyPass": true,
+        "largePass": true
       },
       {
-        "name": "browser",
-        "status": "pass",
-        "msg": null
+        "label": "成功 ok / 面板 ui",
+        "fg": "#62d68f",
+        "bg": "rgba(14,18,32,.86)",
+        "ratio": 10.24,
+        "bodyPass": true,
+        "largePass": true
       },
       {
-        "name": "flow",
-        "status": "pass",
-        "msg": null
+        "label": "次要文字 / 天空 sky",
+        "fg": "#ffffff",
+        "bg": "#0d1024",
+        "ratio": 18.81,
+        "bodyPass": true,
+        "largePass": true
       }
     ],
-    "stats": {
-      "structure": {
-        "creator": "3.8.8",
-        "runtime": "cocos-native",
-        "levels": 8,
-        "scene": "assets/scenes/Main.scene"
-      },
-      "sim": {
-        "wins": 8,
-        "total": 8,
-        "seeds": 1,
-        "idleWins": 0,
-        "idleTotal": 8,
-        "levels": [
-          {
-            "id": 1,
-            "seed": 0,
-            "status": "won",
-            "seconds": 65,
-            "score": 242
-          },
-          {
-            "id": 2,
-            "seed": 0,
-            "status": "won",
-            "seconds": 68.7,
-            "score": 289
-          },
-          {
-            "id": 3,
-            "seed": 0,
-            "status": "won",
-            "seconds": 78.4,
-            "score": 395
-          },
-          {
-            "id": 4,
-            "seed": 0,
-            "status": "won",
-            "seconds": 74.4,
-            "score": 473
-          },
-          {
-            "id": 5,
-            "seed": 0,
-            "status": "won",
-            "seconds": 86.3,
-            "score": 631
-          },
-          {
-            "id": 6,
-            "seed": 0,
-            "status": "won",
-            "seconds": 84.1,
-            "score": 734
-          },
-          {
-            "id": 7,
-            "seed": 0,
-            "status": "won",
-            "seconds": 96.9,
-            "score": 951
-          },
-          {
-            "id": 8,
-            "seed": 0,
-            "status": "won",
-            "seconds": 96.2,
-            "score": 903
-          }
-        ],
-        "idle": [
-          {
-            "id": 1,
-            "status": "lost"
-          },
-          {
-            "id": 2,
-            "status": "lost"
-          },
-          {
-            "id": 3,
-            "status": "lost"
-          },
-          {
-            "id": 4,
-            "status": "lost"
-          },
-          {
-            "id": 5,
-            "status": "lost"
-          },
-          {
-            "id": 6,
-            "status": "lost"
-          },
-          {
-            "id": 7,
-            "status": "lost"
-          },
-          {
-            "id": 8,
-            "status": "lost"
-          }
-        ],
-        "source": "rules-node"
-      },
-      "build": {
-        "ok": true,
-        "ms": 17570,
-        "creatorCodes": [
-          {
-            "pass": 1,
-            "code": 36
-          }
-        ],
-        "files": 54,
-        "bytes": 7024886,
-        "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
-        "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
-        "envMissing": null,
-        "published": {
-          "path": "build/web-mobile",
-          "type": "dir"
-        }
-      },
-      "browser": {
-        "ok": true,
-        "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
-        "build": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/staging/build/web-mobile",
-        "page": "delivery/runs/20261201-143223-21533-0f896e/staging/build/web-mobile/index.html",
-        "shots": {
-          "cocos-title": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-title.png",
-            "bytes": 70861
-          },
-          "cocos-play": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-play.png",
-            "bytes": 44081
-          },
-          "cocos-result": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result.png",
-            "bytes": 20592
-          },
-          "cocos-pause": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-pause.png",
-            "bytes": 14482
-          },
-          "cocos-result-flow": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result-flow.png",
-            "bytes": 20111
-          }
-        },
-        "errors": [],
-        "warnings": [],
-        "checks": [
-          {
-            "name": "boot",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "ready": true
-            }
-          },
-          {
-            "name": "play",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "ok": true,
-              "scene": "play",
-              "level": 3,
-              "status": "playing",
-              "fps": 41,
-              "W": 1280,
-              "H": 720,
-              "portrait": false,
-              "viewport": {
-                "w": 1280,
-                "h": 720,
-                "dpr": 1
-              },
-              "minButtonH": 52,
-              "buttons": 1,
-              "rule": {
-                "status": "playing",
-                "gold": 0,
-                "baseHp": 18,
-                "time": 12,
-                "units": 6,
-                "enemies": 3,
-                "kills": 0,
-                "leaks": 0,
-                "waves": 4,
-                "spawned": 3,
-                "totalEnemies": 18,
-                "merges": 2,
-                "buffGiven": 3,
-                "buffRecycled": 0,
-                "maxTier": 2,
-                "score": 0
-              },
-              "save": {
-                "unlocked": 1,
-                "stars": 0
-              }
-            }
-          },
-          {
-            "name": "result",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "ok": true,
-              "scene": "result",
-              "level": 3,
-              "status": "won",
-              "fps": 33,
-              "W": 1280,
-              "H": 720,
-              "portrait": false,
-              "viewport": {
-                "w": 1280,
-                "h": 720,
-                "dpr": 1
-              },
-              "minButtonH": 46,
-              "buttons": 3,
-              "rule": {
-                "status": "won",
-                "gold": 18,
-                "baseHp": 18,
-                "time": 78.4,
-                "units": 6,
-                "enemies": 0,
-                "kills": 18,
-                "leaks": 0,
-                "waves": 4,
-                "spawned": 18,
-                "totalEnemies": 18,
-                "merges": 9,
-                "buffGiven": 8,
-                "buffRecycled": 2,
-                "maxTier": 4,
-                "score": 395
-              },
-              "save": {
-                "unlocked": 4,
-                "stars": 1
-              }
-            }
-          },
-          {
-            "name": "sim-all",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "wins": 8,
-              "total": 8
-            }
-          },
-          {
-            "name": "touch",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "minButtonH": 52
-            }
-          },
-          {
-            "name": "flow",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "steps": 8
-            }
-          },
-          {
-            "name": "console",
-            "status": "pass",
-            "ok": true,
-            "info": {
-              "errors": 0
-            }
-          }
-        ],
-        "durationMs": 23764,
-        "boot": {
-          "ok": true,
-          "scene": "title",
-          "level": 0,
-          "fps": 54,
-          "W": 1280,
-          "H": 720,
-          "portrait": false,
-          "viewport": {
-            "w": 1280,
-            "h": 720,
-            "dpr": 1
-          },
-          "minButtonH": 54,
-          "buttons": 3,
-          "rule": null,
-          "save": {
-            "unlocked": 1,
-            "stars": 0
-          }
-        },
-        "play": {
-          "ok": true,
-          "scene": "play",
-          "level": 3,
-          "status": "playing",
-          "fps": 41,
-          "W": 1280,
-          "H": 720,
-          "portrait": false,
-          "viewport": {
-            "w": 1280,
-            "h": 720,
-            "dpr": 1
-          },
-          "minButtonH": 52,
-          "buttons": 1,
-          "rule": {
-            "status": "playing",
-            "gold": 0,
-            "baseHp": 18,
-            "time": 12,
-            "units": 6,
-            "enemies": 3,
-            "kills": 0,
-            "leaks": 0,
-            "waves": 4,
-            "spawned": 3,
-            "totalEnemies": 18,
-            "merges": 2,
-            "buffGiven": 3,
-            "buffRecycled": 0,
-            "maxTier": 2,
-            "score": 0
-          },
-          "save": {
-            "unlocked": 1,
-            "stars": 0
-          }
-        },
-        "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
-        "fastForward": "won",
-        "result": {
-          "ok": true,
-          "scene": "result",
-          "level": 3,
-          "status": "won",
-          "fps": 33,
-          "W": 1280,
-          "H": 720,
-          "portrait": false,
-          "viewport": {
-            "w": 1280,
-            "h": 720,
-            "dpr": 1
-          },
-          "minButtonH": 46,
-          "buttons": 3,
-          "rule": {
-            "status": "won",
-            "gold": 18,
-            "baseHp": 18,
-            "time": 78.4,
-            "units": 6,
-            "enemies": 0,
-            "kills": 18,
-            "leaks": 0,
-            "waves": 4,
-            "spawned": 18,
-            "totalEnemies": 18,
-            "merges": 9,
-            "buffGiven": 8,
-            "buffRecycled": 2,
-            "maxTier": 4,
-            "score": 395
-          },
-          "save": {
-            "unlocked": 4,
-            "stars": 1
-          }
-        },
-        "simAll": {
-          "wins": 8,
-          "total": 8,
-          "rows": [
-            {
-              "id": 1,
-              "status": "won",
-              "seconds": 65
-            },
-            {
-              "id": 2,
-              "status": "won",
-              "seconds": 68.7
-            },
-            {
-              "id": 3,
-              "status": "won",
-              "seconds": 78.4
-            },
-            {
-              "id": 4,
-              "status": "won",
-              "seconds": 74.4
-            },
-            {
-              "id": 5,
-              "status": "won",
-              "seconds": 86.3
-            },
-            {
-              "id": 6,
-              "status": "won",
-              "seconds": 84.1
-            },
-            {
-              "id": 7,
-              "status": "won",
-              "seconds": 96.9
-            },
-            {
-              "id": 8,
-              "status": "won",
-              "seconds": 96.2
-            }
-          ]
-        },
-        "simAllIdle": {
-          "wins": 0,
-          "total": 8
-        },
-        "viewport": {
-          "w": 1280,
-          "h": 720,
-          "dpr": 1
-        },
-        "flow": [
-          {
-            "id": "回到标题",
-            "ok": true,
-            "result": "title",
-            "ms": 505
-          },
-          {
-            "id": "标题→开始战斗",
-            "ok": true,
-            "result": {
-              "button": "继续游戏 · 第4关",
-              "level": 4
-            },
-            "ms": 705
-          },
-          {
-            "id": "暂停",
-            "ok": true,
-            "result": {
-              "button": "⏸",
-              "scene": "pause"
-            },
-            "ms": 407
-          },
-          {
-            "id": "暂停面板切换音乐",
-            "ok": true,
-            "result": {
-              "before": true,
-              "after": false
-            },
-            "ms": 609
-          },
-          {
-            "id": "继续游戏",
-            "ok": true,
-            "result": "play",
-            "ms": 404
-          },
-          {
-            "id": "快进到结算",
-            "ok": true,
-            "result": {
-              "status": "won",
-              "win": "won"
-            },
-            "ms": 427
-          },
-          {
-            "id": "结算→下一关",
-            "ok": true,
-            "result": {
-              "button": "下一关",
-              "scene": "play",
-              "level": 5
-            },
-            "ms": 707
-          },
-          {
-            "id": "刷新后存档恢复",
-            "ok": true,
-            "result": {
-              "before": 5,
-              "after": 5,
-              "settings": {
-                "music": true,
-                "sfx": true,
-                "haptic": true,
-                "lowfx": false
-              }
-            },
-            "ms": 6515
-          }
-        ]
-      },
-      "runtimeSim": {
-        "wins": 8,
-        "total": 8,
-        "rows": [
-          {
-            "id": 1,
-            "status": "won",
-            "seconds": 65
-          },
-          {
-            "id": 2,
-            "status": "won",
-            "seconds": 68.7
-          },
-          {
-            "id": 3,
-            "status": "won",
-            "seconds": 78.4
-          },
-          {
-            "id": 4,
-            "status": "won",
-            "seconds": 74.4
-          },
-          {
-            "id": 5,
-            "status": "won",
-            "seconds": 86.3
-          },
-          {
-            "id": 6,
-            "status": "won",
-            "seconds": 84.1
-          },
-          {
-            "id": 7,
-            "status": "won",
-            "seconds": 96.9
-          },
-          {
-            "id": 8,
-            "status": "won",
-            "seconds": 96.2
-          }
-        ]
-      },
-      "flow": {
-        "steps": 8,
-        "passed": 8
-      }
-    },
-    "browser": {
-      "status": "pass",
-      "attempted": true,
-      "diag": {
-        "boot": {
-          "ok": true,
-          "scene": "title",
-          "level": 0,
-          "fps": 54,
-          "W": 1280,
-          "H": 720,
-          "portrait": false,
-          "viewport": {
-            "w": 1280,
-            "h": 720,
-            "dpr": 1
-          },
-          "minButtonH": 54,
-          "buttons": 3,
-          "rule": null,
-          "save": {
-            "unlocked": 1,
-            "stars": 0
-          }
-        },
-        "play": {
-          "ok": true,
-          "scene": "play",
-          "level": 3,
-          "status": "playing",
-          "fps": 41,
-          "W": 1280,
-          "H": 720,
-          "portrait": false,
-          "viewport": {
-            "w": 1280,
-            "h": 720,
-            "dpr": 1
-          },
-          "minButtonH": 52,
-          "buttons": 1,
-          "rule": {
-            "status": "playing",
-            "gold": 0,
-            "baseHp": 18,
-            "time": 12,
-            "units": 6,
-            "enemies": 3,
-            "kills": 0,
-            "leaks": 0,
-            "waves": 4,
-            "spawned": 3,
-            "totalEnemies": 18,
-            "merges": 2,
-            "buffGiven": 3,
-            "buffRecycled": 0,
-            "maxTier": 2,
-            "score": 0
-          },
-          "save": {
-            "unlocked": 1,
-            "stars": 0
-          }
-        },
-        "result": {
-          "ok": true,
-          "scene": "result",
-          "level": 3,
-          "status": "won",
-          "fps": 33,
-          "W": 1280,
-          "H": 720,
-          "portrait": false,
-          "viewport": {
-            "w": 1280,
-            "h": 720,
-            "dpr": 1
-          },
-          "minButtonH": 46,
-          "buttons": 3,
-          "rule": {
-            "status": "won",
-            "gold": 18,
-            "baseHp": 18,
-            "time": 78.4,
-            "units": 6,
-            "enemies": 0,
-            "kills": 18,
-            "leaks": 0,
-            "waves": 4,
-            "spawned": 18,
-            "totalEnemies": 18,
-            "merges": 9,
-            "buffGiven": 8,
-            "buffRecycled": 2,
-            "maxTier": 4,
-            "score": 395
-          },
-          "save": {
-            "unlocked": 4,
-            "stars": 1
-          }
-        },
-        "viewport": {
-          "w": 1280,
-          "h": 720,
-          "dpr": 1
-        },
-        "shots": {
-          "cocos-title": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-title.png",
-            "bytes": 70861
-          },
-          "cocos-play": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-play.png",
-            "bytes": 44081
-          },
-          "cocos-result": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result.png",
-            "bytes": 20592
-          },
-          "cocos-pause": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-pause.png",
-            "bytes": 14482
-          },
-          "cocos-result-flow": {
-            "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-143223-21533-0f896e/evidence/shots/cocos-result-flow.png",
-            "bytes": 20111
-          }
-        }
-      }
-    }
+    "placeholders": [],
+    "economy": "合成经济",
+    "difficultyJump": 0.12
   },
   "managed": {
     "00-一页纸.md": {
       "sha256": "e5d9bc3220f3cfd493e0bd05b1dcfee76d4264e8eb18644d8f185cbd59b6c55f",
-      "generatedAt": "2026-12-01T06:19:04.836Z"
+      "generatedAt": "2026-12-01T06:48:15.828Z"
     },
     "01-概念文档.md": {
       "sha256": "f2b347856d550c3159eaae9b44dea2a09adbee0db56774eab417978a6b870bc5",
-      "generatedAt": "2026-12-01T06:19:04.836Z"
+      "generatedAt": "2026-12-01T06:48:15.829Z"
     },
     "02-游戏支柱.md": {
       "sha256": "406320e903c49aa1ef07510a9bb255b8e196ad9a476d6d68a3ff4e3b0ed36666",
-      "generatedAt": "2026-12-01T06:19:04.836Z"
+      "generatedAt": "2026-12-01T06:48:15.830Z"
     },
     "03-系统GDD.md": {
       "sha256": "0e2fa448171127fd306d5e93501202c7a3a032790e044d82612f1a2e9a01a181",
-      "generatedAt": "2026-12-01T06:19:04.836Z"
+      "generatedAt": "2026-12-01T06:48:15.830Z"
     },
     "04-关卡与难度.md": {
       "sha256": "c7c5e53266f9fc85420a5fbc916cc13abc0250fb9ae0302726c3fd1cf00c85be",
-      "generatedAt": "2026-12-01T06:19:04.837Z"
+      "generatedAt": "2026-12-01T06:48:15.831Z"
     },
     "05-经济模型.md": {
       "sha256": "73d8a0818288d1a64d7f3032b30efc53431e96dd83b4dbeaca82d95cd055a9f1",
-      "generatedAt": "2026-12-01T06:19:04.837Z"
+      "generatedAt": "2026-12-01T06:48:15.831Z"
     },
     "06-UX与HUD.md": {
       "sha256": "4208d836480c4dea9a2cebc6de20aaf26eb1b41c83262c4a2d239032041ab217",
-      "generatedAt": "2026-12-01T06:19:04.837Z"
+      "generatedAt": "2026-12-01T06:48:15.831Z"
     },
     "07-美术圣经.md": {
       "sha256": "e573314638a6152ad779cc5e3852d921b00ea00d367f6241bc93f8e08da40f48",
-      "generatedAt": "2026-12-01T06:19:04.837Z"
+      "generatedAt": "2026-12-01T06:48:15.832Z"
     },
     "08-音频圣经.md": {
       "sha256": "30e373e478f05e1646e1ab159eaadd68af0bd9c974fb8b22429850abdab945b4",
-      "generatedAt": "2026-12-01T06:19:04.837Z"
+      "generatedAt": "2026-12-01T06:48:15.832Z"
     },
     "09-无障碍.md": {
       "sha256": "12cd215b39859c04f84c30e795d4d2f2ca2f3fcf4f78405cf955cb1fd9953746",
-      "generatedAt": "2026-12-01T06:19:04.838Z"
+      "generatedAt": "2026-12-01T06:48:15.832Z"
     },
     "10-测试计划.md": {
       "sha256": "d5e3d91f7e66f3f4e71ea380a4619fd4b8016f75f370493fbbc8ae95f6667253",
-      "generatedAt": "2026-12-01T06:19:04.838Z"
+      "generatedAt": "2026-12-01T06:48:15.833Z"
     },
     "11-发布清单.md": {
       "sha256": "117d3e34412fb811f057a041ad1a0425958d3a8ce9ea7a72de896e11dad9971d",
-      "generatedAt": "2026-12-01T06:19:04.838Z"
+      "generatedAt": "2026-12-01T06:48:15.833Z"
     },
     "12-风险登记.md": {
       "sha256": "2f3494828ea894a778b11e1df2dbe7e908c4c2393f0066ccb7cb0a66d4ca3064",
-      "generatedAt": "2026-12-01T06:19:04.838Z"
+      "generatedAt": "2026-12-01T06:48:15.833Z"
     },
     "13-本地化.md": {
       "sha256": "331080d757c52a10c5f1bb77307479029f115a13b8d3248059c5d591a5e6d277",
-      "generatedAt": "2026-12-01T06:19:04.839Z"
+      "generatedAt": "2026-12-01T06:48:15.833Z"
     },
     "14-玩家旅程.md": {
       "sha256": "fb50ea7eab7fd5d52205f656c8abfe0f963dbce9c7eb0fae0a3f7218e676287e",
-      "generatedAt": "2026-12-01T06:19:04.839Z"
+      "generatedAt": "2026-12-01T06:48:15.834Z"
     },
     "15-复盘模板.md": {
       "sha256": "3192481090b01974981fc7d620fecbd29ab9fcac2a721a4a19104061a596a2ab",
-      "generatedAt": "2026-12-01T06:19:04.839Z"
+      "generatedAt": "2026-12-01T06:48:15.834Z"
     },
     "16-团队角色与门禁.md": {
       "sha256": "78338f29c6edebe13e011bd14682d5d1ba4157c673a6e9c63aaaeca1c7447587",
-      "generatedAt": "2026-12-01T06:19:04.840Z"
+      "generatedAt": "2026-12-01T06:48:15.834Z"
     },
     "README.md": {
-      "sha256": "486816e08f0bf1d9b2d6c0156145e7c14a1dc9999f2c4284a704b02fce24d887",
-      "generatedAt": "2026-12-01T06:19:04.840Z"
+      "sha256": "e58090db82f343c78c4a7704f74aa4929c67f765f3d5ec8c8281b48aab38e236",
+      "generatedAt": "2026-12-01T06:48:15.834Z"
     }
   }
 }
