@@ -1,0 +1,394 @@
+{
+  "ok": true,
+  "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+  "build": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/build/web-mobile",
+  "page": "build/web-mobile/index.html",
+  "shots": {
+    "cocos-title": {
+      "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/tower-merge-perf-shots/cocos-title.png",
+      "bytes": 70861
+    },
+    "cocos-play": {
+      "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/tower-merge-perf-shots/cocos-play.png",
+      "bytes": 44081
+    },
+    "cocos-result": {
+      "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/tower-merge-perf-shots/cocos-result.png",
+      "bytes": 20592
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "boot",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ready": true
+      }
+    },
+    {
+      "name": "play",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 35,
+        "W": 1280,
+        "H": 720,
+        "portrait": false,
+        "viewport": {
+          "w": 1280,
+          "h": 720,
+          "dpr": 1
+        },
+        "minButtonH": 52,
+        "buttons": 1,
+        "rule": {
+          "status": "playing",
+          "gold": 0,
+          "baseHp": 18,
+          "time": 12,
+          "units": 6,
+          "enemies": 3,
+          "kills": 0,
+          "leaks": 0,
+          "waves": 4,
+          "spawned": 3,
+          "totalEnemies": 18,
+          "merges": 2,
+          "buffGiven": 3,
+          "buffRecycled": 0,
+          "maxTier": 2,
+          "score": 0
+        },
+        "save": {
+          "unlocked": 1,
+          "stars": 0
+        }
+      }
+    },
+    {
+      "name": "perf",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "viewport": {
+          "w": 1280,
+          "h": 720,
+          "dpr": 1
+        },
+        "softwareRender": true,
+        "samples": [
+          {
+            "t": 1,
+            "fps": 39,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 2,
+            "fps": 36,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 3,
+            "fps": 36,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 4,
+            "fps": 33,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 5,
+            "fps": 42,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 6,
+            "fps": 40,
+            "units": 6,
+            "enemies": 4,
+            "scene": "play"
+          },
+          {
+            "t": 7,
+            "fps": 41,
+            "units": 6,
+            "enemies": 6,
+            "scene": "play"
+          },
+          {
+            "t": 8,
+            "fps": 34,
+            "units": 6,
+            "enemies": 7,
+            "scene": "play"
+          }
+        ],
+        "avgFps": 37.6,
+        "minFps": 33,
+        "maxFps": 42,
+        "keyObjects": {
+          "units": 6,
+          "enemies": 7
+        }
+      }
+    },
+    {
+      "name": "result",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "scene": "result",
+        "level": 3,
+        "status": "won",
+        "fps": 34,
+        "W": 1280,
+        "H": 720,
+        "portrait": false,
+        "viewport": {
+          "w": 1280,
+          "h": 720,
+          "dpr": 1
+        },
+        "minButtonH": 46,
+        "buttons": 3,
+        "rule": {
+          "status": "won",
+          "gold": 18,
+          "baseHp": 18,
+          "time": 78.3,
+          "units": 6,
+          "enemies": 0,
+          "kills": 18,
+          "leaks": 0,
+          "waves": 4,
+          "spawned": 18,
+          "totalEnemies": 18,
+          "merges": 9,
+          "buffGiven": 8,
+          "buffRecycled": 2,
+          "maxTier": 4,
+          "score": 395
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      }
+    },
+    {
+      "name": "touch",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "minButtonH": 52
+      }
+    },
+    {
+      "name": "console",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "errors": 0
+      }
+    }
+  ],
+  "durationMs": 21046,
+  "boot": {
+    "ok": true,
+    "scene": "title",
+    "level": 0,
+    "fps": 44,
+    "W": 1280,
+    "H": 720,
+    "portrait": false,
+    "viewport": {
+      "w": 1280,
+      "h": 720,
+      "dpr": 1
+    },
+    "minButtonH": 54,
+    "buttons": 3,
+    "rule": null,
+    "save": {
+      "unlocked": 1,
+      "stars": 0
+    }
+  },
+  "play": {
+    "ok": true,
+    "scene": "play",
+    "level": 3,
+    "status": "playing",
+    "fps": 35,
+    "W": 1280,
+    "H": 720,
+    "portrait": false,
+    "viewport": {
+      "w": 1280,
+      "h": 720,
+      "dpr": 1
+    },
+    "minButtonH": 52,
+    "buttons": 1,
+    "rule": {
+      "status": "playing",
+      "gold": 0,
+      "baseHp": 18,
+      "time": 12,
+      "units": 6,
+      "enemies": 3,
+      "kills": 0,
+      "leaks": 0,
+      "waves": 4,
+      "spawned": 3,
+      "totalEnemies": 18,
+      "merges": 2,
+      "buffGiven": 3,
+      "buffRecycled": 0,
+      "maxTier": 2,
+      "score": 0
+    },
+    "save": {
+      "unlocked": 1,
+      "stars": 0
+    }
+  },
+  "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
+  "perf": {
+    "viewport": {
+      "w": 1280,
+      "h": 720,
+      "dpr": 1
+    },
+    "softwareRender": true,
+    "samples": [
+      {
+        "t": 1,
+        "fps": 39,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 2,
+        "fps": 36,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 3,
+        "fps": 36,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 4,
+        "fps": 33,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 5,
+        "fps": 42,
+        "units": 6,
+        "enemies": 3,
+        "scene": "play"
+      },
+      {
+        "t": 6,
+        "fps": 40,
+        "units": 6,
+        "enemies": 4,
+        "scene": "play"
+      },
+      {
+        "t": 7,
+        "fps": 41,
+        "units": 6,
+        "enemies": 6,
+        "scene": "play"
+      },
+      {
+        "t": 8,
+        "fps": 34,
+        "units": 6,
+        "enemies": 7,
+        "scene": "play"
+      }
+    ],
+    "avgFps": 37.6,
+    "minFps": 33,
+    "maxFps": 42,
+    "keyObjects": {
+      "units": 6,
+      "enemies": 7
+    }
+  },
+  "fastForward": "won",
+  "result": {
+    "ok": true,
+    "scene": "result",
+    "level": 3,
+    "status": "won",
+    "fps": 34,
+    "W": 1280,
+    "H": 720,
+    "portrait": false,
+    "viewport": {
+      "w": 1280,
+      "h": 720,
+      "dpr": 1
+    },
+    "minButtonH": 46,
+    "buttons": 3,
+    "rule": {
+      "status": "won",
+      "gold": 18,
+      "baseHp": 18,
+      "time": 78.3,
+      "units": 6,
+      "enemies": 0,
+      "kills": 18,
+      "leaks": 0,
+      "waves": 4,
+      "spawned": 18,
+      "totalEnemies": 18,
+      "merges": 9,
+      "buffGiven": 8,
+      "buffRecycled": 2,
+      "maxTier": 4,
+      "score": 395
+    },
+    "save": {
+      "unlocked": 4,
+      "stars": 1
+    }
+  },
+  "viewport": {
+    "w": 1280,
+    "h": 720,
+    "dpr": 1
+  }
+}

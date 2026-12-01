@@ -1,0 +1,52 @@
+{
+  "runId": "20261201-142912-20763-43773c",
+  "startedAt": "2026-12-01T06:29:32.108Z",
+  "repo": "/Volumes/张小宝/202612/dsh-game",
+  "node": "v26.4.0",
+  "cases": [
+    {
+      "name": "fix.stale-report",
+      "kind": "fix",
+      "cmd": "预放旧绿报告 + 自检崩溃 → forge check",
+      "exit": 1,
+      "ms": 18775,
+      "ok": false,
+      "note": "仍误报为旧绿：{\"status\":\"incomplete\",\"missing\":[\"browser\"],\"failures\":[]}"
+    },
+    {
+      "name": "fix.stale-build",
+      "kind": "fix",
+      "cmd": "预放旧 build/web-mobile + 无 Cocos → forge check",
+      "exit": 1,
+      "ms": 85,
+      "ok": false,
+      "note": "仍误报成功"
+    },
+    {
+      "name": "fix.no-browser",
+      "kind": "fix",
+      "cmd": "forge check --no-browser",
+      "exit": 0,
+      "ms": 448,
+      "ok": true,
+      "note": "exit 2 / incomplete / browser unevaluated"
+    },
+    {
+      "name": "fix.same-dir-lock",
+      "kind": "fix",
+      "cmd": "同目录并行两次 check",
+      "exit": 1,
+      "ms": 216,
+      "ok": false,
+      "note": "并发未被拒绝"
+    }
+  ],
+  "totals": {
+    "total": 4,
+    "passed": 1,
+    "failed": 3
+  },
+  "modes": [
+    "fixcases"
+  ]
+}

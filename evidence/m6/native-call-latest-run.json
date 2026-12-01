@@ -1,0 +1,70 @@
+{
+  "runId": "20261201-143733-22852-e661dc",
+  "command": "forge",
+  "engine": "cocos",
+  "argv": [
+    "forge",
+    "--dir",
+    "/Volumes/张小宝/202612/dsh-game/evidence/m6/native-call",
+    "--spec",
+    "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/design/game-spec.json",
+    "--overwrite"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/native-call",
+  "startedAt": "2026-12-01T06:37:33.682Z",
+  "endedAt": "2026-12-01T06:38:19.473Z",
+  "status": "pass",
+  "node": "v24.21.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "build/web-mobile",
+      "type": "dir"
+    }
+  ],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "cocos",
+    "title": "合成塔防·山门阵",
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "build",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "runtime-sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "flow",
+        "status": "pass",
+        "msg": null
+      }
+    ]
+  },
+  "failures": []
+}

@@ -1,0 +1,232 @@
+{
+  "ok": true,
+  "genre": "hook",
+  "town": "hook-7",
+  "levels": 6,
+  "seeds": 1,
+  "wins": 6,
+  "total": 6,
+  "idleWins": 0,
+  "idleTotal": 6,
+  "failures": [],
+  "rows": [
+    {
+      "id": 1,
+      "seed": 0,
+      "status": "won",
+      "seconds": 8.3,
+      "debug": {
+        "status": "won",
+        "phase": "swing",
+        "score": 376,
+        "quota": 180,
+        "time": 66.7,
+        "angle": -3.8,
+        "len": 74,
+        "stamina": 0,
+        "carried": null,
+        "fired": 6,
+        "hits": 6,
+        "misses": 0,
+        "boosts": 4,
+        "items": 8
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 376,
+        "quota": 180,
+        "hauled": 6,
+        "bestHaul": 72,
+        "time": 8.3,
+        "staminaUsed": 4
+      }
+    },
+    {
+      "id": 2,
+      "seed": 0,
+      "status": "won",
+      "seconds": 15.8,
+      "debug": {
+        "status": "won",
+        "phase": "swing",
+        "score": 436,
+        "quota": 245,
+        "time": 59.2,
+        "angle": 9.1,
+        "len": 74,
+        "stamina": 0,
+        "carried": null,
+        "fired": 7,
+        "hits": 7,
+        "misses": 0,
+        "boosts": 5,
+        "items": 9
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 436,
+        "quota": 245,
+        "hauled": 7,
+        "bestHaul": 84,
+        "time": 15.8,
+        "staminaUsed": 5
+      }
+    },
+    {
+      "id": 3,
+      "seed": 0,
+      "status": "won",
+      "seconds": 29.1,
+      "debug": {
+        "status": "won",
+        "phase": "swing",
+        "score": 425,
+        "quota": 310,
+        "time": 35.9,
+        "angle": 35.8,
+        "len": 74,
+        "stamina": 0,
+        "carried": null,
+        "fired": 13,
+        "hits": 12,
+        "misses": 1,
+        "boosts": 8,
+        "items": 9
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 425,
+        "quota": 310,
+        "hauled": 12,
+        "bestHaul": 80,
+        "time": 29.1,
+        "staminaUsed": 8
+      }
+    },
+    {
+      "id": 4,
+      "seed": 0,
+      "status": "won",
+      "seconds": 13.2,
+      "debug": {
+        "status": "won",
+        "phase": "swing",
+        "score": 499,
+        "quota": 375,
+        "time": 51.8,
+        "angle": 6.7,
+        "len": 74,
+        "stamina": 0,
+        "carried": null,
+        "fired": 5,
+        "hits": 5,
+        "misses": 0,
+        "boosts": 4,
+        "items": 9
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 499,
+        "quota": 375,
+        "hauled": 5,
+        "bestHaul": 99,
+        "time": 13.2,
+        "staminaUsed": 4
+      }
+    },
+    {
+      "id": 5,
+      "seed": 0,
+      "status": "won",
+      "seconds": 29.9,
+      "debug": {
+        "status": "won",
+        "phase": "swing",
+        "score": 554,
+        "quota": 440,
+        "time": 25.2,
+        "angle": -23.6,
+        "len": 74,
+        "stamina": 0,
+        "carried": null,
+        "fired": 15,
+        "hits": 14,
+        "misses": 1,
+        "boosts": 8,
+        "items": 8
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 554,
+        "quota": 440,
+        "hauled": 12,
+        "bestHaul": 100,
+        "time": 29.8,
+        "staminaUsed": 8
+      }
+    },
+    {
+      "id": 6,
+      "seed": 0,
+      "status": "won",
+      "seconds": 19,
+      "debug": {
+        "status": "won",
+        "phase": "swing",
+        "score": 635,
+        "quota": 505,
+        "time": 36,
+        "angle": -2.7,
+        "len": 74,
+        "stamina": 0,
+        "carried": null,
+        "fired": 9,
+        "hits": 9,
+        "misses": 0,
+        "boosts": 5,
+        "items": 8
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 635,
+        "quota": 505,
+        "hauled": 9,
+        "bestHaul": 110,
+        "time": 19,
+        "staminaUsed": 5
+      }
+    }
+  ],
+  "idle": [
+    {
+      "id": 1,
+      "status": "lost"
+    },
+    {
+      "id": 2,
+      "status": "lost"
+    },
+    {
+      "id": 3,
+      "status": "lost"
+    },
+    {
+      "id": 4,
+      "status": "lost"
+    },
+    {
+      "id": 5,
+      "status": "lost"
+    },
+    {
+      "id": 6,
+      "status": "lost"
+    }
+  ]
+}

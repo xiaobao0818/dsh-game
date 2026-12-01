@@ -1,0 +1,289 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261201-143543-22165-0125e9",
+  "project": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "startedAt": "2026-12-01T06:35:43.409Z",
+  "endedAt": "2026-12-01T06:36:01.930Z",
+  "checks": [
+    {
+      "name": "data",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "levels": 8,
+        "chapters": 4,
+        "defs": 3,
+        "orientation": "landscape",
+        "design": [
+          1280,
+          720
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "sim",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "wins": 8,
+        "total": 8,
+        "seeds": 1,
+        "minSec": 46,
+        "maxSec": 78.4,
+        "idleWins": 0,
+        "idleTotal": 8,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 51.3,
+            "score": 1074
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 50.6,
+            "score": 1206
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 47.4,
+            "score": 1236
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 46,
+            "score": 1554
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 77.2,
+            "score": 2496
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 58.4,
+            "score": 2291
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 58.8,
+            "score": 2526
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 78.4,
+            "score": 2658
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "lost"
+          },
+          {
+            "id": 2,
+            "status": "lost"
+          },
+          {
+            "id": 3,
+            "status": "lost"
+          },
+          {
+            "id": 4,
+            "status": "lost"
+          },
+          {
+            "id": 5,
+            "status": "lost"
+          },
+          {
+            "id": 6,
+            "status": "lost"
+          },
+          {
+            "id": 7,
+            "status": "lost"
+          },
+          {
+            "id": 8,
+            "status": "lost"
+          }
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "singlefile",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "file": "delivery/runs/20261201-143543-22165-0125e9/staging/dist/大排档进化录.html",
+        "bytes": 121782,
+        "kb": 118.9,
+        "external": 0,
+        "modules": 8,
+        "sha256": "5c6d4b74a20e611ab173b63ecd373dc4e88a124f61256748b997ae6f4c54d42c"
+      },
+      "msg": null
+    },
+    {
+      "name": "browser",
+      "status": "unevaluated",
+      "ok": false,
+      "info": {
+        "envMissing": "cdp"
+      },
+      "msg": "浏览器环境缺失（cdp），浏览器冒烟未执行"
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 8,
+      "total": 8,
+      "seeds": 1,
+      "minSec": 46,
+      "maxSec": 78.4,
+      "idleWins": 0,
+      "idleTotal": 8,
+      "levels": [
+        {
+          "id": 1,
+          "seed": 0,
+          "status": "won",
+          "seconds": 51.3,
+          "score": 1074
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "status": "won",
+          "seconds": 50.6,
+          "score": 1206
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "status": "won",
+          "seconds": 47.4,
+          "score": 1236
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "status": "won",
+          "seconds": 46,
+          "score": 1554
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "status": "won",
+          "seconds": 77.2,
+          "score": 2496
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "status": "won",
+          "seconds": 58.4,
+          "score": 2291
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "status": "won",
+          "seconds": 58.8,
+          "score": 2526
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "status": "won",
+          "seconds": 78.4,
+          "score": 2658
+        }
+      ],
+      "idle": [
+        {
+          "id": 1,
+          "status": "lost"
+        },
+        {
+          "id": 2,
+          "status": "lost"
+        },
+        {
+          "id": 3,
+          "status": "lost"
+        },
+        {
+          "id": 4,
+          "status": "lost"
+        },
+        {
+          "id": 5,
+          "status": "lost"
+        },
+        {
+          "id": 6,
+          "status": "lost"
+        },
+        {
+          "id": 7,
+          "status": "lost"
+        },
+        {
+          "id": 8,
+          "status": "lost"
+        }
+      ]
+    },
+    "singlefile": {
+      "file": "delivery/runs/20261201-143543-22165-0125e9/staging/dist/大排档进化录.html",
+      "bytes": 121782,
+      "kb": 118.9,
+      "external": 0,
+      "modules": 8,
+      "sha256": "5c6d4b74a20e611ab173b63ecd373dc4e88a124f61256748b997ae6f4c54d42c"
+    },
+    "browser": {
+      "envMissing": "cdp"
+    }
+  },
+  "browser": {
+    "status": "unevaluated",
+    "attempted": true,
+    "diag": {
+      "envMissing": "cdp"
+    },
+    "shots": {}
+  },
+  "delivery": {
+    "status": "incomplete",
+    "missing": [
+      "browser"
+    ],
+    "failures": []
+  },
+  "reportPath": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/delivery/runs/20261201-143543-22165-0125e9/check-report.json",
+  "exitCode": 2
+}

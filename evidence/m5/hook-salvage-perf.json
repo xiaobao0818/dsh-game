@@ -1,0 +1,364 @@
+{
+  "ok": true,
+  "project": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
+  "build": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/build/web-mobile",
+  "page": "build/web-mobile/index.html",
+  "shots": {
+    "cocos-title": {
+      "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/hook-salvage-perf-shots/cocos-title.png",
+      "bytes": 30031
+    },
+    "cocos-play": {
+      "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/hook-salvage-perf-shots/cocos-play.png",
+      "bytes": 21910
+    },
+    "cocos-result": {
+      "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/hook-salvage-perf-shots/cocos-result.png",
+      "bytes": 10706
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "boot",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ready": true
+      }
+    },
+    {
+      "name": "play",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 52,
+        "buttons": 1,
+        "rule": {
+          "status": "playing",
+          "phase": "swing",
+          "score": 70,
+          "quota": 220,
+          "time": 54.8,
+          "angle": -74.8,
+          "len": 74,
+          "stamina": 0,
+          "carried": null,
+          "fired": 1,
+          "hits": 1,
+          "misses": 0,
+          "boosts": 3,
+          "items": 9
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      }
+    },
+    {
+      "name": "perf",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "softwareRender": true,
+        "samples": [
+          {
+            "t": 1,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 2,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 3,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 4,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 5,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 6,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 7,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 8,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          }
+        ],
+        "avgFps": 60,
+        "minFps": 60,
+        "maxFps": 60,
+        "keyObjects": {}
+      }
+    },
+    {
+      "name": "result",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "scene": "result",
+        "level": 3,
+        "status": "won",
+        "fps": 37,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 46,
+        "buttons": 3,
+        "rule": {
+          "status": "won",
+          "phase": "swing",
+          "score": 383,
+          "quota": 220,
+          "time": 40.8,
+          "angle": 34.5,
+          "len": 74,
+          "stamina": 0,
+          "carried": null,
+          "fired": 5,
+          "hits": 5,
+          "misses": 0,
+          "boosts": 6,
+          "items": 7
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      }
+    },
+    {
+      "name": "touch",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "minButtonH": 52
+      }
+    },
+    {
+      "name": "console",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "errors": 0
+      }
+    }
+  ],
+  "durationMs": 21549,
+  "boot": {
+    "ok": true,
+    "scene": "title",
+    "level": 0,
+    "fps": 24,
+    "W": 720,
+    "H": 1280,
+    "portrait": true,
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 1
+    },
+    "minButtonH": 54,
+    "buttons": 3,
+    "rule": null,
+    "save": {
+      "unlocked": 1,
+      "stars": 0
+    }
+  },
+  "play": {
+    "ok": true,
+    "scene": "play",
+    "level": 3,
+    "status": "playing",
+    "fps": 60,
+    "W": 720,
+    "H": 1280,
+    "portrait": true,
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 1
+    },
+    "minButtonH": 52,
+    "buttons": 1,
+    "rule": {
+      "status": "playing",
+      "phase": "swing",
+      "score": 70,
+      "quota": 220,
+      "time": 54.8,
+      "angle": -74.8,
+      "len": 74,
+      "stamina": 0,
+      "carried": null,
+      "fired": 1,
+      "hits": 1,
+      "misses": 0,
+      "boosts": 3,
+      "items": 9
+    },
+    "save": {
+      "unlocked": 4,
+      "stars": 1
+    }
+  },
+  "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
+  "perf": {
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 1
+    },
+    "softwareRender": true,
+    "samples": [
+      {
+        "t": 1,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 2,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 3,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 4,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 5,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 6,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 7,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      },
+      {
+        "t": 8,
+        "fps": 60,
+        "items": 10,
+        "scene": "play"
+      }
+    ],
+    "avgFps": 60,
+    "minFps": 60,
+    "maxFps": 60,
+    "keyObjects": {}
+  },
+  "fastForward": "won",
+  "result": {
+    "ok": true,
+    "scene": "result",
+    "level": 3,
+    "status": "won",
+    "fps": 37,
+    "W": 720,
+    "H": 1280,
+    "portrait": true,
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 1
+    },
+    "minButtonH": 46,
+    "buttons": 3,
+    "rule": {
+      "status": "won",
+      "phase": "swing",
+      "score": 383,
+      "quota": 220,
+      "time": 40.8,
+      "angle": 34.5,
+      "len": 74,
+      "stamina": 0,
+      "carried": null,
+      "fired": 5,
+      "hits": 5,
+      "misses": 0,
+      "boosts": 6,
+      "items": 7
+    },
+    "save": {
+      "unlocked": 4,
+      "stars": 1
+    }
+  },
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "dpr": 1
+  }
+}

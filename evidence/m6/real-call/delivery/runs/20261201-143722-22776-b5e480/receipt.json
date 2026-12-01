@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261201-143722-22776-b5e480",
+  "runDir": "delivery/runs/20261201-143722-22776-b5e480",
+  "kind": "forge",
+  "startedAt": "2026-12-01T06:37:22.781Z",
+  "delivery": {
+    "status": "incomplete",
+    "failures": [],
+    "missing": [
+      "check"
+    ]
+  },
+  "runtime": null,
+  "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "title": "大排档进化录",
+  "genre": "merge",
+  "genreName": "合成塔防",
+  "theme": "kitchen",
+  "themeName": "厨房餐厅",
+  "levels": 8,
+  "orientation": "landscape",
+  "seed": 1199696466,
+  "plan": {
+    "theme": "kitchen",
+    "themeReason": "kitchen(2)",
+    "genre": "merge",
+    "genreReason": "合成",
+    "title": "大排档进化录",
+    "levels": 8,
+    "orientation": "landscape",
+    "orientationReason": "brief(横屏)",
+    "engine": "html",
+    "scope": "minimal"
+  },
+  "files": 43,
+  "singleFile": "dist/大排档进化录.html",
+  "singleFileKB": 118.9,
+  "build": {
+    "ok": true,
+    "file": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/delivery/runs/20261201-143722-22776-b5e480/staging/dist/大排档进化录.html",
+    "kb": 118.9,
+    "bytes": 121782
+  },
+  "production": {
+    "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/production",
+    "files": 20,
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "pass"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "warn"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual"
+      }
+    ]
+  },
+  "manifest": {
+    "file": "delivery/generation-manifest.json"
+  },
+  "replaced": [
+    {
+      "path": "dist/大排档进化录.html",
+      "archivedAt": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/delivery/archive/20261201-143722-22776-b5e480/dist/大排档进化录.html",
+      "archivedTo": "delivery/archive/20261201-143722-22776-b5e480/dist/大排档进化录.html"
+    }
+  ],
+  "run": {
+    "id": "20261201-143722-22776-b5e480",
+    "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+    "root": "delivery/runs/20261201-143722-22776-b5e480",
+    "status": "incomplete",
+    "startedAt": "2026-12-01T06:37:22.781Z",
+    "endedAt": "2026-12-01T06:37:22.903Z"
+  }
+}

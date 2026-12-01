@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "project": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "page": "delivery/runs/20261201-143513-22010-75f60b/staging/dist/大排档进化录.html",
+  "errors": [
+    "CDP 未就绪：CDP target 未就绪"
+  ],
+  "warnings": [],
+  "diag": {
+    "envMissing": "cdp"
+  },
+  "steps": [],
+  "shots": {},
+  "durationMs": 18225
+}

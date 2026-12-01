@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "generator": "dsh-game-studio",
+  "generatorVersion": "2.0.0",
+  "templateVersion": "native-cocos-3.8.8-v2",
+  "runId": "20261201-143722-22776-b5e480",
+  "createdAt": "2026-12-01T06:37:22.902Z",
+  "specHash": null,
+  "specRef": null,
+  "spec": null,
+  "files": {
+    ".dsh-run.lock": {
+      "sha256": "52371cc21c5333dc6b9176466bd5208417aa8ac3870772e707028ee524249a76",
+      "bytes": 134,
+      "kind": "other"
+    },
+    "README.md": {
+      "sha256": "9f325db5c4609f2f7e8bebfa9dc1e40ffb82a7c3430b91c087b523f2bd2943dc",
+      "bytes": 2147,
+      "kind": "generated-doc"
+    },
+    "check-report.json": {
+      "sha256": "7365e1625d1e14cd0e56ba5927f1ebcb074bfd6bd89637e6856908626cbc7c9f",
+      "bytes": 6007,
+      "kind": "other"
+    },
+    "css/style.css": {
+      "sha256": "0a68ccb4b56ace9202d2b49d9e01b0abaa9a22edbad634a8b91ee06050f05d62",
+      "bytes": 1859,
+      "kind": "other"
+    },
+    "dist/大排档进化录.html": {
+      "sha256": "5c6d4b74a20e611ab173b63ecd373dc4e88a124f61256748b997ae6f4c54d42c",
+      "bytes": 121782,
+      "kind": "other"
+    },
+    "docs/DESIGN.md": {
+      "sha256": "7d11175be16d755fdbf1af69adac06b67848b3a263f61b61a899b0f9099a91f3",
+      "bytes": 1013,
+      "kind": "generated-doc"
+    },
+    "docs/TESTING.md": {
+      "sha256": "a59b1d4c1f77895c4f87481691cb9fe34b2b6d5770e4b661a6e08af979a8d0d3",
+      "bytes": 821,
+      "kind": "generated-doc"
+    },
+    "game.json": {
+      "sha256": "c70f629e48e614882a9117749489c6905e18eff284aa0ca884d7f45e510bac60",
+      "bytes": 799,
+      "kind": "generated-meta"
+    },
+    "index.html": {
+      "sha256": "217cb5094a7833b303d246eebe3d12aa5403a37bd0a49454c901227107e8f8cf",
+      "bytes": 897,
+      "kind": "other"
+    },
+    "js/app.js": {
+      "sha256": "7e41752cae813580e4f871593b4dc92a75eb5493e50930933168da42c9e8708d",
+      "bytes": 26346,
+      "kind": "other"
+    },
+    "js/art.js": {
+      "sha256": "a0cdad6ec6d2be4a7bd37baf0ad7794fed54f70c6f1a83d09f228f7cb55cf5fb",
+      "bytes": 15010,
+      "kind": "other"
+    },
+    "js/content.js": {
+      "sha256": "b55627ad83fb710715cc370e30d4e57de8ee6dcbb019740aefc02c379888f9b7",
+      "bytes": 17844,
+      "kind": "other"
+    },
+    "js/core.js": {
+      "sha256": "ea263b8a50f1a80a8ea3cd01c2949a25ebb48a7e107965766278a524cddf1cfa",
+      "bytes": 5356,
+      "kind": "other"
+    },
+    "js/main.js": {
+      "sha256": "2c4cd8e77931e6471e1555cc4e8d0a86fbd20b557ff354b00394922dda275701",
+      "bytes": 1383,
+      "kind": "other"
+    },
+    "js/platform.js": {
+      "sha256": "91e358cac55345672353780a8d08233059a7329c9853cfb3bfc6a595886dfc49",
+      "bytes": 15395,
+      "kind": "other"
+    },
+    "js/render.js": {
+      "sha256": "d7ecd21a8fd07f775b9d8726a8054ab28231059933f2072031d443b76466cf15",
+      "bytes": 8230,
+      "kind": "other"
+    },
+    "js/rules/merge.js": {
+      "sha256": "e07ab4d7cb3ed87e826e84a4c02244e9e5dbc431aea9bcbe49ac93b05bb0a05c",
+      "bytes": 28867,
+      "kind": "other"
+    },
+    "package.json": {
+      "sha256": "decbace791da2a6d5e17e7baa3b7142233b13f254159f740e6bd1c428f7767a5",
+      "bytes": 305,
+      "kind": "generated-config"
+    },
+    "production/00-一页纸.md": {
+      "sha256": "a0d186b3eac511bcd760b6dae45259a0c0a794d7965a5a9e6533f8e572d10ac7",
+      "bytes": 1527,
+      "kind": "managed-production"
+    },
+    "production/01-概念文档.md": {
+      "sha256": "749709030ef3e7eef859f86ba60b94ff819e03639883e17dda80a82690ad8d46",
+      "bytes": 3348,
+      "kind": "managed-production"
+    },
+    "production/02-游戏支柱.md": {
+      "sha256": "5715b3e3fc15d8e4908b83beab0d0030cc0060c46e433624b05bdd431f7d8cf7",
+      "bytes": 2921,
+      "kind": "managed-production"
+    },
+    "production/03-系统GDD.md": {
+      "sha256": "f00f52204042bd554601557c2b3152cda37ba5adefbac92453146644830b5785",
+      "bytes": 2617,
+      "kind": "managed-production"
+    },
+    "production/04-关卡与难度.md": {
+      "sha256": "d2f5b0d281fdfbf950e4c892140b54ecd44ea28eadd5ea8ef016fdb3c4262b02",
+      "bytes": 2071,
+      "kind": "managed-production"
+    },
+    "production/05-经济模型.md": {
+      "sha256": "4670b082098d35879f22b7dfc95d7ec6df722b168cc9d2f6ff0575d8568dab1c",
+      "bytes": 1655,
+      "kind": "managed-production"
+    },
+    "production/06-UX与HUD.md": {
+      "sha256": "779b25b30cff0d85f81a232d1511d488bfd4a692221d91dcfa2a621b7c829d10",
+      "bytes": 1963,
+      "kind": "managed-production"
+    },
+    "production/07-美术圣经.md": {
+      "sha256": "1478701f5dc86816fa3dc2b34185084db4719965e52ea381fc7cdb185a7fdfaa",
+      "bytes": 2310,
+      "kind": "managed-production"
+    },
+    "production/08-音频圣经.md": {
+      "sha256": "8c26b02d74c06363b78d150820450579eef849caddb2c112b1268f426f947863",
+      "bytes": 1243,
+      "kind": "managed-production"
+    },
+    "production/09-无障碍.md": {
+      "sha256": "5d696cd470882b5bbccd30aee6c8ee1f42beeb8aae89bc8115a38b98bfb79e60",
+      "bytes": 1772,
+      "kind": "managed-production"
+    },
+    "production/10-测试计划.md": {
+      "sha256": "3dffd281d5facdf8ecc48274a702ee8e2d82b97c444feea1c02e7147ea513b91",
+      "bytes": 1660,
+      "kind": "managed-production"
+    },
+    "production/11-发布清单.md": {
+      "sha256": "1b5bcd9b764667890378b0eb62185fe4615f04decc4fab5678eef1033f1e2843",
+      "bytes": 1517,
+      "kind": "managed-production"
+    },
+    "production/12-风险登记.md": {
+      "sha256": "5fd00d136ec6581a758daa8dc01735b009a13ef2eb8a552bec5fb3f6272444e0",
+      "bytes": 854,
+      "kind": "managed-production"
+    },
+    "production/13-本地化.md": {
+      "sha256": "c5645293b4150f37c1fef37edc4c3084208c24ab2d4c471d791068e809850a9d",
+      "bytes": 873,
+      "kind": "managed-production"
+    },
+    "production/14-玩家旅程.md": {
+      "sha256": "3c331a3e2dea67c432fca3d534ed530371ed3aab6822c8fd0015aed369682166",
+      "bytes": 1036,
+      "kind": "managed-production"
+    },
+    "production/15-复盘模板.md": {
+      "sha256": "1ed3927d30924e3cd220476850330dd621f07dcc81aa6f15c2f53b8264adc096",
+      "bytes": 624,
+      "kind": "managed-production"
+    },
+    "production/16-团队角色与门禁.md": {
+      "sha256": "40a5c50199c6b31aac417cbdaa68c7c5d0c1d0f93927289ed01963efb83933c0",
+      "bytes": 2148,
+      "kind": "managed-production"
+    },
+    "production/ACCEPTANCE.md": {
+      "sha256": "1a0254a1ed32c1ebeb471ea99b910490f0b0417605bbbd3fe092268eb41ff05f",
+      "bytes": 2956,
+      "kind": "managed-production"
+    },
+    "production/GATES.md": {
+      "sha256": "49a33fea085dd544ff3a454f88ada3416e5775e0d491ed906d575e205f294f30",
+      "bytes": 3657,
+      "kind": "managed-production"
+    },
+    "production/README.md": {
+      "sha256": "2886fb73ab7cd9525c60d91407130a055f3f003a57ec6b8649d9f0a4b5742276",
+      "bytes": 1907,
+      "kind": "managed-production"
+    },
+    "production/studio.json": {
+      "sha256": "5c0b85f67980b5bea13266def076be4a16ad8de24e5899a39155b87a51650201",
+      "bytes": 9257,
+      "kind": "managed-production"
+    },
+    "tools/build-single.mjs": {
+      "sha256": "039de804d7c45f77c5148a5d01c4028f9f9e1e1a8886a85a75e3e41fe2d15553",
+      "bytes": 8569,
+      "kind": "generated-tool"
+    },
+    "tools/check.mjs": {
+      "sha256": "ba4f7a105ffa65dc0eb0f790ce67244f98405965893203e4e27f029256555d42",
+      "bytes": 15592,
+      "kind": "generated-tool"
+    },
+    "tools/headless.mjs": {
+      "sha256": "8091d3080bf2ce3aff185c659eae5012eb585a738efb5732a6d9684cbb11421b",
+      "bytes": 11927,
+      "kind": "generated-tool"
+    },
+    "tools/serve.mjs": {
+      "sha256": "b3924e9f5c3e70b3332e0d1fe12acac6722fb8ca09b6be5eec70bf9b459e9361",
+      "bytes": 2382,
+      "kind": "generated-tool"
+    },
+    "tools/sim.mjs": {
+      "sha256": "48b6c8a1d5072b1357f27d33f71cd9d8c221ab11ed7aef1395fdd9889be4101b",
+      "bytes": 2971,
+      "kind": "generated-tool"
+    }
+  },
+  "assets": [],
+  "managedFields": [],
+  "contentSnapshot": null
+}

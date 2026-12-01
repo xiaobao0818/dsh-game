@@ -1,0 +1,28 @@
+{
+  "generator": "dsh-game-studio",
+  "version": 1,
+  "slug": "merge-dev",
+  "title": "大排档进化录",
+  "subtitle": "厨房餐厅 · 帮厨的冒险",
+  "tagline": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+  "genre": "merge",
+  "theme": "kitchen",
+  "themeName": "厨房餐厅",
+  "orientation": "landscape",
+  "levels": 8,
+  "seed": 1199696466,
+  "brief": "做一个火锅店合成塔防，8关，手机横屏",
+  "plan": {
+    "theme": "kitchen",
+    "themeReason": "kitchen(2)",
+    "genre": "merge",
+    "genreReason": "合成",
+    "title": "大排档进化录",
+    "levels": 8,
+    "orientation": "landscape",
+    "orientationReason": "brief(横屏)",
+    "engine": "html",
+    "scope": "minimal"
+  },
+  "createdAt": "2026-12-01T06:37:22.799Z"
+}

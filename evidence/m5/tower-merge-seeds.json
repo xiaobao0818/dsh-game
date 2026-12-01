@@ -1,0 +1,840 @@
+{
+  "ok": true,
+  "genre": "merge",
+  "town": "merge-atdtf2",
+  "levels": 8,
+  "seeds": 3,
+  "wins": 24,
+  "total": 24,
+  "idleWins": 0,
+  "idleTotal": 8,
+  "failures": [],
+  "rows": [
+    {
+      "id": 1,
+      "seed": 0,
+      "status": "won",
+      "seconds": 65,
+      "debug": {
+        "status": "won",
+        "gold": 25,
+        "baseHp": 20,
+        "time": 65,
+        "units": 6,
+        "enemies": 0,
+        "kills": 9,
+        "leaks": 0,
+        "waves": 3,
+        "spawned": 9,
+        "totalEnemies": 9,
+        "merges": 2,
+        "buffGiven": 3,
+        "buffRecycled": 0,
+        "maxTier": 2,
+        "score": 242
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 242,
+        "kills": 9,
+        "baseHp": 20,
+        "merges": 2,
+        "time": 64.96666666666427
+      }
+    },
+    {
+      "id": 2,
+      "seed": 0,
+      "status": "won",
+      "seconds": 68.7,
+      "debug": {
+        "status": "won",
+        "gold": 26,
+        "baseHp": 20,
+        "time": 68.7,
+        "units": 6,
+        "enemies": 0,
+        "kills": 12,
+        "leaks": 0,
+        "waves": 3,
+        "spawned": 12,
+        "totalEnemies": 12,
+        "merges": 4,
+        "buffGiven": 6,
+        "buffRecycled": 1,
+        "maxTier": 3,
+        "score": 289
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 289,
+        "kills": 12,
+        "baseHp": 20,
+        "merges": 4,
+        "time": 68.69999999999739
+      }
+    },
+    {
+      "id": 3,
+      "seed": 0,
+      "status": "won",
+      "seconds": 78.4,
+      "debug": {
+        "status": "won",
+        "gold": 18,
+        "baseHp": 18,
+        "time": 78.4,
+        "units": 6,
+        "enemies": 0,
+        "kills": 18,
+        "leaks": 0,
+        "waves": 4,
+        "spawned": 18,
+        "totalEnemies": 18,
+        "merges": 9,
+        "buffGiven": 8,
+        "buffRecycled": 2,
+        "maxTier": 4,
+        "score": 395
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 395,
+        "kills": 18,
+        "baseHp": 18,
+        "merges": 9,
+        "time": 78.3666666666635
+      }
+    },
+    {
+      "id": 4,
+      "seed": 0,
+      "status": "won",
+      "seconds": 74.4,
+      "debug": {
+        "status": "won",
+        "gold": 14,
+        "baseHp": 18,
+        "time": 74.4,
+        "units": 6,
+        "enemies": 0,
+        "kills": 22,
+        "leaks": 0,
+        "waves": 4,
+        "spawned": 22,
+        "totalEnemies": 22,
+        "merges": 13,
+        "buffGiven": 13,
+        "buffRecycled": 4,
+        "maxTier": 4,
+        "score": 473
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 473,
+        "kills": 22,
+        "baseHp": 18,
+        "merges": 13,
+        "time": 74.4333333333304
+      }
+    },
+    {
+      "id": 5,
+      "seed": 0,
+      "status": "won",
+      "seconds": 86.3,
+      "debug": {
+        "status": "won",
+        "gold": 20,
+        "baseHp": 16,
+        "time": 86.3,
+        "units": 6,
+        "enemies": 0,
+        "kills": 30,
+        "leaks": 0,
+        "waves": 5,
+        "spawned": 30,
+        "totalEnemies": 30,
+        "merges": 20,
+        "buffGiven": 23,
+        "buffRecycled": 8,
+        "maxTier": 5,
+        "score": 631
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 631,
+        "kills": 30,
+        "baseHp": 16,
+        "merges": 20,
+        "time": 86.26666666666306
+      }
+    },
+    {
+      "id": 6,
+      "seed": 0,
+      "status": "won",
+      "seconds": 84.1,
+      "debug": {
+        "status": "won",
+        "gold": 30,
+        "baseHp": 16,
+        "time": 84.1,
+        "units": 6,
+        "enemies": 0,
+        "kills": 35,
+        "leaks": 0,
+        "waves": 5,
+        "spawned": 35,
+        "totalEnemies": 35,
+        "merges": 25,
+        "buffGiven": 26,
+        "buffRecycled": 11,
+        "maxTier": 5,
+        "score": 734
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 734,
+        "kills": 35,
+        "baseHp": 16,
+        "merges": 25,
+        "time": 84.13333333332984
+      }
+    },
+    {
+      "id": 7,
+      "seed": 0,
+      "status": "won",
+      "seconds": 96.9,
+      "debug": {
+        "status": "won",
+        "gold": 25,
+        "baseHp": 14,
+        "time": 96.9,
+        "units": 6,
+        "enemies": 0,
+        "kills": 45,
+        "leaks": 0,
+        "waves": 6,
+        "spawned": 45,
+        "totalEnemies": 45,
+        "merges": 36,
+        "buffGiven": 36,
+        "buffRecycled": 16,
+        "maxTier": 6,
+        "score": 951
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 951,
+        "kills": 45,
+        "baseHp": 14,
+        "merges": 36,
+        "time": 96.86666666666245
+      }
+    },
+    {
+      "id": 8,
+      "seed": 0,
+      "status": "won",
+      "seconds": 96.2,
+      "debug": {
+        "status": "won",
+        "gold": 70,
+        "baseHp": 14,
+        "time": 96.2,
+        "units": 6,
+        "enemies": 0,
+        "kills": 41,
+        "leaks": 0,
+        "waves": 6,
+        "spawned": 41,
+        "totalEnemies": 41,
+        "merges": 35,
+        "buffGiven": 35,
+        "buffRecycled": 16,
+        "maxTier": 6,
+        "score": 903
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 903,
+        "kills": 41,
+        "baseHp": 14,
+        "merges": 35,
+        "time": 96.18333333332916
+      }
+    },
+    {
+      "id": 1,
+      "seed": 1,
+      "status": "won",
+      "seconds": 65,
+      "debug": {
+        "status": "won",
+        "gold": 25,
+        "baseHp": 20,
+        "time": 65,
+        "units": 6,
+        "enemies": 0,
+        "kills": 9,
+        "leaks": 0,
+        "waves": 3,
+        "spawned": 9,
+        "totalEnemies": 9,
+        "merges": 2,
+        "buffGiven": 3,
+        "buffRecycled": 0,
+        "maxTier": 2,
+        "score": 242
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 242,
+        "kills": 9,
+        "baseHp": 20,
+        "merges": 2,
+        "time": 64.96666666666427
+      }
+    },
+    {
+      "id": 2,
+      "seed": 1,
+      "status": "won",
+      "seconds": 68.7,
+      "debug": {
+        "status": "won",
+        "gold": 26,
+        "baseHp": 20,
+        "time": 68.7,
+        "units": 6,
+        "enemies": 0,
+        "kills": 12,
+        "leaks": 0,
+        "waves": 3,
+        "spawned": 12,
+        "totalEnemies": 12,
+        "merges": 4,
+        "buffGiven": 6,
+        "buffRecycled": 1,
+        "maxTier": 3,
+        "score": 289
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 289,
+        "kills": 12,
+        "baseHp": 20,
+        "merges": 4,
+        "time": 68.69999999999739
+      }
+    },
+    {
+      "id": 3,
+      "seed": 1,
+      "status": "won",
+      "seconds": 78.4,
+      "debug": {
+        "status": "won",
+        "gold": 18,
+        "baseHp": 18,
+        "time": 78.4,
+        "units": 6,
+        "enemies": 0,
+        "kills": 18,
+        "leaks": 0,
+        "waves": 4,
+        "spawned": 18,
+        "totalEnemies": 18,
+        "merges": 9,
+        "buffGiven": 8,
+        "buffRecycled": 2,
+        "maxTier": 4,
+        "score": 395
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 395,
+        "kills": 18,
+        "baseHp": 18,
+        "merges": 9,
+        "time": 78.3666666666635
+      }
+    },
+    {
+      "id": 4,
+      "seed": 1,
+      "status": "won",
+      "seconds": 74.4,
+      "debug": {
+        "status": "won",
+        "gold": 14,
+        "baseHp": 18,
+        "time": 74.4,
+        "units": 6,
+        "enemies": 0,
+        "kills": 22,
+        "leaks": 0,
+        "waves": 4,
+        "spawned": 22,
+        "totalEnemies": 22,
+        "merges": 13,
+        "buffGiven": 13,
+        "buffRecycled": 4,
+        "maxTier": 4,
+        "score": 473
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 473,
+        "kills": 22,
+        "baseHp": 18,
+        "merges": 13,
+        "time": 74.4333333333304
+      }
+    },
+    {
+      "id": 5,
+      "seed": 1,
+      "status": "won",
+      "seconds": 86.3,
+      "debug": {
+        "status": "won",
+        "gold": 20,
+        "baseHp": 16,
+        "time": 86.3,
+        "units": 6,
+        "enemies": 0,
+        "kills": 30,
+        "leaks": 0,
+        "waves": 5,
+        "spawned": 30,
+        "totalEnemies": 30,
+        "merges": 20,
+        "buffGiven": 23,
+        "buffRecycled": 8,
+        "maxTier": 5,
+        "score": 631
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 631,
+        "kills": 30,
+        "baseHp": 16,
+        "merges": 20,
+        "time": 86.26666666666306
+      }
+    },
+    {
+      "id": 6,
+      "seed": 1,
+      "status": "won",
+      "seconds": 84.1,
+      "debug": {
+        "status": "won",
+        "gold": 30,
+        "baseHp": 16,
+        "time": 84.1,
+        "units": 6,
+        "enemies": 0,
+        "kills": 35,
+        "leaks": 0,
+        "waves": 5,
+        "spawned": 35,
+        "totalEnemies": 35,
+        "merges": 25,
+        "buffGiven": 26,
+        "buffRecycled": 11,
+        "maxTier": 5,
+        "score": 734
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 734,
+        "kills": 35,
+        "baseHp": 16,
+        "merges": 25,
+        "time": 84.13333333332984
+      }
+    },
+    {
+      "id": 7,
+      "seed": 1,
+      "status": "won",
+      "seconds": 96.9,
+      "debug": {
+        "status": "won",
+        "gold": 25,
+        "baseHp": 14,
+        "time": 96.9,
+        "units": 6,
+        "enemies": 0,
+        "kills": 45,
+        "leaks": 0,
+        "waves": 6,
+        "spawned": 45,
+        "totalEnemies": 45,
+        "merges": 36,
+        "buffGiven": 36,
+        "buffRecycled": 16,
+        "maxTier": 6,
+        "score": 951
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 951,
+        "kills": 45,
+        "baseHp": 14,
+        "merges": 36,
+        "time": 96.86666666666245
+      }
+    },
+    {
+      "id": 8,
+      "seed": 1,
+      "status": "won",
+      "seconds": 96.2,
+      "debug": {
+        "status": "won",
+        "gold": 70,
+        "baseHp": 14,
+        "time": 96.2,
+        "units": 6,
+        "enemies": 0,
+        "kills": 41,
+        "leaks": 0,
+        "waves": 6,
+        "spawned": 41,
+        "totalEnemies": 41,
+        "merges": 35,
+        "buffGiven": 35,
+        "buffRecycled": 16,
+        "maxTier": 6,
+        "score": 903
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 903,
+        "kills": 41,
+        "baseHp": 14,
+        "merges": 35,
+        "time": 96.18333333332916
+      }
+    },
+    {
+      "id": 1,
+      "seed": 2,
+      "status": "won",
+      "seconds": 65,
+      "debug": {
+        "status": "won",
+        "gold": 25,
+        "baseHp": 20,
+        "time": 65,
+        "units": 6,
+        "enemies": 0,
+        "kills": 9,
+        "leaks": 0,
+        "waves": 3,
+        "spawned": 9,
+        "totalEnemies": 9,
+        "merges": 2,
+        "buffGiven": 3,
+        "buffRecycled": 0,
+        "maxTier": 2,
+        "score": 242
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 242,
+        "kills": 9,
+        "baseHp": 20,
+        "merges": 2,
+        "time": 64.96666666666427
+      }
+    },
+    {
+      "id": 2,
+      "seed": 2,
+      "status": "won",
+      "seconds": 68.7,
+      "debug": {
+        "status": "won",
+        "gold": 26,
+        "baseHp": 20,
+        "time": 68.7,
+        "units": 6,
+        "enemies": 0,
+        "kills": 12,
+        "leaks": 0,
+        "waves": 3,
+        "spawned": 12,
+        "totalEnemies": 12,
+        "merges": 4,
+        "buffGiven": 6,
+        "buffRecycled": 1,
+        "maxTier": 3,
+        "score": 289
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 289,
+        "kills": 12,
+        "baseHp": 20,
+        "merges": 4,
+        "time": 68.69999999999739
+      }
+    },
+    {
+      "id": 3,
+      "seed": 2,
+      "status": "won",
+      "seconds": 78.4,
+      "debug": {
+        "status": "won",
+        "gold": 18,
+        "baseHp": 18,
+        "time": 78.4,
+        "units": 6,
+        "enemies": 0,
+        "kills": 18,
+        "leaks": 0,
+        "waves": 4,
+        "spawned": 18,
+        "totalEnemies": 18,
+        "merges": 9,
+        "buffGiven": 8,
+        "buffRecycled": 2,
+        "maxTier": 4,
+        "score": 395
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 395,
+        "kills": 18,
+        "baseHp": 18,
+        "merges": 9,
+        "time": 78.3666666666635
+      }
+    },
+    {
+      "id": 4,
+      "seed": 2,
+      "status": "won",
+      "seconds": 74.4,
+      "debug": {
+        "status": "won",
+        "gold": 14,
+        "baseHp": 18,
+        "time": 74.4,
+        "units": 6,
+        "enemies": 0,
+        "kills": 22,
+        "leaks": 0,
+        "waves": 4,
+        "spawned": 22,
+        "totalEnemies": 22,
+        "merges": 13,
+        "buffGiven": 13,
+        "buffRecycled": 4,
+        "maxTier": 4,
+        "score": 473
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 473,
+        "kills": 22,
+        "baseHp": 18,
+        "merges": 13,
+        "time": 74.4333333333304
+      }
+    },
+    {
+      "id": 5,
+      "seed": 2,
+      "status": "won",
+      "seconds": 86.3,
+      "debug": {
+        "status": "won",
+        "gold": 20,
+        "baseHp": 16,
+        "time": 86.3,
+        "units": 6,
+        "enemies": 0,
+        "kills": 30,
+        "leaks": 0,
+        "waves": 5,
+        "spawned": 30,
+        "totalEnemies": 30,
+        "merges": 20,
+        "buffGiven": 23,
+        "buffRecycled": 8,
+        "maxTier": 5,
+        "score": 631
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 631,
+        "kills": 30,
+        "baseHp": 16,
+        "merges": 20,
+        "time": 86.26666666666306
+      }
+    },
+    {
+      "id": 6,
+      "seed": 2,
+      "status": "won",
+      "seconds": 84.1,
+      "debug": {
+        "status": "won",
+        "gold": 30,
+        "baseHp": 16,
+        "time": 84.1,
+        "units": 6,
+        "enemies": 0,
+        "kills": 35,
+        "leaks": 0,
+        "waves": 5,
+        "spawned": 35,
+        "totalEnemies": 35,
+        "merges": 25,
+        "buffGiven": 26,
+        "buffRecycled": 11,
+        "maxTier": 5,
+        "score": 734
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 734,
+        "kills": 35,
+        "baseHp": 16,
+        "merges": 25,
+        "time": 84.13333333332984
+      }
+    },
+    {
+      "id": 7,
+      "seed": 2,
+      "status": "won",
+      "seconds": 96.9,
+      "debug": {
+        "status": "won",
+        "gold": 25,
+        "baseHp": 14,
+        "time": 96.9,
+        "units": 6,
+        "enemies": 0,
+        "kills": 45,
+        "leaks": 0,
+        "waves": 6,
+        "spawned": 45,
+        "totalEnemies": 45,
+        "merges": 36,
+        "buffGiven": 36,
+        "buffRecycled": 16,
+        "maxTier": 6,
+        "score": 951
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 951,
+        "kills": 45,
+        "baseHp": 14,
+        "merges": 36,
+        "time": 96.86666666666245
+      }
+    },
+    {
+      "id": 8,
+      "seed": 2,
+      "status": "won",
+      "seconds": 96.2,
+      "debug": {
+        "status": "won",
+        "gold": 70,
+        "baseHp": 14,
+        "time": 96.2,
+        "units": 6,
+        "enemies": 0,
+        "kills": 41,
+        "leaks": 0,
+        "waves": 6,
+        "spawned": 41,
+        "totalEnemies": 41,
+        "merges": 35,
+        "buffGiven": 35,
+        "buffRecycled": 16,
+        "maxTier": 6,
+        "score": 903
+      },
+      "result": {
+        "win": true,
+        "stars": 3,
+        "score": 903,
+        "kills": 41,
+        "baseHp": 14,
+        "merges": 35,
+        "time": 96.18333333332916
+      }
+    }
+  ],
+  "idle": [
+    {
+      "id": 1,
+      "status": "lost"
+    },
+    {
+      "id": 2,
+      "status": "lost"
+    },
+    {
+      "id": 3,
+      "status": "lost"
+    },
+    {
+      "id": 4,
+      "status": "lost"
+    },
+    {
+      "id": 5,
+      "status": "lost"
+    },
+    {
+      "id": 6,
+      "status": "lost"
+    },
+    {
+      "id": 7,
+      "status": "lost"
+    },
+    {
+      "id": 8,
+      "status": "lost"
+    }
+  ]
+}

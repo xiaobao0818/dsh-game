@@ -1,0 +1,76 @@
+{
+  "runId": "20261201-143530-22081-0f057e",
+  "startedAt": "2026-12-01T06:38:45.379Z",
+  "repo": "/Volumes/张小宝/202612/dsh-game",
+  "node": "v26.4.0",
+  "cases": [
+    {
+      "name": "cocos.01-zombie-defense",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 31650,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261201-143530-22081-0f057e/work/cocos-01-zombie-defense"
+    },
+    {
+      "name": "cocos.02-star-survivor",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 31788,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261201-143530-22081-0f057e/work/cocos-02-star-survivor"
+    },
+    {
+      "name": "cocos.03-hotpot-merge",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 31261,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261201-143530-22081-0f057e/work/cocos-03-hotpot-merge"
+    },
+    {
+      "name": "cocos.04-parking-sort",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 31788,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261201-143530-22081-0f057e/work/cocos-04-parking-sort"
+    },
+    {
+      "name": "cocos.05-deepsea-hook",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 35939,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261201-143530-22081-0f057e/work/cocos-05-deepsea-hook"
+    },
+    {
+      "name": "cocos.06-streamer-idle",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 32092,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261201-143530-22081-0f057e/work/cocos-06-streamer-idle"
+    }
+  ],
+  "totals": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "modes": [
+    "cocos"
+  ]
+}

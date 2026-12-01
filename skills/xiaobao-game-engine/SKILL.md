@@ -5,7 +5,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 
 # 小宝游戏引擎 · 作业手册
 
-一句话 → 完整游戏。本技能配套 6 个工具：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_check` / `game_docs`。
+一句话或一份资料 → 完整游戏。本技能配套 7 个工具：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`。
 支持两种运行时：
 
 - **HTML5（默认）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；
@@ -182,3 +182,31 @@ docs/{DESIGN,TESTING}.md        README.md、game.json（生成记录）
 
 给用户的回执包含：一句话结论、工程目录、单文件路径（可直接双击）、自检数字（模拟通关率/体积/FPS）、
 3 条"接下来可以怎么改"、以及明确未验证项（如真机、正式素材授权）。不要把内部日志整段贴给用户。
+
+---
+
+## 资料工程流程（v2 推荐路径）
+
+当用户给的是**资料**（策划案、规则表、关卡 CSV、参考图、DOCX/PDF/XLSX）而不是一句话时：
+
+1. **导入资料** → `game_spec { action: "import", dir, files }`
+   - 支持 md/txt/json/csv/png/jpg；DOCX/PDF/XLSX 由你（Harness）用解析工具抽成 `<文件>.extracted.json` 旁车（保留段落/页码/单元格），引擎会把旁车当同一来源索引；
+   - 产物 `design/sources.json`：原始文件复制到 `design/sources/raw/`（sha256 + 原文定位）；扫描件 PDF 标 `partial`，提取失败标 `failed`，不伪造内容。
+2. **形成规格** → `game_spec { action: "build", dir }`
+   - 产物 `design/game-spec.json`（纯数据：需求/关卡/素材/测试/类型化规则）、`design/game-spec.md`（人读）、`design/traceability.json`；
+   - 需求表来自资料的 Markdown 表格（编号/优先级/类型/要求/验收），数值规则（+12% 范围、+8% 增益、3 层、体力 3/5 秒…）会从需求文本抽取成 `gameplay.rules`，并标 `origin: source | engine-default`。
+3. **确认与实现**：把歧义项写进 `spec.conflicts` / `pending`；只挂起依赖该决策的工作。实现计划写进 traceability 的 implementation 列。
+4. **原生 Cocos 生成** → `game_forge { spec: "<dir>/design/game-spec.json", dir, overwrite: true }`
+   - 运行时默认 `cocos-native`：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、4 个 Prefab、序列化可调字段、纯逻辑规则层（Node 可直接跑）；
+   - 验收：`check` 会做 Node 逐关仿真 + Cocos 构建 + 运行时逐关仿真 + 无头浏览器 + 玩家流程 + 截图。
+5. **修改与再交付** → 改 `design/game-spec.json`（或再 import 新资料后 build）→ `game_spec { action: "update", dir }`
+   - 字段级合并：新规则/关卡数值写进 `content.ts`；手工改的文案保留；场景/Prefab 等不可合并文件保留用户版本并输出 `delivery/candidates/` 候选与冲突；
+   - 回滚：`node engine/forge.mjs restore --dir <工程> --run <runId>`（`delivery/archive/<runId>/`）。
+6. **证据**：每个工程 `delivery/runs/<runId>/` 有日志/报告/暂存产物；`delivery/latest-run.json` 指向最近一次；`production/GATES.md` 20 道门禁区分通过/有保留/不通过/未评估/人工。
+
+## 交付口径（必须区分）
+
+- 退出码：`0` 通过；`2` 完成但必验项未评估（交付未完成）；`1` 本次失败。
+- `--no-browser` = 浏览器**未评估**，不是通过；G19/G11 会显示未评估。
+- 旧产物永远不会让本次失败变绿：构建/自检都写本次独立暂存目录，成功才发布，旧产物归档可回退。
+- 平台缺口（Android SDK/签名/真机、iOS、鸿蒙）要按项记录，不要把 Web Mobile 的结论外推。

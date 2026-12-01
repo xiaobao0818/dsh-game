@@ -1,0 +1,121 @@
+{
+  "runId": "20261201-142525-19324-14109e",
+  "startedAt": "2026-12-01T06:25:27.337Z",
+  "repo": "/Volumes/张小宝/202612/dsh-game",
+  "node": "v26.4.0",
+  "cases": [
+    {
+      "name": "plan.orientation",
+      "kind": "fast",
+      "cmd": "forge plan --brief ...手机横屏",
+      "exit": 0,
+      "ms": 51,
+      "ok": true,
+      "note": "横屏生效"
+    },
+    {
+      "name": "spec.tower-merge",
+      "kind": "fast",
+      "cmd": "validate-spec --spec /Volumes/张小宝/202612/dsh-game/samples/tower-merge/design/game-spec.json",
+      "exit": 0,
+      "ms": 52,
+      "ok": true,
+      "note": "需求 17 / 关卡 8"
+    },
+    {
+      "name": "spec.hook-salvage",
+      "kind": "fast",
+      "cmd": "validate-spec --spec /Volumes/张小宝/202612/dsh-game/samples/hook-salvage/design/game-spec.json",
+      "exit": 0,
+      "ms": 51,
+      "ok": true,
+      "note": "需求 15 / 关卡 6"
+    },
+    {
+      "name": "native-sim.merge",
+      "kind": "fast",
+      "cmd": "native-sim --engine --genre merge",
+      "exit": 0,
+      "ms": 97,
+      "ok": true,
+      "note": "通关 8/8，摆烂 0/8"
+    },
+    {
+      "name": "native-sim.hook",
+      "kind": "fast",
+      "cmd": "native-sim --engine --genre hook",
+      "exit": 0,
+      "ms": 52,
+      "ok": true,
+      "note": "通关 6/6，摆烂 0/6"
+    },
+    {
+      "name": "html.01-zombie-defense",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy> --no-browser",
+      "exit": 0,
+      "ms": 355,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:unevaluated delivery=incomplete",
+      "workdir": "evidence/regress/20261201-142525-19324-14109e/work/html-01-zombie-defense"
+    },
+    {
+      "name": "html.02-star-survivor",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy> --no-browser",
+      "exit": 0,
+      "ms": 600,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:unevaluated delivery=incomplete",
+      "workdir": "evidence/regress/20261201-142525-19324-14109e/work/html-02-star-survivor"
+    },
+    {
+      "name": "html.03-hotpot-merge",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy> --no-browser",
+      "exit": 0,
+      "ms": 275,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:unevaluated delivery=incomplete",
+      "workdir": "evidence/regress/20261201-142525-19324-14109e/work/html-03-hotpot-merge"
+    },
+    {
+      "name": "html.04-parking-sort",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy> --no-browser",
+      "exit": 0,
+      "ms": 172,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:unevaluated delivery=incomplete",
+      "workdir": "evidence/regress/20261201-142525-19324-14109e/work/html-04-parking-sort"
+    },
+    {
+      "name": "html.05-deepsea-hook",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy> --no-browser",
+      "exit": 0,
+      "ms": 174,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:unevaluated delivery=incomplete",
+      "workdir": "evidence/regress/20261201-142525-19324-14109e/work/html-05-deepsea-hook"
+    },
+    {
+      "name": "html.06-streamer-idle",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy> --no-browser",
+      "exit": 0,
+      "ms": 208,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:unevaluated delivery=incomplete",
+      "workdir": "evidence/regress/20261201-142525-19324-14109e/work/html-06-streamer-idle"
+    }
+  ],
+  "totals": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "modes": [
+    "fast"
+  ]
+}

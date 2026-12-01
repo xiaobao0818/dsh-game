@@ -1,0 +1,336 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261201-143513-22010-75f60b",
+  "runDir": "delivery/runs/20261201-143513-22010-75f60b",
+  "kind": "forge",
+  "startedAt": "2026-12-01T06:35:13.095Z",
+  "delivery": {
+    "status": "incomplete",
+    "missing": [
+      "browser"
+    ],
+    "failures": []
+  },
+  "runtime": null,
+  "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "title": "大排档进化录",
+  "genre": "merge",
+  "genreName": "合成塔防",
+  "theme": "kitchen",
+  "themeName": "厨房餐厅",
+  "levels": 8,
+  "orientation": "landscape",
+  "seed": 1199696466,
+  "plan": {
+    "theme": "kitchen",
+    "themeReason": "kitchen(2)",
+    "genre": "merge",
+    "genreReason": "合成",
+    "title": "大排档进化录",
+    "levels": 8,
+    "orientation": "landscape",
+    "orientationReason": "brief(横屏)",
+    "engine": "html",
+    "scope": "minimal"
+  },
+  "files": 21,
+  "singleFile": "dist/大排档进化录.html",
+  "checks": {
+    "ok": true,
+    "delivery": {
+      "status": "incomplete",
+      "missing": [
+        "browser"
+      ],
+      "failures": []
+    },
+    "runId": "20261201-143513-22010-75f60b",
+    "startedAt": "2026-12-01T06:35:13.166Z",
+    "endedAt": "2026-12-01T06:35:31.622Z",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "unevaluated",
+        "msg": "浏览器环境缺失（cdp），浏览器冒烟未执行"
+      }
+    ],
+    "failures": [],
+    "warnings": [],
+    "stats": {
+      "sim": {
+        "wins": 8,
+        "total": 8,
+        "seeds": 1,
+        "minSec": 46,
+        "maxSec": 78.4,
+        "idleWins": 0,
+        "idleTotal": 8,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 51.3,
+            "score": 1074
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 50.6,
+            "score": 1206
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 47.4,
+            "score": 1236
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 46,
+            "score": 1554
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 77.2,
+            "score": 2496
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 58.4,
+            "score": 2291
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 58.8,
+            "score": 2526
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 78.4,
+            "score": 2658
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "lost"
+          },
+          {
+            "id": 2,
+            "status": "lost"
+          },
+          {
+            "id": 3,
+            "status": "lost"
+          },
+          {
+            "id": 4,
+            "status": "lost"
+          },
+          {
+            "id": 5,
+            "status": "lost"
+          },
+          {
+            "id": 6,
+            "status": "lost"
+          },
+          {
+            "id": 7,
+            "status": "lost"
+          },
+          {
+            "id": 8,
+            "status": "lost"
+          }
+        ]
+      },
+      "singlefile": {
+        "file": "delivery/runs/20261201-143513-22010-75f60b/staging/dist/大排档进化录.html",
+        "bytes": 121782,
+        "kb": 118.9,
+        "external": 0,
+        "modules": 8,
+        "sha256": "5c6d4b74a20e611ab173b63ecd373dc4e88a124f61256748b997ae6f4c54d42c"
+      },
+      "browser": {
+        "envMissing": "cdp"
+      }
+    },
+    "browser": {
+      "status": "unevaluated",
+      "attempted": true,
+      "diag": {
+        "envMissing": "cdp"
+      }
+    }
+  },
+  "stats": {
+    "singlefile": {
+      "file": "delivery/runs/20261201-143513-22010-75f60b/staging/dist/大排档进化录.html",
+      "bytes": 121782,
+      "kb": 118.9,
+      "external": 0,
+      "modules": 8,
+      "sha256": "5c6d4b74a20e611ab173b63ecd373dc4e88a124f61256748b997ae6f4c54d42c"
+    },
+    "sim": {
+      "wins": 8,
+      "total": 8
+    },
+    "browser": {
+      "envMissing": "cdp"
+    }
+  },
+  "singleFileKB": 118.9,
+  "missingArtifacts": [
+    "browser"
+  ],
+  "production": {
+    "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/production",
+    "files": 21,
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "pass"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "warn"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "pass"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "pass"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "pass"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual"
+      }
+    ]
+  },
+  "manifest": {
+    "file": "delivery/generation-manifest.json"
+  },
+  "replaced": [],
+  "run": {
+    "id": "20261201-143513-22010-75f60b",
+    "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+    "root": "delivery/runs/20261201-143513-22010-75f60b",
+    "status": "incomplete",
+    "startedAt": "2026-12-01T06:35:13.095Z",
+    "endedAt": "2026-12-01T06:35:31.642Z"
+  }
+}

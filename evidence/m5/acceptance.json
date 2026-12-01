@@ -1,0 +1,1456 @@
+{
+  "runId": "20261201-143447-21919-a96108",
+  "startedAt": "2026-12-01T06:34:47.580Z",
+  "samples": {
+    "tower-merge": {
+      "name": "tower-merge",
+      "dir": "samples/tower-merge",
+      "checks": {
+        "file": "cocos-check.json",
+        "ok": true,
+        "delivery": {
+          "status": "pass",
+          "missing": [],
+          "failures": []
+        },
+        "items": [
+          {
+            "name": "structure",
+            "status": "pass"
+          },
+          {
+            "name": "sim",
+            "status": "pass"
+          },
+          {
+            "name": "build",
+            "status": "pass"
+          },
+          {
+            "name": "runtime-sim",
+            "status": "pass"
+          },
+          {
+            "name": "browser",
+            "status": "pass"
+          },
+          {
+            "name": "flow",
+            "status": "pass"
+          }
+        ],
+        "sim": {
+          "wins": 8,
+          "total": 8,
+          "seeds": 1,
+          "idleWins": 0,
+          "levels": 8
+        },
+        "runtimeSim": {
+          "wins": 8,
+          "total": 8
+        },
+        "flow": {
+          "steps": 8,
+          "passed": 8
+        },
+        "browser": {
+          "status": "pass"
+        },
+        "gates": {
+          "summary": {
+            "pass": 19,
+            "manual": 1
+          },
+          "fail": [],
+          "unevaluated": []
+        }
+      },
+      "rules": {
+        "file": "tower-merge-seeds.json",
+        "exit": 0,
+        "seeds": 3,
+        "wins": 24,
+        "total": 24,
+        "idleWins": 0,
+        "idleTotal": 8,
+        "perLevel": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 65
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 68.7
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 78.4
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 74.4
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 86.3
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 84.1
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 96.9
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 96.2
+          },
+          {
+            "id": 1,
+            "seed": 1,
+            "status": "won",
+            "seconds": 65
+          },
+          {
+            "id": 2,
+            "seed": 1,
+            "status": "won",
+            "seconds": 68.7
+          },
+          {
+            "id": 3,
+            "seed": 1,
+            "status": "won",
+            "seconds": 78.4
+          },
+          {
+            "id": 4,
+            "seed": 1,
+            "status": "won",
+            "seconds": 74.4
+          },
+          {
+            "id": 5,
+            "seed": 1,
+            "status": "won",
+            "seconds": 86.3
+          },
+          {
+            "id": 6,
+            "seed": 1,
+            "status": "won",
+            "seconds": 84.1
+          },
+          {
+            "id": 7,
+            "seed": 1,
+            "status": "won",
+            "seconds": 96.9
+          },
+          {
+            "id": 8,
+            "seed": 1,
+            "status": "won",
+            "seconds": 96.2
+          },
+          {
+            "id": 1,
+            "seed": 2,
+            "status": "won",
+            "seconds": 65
+          },
+          {
+            "id": 2,
+            "seed": 2,
+            "status": "won",
+            "seconds": 68.7
+          },
+          {
+            "id": 3,
+            "seed": 2,
+            "status": "won",
+            "seconds": 78.4
+          },
+          {
+            "id": 4,
+            "seed": 2,
+            "status": "won",
+            "seconds": 74.4
+          },
+          {
+            "id": 5,
+            "seed": 2,
+            "status": "won",
+            "seconds": 86.3
+          },
+          {
+            "id": 6,
+            "seed": 2,
+            "status": "won",
+            "seconds": 84.1
+          },
+          {
+            "id": 7,
+            "seed": 2,
+            "status": "won",
+            "seconds": 96.9
+          },
+          {
+            "id": 8,
+            "seed": 2,
+            "status": "won",
+            "seconds": 96.2
+          }
+        ],
+        "ruleAssertions": "engine/tools/native-rule-test.mjs"
+      },
+      "perf": {
+        "file": "tower-merge-perf.json",
+        "exit": 0,
+        "ok": true,
+        "viewport": {
+          "w": 1280,
+          "h": 720,
+          "dpr": 1
+        },
+        "avgFps": 37.6,
+        "minFps": 33,
+        "samples": [
+          {
+            "t": 1,
+            "fps": 39,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 2,
+            "fps": 36,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 3,
+            "fps": 36,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 4,
+            "fps": 33,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 5,
+            "fps": 42,
+            "units": 6,
+            "enemies": 3,
+            "scene": "play"
+          },
+          {
+            "t": 6,
+            "fps": 40,
+            "units": 6,
+            "enemies": 4,
+            "scene": "play"
+          },
+          {
+            "t": 7,
+            "fps": 41,
+            "units": 6,
+            "enemies": 6,
+            "scene": "play"
+          },
+          {
+            "t": 8,
+            "fps": 34,
+            "units": 6,
+            "enemies": 7,
+            "scene": "play"
+          }
+        ],
+        "note": "无头 Chrome 使用 SwiftShader 软件渲染；真机/有 GPU 环境通常更高，本数据只用于同环境回归对比"
+      },
+      "build": {
+        "file": "build/web-mobile",
+        "exists": true,
+        "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
+        "bytes": 7,
+        "manifest": {
+          "file": "delivery/generation-manifest.json",
+          "specHash": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800"
+        }
+      },
+      "spec": {
+        "file": "design/game-spec.json",
+        "sha256": "4c6b4a19f931e6aa9121c99dc51c361faa750ced86d5c805293fc257ca2aae2c",
+        "gameId": "合成塔防-山门阵",
+        "runtime": "cocos-native",
+        "orientation": "landscape",
+        "requirements": 17,
+        "must": 13,
+        "tests": 17,
+        "levels": 8,
+        "assets": 1,
+        "validation": {
+          "exit": 0
+        },
+        "traceability": {
+          "rows": 17,
+          "mapped": 17,
+          "file": "design/traceability.json"
+        },
+        "typedRules": [
+          {
+            "key": "merge.gridCols",
+            "value": 5,
+            "origin": "source"
+          },
+          {
+            "key": "merge.gridRows",
+            "value": 4,
+            "origin": "source"
+          },
+          {
+            "key": "merge.maxTier",
+            "value": 6,
+            "origin": "source"
+          },
+          {
+            "key": "merge.rangeBonus",
+            "value": 0.12,
+            "origin": "source"
+          },
+          {
+            "key": "merge.adjacentBuff",
+            "value": 0.08,
+            "origin": "source"
+          },
+          {
+            "key": "merge.maxBuffStacks",
+            "value": 3,
+            "origin": "source"
+          },
+          {
+            "key": "economy.placeCost",
+            "value": 20,
+            "origin": "source"
+          },
+          {
+            "key": "economy.sellRefund",
+            "value": 0.5,
+            "origin": "source"
+          },
+          {
+            "key": "combat.leakDamage",
+            "value": 3,
+            "origin": "engine-default"
+          },
+          {
+            "key": "combat.baseRange",
+            "value": 230,
+            "origin": "engine-default"
+          },
+          {
+            "key": "combat.baseAtk",
+            "value": 20,
+            "origin": "engine-default"
+          },
+          {
+            "key": "combat.atkPerTier",
+            "value": 1.6,
+            "origin": "engine-default"
+          },
+          {
+            "key": "combat.attackInterval",
+            "value": 0.55,
+            "origin": "engine-default"
+          }
+        ]
+      },
+      "editor": {
+        "runId": "20261201-142151-18443-51d213",
+        "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+        "out": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit",
+        "steps": [
+          {
+            "name": "复制工程",
+            "at": "2026-12-01T06:21:52.591Z",
+            "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+            "to": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/work"
+          },
+          {
+            "name": "基线冒烟（改前）",
+            "at": "2026-12-01T06:22:05.516Z",
+            "exit": 0,
+            "ok": true,
+            "shots": [
+              "cocos-title",
+              "cocos-play",
+              "cocos-result"
+            ]
+          },
+          {
+            "name": "编辑序列化字段",
+            "at": "2026-12-01T06:22:05.518Z",
+            "file": "assets/scenes/Main.scene",
+            "field": "GameApp.accentColor",
+            "before": {
+              "__type__": "cc.Color",
+              "r": 255,
+              "g": 207,
+              "b": 92,
+              "a": 255
+            },
+            "after": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 200,
+              "b": 180,
+              "a": 255
+            },
+            "equivalentTo": "编辑器 Inspector 修改颜色属性后保存场景"
+          },
+          {
+            "name": "替换 SpriteFrame",
+            "at": "2026-12-01T06:22:05.520Z",
+            "file": "assets/resources/sprites/unit.png",
+            "beforeSha": "c90850a8a247c2f819cdd2be4b22212e8193c9a613590dd5eb83474855cbf5d0",
+            "afterSha": "f6b048eb8b37c602be74df13a7a27507a36f31cd52ba2719c08a48a332cbe467",
+            "equivalentTo": "编辑器里把 unit 的 SpriteFrame 换成 enemy 的同尺寸图并保存"
+          },
+          {
+            "name": "本次构建",
+            "at": "2026-12-01T06:22:21.335Z",
+            "exit": 2,
+            "ok": true,
+            "runId": "20261201-142205-18656-a8dbbe",
+            "ms": 15765
+          },
+          {
+            "name": "改后冒烟",
+            "at": "2026-12-01T06:22:34.217Z",
+            "exit": 0,
+            "ok": true,
+            "shots": [
+              "cocos-title",
+              "cocos-play",
+              "cocos-result"
+            ]
+          },
+          {
+            "name": "像素对比",
+            "at": "2026-12-01T06:22:34.520Z",
+            "exit": 0,
+            "result": {
+              "title_button_before": [
+                215.3,
+                176.6,
+                94
+              ],
+              "title_button_after": [
+                215.3,
+                171.3,
+                160.8
+              ],
+              "title_button_delta": [
+                0,
+                -5.3,
+                66.8
+              ],
+              "title_pixel_diff_ratio": 0.0392,
+              "play_pixel_diff_ratio": 0.1325,
+              "size": [
+                1280,
+                720
+              ]
+            },
+            "stderr": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/compare.py:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n  px = list(im.getdata())\n/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/compare.py:20: Depre"
+          }
+        ],
+        "assertions": [
+          {
+            "name": "基线冒烟通过",
+            "pass": true,
+            "detail": []
+          },
+          {
+            "name": "修改后构建成功（本次构建产物）",
+            "pass": true,
+            "detail": {
+              "ok": true,
+              "code": 0,
+              "ms": 15765,
+              "creatorCodes": [
+                {
+                  "pass": 1,
+                  "code": 36
+                }
+              ],
+              "published": {
+                "path": "build/web-mobile",
+                "type": "dir"
+              },
+              "log": "delivery/runs/20261201-142205-18656-a8dbbe/logs/cocos-build.log",
+              "completeness": {
+                "complete": true,
+                "missing": []
+              }
+            }
+          },
+          {
+            "name": "改后浏览器运行正常",
+            "pass": true,
+            "detail": []
+          },
+          {
+            "name": "序列化颜色字段生效（标题按钮颜色变化）",
+            "pass": true,
+            "detail": [
+              0,
+              -5.3,
+              66.8
+            ]
+          },
+          {
+            "name": "SpriteFrame 替换生效（战斗画面变化）",
+            "pass": true,
+            "detail": 0.1325
+          },
+          {
+            "name": "标题画面也发生变化",
+            "pass": true,
+            "detail": 0.0392
+          }
+        ],
+        "ok": true,
+        "summary": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "update": {
+        "runId": "20261201-142910-20709-2633a0",
+        "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+        "out": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update",
+        "steps": [
+          {
+            "name": "复制工程",
+            "at": "2026-12-01T06:29:10.766Z",
+            "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+            "to": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update/work"
+          },
+          {
+            "name": "用户手工改动",
+            "at": "2026-12-01T06:29:10.767Z",
+            "prefab": {
+              "file": "assets/prefabs/Unit.prefab",
+              "field": "UITransform._contentSize",
+              "before": {
+                "__type__": "cc.Size",
+                "width": 64,
+                "height": 64
+              },
+              "after": {
+                "__type__": "cc.Size",
+                "width": 80,
+                "height": 80
+              }
+            },
+            "content": {
+              "file": "assets/scripts/game/content.ts",
+              "field": "help.goal",
+              "note": "前缀（玩家手改）"
+            },
+            "scene": {
+              "file": "assets/scenes/Main.scene",
+              "field": "GameApp.timeScale",
+              "before": 1,
+              "after": 1.25
+            }
+          },
+          {
+            "name": "资料侧改动（规格）",
+            "at": "2026-12-01T06:29:10.768Z",
+            "rule": {
+              "key": "merge.rangeBonus",
+              "before": 0.12,
+              "after": 0.16
+            },
+            "level3StartGold": {
+              "before": 160,
+              "after": 999
+            }
+          },
+          {
+            "name": "差异预览",
+            "at": "2026-12-01T06:29:10.855Z",
+            "exit": 2,
+            "diff": {
+              "specChanged": true,
+              "entries": {
+                "unchanged": 72,
+                "candidate": 2,
+                "merge": 1,
+                "overwrite": 1
+              },
+              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+            },
+            "contentFields": [
+              "levels.0.rangeBonus",
+              "levels.1.rangeBonus",
+              "levels.2.startGold",
+              "levels.2.rangeBonus",
+              "levels.3.rangeBonus",
+              "levels.4.rangeBonus",
+              "levels.5.rangeBonus",
+              "levels.6.rangeBonus",
+              "levels.7.rangeBonus",
+              "rules"
+            ],
+            "conflicts": [
+              "assets/prefabs/Unit.prefab",
+              "assets/scenes/Main.scene"
+            ]
+          },
+          {
+            "name": "应用更新 + 自检",
+            "at": "2026-12-01T06:29:50.507Z",
+            "exit": 0,
+            "ok": true,
+            "delivery": {
+              "status": "pass",
+              "missing": [],
+              "failures": []
+            },
+            "updated": 2,
+            "keptUser": 2,
+            "candidates": 2,
+            "conflicts": 2,
+            "contentFields": [
+              "levels.0.rangeBonus",
+              "levels.1.rangeBonus",
+              "levels.2.startGold",
+              "levels.2.rangeBonus",
+              "levels.3.rangeBonus",
+              "levels.4.rangeBonus",
+              "levels.5.rangeBonus",
+              "levels.6.rangeBonus",
+              "levels.7.rangeBonus",
+              "rules"
+            ],
+            "manifest": {
+              "file": "delivery/generation-manifest.json",
+              "files": 79,
+              "specHash": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0",
+              "userOwned": 2
+            },
+            "specHash": {
+              "before": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800",
+              "after": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0"
+            }
+          },
+          {
+            "name": "同规格再跑",
+            "at": "2026-12-01T06:29:50.614Z",
+            "exit": 2,
+            "updated": 1,
+            "diff": {
+              "specChanged": false,
+              "entries": {
+                "unchanged": 73,
+                "candidate": 2,
+                "merge": 1
+              },
+              "preview": "delivery/runs/20261201-142950-21184-5fe6a7/update-preview.md"
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "name": "差异预览能列出字段级更新",
+            "pass": true,
+            "detail": {
+              "specChanged": true,
+              "entries": {
+                "unchanged": 72,
+                "candidate": 2,
+                "merge": 1,
+                "overwrite": 1
+              },
+              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+            }
+          },
+          {
+            "name": "预览识别出场景/Prefab 冲突",
+            "pass": true,
+            "detail": [
+              {
+                "file": "assets/prefabs/Unit.prefab",
+                "reason": "用户修改过生成文件；已保留用户版本，输出候选供人工比对",
+                "candidate": "delivery/candidates/assets__prefabs__Unit.prefab"
+              },
+              {
+                "file": "assets/scenes/Main.scene",
+                "reason": "用户修改过生成文件；已保留用户版本，输出候选供人工比对",
+                "candidate": "delivery/candidates/assets__scenes__Main.scene"
+              }
+            ]
+          },
+          {
+            "name": "本次更新与自检通过",
+            "pass": true,
+            "detail": {
+              "status": "pass",
+              "missing": [],
+              "failures": []
+            }
+          },
+          {
+            "name": "更新写入了生成清单",
+            "pass": true,
+            "detail": {
+              "file": "delivery/generation-manifest.json",
+              "files": 79,
+              "specHash": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0",
+              "userOwned": 2
+            }
+          },
+          {
+            "name": "新规则值生效（0.16）",
+            "pass": true,
+            "detail": 0.16
+          },
+          {
+            "name": "关卡新数值生效（第 3 关 startGold=999）",
+            "pass": true,
+            "detail": 999
+          },
+          {
+            "name": "人工改的 content 文案保留",
+            "pass": true,
+            "detail": "（玩家手改）在网格上放兵，把同级单位两两合成：合成后攻击范围提升，并给相邻单位叠加增益。守住山门，清光所有来敌即通关。"
+          },
+          {
+            "name": "手工改的 Prefab 字段保留（80×80）",
+            "pass": true,
+            "detail": {
+              "__type__": "cc.Size",
+              "width": 80,
+              "height": 80
+            }
+          },
+          {
+            "name": "手工改的场景字段保留（timeScale=1.25）",
+            "pass": true,
+            "detail": 1.25
+          },
+          {
+            "name": "工程 ID/存档键不变",
+            "pass": true,
+            "detail": {
+              "before": "合成塔防-山门阵",
+              "after": "合成塔防-山门阵"
+            }
+          },
+          {
+            "name": "清单记录用户保留文件",
+            "pass": true,
+            "detail": 2
+          },
+          {
+            "name": "清单规格哈希已更新",
+            "pass": true,
+            "detail": {
+              "before": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800",
+              "after": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0"
+            }
+          },
+          {
+            "name": "同规格重跑语义一致（内容未变）",
+            "pass": true,
+            "detail": {
+              "levels": 8,
+              "rules": 13
+            }
+          },
+          {
+            "name": "同规格重跑仍有冲突候选（用户文件仍被保留）",
+            "pass": true,
+            "detail": 2
+          }
+        ],
+        "ok": true,
+        "summary": {
+          "passed": 14,
+          "total": 14
+        },
+        "final": {
+          "contentRules": 13,
+          "levels": 8,
+          "manifestFiles": 79
+        }
+      }
+    },
+    "hook-salvage": {
+      "name": "hook-salvage",
+      "dir": "samples/hook-salvage",
+      "checks": {
+        "file": "cocos-check.json",
+        "ok": true,
+        "delivery": {
+          "status": "pass",
+          "missing": [],
+          "failures": []
+        },
+        "items": [
+          {
+            "name": "structure",
+            "status": "pass"
+          },
+          {
+            "name": "sim",
+            "status": "pass"
+          },
+          {
+            "name": "build",
+            "status": "pass"
+          },
+          {
+            "name": "runtime-sim",
+            "status": "pass"
+          },
+          {
+            "name": "browser",
+            "status": "pass"
+          },
+          {
+            "name": "flow",
+            "status": "pass"
+          }
+        ],
+        "sim": {
+          "wins": 6,
+          "total": 6,
+          "seeds": 1,
+          "idleWins": 0,
+          "levels": 6
+        },
+        "runtimeSim": {
+          "wins": 6,
+          "total": 6
+        },
+        "flow": {
+          "steps": 8,
+          "passed": 8
+        },
+        "browser": {
+          "status": "pass"
+        },
+        "gates": {
+          "summary": {
+            "pass": 19,
+            "manual": 1
+          },
+          "fail": [],
+          "unevaluated": []
+        }
+      },
+      "rules": {
+        "file": "hook-salvage-seeds.json",
+        "exit": 0,
+        "seeds": 3,
+        "wins": 18,
+        "total": 18,
+        "idleWins": 0,
+        "idleTotal": 6,
+        "perLevel": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 15.2
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 30
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8.7
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 11.6
+          },
+          {
+            "id": 1,
+            "seed": 1,
+            "status": "won",
+            "seconds": 11
+          },
+          {
+            "id": 2,
+            "seed": 1,
+            "status": "won",
+            "seconds": 24.6
+          },
+          {
+            "id": 3,
+            "seed": 1,
+            "status": "won",
+            "seconds": 6.5
+          },
+          {
+            "id": 4,
+            "seed": 1,
+            "status": "won",
+            "seconds": 21.5
+          },
+          {
+            "id": 5,
+            "seed": 1,
+            "status": "won",
+            "seconds": 4.9
+          },
+          {
+            "id": 6,
+            "seed": 1,
+            "status": "won",
+            "seconds": 10.8
+          },
+          {
+            "id": 1,
+            "seed": 2,
+            "status": "won",
+            "seconds": 15.8
+          },
+          {
+            "id": 2,
+            "seed": 2,
+            "status": "won",
+            "seconds": 14.2
+          },
+          {
+            "id": 3,
+            "seed": 2,
+            "status": "won",
+            "seconds": 12
+          },
+          {
+            "id": 4,
+            "seed": 2,
+            "status": "won",
+            "seconds": 13.3
+          },
+          {
+            "id": 5,
+            "seed": 2,
+            "status": "won",
+            "seconds": 15.5
+          },
+          {
+            "id": 6,
+            "seed": 2,
+            "status": "won",
+            "seconds": 10.8
+          }
+        ],
+        "ruleAssertions": "engine/tools/native-rule-test.mjs"
+      },
+      "perf": {
+        "file": "hook-salvage-perf.json",
+        "exit": 0,
+        "ok": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "avgFps": 60,
+        "minFps": 60,
+        "samples": [
+          {
+            "t": 1,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 2,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 3,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 4,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 5,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 6,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 7,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          },
+          {
+            "t": 8,
+            "fps": 60,
+            "items": 10,
+            "scene": "play"
+          }
+        ],
+        "note": "无头 Chrome 使用 SwiftShader 软件渲染；真机/有 GPU 环境通常更高，本数据只用于同环境回归对比"
+      },
+      "build": {
+        "file": "build/web-mobile",
+        "exists": true,
+        "indexSha256": "1556c41430762fc649ab454448aed5d3de96361beb1016c2b18c22c81c65f179",
+        "bytes": 7,
+        "manifest": {
+          "file": "delivery/generation-manifest.json",
+          "specHash": "85f30ad58daf9968a9c305909e5b57a4c3520f9fc8f217da58ef45a9c46220e5"
+        }
+      },
+      "spec": {
+        "file": "design/game-spec.json",
+        "sha256": "beaeb3c0b81d8bc4e1d199e3c1518fedea0c96667ed2a33c734cda6c1c90bec3",
+        "gameId": "深海钩爪-打捞队",
+        "runtime": "cocos-native",
+        "orientation": "portrait",
+        "requirements": 15,
+        "must": 11,
+        "tests": 15,
+        "levels": 6,
+        "assets": 1,
+        "validation": {
+          "exit": 0
+        },
+        "traceability": {
+          "rows": 15,
+          "mapped": 15,
+          "file": "design/traceability.json"
+        },
+        "typedRules": [
+          {
+            "key": "hook.swingLimit",
+            "value": 75,
+            "origin": "source"
+          },
+          {
+            "key": "hook.weightFactor",
+            "value": 0.35,
+            "origin": "source"
+          },
+          {
+            "key": "hook.staminaMax",
+            "value": 3,
+            "origin": "source"
+          },
+          {
+            "key": "hook.staminaRegen",
+            "value": 5,
+            "origin": "source"
+          },
+          {
+            "key": "hook.boostCost",
+            "value": 1,
+            "origin": "source"
+          },
+          {
+            "key": "hook.boostMul",
+            "value": 1.9,
+            "origin": "engine-default"
+          },
+          {
+            "key": "hook.clawSpeed",
+            "value": 760,
+            "origin": "engine-default"
+          },
+          {
+            "key": "hook.itemCount",
+            "value": 10,
+            "origin": "engine-default"
+          },
+          {
+            "key": "hook.staminaPerBoost",
+            "value": 1,
+            "origin": "engine-default"
+          }
+        ]
+      },
+      "editor": null,
+      "update": {
+        "runId": "20261201-142910-20709-2633a0",
+        "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+        "out": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update",
+        "steps": [
+          {
+            "name": "复制工程",
+            "at": "2026-12-01T06:29:10.766Z",
+            "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+            "to": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update/work"
+          },
+          {
+            "name": "用户手工改动",
+            "at": "2026-12-01T06:29:10.767Z",
+            "prefab": {
+              "file": "assets/prefabs/Unit.prefab",
+              "field": "UITransform._contentSize",
+              "before": {
+                "__type__": "cc.Size",
+                "width": 64,
+                "height": 64
+              },
+              "after": {
+                "__type__": "cc.Size",
+                "width": 80,
+                "height": 80
+              }
+            },
+            "content": {
+              "file": "assets/scripts/game/content.ts",
+              "field": "help.goal",
+              "note": "前缀（玩家手改）"
+            },
+            "scene": {
+              "file": "assets/scenes/Main.scene",
+              "field": "GameApp.timeScale",
+              "before": 1,
+              "after": 1.25
+            }
+          },
+          {
+            "name": "资料侧改动（规格）",
+            "at": "2026-12-01T06:29:10.768Z",
+            "rule": {
+              "key": "merge.rangeBonus",
+              "before": 0.12,
+              "after": 0.16
+            },
+            "level3StartGold": {
+              "before": 160,
+              "after": 999
+            }
+          },
+          {
+            "name": "差异预览",
+            "at": "2026-12-01T06:29:10.855Z",
+            "exit": 2,
+            "diff": {
+              "specChanged": true,
+              "entries": {
+                "unchanged": 72,
+                "candidate": 2,
+                "merge": 1,
+                "overwrite": 1
+              },
+              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+            },
+            "contentFields": [
+              "levels.0.rangeBonus",
+              "levels.1.rangeBonus",
+              "levels.2.startGold",
+              "levels.2.rangeBonus",
+              "levels.3.rangeBonus",
+              "levels.4.rangeBonus",
+              "levels.5.rangeBonus",
+              "levels.6.rangeBonus",
+              "levels.7.rangeBonus",
+              "rules"
+            ],
+            "conflicts": [
+              "assets/prefabs/Unit.prefab",
+              "assets/scenes/Main.scene"
+            ]
+          },
+          {
+            "name": "应用更新 + 自检",
+            "at": "2026-12-01T06:29:50.507Z",
+            "exit": 0,
+            "ok": true,
+            "delivery": {
+              "status": "pass",
+              "missing": [],
+              "failures": []
+            },
+            "updated": 2,
+            "keptUser": 2,
+            "candidates": 2,
+            "conflicts": 2,
+            "contentFields": [
+              "levels.0.rangeBonus",
+              "levels.1.rangeBonus",
+              "levels.2.startGold",
+              "levels.2.rangeBonus",
+              "levels.3.rangeBonus",
+              "levels.4.rangeBonus",
+              "levels.5.rangeBonus",
+              "levels.6.rangeBonus",
+              "levels.7.rangeBonus",
+              "rules"
+            ],
+            "manifest": {
+              "file": "delivery/generation-manifest.json",
+              "files": 79,
+              "specHash": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0",
+              "userOwned": 2
+            },
+            "specHash": {
+              "before": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800",
+              "after": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0"
+            }
+          },
+          {
+            "name": "同规格再跑",
+            "at": "2026-12-01T06:29:50.614Z",
+            "exit": 2,
+            "updated": 1,
+            "diff": {
+              "specChanged": false,
+              "entries": {
+                "unchanged": 73,
+                "candidate": 2,
+                "merge": 1
+              },
+              "preview": "delivery/runs/20261201-142950-21184-5fe6a7/update-preview.md"
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "name": "差异预览能列出字段级更新",
+            "pass": true,
+            "detail": {
+              "specChanged": true,
+              "entries": {
+                "unchanged": 72,
+                "candidate": 2,
+                "merge": 1,
+                "overwrite": 1
+              },
+              "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+            }
+          },
+          {
+            "name": "预览识别出场景/Prefab 冲突",
+            "pass": true,
+            "detail": [
+              {
+                "file": "assets/prefabs/Unit.prefab",
+                "reason": "用户修改过生成文件；已保留用户版本，输出候选供人工比对",
+                "candidate": "delivery/candidates/assets__prefabs__Unit.prefab"
+              },
+              {
+                "file": "assets/scenes/Main.scene",
+                "reason": "用户修改过生成文件；已保留用户版本，输出候选供人工比对",
+                "candidate": "delivery/candidates/assets__scenes__Main.scene"
+              }
+            ]
+          },
+          {
+            "name": "本次更新与自检通过",
+            "pass": true,
+            "detail": {
+              "status": "pass",
+              "missing": [],
+              "failures": []
+            }
+          },
+          {
+            "name": "更新写入了生成清单",
+            "pass": true,
+            "detail": {
+              "file": "delivery/generation-manifest.json",
+              "files": 79,
+              "specHash": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0",
+              "userOwned": 2
+            }
+          },
+          {
+            "name": "新规则值生效（0.16）",
+            "pass": true,
+            "detail": 0.16
+          },
+          {
+            "name": "关卡新数值生效（第 3 关 startGold=999）",
+            "pass": true,
+            "detail": 999
+          },
+          {
+            "name": "人工改的 content 文案保留",
+            "pass": true,
+            "detail": "（玩家手改）在网格上放兵，把同级单位两两合成：合成后攻击范围提升，并给相邻单位叠加增益。守住山门，清光所有来敌即通关。"
+          },
+          {
+            "name": "手工改的 Prefab 字段保留（80×80）",
+            "pass": true,
+            "detail": {
+              "__type__": "cc.Size",
+              "width": 80,
+              "height": 80
+            }
+          },
+          {
+            "name": "手工改的场景字段保留（timeScale=1.25）",
+            "pass": true,
+            "detail": 1.25
+          },
+          {
+            "name": "工程 ID/存档键不变",
+            "pass": true,
+            "detail": {
+              "before": "合成塔防-山门阵",
+              "after": "合成塔防-山门阵"
+            }
+          },
+          {
+            "name": "清单记录用户保留文件",
+            "pass": true,
+            "detail": 2
+          },
+          {
+            "name": "清单规格哈希已更新",
+            "pass": true,
+            "detail": {
+              "before": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800",
+              "after": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0"
+            }
+          },
+          {
+            "name": "同规格重跑语义一致（内容未变）",
+            "pass": true,
+            "detail": {
+              "levels": 8,
+              "rules": 13
+            }
+          },
+          {
+            "name": "同规格重跑仍有冲突候选（用户文件仍被保留）",
+            "pass": true,
+            "detail": 2
+          }
+        ],
+        "ok": true,
+        "summary": {
+          "passed": 14,
+          "total": 14
+        },
+        "final": {
+          "contentRules": 13,
+          "levels": 8,
+          "manifestFiles": 79
+        }
+      }
+    }
+  },
+  "gaps": [
+    {
+      "item": "Android 构建/安装包",
+      "status": "not-verified",
+      "reason": "未安装 Android SDK/NDK 平台支持与签名证书；Web Mobile 已通过，Android 需在 Cocos Creator 构建面板导出并真机验收",
+      "owner": "用户/发布方"
+    },
+    {
+      "item": "iOS 构建/IPA",
+      "status": "not-verified",
+      "reason": "需要 Xcode、开发者证书与真机；本机未配置",
+      "owner": "用户/发布方"
+    },
+    {
+      "item": "HarmonyOS 构建/HAP",
+      "status": "not-verified",
+      "reason": "需要 DevEco Studio、鸿蒙 SDK 与签名；本机未配置",
+      "owner": "用户/发布方"
+    },
+    {
+      "item": "真实设备触控/性能",
+      "status": "not-verified",
+      "reason": "仅在无头 Chrome 软件渲染下采集；真机帧率、发热、触控手感需设备验收",
+      "owner": "用户/QA"
+    },
+    {
+      "item": "编辑器 GUI 人工验收",
+      "status": "partial",
+      "reason": "用「编辑器写回文件的等价操作」验证了场景/序列化字段/Prefab 可编辑性与构建生效；Cocos Creator GUI 的人工点选未在无头环境执行",
+      "owner": "用户/美术"
+    },
+    {
+      "item": "正式美术/音频素材",
+      "status": "placeholder",
+      "reason": "当前为程序生成占位素材（几何 PNG / 合成 WAV）；按同名同尺寸替换即可，需用户提供授权素材",
+      "owner": "用户/美术"
+    },
+    {
+      "item": "外部资料授权",
+      "status": "pending",
+      "reason": "样例资料由本仓库自建（用户未提供原始资料）；素材清单里 license 标为 user-provided/generated，需在实际项目中确认",
+      "owner": "用户"
+    }
+  ],
+  "environment": {
+    "node": "v26.4.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "markdown": "/Volumes/张小宝/202612/dsh-game/evidence/m5/acceptance.md"
+}

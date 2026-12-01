@@ -1,0 +1,55 @@
+{
+  "runId": "20261201-143047-21309-7b7913",
+  "startedAt": "2026-12-01T06:30:48.612Z",
+  "repo": "/Volumes/张小宝/202612/dsh-game",
+  "node": "v26.4.0",
+  "cases": [
+    {
+      "name": "fix.stale-report",
+      "kind": "fix",
+      "cmd": "预放旧绿报告/旧 dist + 本次内容损坏 → forge check",
+      "exit": 0,
+      "ms": 127,
+      "ok": true,
+      "note": "本次失败如实报告（exit 1），旧报告没有被当成结果",
+      "runId": "20261201-143047-21311-a94b92"
+    },
+    {
+      "name": "fix.stale-build",
+      "kind": "fix",
+      "cmd": "预放旧 build/web-mobile + 无 Cocos → forge check",
+      "exit": 0,
+      "ms": 94,
+      "ok": true,
+      "note": "构建未评估 / 交付未完成（exit 2），旧构建没有被当成本次产物",
+      "runId": "20261201-143048-21327-643f95"
+    },
+    {
+      "name": "fix.no-browser",
+      "kind": "fix",
+      "cmd": "forge check --no-browser",
+      "exit": 0,
+      "ms": 252,
+      "ok": true,
+      "note": "exit 2 / incomplete / browser unevaluated"
+    },
+    {
+      "name": "fix.lock",
+      "kind": "fix",
+      "cmd": "互斥锁单元语义 + 同目录并发 check",
+      "exit": 0,
+      "ms": 46,
+      "ok": true,
+      "note": "第二个持锁者被拒绝（E_BUSY）、死锁可回收、并发后 latest-run 合法",
+      "out": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"E_BUSY\",\n    \"message\": \"工程正在被另一个本次运行占用：pid=21341 runId=20261201-143048-21341-47cd91（0s 前开始）\",\n    \"detail\": {\n      \"dir\": \"/Volumes/张小宝/202612/dsh-game/evidence/regress/20261201-143047-21309-7b7913/work/fix-lock\",\n      \"holder\": {\n        \"pid\": 21341,\n        \"runId\": \"20261201-143048-21341-47cd91\",\n        \"startedAt\": \"2026-12-01T06:30:48.473Z\",\n        \"cwd\": \"/Volumes/张小宝/202612/dsh-game\"\n      },\n      \"lockFile\": \"/Volumes/张小宝/202612/dsh-game/evidence/regress/20261201-143047-21309-7b7913/work/fix-lock/.dsh-run.lock\"\n    }\n  },\n  \"delivery\": {\n    \"status\": \"fail\",\n    \"missing\": [],\n    \"failures\": [\n      {\n        \"code\": \"E_BUSY\",\n        \"message\": \"工程正在被另一个本次运行占用：pid=21341 runId=20261201-143048-21341-47cd91（0s 前开始）\"\n      }\n    ]\n  }\n}\n\n--- first run exit=2"
+    }
+  ],
+  "totals": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "modes": [
+    "fixcases"
+  ]
+}

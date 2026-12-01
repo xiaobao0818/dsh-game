@@ -1,0 +1,50 @@
+{
+  "runId": "20261201-143649-22624-d19460",
+  "command": "check",
+  "engine": "html",
+  "argv": [],
+  "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "startedAt": "2026-12-01T06:36:49.517Z",
+  "endedAt": "2026-12-01T06:36:49.820Z",
+  "status": "incomplete",
+  "node": "v24.21.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/大排档进化录.html",
+      "type": "file"
+    },
+    {
+      "path": "check-report.json",
+      "type": "file"
+    }
+  ],
+  "replaced": [
+    {
+      "path": "dist/大排档进化录.html",
+      "archivedAt": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/delivery/archive/20261201-143649-22624-d19460/dist/大排档进化录.html",
+      "archivedTo": "delivery/archive/20261201-143649-22624-d19460/dist/大排档进化录.html"
+    },
+    {
+      "path": "check-report.json",
+      "archivedAt": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/delivery/archive/20261201-143649-22624-d19460/check-report.json",
+      "archivedTo": "delivery/archive/20261201-143649-22624-d19460/check-report.json"
+    }
+  ],
+  "report": {
+    "ok": true,
+    "delivery": {
+      "status": "incomplete",
+      "missing": [
+        "browser"
+      ],
+      "failures": []
+    }
+  },
+  "acceptance": [
+    "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/production/GATES.md",
+    "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/production/studio.json",
+    "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/production/ACCEPTANCE.md"
+  ]
+}

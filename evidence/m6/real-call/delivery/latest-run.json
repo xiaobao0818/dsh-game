@@ -1,0 +1,48 @@
+{
+  "runId": "20261201-143722-22776-b5e480",
+  "command": "forge",
+  "engine": "html",
+  "argv": [
+    "forge",
+    "--dir",
+    "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+    "--brief",
+    "做一个火锅店合成塔防，8关，手机横屏",
+    "--no-check",
+    "--overwrite"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "startedAt": "2026-12-01T06:37:22.781Z",
+  "endedAt": "2026-12-01T06:37:22.903Z",
+  "status": "incomplete",
+  "node": "v24.21.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/大排档进化录.html",
+      "type": "file"
+    }
+  ],
+  "replaced": [
+    {
+      "path": "dist/大排档进化录.html",
+      "archivedAt": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call/delivery/archive/20261201-143722-22776-b5e480/dist/大排档进化录.html",
+      "archivedTo": "delivery/archive/20261201-143722-22776-b5e480/dist/大排档进化录.html"
+    }
+  ],
+  "receipt": {
+    "ok": true,
+    "engine": "html",
+    "title": "大排档进化录",
+    "delivery": {
+      "status": "incomplete",
+      "failures": [],
+      "missing": [
+        "check"
+      ]
+    },
+    "singleFile": "dist/大排档进化录.html"
+  },
+  "failures": []
+}

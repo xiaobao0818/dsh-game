@@ -1,18 +1,21 @@
-# 交付说明（v1.3.0 · HTML5 / Cocos Creator / AI 工作室层）
+# 交付说明（v2.0.0 · 资料 → 原生 Cocos / HTML5 / AI 工作室层）
 
-> 一句话生成完整可玩的游戏：HTML5 单文件离线版，或 Cocos Creator 3.8 工程（可构建 Web / Android / iOS / 鸿蒙），
-> 并自动产出 AI 游戏工作室层的 18 份项目文档与 20 道交付门禁。两种运行时共用同一套玩法逻辑与内容数据。
+> 一句话**或一份资料**生成完整可玩的游戏：原生 Cocos Creator 3.8 工程（可构建 Web / Android / iOS / 鸿蒙）或 HTML5 单文件离线版，
+> 并自动产出结构化规格、追溯表、AI 游戏工作室层的 18 份项目文档与 20 道交付门禁。三种产物共用同一套规则与内容数据。
+>
+> v2 新增：资料导入 → 规格确认 → 原生 Cocos 生成 → 可玩验收 → 增量更新。所有验收结论都绑定本次运行 ID 与证据目录。
 
 ## 1. 插件能力
 
 | 工具 | 作用 |
 |---|---|
-| `game_genres` | 列出 6 种玩法基因、10 套题材与支持的引擎（html / cocos） |
-| `game_plan` | 只解析：题材、基因、标题、关卡数、横竖屏、引擎 |
-| `game_forge` | **核心**：一句话 → 完整工程 → 构建 → 自检；`engine: "html" \| "cocos"` |
+| `game_genres` | 列出 6 种玩法基因、10 套题材与支持的引擎（html / cocos，含 cocos-native / cocos-bridge） |
+| `game_plan` | 只解析：题材、基因、标题、关卡数、横竖屏、引擎、运行时 |
+| `game_forge` | **核心**：一句话**或 spec** → 完整工程 → 构建 → 自检；`engine: "html" \| "cocos"`，`runtime: "cocos-native" \| "cocos-bridge"` |
 | `game_build` | HTML → 单文件 `dist/<名>.html`；Cocos → `build/web-mobile/index.html` |
-| `game_check` | HTML 档跑数据/机器人仿真/单文件/浏览器；Cocos 档跑结构/CLI 构建/无头 WebGL 冒烟；两者都重算 20 道门禁 |
-| `game_docs` | 刷新 `production/` 项目文档包并重算门禁（不重新构建） |
+| `game_spec` | 资料工程：`import` 资料 / `build` 规格 / `validate` 校验 / `update` 增量更新 / `preview` 差异预览 |
+| `game_check` | HTML 档跑数据/机器人仿真/单文件/浏览器；Cocos 档跑结构/CLI 构建/运行时逐关仿真/玩家流程/无头 WebGL 截图；两者都重算 20 道门禁 |
+| `game_docs` | 刷新 `production/` 项目文档包并重算门禁（不重新构建；保留人工修改并输出候选差异） |
 
 描述里出现「Cocos」会自动选 Cocos 工程；否则默认 HTML5。
 
@@ -105,3 +108,27 @@ Cocos 工程内：`bash tools/build-web.sh` 构建，`node tools/cocos-smoke.mjs
 - [游戏开发方法论](PLAYBOOK.md)（14 个项目 + Cocos 双运行时经验）
 - [作业手册（随包 skill）](../skills/xiaobao-game-engine/SKILL.md)
 - [演示索引](../examples/README.md)
+
+## 5. v2 交付形态（资料工程）
+
+| 层 | 路径 | 说明 |
+|---|---|---|
+| 资料 | `design/sources/raw/*` + `design/sources.json` | 原始文件 sha256 + 原文定位 + 提取状态（ok/partial/failed） |
+| 规格 | `design/game-spec.json` / `game-spec.md` | 纯数据；需求/关卡/素材/测试/冲突/历史 + 类型化规则（来源或引擎默认） |
+| 追溯 | `design/traceability.json` | 需求 → 实现文件 → 测试 → 本次运行证据 |
+| 工程 | `assets/`、`settings/`、`package.json`、`tsconfig.json` | 原生 Cocos：场景/Prefab/组件/序列化字段/资源 |
+| 产物 | `build/web-mobile/index.html` | Web Mobile；Android/iOS/鸿蒙需在 Creator 用对应 SDK 构建 |
+| 证据 | `delivery/runs/<runId>/`、`delivery/generation-manifest.json`、`delivery/candidates/`、`delivery/archive/` | 每次运行日志/报告/暂存；生成清单；冲突候选；可回滚归档 |
+| 文档 | `production/`（18 份 + GATES/ACCEPTANCE/studio.json） | AI 工作室层；人工修改会被保留并输出候选 |
+
+### 验收结论口径
+
+- `delivery: pass | incomplete | fail`，退出码 `0 | 2 | 1`。
+- 必验项：规格校验、逐关仿真（多种子 + 摆烂）、本次构建、运行时逐关、玩家流程、截图/触控尺寸。
+- 缺 Cocos/SDK/浏览器时记 `unevaluated`（交付未完成），绝不写成通过。
+- 平台缺口（Android/iOS/鸿蒙/真机/正式素材/资料授权）逐项记录在 `evidence/m5/acceptance.md` 第 8 节。
+
+### 样例与证据
+
+- `samples/tower-merge`（8 关横屏）、`samples/hook-salvage`（6 关竖屏）：资料 → 规格 → 原生工程 → 构建 → 截图 → 文档 → 门禁。
+- 仓库证据：`evidence/m0`（基线/缺陷复现）、`m1`（验收链）、`m2`（资料→规格）、`m3`（编辑器可编辑性）、`m4`（增量更新）、`m5`（验收汇总）、`m6`（插件接入）、`regress/`（回归）。

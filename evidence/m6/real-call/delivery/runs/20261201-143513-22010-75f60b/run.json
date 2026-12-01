@@ -1,0 +1,63 @@
+{
+  "runId": "20261201-143513-22010-75f60b",
+  "command": "forge",
+  "engine": "html",
+  "argv": [
+    "forge",
+    "--dir",
+    "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+    "--brief",
+    "做一个火锅店合成塔防，8关，手机横屏",
+    "--overwrite"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/evidence/m6/real-call",
+  "startedAt": "2026-12-01T06:35:13.095Z",
+  "endedAt": "2026-12-01T06:35:31.642Z",
+  "status": "incomplete",
+  "node": "v24.21.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/大排档进化录.html",
+      "type": "file"
+    }
+  ],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "html",
+    "title": "大排档进化录",
+    "delivery": {
+      "status": "incomplete",
+      "missing": [
+        "browser"
+      ],
+      "failures": []
+    },
+    "singleFile": "dist/大排档进化录.html",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "unevaluated",
+        "msg": "浏览器环境缺失（cdp），浏览器冒烟未执行"
+      }
+    ]
+  },
+  "failures": []
+}

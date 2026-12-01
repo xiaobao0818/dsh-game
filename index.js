@@ -55,8 +55,18 @@ async function engineCall(argv, timeout) {
   if (!data) {
     return { ok: false, error: (r.err || r.out || '引擎没有返回结果').slice(-2500) };
   }
-  if (r.code !== 0 && data.ok !== false) data.ok = false;
-  return data;
+  // 退出码 2 = 完成但有未评估的必验项（delivery.incomplete），不算失败
+  if (r.code !== 0 && r.code !== 2 && data.ok !== false) data.ok = false;
+  return lossless(data);
+}
+
+/** 工具输出必须是可无损 JSON 序列化的值（去掉 undefined/函数，非有限数字变 null） */
+function lossless(v) {
+  return JSON.parse(JSON.stringify(v, (k, x) => {
+    if (typeof x === 'function' || typeof x === 'undefined') return undefined;
+    if (typeof x === 'number' && !Number.isFinite(x)) return null;
+    return x;
+  }));
 }
 
 function compactForge(data) {
@@ -76,9 +86,13 @@ function compactForge(data) {
     failures: (data.checks.failures || []).slice(0, 10),
     warnings: (data.checks.warnings || []).slice(0, 10),
   } : null;
-  return {
+  const out = {
     ok: data.ok,
     engine: data.engine || 'html',
+    runtime: data.runtime || null,
+    runId: data.runId || (data.run && data.run.id) || null,
+    runDir: data.runDir || null,
+    delivery: data.delivery || null,
     dir: data.dir,
     title: data.title,
     genre: data.genre,
@@ -96,6 +110,7 @@ function compactForge(data) {
     plan: data.plan,
     production: data.production || null,
     checks,
+    traceability: data.traceability || null,
     warnings: data.warnings || [],
     error: data.error,
     nextSteps: data.ok ? (isCocos ? [
@@ -104,12 +119,13 @@ function compactForge(data) {
       '改玩法/数值：' + path.join(data.dir, 'assets', 'scripts', 'game', 'content.ts') + ' 与 ' + path.join(data.dir, 'assets', 'scripts', 'game', 'rules', data.genre + '.ts') + '，再跑 game_build / game_check',
       '截图与冒烟明细：' + path.join(data.dir, 'shots') + '、' + path.join(data.dir, 'cocos-check.json'),
     ] : [
-      '打开 ' + (data.singleFile ? path.join(data.dir, 'dist', data.singleFile) : path.join(data.dir, 'dist')) + ' 试玩（双击即玩）',
+      '打开 ' + (data.singleFile ? path.join(data.dir, String(data.singleFile).replace(/^dist[\/\\]/, '')) : path.join(data.dir, 'dist')) + ' 试玩（双击即玩）',
       '要改玩法/数值：编辑 ' + path.join(data.dir, 'js', 'content.js') + ' 与 ' + path.join(data.dir, 'js', 'rules', data.genre + '.js') + '，再跑 game_build / game_check',
       '截图与自检明细：' + path.join(data.dir, 'shots') + '、' + path.join(data.dir, 'check-report.json'),
       '项目文档（一页纸/支柱/系统/关卡/经济/UX/无障碍/测试/发布…）：' + path.join(data.dir, 'production') + '（game_docs 可刷新）',
     ]) : ['根据 error/failures 修复后重试，或改用 game_plan 调整选型'],
   };
+  return lossless(out);
 }
 
 const BRIEF_PARAM = {
@@ -120,6 +136,11 @@ const BRIEF_PARAM = {
 const DIR_PARAM = {
   type: 'string',
   description: '生成到的目录（绝对路径优先，建议在工作区内新建一个英文/拼音目录名）',
+};
+
+const SPEC_PARAM = {
+  type: 'string',
+  description: '已确认的 game-spec.json 路径（资料工程流程）；给了 spec 就不再需要 brief',
 };
 
 export function apply(ctx) {
@@ -145,6 +166,9 @@ export function apply(ctx) {
           levels: { type: 'integer', description: '关卡数（可选，6~60）' },
           title: { type: 'string', description: '指定游戏名（可选）' },
           seed: { type: 'integer', description: '随机种子（可选；同种子可复现同一套关卡与标题）' },
+          engine: { type: 'string', description: 'html / cocos（可选）' },
+          runtime: { type: 'string', description: 'cocos-native / cocos-bridge（可选）' },
+          orientation: { type: 'string', description: 'portrait / landscape（可选）' },
         },
         required: ['brief'],
         additionalProperties: false,
@@ -152,7 +176,7 @@ export function apply(ctx) {
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
       timeoutMs: 60000,
-      execute: async (args) => engineCall(['plan', '--brief', String(args.brief), ...(args.genre ? ['--genre', args.genre] : []), ...(args.theme ? ['--theme', args.theme] : []), ...(args.levels ? ['--levels', String(args.levels)] : []), ...(args.title ? ['--title', args.title] : []), ...(args.seed != null ? ['--seed', String(args.seed)] : [])], 60000),
+      execute: async (args) => engineCall(['plan', '--brief', String(args.brief), ...(args.genre ? ['--genre', args.genre] : []), ...(args.theme ? ['--theme', args.theme] : []), ...(args.levels ? ['--levels', String(args.levels)] : []), ...(args.title ? ['--title', args.title] : []), ...(args.seed != null ? ['--seed', String(args.seed)] : []), ...(args.engine ? ['--engine', args.engine] : []), ...(args.runtime ? ['--runtime', args.runtime] : []), ...(args.orientation ? ['--orientation', args.orientation] : [])], 60000),
     },
     {
       name: 'game_forge',
@@ -160,7 +184,8 @@ export function apply(ctx) {
       parameters: {
         type: 'object',
         properties: {
-          brief: BRIEF_PARAM,
+          brief: { type: 'string', description: BRIEF_PARAM.description + '（与 spec 二选一）' },
+          spec: SPEC_PARAM,
           dir: DIR_PARAM,
           genre: { type: 'string', description: '强制玩法基因（可选）' },
           theme: { type: 'string', description: '强制题材（可选）' },
@@ -168,18 +193,25 @@ export function apply(ctx) {
           title: { type: 'string', description: '游戏名（可选，默认由题材+基因生成）' },
           seed: { type: 'integer', description: '随机种子（可选）' },
           engine: { type: 'string', description: '运行时：html（默认）或 cocos（Cocos Creator 3.8 工程）。描述里出现 Cocos 时自动选 cocos' },
+          runtime: { type: 'string', description: 'Cocos 目标：cocos-native（默认，原生场景/Prefab/组件）或 cocos-bridge（旧 Canvas 桥，兼容用）' },
+          orientation: { type: 'string', description: '方向：portrait / landscape（默认按玩法；资料里写了横/竖屏会覆盖默认）' },
           check: { type: 'boolean', description: '是否跑完整自检（默认 true；false 时只写工程+构建，快很多）' },
           browser: { type: 'boolean', description: '自检是否包含无头浏览器与截图（默认 true；机器没有 Chrome 时传 false）' },
           overwrite: { type: 'boolean', description: '目录非空时是否覆盖（默认 false）' },
         },
-        required: ['brief', 'dir'],
+        required: ['dir'],
         additionalProperties: false,
       },
       output: { schema: outSchema, render },
       isConcurrencySafe: () => false,
       timeoutMs: 900000,
       execute: async (args) => {
-        const argv = ['forge', '--brief', String(args.brief), '--dir', String(args.dir)];
+        if (!args.brief && !args.spec) throw new Error('game_forge 需要 brief 或 spec');
+        const argv = ['forge', '--dir', String(args.dir)];
+        if (args.brief) argv.push('--brief', String(args.brief));
+        if (args.spec) argv.push('--spec', String(args.spec));
+        if (args.orientation) argv.push('--orientation', String(args.orientation));
+        if (args.runtime) argv.push('--runtime', String(args.runtime));
         if (args.genre) argv.push('--genre', String(args.genre));
         if (args.theme) argv.push('--theme', String(args.theme));
         if (args.levels) argv.push('--levels', String(args.levels));
@@ -208,6 +240,38 @@ export function apply(ctx) {
       execute: async (args) => engineCall(['build', '--dir', String(args.dir)], 180000),
     },
     {
+      name: 'game_spec',
+      description: '资料工程流程：导入资料 / 生成并校验游戏规格 / 增量更新。action=import：把 md/txt/json/csv/图片（docx/pdf/xlsx 需旁车 .extracted.json）索引成 design/sources.json；action=build：由资料生成 game-spec.json + game-spec.md + traceability.json；action=validate：校验规格；action=update：用改过的规格增量更新原生 Cocos 工程（字段级合并、保留手工改动、冲突候选）；action=preview：只看差异不落盘。',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', description: 'import | build | validate | update | preview' },
+          dir: { type: 'string', description: '工程目录（design/ 与 sources/ 所在目录）' },
+          files: { type: 'string', description: '逗号分隔的资料文件（相对 dir 或绝对路径）' },
+          brief: { type: 'string', description: '一句话需求（可空，资料里也可包含）' },
+          notes: { type: 'string', description: '用户补充说明（可选）' },
+          spec: { type: 'string', description: '规格文件路径（validate/update 用；update 省略则读 <dir>/design/game-spec.json）' },
+          engine: { type: 'string', description: 'build 时的引擎：html / cocos' },
+          runtime: { type: 'string', description: 'build 时的 Cocos 目标：cocos-native（默认）/ cocos-bridge' },
+          orientation: { type: 'string', description: 'portrait / landscape（可选，覆盖资料默认）' },
+          levels: { type: 'integer', description: '没有关卡 CSV 时的关卡数（可选）' },
+        },
+        required: ['action', 'dir'],
+        additionalProperties: false,
+      },
+      output: { schema: outSchema, render },
+      isConcurrencySafe: () => false,
+      timeoutMs: 900000,
+      execute: async (args) => {
+        const action = String(args.action || '');
+        if (action === 'import') return engineCall(['import', '--dir', String(args.dir), ...(args.files ? ['--files', String(args.files)] : []), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.notes ? ['--notes', String(args.notes)] : [])], 300000);
+        if (action === 'build') return engineCall(['spec', '--dir', String(args.dir), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.files ? ['--files', String(args.files)] : []), ...(args.engine ? ['--engine', String(args.engine)] : []), ...(args.runtime ? ['--runtime', String(args.runtime)] : []), ...(args.orientation ? ['--orientation', String(args.orientation)] : []), ...(args.levels ? ['--levels', String(args.levels)] : [])], 600000);
+        if (action === 'validate') return engineCall(['validate-spec', '--spec', String(args.spec || path.join(String(args.dir), 'design', 'game-spec.json'))], 60000);
+        if (action === 'update' || action === 'preview') return engineCall(['update', '--dir', String(args.dir), ...(args.spec ? ['--spec', String(args.spec)] : []), ...(action === 'preview' ? ['--preview'] : [])], 900000);
+        return { ok: false, error: { code: 'E_ACTION', message: '未知 action：' + action } };
+      },
+    },
+    {
       name: 'game_check',
       description: '对已生成工程跑交付自检：HTML 档 = 数据校验 / 机器人逐关仿真（要求全通关且摆烂不通关）/ 单文件零外部引用 / 无头浏览器；Cocos 档 = 工程结构 / Cocos CLI 构建 / 无头 Chrome(WebGL) 启动·战斗·结算冒烟与截图。',
       parameters: {
@@ -225,7 +289,7 @@ export function apply(ctx) {
       execute: async (args) => {
         const data = await engineCall(['check', '--dir', String(args.dir), ...(args.browser === false ? ['--no-browser'] : [])], 600000);
         if (data && data.report) return { ok: data.ok, report: data.report, quality: data.quality || data.report.quality || null, production: data.production || null };
-        return data;
+        return lossless(data);
       },
     },
     {
