@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "by": "harness",
+  "tool": "自建 PDF 解析器 (stdlib)",
+  "source": {
+    "path": "扫描草图.pdf",
+    "sha256": "6bafaaec61abc5c07b70a3ed86c607c24243151c77f9b91c6b9d8d1c44ebb06d"
+  },
+  "status": "partial",
+  "reason": "扫描件：无文本层，仅记录页数与图像尺寸，文字需人工识读",
+  "blocks": [
+    {
+      "locator": {
+        "kind": "page",
+        "page": 1,
+        "imageOnly": true,
+        "width": 640,
+        "height": 480
+      },
+      "text": ""
+    }
+  ]
+}

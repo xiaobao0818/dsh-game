@@ -1,0 +1,849 @@
+{
+  "ok": true,
+  "engine": "cocos",
+  "runtime": "cocos",
+  "runId": "20261201-143304-21726-04ddbf",
+  "project": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
+  "startedAt": "2026-12-01T06:33:04.764Z",
+  "endedAt": "2026-12-01T06:33:45.354Z",
+  "checks": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "creator": "3.8.8",
+        "runtime": "cocos-native",
+        "levels": 6,
+        "scene": "assets/scenes/Main.scene"
+      },
+      "msg": null
+    },
+    {
+      "name": "sim",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "wins": 6,
+        "total": 6,
+        "seeds": 1,
+        "idleWins": 0,
+        "idleTotal": 6,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 15.2,
+            "score": 232
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 30,
+            "score": 237
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9,
+            "score": 370
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8,
+            "score": 421
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8.7,
+            "score": 479
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 11.6,
+            "score": 631
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "lost"
+          },
+          {
+            "id": 2,
+            "status": "lost"
+          },
+          {
+            "id": 3,
+            "status": "lost"
+          },
+          {
+            "id": 4,
+            "status": "lost"
+          },
+          {
+            "id": 5,
+            "status": "lost"
+          },
+          {
+            "id": 6,
+            "status": "lost"
+          }
+        ],
+        "source": "rules-node"
+      },
+      "msg": null
+    },
+    {
+      "name": "build",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "ms": 16530,
+        "creatorCodes": [
+          {
+            "pass": 1,
+            "code": 36
+          }
+        ],
+        "files": 54,
+        "bytes": 7017123,
+        "indexSha256": "1556c41430762fc649ab454448aed5d3de96361beb1016c2b18c22c81c65f179",
+        "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
+        "envMissing": null,
+        "published": {
+          "path": "build/web-mobile",
+          "type": "dir"
+        }
+      },
+      "msg": null
+    },
+    {
+      "name": "runtime-sim",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "wins": 6,
+        "total": 6
+      },
+      "msg": null
+    },
+    {
+      "name": "browser",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "boot": "title",
+        "play": {
+          "scene": "play",
+          "fps": 60,
+          "minButtonH": 52
+        },
+        "result": "result",
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "shots": [
+          "cocos-title",
+          "cocos-play",
+          "cocos-result",
+          "cocos-pause",
+          "cocos-result-flow"
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "flow",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "steps": 8,
+        "ids": [
+          "回到标题",
+          "标题→开始战斗",
+          "暂停",
+          "暂停面板切换音乐",
+          "继续游戏",
+          "快进到结算",
+          "结算→下一关",
+          "刷新后存档恢复"
+        ]
+      },
+      "msg": null
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "structure": {
+      "creator": "3.8.8",
+      "runtime": "cocos-native",
+      "levels": 6,
+      "scene": "assets/scenes/Main.scene"
+    },
+    "sim": {
+      "wins": 6,
+      "total": 6,
+      "seeds": 1,
+      "idleWins": 0,
+      "idleTotal": 6,
+      "levels": [
+        {
+          "id": 1,
+          "seed": 0,
+          "status": "won",
+          "seconds": 15.2,
+          "score": 232
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "status": "won",
+          "seconds": 30,
+          "score": 237
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9,
+          "score": 370
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "status": "won",
+          "seconds": 8,
+          "score": 421
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "status": "won",
+          "seconds": 8.7,
+          "score": 479
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "status": "won",
+          "seconds": 11.6,
+          "score": 631
+        }
+      ],
+      "idle": [
+        {
+          "id": 1,
+          "status": "lost"
+        },
+        {
+          "id": 2,
+          "status": "lost"
+        },
+        {
+          "id": 3,
+          "status": "lost"
+        },
+        {
+          "id": 4,
+          "status": "lost"
+        },
+        {
+          "id": 5,
+          "status": "lost"
+        },
+        {
+          "id": 6,
+          "status": "lost"
+        }
+      ],
+      "source": "rules-node"
+    },
+    "build": {
+      "ok": true,
+      "ms": 16530,
+      "creatorCodes": [
+        {
+          "pass": 1,
+          "code": 36
+        }
+      ],
+      "files": 54,
+      "bytes": 7017123,
+      "indexSha256": "1556c41430762fc649ab454448aed5d3de96361beb1016c2b18c22c81c65f179",
+      "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
+      "envMissing": null,
+      "published": {
+        "path": "build/web-mobile",
+        "type": "dir"
+      }
+    },
+    "browser": {
+      "ok": true,
+      "project": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
+      "build": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/staging/build/web-mobile",
+      "page": "delivery/runs/20261201-143304-21726-04ddbf/staging/build/web-mobile/index.html",
+      "shots": {
+        "cocos-title": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-title.png",
+          "bytes": 30031
+        },
+        "cocos-play": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-play.png",
+          "bytes": 21910
+        },
+        "cocos-result": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result.png",
+          "bytes": 10553
+        },
+        "cocos-pause": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-pause.png",
+          "bytes": 7542
+        },
+        "cocos-result-flow": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result-flow.png",
+          "bytes": 10616
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "boot",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "ready": true
+          }
+        },
+        {
+          "name": "play",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "ok": true,
+            "scene": "play",
+            "level": 3,
+            "status": "playing",
+            "fps": 60,
+            "W": 720,
+            "H": 1280,
+            "portrait": true,
+            "viewport": {
+              "w": 390,
+              "h": 844,
+              "dpr": 1
+            },
+            "minButtonH": 52,
+            "buttons": 1,
+            "rule": {
+              "status": "playing",
+              "phase": "swing",
+              "score": 70,
+              "quota": 220,
+              "time": 54.8,
+              "angle": -74.8,
+              "len": 74,
+              "stamina": 0,
+              "carried": null,
+              "fired": 1,
+              "hits": 1,
+              "misses": 0,
+              "boosts": 3,
+              "items": 9
+            },
+            "save": {
+              "unlocked": 4,
+              "stars": 1
+            }
+          }
+        },
+        {
+          "name": "result",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "ok": true,
+            "scene": "result",
+            "level": 3,
+            "status": "won",
+            "fps": 60,
+            "W": 720,
+            "H": 1280,
+            "portrait": true,
+            "viewport": {
+              "w": 390,
+              "h": 844,
+              "dpr": 1
+            },
+            "minButtonH": 46,
+            "buttons": 3,
+            "rule": {
+              "status": "won",
+              "phase": "swing",
+              "score": 344,
+              "quota": 220,
+              "time": 51.3,
+              "angle": 31.4,
+              "len": 74,
+              "stamina": 0,
+              "carried": null,
+              "fired": 3,
+              "hits": 3,
+              "misses": 0,
+              "boosts": 4,
+              "items": 9
+            },
+            "save": {
+              "unlocked": 4,
+              "stars": 1
+            }
+          }
+        },
+        {
+          "name": "sim-all",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "wins": 6,
+            "total": 6
+          }
+        },
+        {
+          "name": "touch",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "minButtonH": 52
+          }
+        },
+        {
+          "name": "flow",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "steps": 8
+          }
+        },
+        {
+          "name": "console",
+          "status": "pass",
+          "ok": true,
+          "info": {
+            "errors": 0
+          }
+        }
+      ],
+      "durationMs": 23933,
+      "boot": {
+        "ok": true,
+        "scene": "title",
+        "level": 0,
+        "fps": 59,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 54,
+        "buttons": 3,
+        "rule": null,
+        "save": {
+          "unlocked": 1,
+          "stars": 0
+        }
+      },
+      "play": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 52,
+        "buttons": 1,
+        "rule": {
+          "status": "playing",
+          "phase": "swing",
+          "score": 70,
+          "quota": 220,
+          "time": 54.8,
+          "angle": -74.8,
+          "len": 74,
+          "stamina": 0,
+          "carried": null,
+          "fired": 1,
+          "hits": 1,
+          "misses": 0,
+          "boosts": 3,
+          "items": 9
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      },
+      "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
+      "fastForward": "won",
+      "result": {
+        "ok": true,
+        "scene": "result",
+        "level": 3,
+        "status": "won",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 46,
+        "buttons": 3,
+        "rule": {
+          "status": "won",
+          "phase": "swing",
+          "score": 344,
+          "quota": 220,
+          "time": 51.3,
+          "angle": 31.4,
+          "len": 74,
+          "stamina": 0,
+          "carried": null,
+          "fired": 3,
+          "hits": 3,
+          "misses": 0,
+          "boosts": 4,
+          "items": 9
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      },
+      "simAll": {
+        "wins": 6,
+        "total": 6,
+        "rows": [
+          {
+            "id": 1,
+            "status": "won",
+            "seconds": 15.1
+          },
+          {
+            "id": 2,
+            "status": "won",
+            "seconds": 10.8
+          },
+          {
+            "id": 3,
+            "status": "won",
+            "seconds": 9.1
+          },
+          {
+            "id": 4,
+            "status": "won",
+            "seconds": 10.5
+          },
+          {
+            "id": 5,
+            "status": "won",
+            "seconds": 18.5
+          },
+          {
+            "id": 6,
+            "status": "won",
+            "seconds": 11.7
+          }
+        ]
+      },
+      "simAllIdle": {
+        "wins": 0,
+        "total": 6
+      },
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "flow": [
+        {
+          "id": "回到标题",
+          "ok": true,
+          "result": "title",
+          "ms": 505
+        },
+        {
+          "id": "标题→开始战斗",
+          "ok": true,
+          "result": {
+            "button": "继续游戏 · 第4关",
+            "level": 4
+          },
+          "ms": 704
+        },
+        {
+          "id": "暂停",
+          "ok": true,
+          "result": {
+            "button": "⏸",
+            "scene": "pause"
+          },
+          "ms": 404
+        },
+        {
+          "id": "暂停面板切换音乐",
+          "ok": true,
+          "result": {
+            "before": true,
+            "after": false
+          },
+          "ms": 605
+        },
+        {
+          "id": "继续游戏",
+          "ok": true,
+          "result": "play",
+          "ms": 403
+        },
+        {
+          "id": "快进到结算",
+          "ok": true,
+          "result": {
+            "status": "won",
+            "win": "won"
+          },
+          "ms": 405
+        },
+        {
+          "id": "结算→下一关",
+          "ok": true,
+          "result": {
+            "button": "下一关",
+            "scene": "play",
+            "level": 5
+          },
+          "ms": 704
+        },
+        {
+          "id": "刷新后存档恢复",
+          "ok": true,
+          "result": {
+            "before": 5,
+            "after": 5,
+            "settings": {
+              "music": true,
+              "sfx": true,
+              "haptic": true,
+              "lowfx": false
+            }
+          },
+          "ms": 6509
+        }
+      ]
+    },
+    "runtimeSim": {
+      "wins": 6,
+      "total": 6,
+      "rows": [
+        {
+          "id": 1,
+          "status": "won",
+          "seconds": 15.1
+        },
+        {
+          "id": 2,
+          "status": "won",
+          "seconds": 10.8
+        },
+        {
+          "id": 3,
+          "status": "won",
+          "seconds": 9.1
+        },
+        {
+          "id": 4,
+          "status": "won",
+          "seconds": 10.5
+        },
+        {
+          "id": 5,
+          "status": "won",
+          "seconds": 18.5
+        },
+        {
+          "id": 6,
+          "status": "won",
+          "seconds": 11.7
+        }
+      ]
+    },
+    "flow": {
+      "steps": 8,
+      "passed": 8
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "attempted": true,
+    "diag": {
+      "boot": {
+        "ok": true,
+        "scene": "title",
+        "level": 0,
+        "fps": 59,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 54,
+        "buttons": 3,
+        "rule": null,
+        "save": {
+          "unlocked": 1,
+          "stars": 0
+        }
+      },
+      "play": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 52,
+        "buttons": 1,
+        "rule": {
+          "status": "playing",
+          "phase": "swing",
+          "score": 70,
+          "quota": 220,
+          "time": 54.8,
+          "angle": -74.8,
+          "len": 74,
+          "stamina": 0,
+          "carried": null,
+          "fired": 1,
+          "hits": 1,
+          "misses": 0,
+          "boosts": 3,
+          "items": 9
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      },
+      "result": {
+        "ok": true,
+        "scene": "result",
+        "level": 3,
+        "status": "won",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 1
+        },
+        "minButtonH": 46,
+        "buttons": 3,
+        "rule": {
+          "status": "won",
+          "phase": "swing",
+          "score": 344,
+          "quota": 220,
+          "time": 51.3,
+          "angle": 31.4,
+          "len": 74,
+          "stamina": 0,
+          "carried": null,
+          "fired": 3,
+          "hits": 3,
+          "misses": 0,
+          "boosts": 4,
+          "items": 9
+        },
+        "save": {
+          "unlocked": 4,
+          "stars": 1
+        }
+      },
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "shots": {
+        "cocos-title": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-title.png",
+          "bytes": 30031
+        },
+        "cocos-play": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-play.png",
+          "bytes": 21910
+        },
+        "cocos-result": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result.png",
+          "bytes": 10553
+        },
+        "cocos-pause": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-pause.png",
+          "bytes": 7542
+        },
+        "cocos-result-flow": {
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage/delivery/runs/20261201-143304-21726-04ddbf/evidence/shots/cocos-result-flow.png",
+          "bytes": 10616
+        }
+      }
+    }
+  },
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "build": {
+    "logPath": "delivery/runs/20261201-143304-21726-04ddbf/logs/cocos-build.log",
+    "code": 0,
+    "timedOut": false
+  },
+  "exitCode": 0
+}

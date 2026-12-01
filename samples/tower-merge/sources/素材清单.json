@@ -1,0 +1,9 @@
+{
+  "schema": "asset-index/v1",
+  "note": "素材索引（用户提供）：参考图与占位说明；正式美术替换保持同名同尺寸",
+  "assets": [
+    { "path": "参考图.png", "purpose": "山门阵布局参考（网格 5x4、路线折线、单位站位）", "license": "user-provided", "status": "reference" },
+    { "path": "assets/resources/sprites/unit.png", "purpose": "单位占位（几何圆）", "license": "generated", "status": "placeholder" },
+    { "path": "assets/resources/sprites/enemy.png", "purpose": "来敌占位（方形）", "license": "generated", "status": "placeholder" }
+  ]
+}

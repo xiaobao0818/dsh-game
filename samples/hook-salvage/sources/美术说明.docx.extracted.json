@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "by": "harness",
+  "tool": "python-docx 1.2.0",
+  "source": {
+    "path": "美术说明.docx",
+    "sha256": "1692dd3bad8948e75f593fc20cc715cd5a044114b9e59f289a0812686c01d6ab"
+  },
+  "status": "ok",
+  "reason": "",
+  "blocks": [
+    {
+      "locator": {
+        "kind": "paragraph",
+        "index": 0
+      },
+      "text": "《深海钩爪·打捞队》采用深海分层配色加剪影风格的竖屏画面：海面用亮青 #66d9e8 过渡到深蓝 #1b3b5a，再向下压到近黑的海底 #081422，靠明度变化自然分出可玩区域。打捞物只保留轮廓与重量标签，钩爪与摆角虚线用高亮青色，让玩家在 720×1280 的窄屏上第一眼就能找到支点和钩爪当前位置。"
+    },
+    {
+      "locator": {
+        "kind": "paragraph",
+        "index": 1
+      },
+      "text": "主色为深蓝 #1b3b5a，用于水体与界面底板；亮青 #66d9e8 用于钩爪、体力与可交互控件；暖金 #ffcf5c 留给目标价值与结算高亮，避免和海水混在一起。重物按重量分三档明度：贝壳偏灰青、铜铁箱偏暖棕、金像与青铜鼎最亮，越亮越沉越值钱，颜色本身就在传递重量。"
+    },
+    {
+      "locator": {
+        "kind": "paragraph",
+        "index": 2
+      },
+      "text": "素材替换约定：可替换资源放在 assets/resources/sprites/ 下，按 hook_line.png、hook_head.png、item_<名称>.png、bg_sea_layers.png、ui_hud_<控件>.png 命名，一张图只对应一处 Prefab 字段。当前交付的是示意图，正式美术按同名、同尺寸（钩爪 64×64，打捞物 48–96×96，背景 720×1280）替换后直接生效，替换时保持像素锚点在中心，钩爪旋转与摆角不需要重新对齐。"
+    }
+  ]
+}

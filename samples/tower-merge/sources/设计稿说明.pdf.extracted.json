@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "by": "harness",
+  "tool": "自建 PDF 解析器 (stdlib)",
+  "source": {
+    "path": "设计稿说明.pdf",
+    "sha256": "c655678e8c24156173b098ca7f1f3d2de6dca137454a3038b9739fb32af092e2"
+  },
+  "status": "ok",
+  "reason": "",
+  "blocks": [
+    {
+      "locator": {
+        "kind": "page",
+        "page": 1
+      },
+      "text": "Design Note - Tower Merge: Mountain Gate\nGrid: 6x3 placement board, 18 slots total.\nPath: a single winding lane from gate 0 to gate 8.\nLevels: 8 levels total, numbered 1 to 8.\nBoss: the boss unit appears on level 8 only."
+    },
+    {
+      "locator": {
+        "kind": "page",
+        "page": 2
+      },
+      "text": "Build: web-mobile target, 1280x720 landscape.\nMerge: two same-tier units combine into the next tier.\nAssets: unit_<type>_lv<tier>.png under sprites/."
+    }
+  ]
+}

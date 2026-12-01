@@ -1,0 +1,262 @@
+{
+  "runId": "20261201-142910-20709-2633a0",
+  "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+  "out": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update",
+  "steps": [
+    {
+      "name": "复制工程",
+      "at": "2026-12-01T06:29:10.766Z",
+      "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+      "to": "/Volumes/张小宝/202612/dsh-game/evidence/m4/update/work"
+    },
+    {
+      "name": "用户手工改动",
+      "at": "2026-12-01T06:29:10.767Z",
+      "prefab": {
+        "file": "assets/prefabs/Unit.prefab",
+        "field": "UITransform._contentSize",
+        "before": {
+          "__type__": "cc.Size",
+          "width": 64,
+          "height": 64
+        },
+        "after": {
+          "__type__": "cc.Size",
+          "width": 80,
+          "height": 80
+        }
+      },
+      "content": {
+        "file": "assets/scripts/game/content.ts",
+        "field": "help.goal",
+        "note": "前缀（玩家手改）"
+      },
+      "scene": {
+        "file": "assets/scenes/Main.scene",
+        "field": "GameApp.timeScale",
+        "before": 1,
+        "after": 1.25
+      }
+    },
+    {
+      "name": "资料侧改动（规格）",
+      "at": "2026-12-01T06:29:10.768Z",
+      "rule": {
+        "key": "merge.rangeBonus",
+        "before": 0.12,
+        "after": 0.16
+      },
+      "level3StartGold": {
+        "before": 160,
+        "after": 999
+      }
+    },
+    {
+      "name": "差异预览",
+      "at": "2026-12-01T06:29:10.855Z",
+      "exit": 2,
+      "diff": {
+        "specChanged": true,
+        "entries": {
+          "unchanged": 72,
+          "candidate": 2,
+          "merge": 1,
+          "overwrite": 1
+        },
+        "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+      },
+      "contentFields": [
+        "levels.0.rangeBonus",
+        "levels.1.rangeBonus",
+        "levels.2.startGold",
+        "levels.2.rangeBonus",
+        "levels.3.rangeBonus",
+        "levels.4.rangeBonus",
+        "levels.5.rangeBonus",
+        "levels.6.rangeBonus",
+        "levels.7.rangeBonus",
+        "rules"
+      ],
+      "conflicts": [
+        "assets/prefabs/Unit.prefab",
+        "assets/scenes/Main.scene"
+      ]
+    },
+    {
+      "name": "应用更新 + 自检",
+      "at": "2026-12-01T06:29:50.507Z",
+      "exit": 0,
+      "ok": true,
+      "delivery": {
+        "status": "pass",
+        "missing": [],
+        "failures": []
+      },
+      "updated": 2,
+      "keptUser": 2,
+      "candidates": 2,
+      "conflicts": 2,
+      "contentFields": [
+        "levels.0.rangeBonus",
+        "levels.1.rangeBonus",
+        "levels.2.startGold",
+        "levels.2.rangeBonus",
+        "levels.3.rangeBonus",
+        "levels.4.rangeBonus",
+        "levels.5.rangeBonus",
+        "levels.6.rangeBonus",
+        "levels.7.rangeBonus",
+        "rules"
+      ],
+      "manifest": {
+        "file": "delivery/generation-manifest.json",
+        "files": 79,
+        "specHash": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0",
+        "userOwned": 2
+      },
+      "specHash": {
+        "before": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800",
+        "after": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0"
+      }
+    },
+    {
+      "name": "同规格再跑",
+      "at": "2026-12-01T06:29:50.614Z",
+      "exit": 2,
+      "updated": 1,
+      "diff": {
+        "specChanged": false,
+        "entries": {
+          "unchanged": 73,
+          "candidate": 2,
+          "merge": 1
+        },
+        "preview": "delivery/runs/20261201-142950-21184-5fe6a7/update-preview.md"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "差异预览能列出字段级更新",
+      "pass": true,
+      "detail": {
+        "specChanged": true,
+        "entries": {
+          "unchanged": 72,
+          "candidate": 2,
+          "merge": 1,
+          "overwrite": 1
+        },
+        "preview": "delivery/runs/20261201-142910-20710-1ad9ed/update-preview.md"
+      }
+    },
+    {
+      "name": "预览识别出场景/Prefab 冲突",
+      "pass": true,
+      "detail": [
+        {
+          "file": "assets/prefabs/Unit.prefab",
+          "reason": "用户修改过生成文件；已保留用户版本，输出候选供人工比对",
+          "candidate": "delivery/candidates/assets__prefabs__Unit.prefab"
+        },
+        {
+          "file": "assets/scenes/Main.scene",
+          "reason": "用户修改过生成文件；已保留用户版本，输出候选供人工比对",
+          "candidate": "delivery/candidates/assets__scenes__Main.scene"
+        }
+      ]
+    },
+    {
+      "name": "本次更新与自检通过",
+      "pass": true,
+      "detail": {
+        "status": "pass",
+        "missing": [],
+        "failures": []
+      }
+    },
+    {
+      "name": "更新写入了生成清单",
+      "pass": true,
+      "detail": {
+        "file": "delivery/generation-manifest.json",
+        "files": 79,
+        "specHash": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0",
+        "userOwned": 2
+      }
+    },
+    {
+      "name": "新规则值生效（0.16）",
+      "pass": true,
+      "detail": 0.16
+    },
+    {
+      "name": "关卡新数值生效（第 3 关 startGold=999）",
+      "pass": true,
+      "detail": 999
+    },
+    {
+      "name": "人工改的 content 文案保留",
+      "pass": true,
+      "detail": "（玩家手改）在网格上放兵，把同级单位两两合成：合成后攻击范围提升，并给相邻单位叠加增益。守住山门，清光所有来敌即通关。"
+    },
+    {
+      "name": "手工改的 Prefab 字段保留（80×80）",
+      "pass": true,
+      "detail": {
+        "__type__": "cc.Size",
+        "width": 80,
+        "height": 80
+      }
+    },
+    {
+      "name": "手工改的场景字段保留（timeScale=1.25）",
+      "pass": true,
+      "detail": 1.25
+    },
+    {
+      "name": "工程 ID/存档键不变",
+      "pass": true,
+      "detail": {
+        "before": "合成塔防-山门阵",
+        "after": "合成塔防-山门阵"
+      }
+    },
+    {
+      "name": "清单记录用户保留文件",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "清单规格哈希已更新",
+      "pass": true,
+      "detail": {
+        "before": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800",
+        "after": "ea270135f4e8985fb715106d54feb045d747c3f913214f15b39e7b701a8064f0"
+      }
+    },
+    {
+      "name": "同规格重跑语义一致（内容未变）",
+      "pass": true,
+      "detail": {
+        "levels": 8,
+        "rules": 13
+      }
+    },
+    {
+      "name": "同规格重跑仍有冲突候选（用户文件仍被保留）",
+      "pass": true,
+      "detail": 2
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "passed": 14,
+    "total": 14
+  },
+  "final": {
+    "contentRules": 13,
+    "levels": 8,
+    "manifestFiles": 79
+  }
+}

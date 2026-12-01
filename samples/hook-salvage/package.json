@@ -1,0 +1,13 @@
+{
+  "name": "hook-9uw502",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "uuid": "517cb5a1-6fe1-4b99-b068-ed7144e7cf85",
+  "version": "1.0.0",
+  "description": "深海钩爪·打捞队 · 原生 Cocos Creator 3.8 工程（游戏工坊生成）",
+  "scripts": {
+    "build:web": "bash tools/build-web.sh",
+    "smoke": "node tools/cocos-smoke.mjs --project ."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "by": "harness",
+  "tool": "python-docx 1.2.0",
+  "source": {
+    "path": "美术说明.docx",
+    "sha256": "72905bb23ece708ec1adbe1d16e3e31a503895e3e8ba3ab3aadc2103a210ac66"
+  },
+  "status": "ok",
+  "reason": "",
+  "blocks": [
+    {
+      "locator": {
+        "kind": "paragraph",
+        "index": 0
+      },
+      "text": "《合成塔防·山门阵》采用几何体加有限调色板的扁平风格：兵种、敌人、山门与石砌阵位都由圆角方块、三角与圆组合而成，轮廓粗、明度差大，保证在 1280×720 的手机横屏上远看也能分清兵种等级。同一兵种的不同等级只靠体块层数与描边粗细区分，第 1 级是一块底板，每升一级加一层错位叠块，玩家扫一眼就能判断该拿哪两个单位去合成。"
+    },
+    {
+      "locator": {
+        "kind": "paragraph",
+        "index": 1
+      },
+      "text": "主色为暖金 #ffcf5c，用在金币、增益光环、可放置格高亮与标题字上；强调色为 #ff7a59，用在来敌、基地受伤与失败提示上；底色用深蓝灰 #1a1f2b，我方单位统一 #4a90e2，增益叠层越多，脚下光环越暖。四色之外只用灰阶做阴影和禁用态，整屏颜色不超过六种，避免战斗特效互相盖住。"
+    },
+    {
+      "locator": {
+        "kind": "paragraph",
+        "index": 2
+      },
+      "text": "素材替换约定：全部可替换的表现资源放在 assets/resources/sprites/ 下，按 unit_<兵种>_lv<等级>.png、enemy_<种类>.png、tile_grid.png、fx_merge.png、ui_<控件>.png 命名，一个文件名只服务一处 Prefab 字段。当前交付的是示意图，正式美术只要同名、同画布尺寸（兵种 96×96，敌人 64×64，图标 48×48）覆盖即可生效，无需改代码或改 Prefab 里的 SpriteFrame 引用路径。"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "runId": "20261201-142151-18443-51d213",
+  "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+  "out": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit",
+  "steps": [
+    {
+      "name": "复制工程",
+      "at": "2026-12-01T06:21:52.591Z",
+      "from": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+      "to": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/work"
+    },
+    {
+      "name": "基线冒烟（改前）",
+      "at": "2026-12-01T06:22:05.516Z",
+      "exit": 0,
+      "ok": true,
+      "shots": [
+        "cocos-title",
+        "cocos-play",
+        "cocos-result"
+      ]
+    },
+    {
+      "name": "编辑序列化字段",
+      "at": "2026-12-01T06:22:05.518Z",
+      "file": "assets/scenes/Main.scene",
+      "field": "GameApp.accentColor",
+      "before": {
+        "__type__": "cc.Color",
+        "r": 255,
+        "g": 207,
+        "b": 92,
+        "a": 255
+      },
+      "after": {
+        "__type__": "cc.Color",
+        "r": 0,
+        "g": 200,
+        "b": 180,
+        "a": 255
+      },
+      "equivalentTo": "编辑器 Inspector 修改颜色属性后保存场景"
+    },
+    {
+      "name": "替换 SpriteFrame",
+      "at": "2026-12-01T06:22:05.520Z",
+      "file": "assets/resources/sprites/unit.png",
+      "beforeSha": "c90850a8a247c2f819cdd2be4b22212e8193c9a613590dd5eb83474855cbf5d0",
+      "afterSha": "f6b048eb8b37c602be74df13a7a27507a36f31cd52ba2719c08a48a332cbe467",
+      "equivalentTo": "编辑器里把 unit 的 SpriteFrame 换成 enemy 的同尺寸图并保存"
+    },
+    {
+      "name": "本次构建",
+      "at": "2026-12-01T06:22:21.335Z",
+      "exit": 2,
+      "ok": true,
+      "runId": "20261201-142205-18656-a8dbbe",
+      "ms": 15765
+    },
+    {
+      "name": "改后冒烟",
+      "at": "2026-12-01T06:22:34.217Z",
+      "exit": 0,
+      "ok": true,
+      "shots": [
+        "cocos-title",
+        "cocos-play",
+        "cocos-result"
+      ]
+    },
+    {
+      "name": "像素对比",
+      "at": "2026-12-01T06:22:34.520Z",
+      "exit": 0,
+      "result": {
+        "title_button_before": [
+          215.3,
+          176.6,
+          94
+        ],
+        "title_button_after": [
+          215.3,
+          171.3,
+          160.8
+        ],
+        "title_button_delta": [
+          0,
+          -5.3,
+          66.8
+        ],
+        "title_pixel_diff_ratio": 0.0392,
+        "play_pixel_diff_ratio": 0.1325,
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "stderr": "/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/compare.py:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n  px = list(im.getdata())\n/Volumes/张小宝/202612/dsh-game/evidence/m3/editor-edit/compare.py:20: Depre"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "基线冒烟通过",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "修改后构建成功（本次构建产物）",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "code": 0,
+        "ms": 15765,
+        "creatorCodes": [
+          {
+            "pass": 1,
+            "code": 36
+          }
+        ],
+        "published": {
+          "path": "build/web-mobile",
+          "type": "dir"
+        },
+        "log": "delivery/runs/20261201-142205-18656-a8dbbe/logs/cocos-build.log",
+        "completeness": {
+          "complete": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "name": "改后浏览器运行正常",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "序列化颜色字段生效（标题按钮颜色变化）",
+      "pass": true,
+      "detail": [
+        0,
+        -5.3,
+        66.8
+      ]
+    },
+    {
+      "name": "SpriteFrame 替换生效（战斗画面变化）",
+      "pass": true,
+      "detail": 0.1325
+    },
+    {
+      "name": "标题画面也发生变化",
+      "pass": true,
+      "detail": 0.0392
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "passed": 6,
+    "total": 6
+  }
+}

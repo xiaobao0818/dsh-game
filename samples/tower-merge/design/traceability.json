@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "gameId": "合成塔防-山门阵",
+  "generatedAt": "2026-12-01T06:33:04.704Z",
+  "runId": "20261201-143223-21533-0f896e",
+  "rows": [
+    {
+      "requirementId": "R-001",
+      "priority": "must",
+      "kind": "ux",
+      "text": "手机横屏锁定，设计分辨率 1280×720，HUD 不遮挡网格区域",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/app/GameApp.ts",
+        "assets/scenes/Main.scene"
+      ],
+      "tests": [
+        {
+          "testId": "T-001",
+          "kind": "browser",
+          "description": "验证：手机横屏锁定，设计分辨率 1280×720，HUD 不遮挡网格区域",
+          "evidence": {
+            "status": "pass",
+            "check": "browser",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-002",
+      "priority": "must",
+      "kind": "rule",
+      "text": "网格为 5 列 4 行共 20 格，每格最多 1 个单位，落点在格心对齐",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-002",
+          "kind": "sim",
+          "description": "验证：网格为 5 列 4 行共 20 格，每格最多 1 个单位，落点在格心对齐",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-003",
+      "priority": "must",
+      "kind": "rule",
+      "text": "两个同名同级单位合成 1 个等级 +1 的同名单位，等级上限 6",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-003",
+          "kind": "sim",
+          "description": "验证：两个同名同级单位合成 1 个等级 +1 的同名单位，等级上限 6",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-004",
+      "priority": "must",
+      "kind": "rule",
+      "text": "每合成一级，攻击范围在基础值上提升 12%，按等级累乘",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-004",
+          "kind": "sim",
+          "description": "验证：每合成一级，攻击范围在基础值上提升 12%，按等级累乘",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-005",
+      "priority": "must",
+      "kind": "rule",
+      "text": "合成产出的单位向上下左右相邻格守军提供 8% 攻击增益，同一目标最多叠加 3 层",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-005",
+          "kind": "sim",
+          "description": "验证：合成产出的单位向上下左右相邻格守军提供 8% 攻击增益，同一目标最多叠加 3 层",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-006",
+      "priority": "must",
+      "kind": "rule",
+      "text": "提供增益的单位被合成掉或出售时，其增益立即回收",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-006",
+          "kind": "sim",
+          "description": "验证：提供增益的单位被合成掉或出售时，其增益立即回收",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-007",
+      "priority": "must",
+      "kind": "content",
+      "text": "共 8 关，节奏为教学 1–2 关、常规 3–4 关、挑战 5–7 关、Boss 第 8 关",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/game/content.ts",
+        "assets/scenes/Main.scene"
+      ],
+      "tests": [
+        {
+          "testId": "T-007",
+          "kind": "sim",
+          "description": "验证：共 8 关，节奏为教学 1–2 关、常规 3–4 关、挑战 5–7 关、Boss 第 8 关",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-008",
+      "priority": "must",
+      "kind": "save",
+      "text": "版本化本地存档：关卡进度、最高分、星级、音频开关，存档版本号 1",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/app/SaveStore.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-008",
+          "kind": "browser",
+          "description": "验证：版本化本地存档：关卡进度、最高分、星级、音频开关，存档版本号 1",
+          "evidence": {
+            "status": "pass",
+            "check": "browser",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-009",
+      "priority": "should",
+      "kind": "ux",
+      "text": "暂停、重试、下一关在战斗场景内单次点击可达",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/app/GameApp.ts",
+        "assets/scenes/Main.scene"
+      ],
+      "tests": [
+        {
+          "testId": "T-009",
+          "kind": "browser",
+          "description": "验证：暂停、重试、下一关在战斗场景内单次点击可达",
+          "evidence": {
+            "status": "pass",
+            "check": "browser",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-010",
+      "priority": "should",
+      "kind": "rule",
+      "text": "经济：初始金币 120，放置价格 20，击杀奖励按波次表逐波结算",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-010",
+          "kind": "sim",
+          "description": "验证：经济：初始金币 120，放置价格 20，击杀奖励按波次表逐波结算",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-011",
+      "priority": "should",
+      "kind": "platform",
+      "text": "Web Mobile 为必验构建目标，Android/iOS 后续按平台构建",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "settings/v2/packages/project.json"
+      ],
+      "tests": [
+        {
+          "testId": "T-011",
+          "kind": "build",
+          "description": "验证：Web Mobile 为必验构建目标，Android/iOS 后续按平台构建",
+          "evidence": {
+            "status": "pass",
+            "check": "build",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "R-012",
+      "priority": "could",
+      "kind": "ux",
+      "text": "出售单位返还 50% 放置价格并回收其增益",
+      "source": {
+        "srcId": "SRC-002",
+        "locator": {
+          "kind": "section",
+          "title": "需求表",
+          "fromLine": 4,
+          "toLine": 20
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/app/GameApp.ts",
+        "assets/scenes/Main.scene"
+      ],
+      "tests": [
+        {
+          "testId": "T-012",
+          "kind": "browser",
+          "description": "验证：出售单位返还 50% 放置价格并回收其增益",
+          "evidence": {
+            "status": "pass",
+            "check": "browser",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "REQ-013",
+      "priority": "must",
+      "kind": "rule",
+      "text": "核心玩法：同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+      "source": {
+        "srcId": "SRC-001",
+        "locator": {
+          "kind": "section",
+          "title": "合成塔防·山门阵",
+          "fromLine": 2,
+          "toLine": 3
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/rules/merge.ts",
+        "assets/scripts/app/RuleBridge.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-013",
+          "kind": "sim",
+          "description": "验证：核心玩法：同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "REQ-014",
+      "priority": "must",
+      "kind": "content",
+      "text": "共 8 关，关卡 id 从 1 连续",
+      "source": {
+        "srcId": "SRC-003",
+        "locator": {
+          "kind": "table",
+          "header": [
+            "id",
+            "名称",
+            "初始金币",
+            "基地生命",
+            "波次",
+            "波次表",
+            "Boss",
+            "说明"
+          ]
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/game/content.ts",
+        "assets/scenes/Main.scene"
+      ],
+      "tests": [
+        {
+          "testId": "T-014",
+          "kind": "sim",
+          "description": "验证：共 8 关，关卡 id 从 1 连续",
+          "evidence": {
+            "status": "pass",
+            "check": "sim",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "REQ-015",
+      "priority": "must",
+      "kind": "ux",
+      "text": "界面方向 横屏（设计分辨率 1280×720）",
+      "source": {
+        "srcId": "SRC-001",
+        "locator": {
+          "kind": "section",
+          "title": "一句话定位",
+          "fromLine": 4,
+          "toLine": 7
+        }
+      },
+      "status": "confirmed",
+      "implementation": [
+        "assets/scripts/app/GameApp.ts",
+        "assets/scenes/Main.scene"
+      ],
+      "tests": [
+        {
+          "testId": "T-015",
+          "kind": "browser",
+          "description": "验证：界面方向 横屏（设计分辨率 1280×720）",
+          "evidence": {
+            "status": "pass",
+            "check": "browser",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "REQ-016",
+      "priority": "must",
+      "kind": "save",
+      "text": "版本化本地存档：通关进度、最高分、星级、音频设置，刷新后保持",
+      "source": {
+        "srcId": "SRC-001",
+        "locator": {
+          "kind": "user-input",
+          "field": "brief"
+        }
+      },
+      "status": "pending",
+      "implementation": [
+        "assets/scripts/app/SaveStore.ts"
+      ],
+      "tests": [
+        {
+          "testId": "T-016",
+          "kind": "browser",
+          "description": "验证：版本化本地存档：通关进度、最高分、星级、音频设置，刷新后保持",
+          "evidence": {
+            "status": "pass",
+            "check": "browser",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "requirementId": "REQ-017",
+      "priority": "must",
+      "kind": "platform",
+      "text": "Web Mobile 构建可运行；Android/iOS/鸿蒙按需在 Cocos Creator 构建",
+      "source": {
+        "srcId": "SRC-001",
+        "locator": {
+          "kind": "user-input",
+          "field": "brief"
+        }
+      },
+      "status": "pending",
+      "implementation": [
+        "settings/v2/packages/project.json"
+      ],
+      "tests": [
+        {
+          "testId": "T-017",
+          "kind": "build",
+          "description": "验证：Web Mobile 构建可运行；Android/iOS/鸿蒙按需在 Cocos Creator 构建",
+          "evidence": {
+            "status": "pass",
+            "check": "build",
+            "runId": "20261201-143223-21533-0f896e",
+            "evidence": "measured"
+          }
+        }
+      ]
+    }
+  ],
+  "evidenceSummary": {
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass"
+      },
+      {
+        "name": "sim",
+        "status": "pass"
+      },
+      {
+        "name": "build",
+        "status": "pass"
+      },
+      {
+        "name": "runtime-sim",
+        "status": "pass"
+      },
+      {
+        "name": "browser",
+        "status": "pass"
+      },
+      {
+        "name": "flow",
+        "status": "pass"
+      }
+    ]
+  }
+}
