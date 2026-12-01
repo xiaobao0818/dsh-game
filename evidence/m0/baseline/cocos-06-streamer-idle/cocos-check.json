@@ -1,0 +1,361 @@
+{
+  "ok": true,
+  "engine": "cocos",
+  "checks": [
+    {
+      "name": "structure",
+      "ok": true,
+      "info": {
+        "creator": "3.8.8",
+        "engine": "cocos",
+        "levels": 24
+      }
+    },
+    {
+      "name": "build",
+      "ok": true,
+      "info": {
+        "ms": 23799,
+        "out": "build/web-mobile/index.html"
+      }
+    },
+    {
+      "name": "browser",
+      "ok": true,
+      "info": {
+        "boot": {
+          "scene": "title",
+          "fps": 43,
+          "W": 720,
+          "H": 1280,
+          "gs": {
+            "W": 720,
+            "H": 1280
+          }
+        },
+        "play": {
+          "scene": "play",
+          "level": 3,
+          "fps": 4,
+          "rule": {
+            "status": "playing",
+            "phase": "plan",
+            "day": 1,
+            "ap": 2,
+            "coins": 110,
+            "rev": 0,
+            "fans": 0,
+            "target": 2777,
+            "fanTarget": 118,
+            "staff": 0,
+            "venue": 1,
+            "inc": 2.22,
+            "time": 1.1,
+            "kills": 0,
+            "win": false,
+            "stars": 0,
+            "reason": "",
+            "finalRatio": 0,
+            "spend": 0,
+            "hires": 0,
+            "upgs": 0,
+            "showUses": 0
+          }
+        },
+        "result": {
+          "scene": "play",
+          "fps": 4
+        },
+        "shots": {
+          "cocos-title": {
+            "file": "/Volumes/张小宝/202612/dsh-game/evidence/work/base-cocos-06-streamer-idle/shots/cocos-title.png",
+            "bytes": 28242
+          },
+          "cocos-play": {
+            "file": "/Volumes/张小宝/202612/dsh-game/evidence/work/base-cocos-06-streamer-idle/shots/cocos-play.png",
+            "bytes": 59556
+          },
+          "cocos-result": {
+            "file": "/Volumes/张小宝/202612/dsh-game/evidence/work/base-cocos-06-streamer-idle/shots/cocos-result.png",
+            "bytes": 22550
+          }
+        },
+        "durationMs": 18196
+      }
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    {
+      "name": "browser",
+      "msg": "FPS 偏低（无头软件渲染）：4"
+    },
+    {
+      "name": "browser",
+      "msg": "快进后未进入结算页（scene=play，status=won）"
+    }
+  ],
+  "stats": {
+    "build": {
+      "ok": true,
+      "ms": 23799
+    },
+    "browser": {
+      "boot": {
+        "scene": "title",
+        "fps": 43,
+        "W": 720,
+        "H": 1280,
+        "gs": {
+          "W": 720,
+          "H": 1280
+        }
+      },
+      "play": {
+        "scene": "play",
+        "level": 3,
+        "fps": 4,
+        "rule": {
+          "status": "playing",
+          "phase": "plan",
+          "day": 1,
+          "ap": 2,
+          "coins": 110,
+          "rev": 0,
+          "fans": 0,
+          "target": 2777,
+          "fanTarget": 118,
+          "staff": 0,
+          "venue": 1,
+          "inc": 2.22,
+          "time": 1.1,
+          "kills": 0,
+          "win": false,
+          "stars": 0,
+          "reason": "",
+          "finalRatio": 0,
+          "spend": 0,
+          "hires": 0,
+          "upgs": 0,
+          "showUses": 0
+        }
+      },
+      "result": {
+        "scene": "play",
+        "fps": 4
+      },
+      "shots": {
+        "cocos-title": {
+          "file": "/Volumes/张小宝/202612/dsh-game/evidence/work/base-cocos-06-streamer-idle/shots/cocos-title.png",
+          "bytes": 28242
+        },
+        "cocos-play": {
+          "file": "/Volumes/张小宝/202612/dsh-game/evidence/work/base-cocos-06-streamer-idle/shots/cocos-play.png",
+          "bytes": 59556
+        },
+        "cocos-result": {
+          "file": "/Volumes/张小宝/202612/dsh-game/evidence/work/base-cocos-06-streamer-idle/shots/cocos-result.png",
+          "bytes": 22550
+        }
+      },
+      "durationMs": 18196
+    }
+  },
+  "quality": {
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass",
+        "evidence": "标题/副标题/卖点/目标/操作齐备；关卡 24、章节 6",
+        "owner": "创意总监"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass",
+        "evidence": "3 条支柱 + 张力 + 反支柱已生成（见 02-游戏支柱）",
+        "owner": "创意总监"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass",
+        "evidence": "系统：roles / venues / shows / events",
+        "owner": "游戏设计师"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass",
+        "evidence": "id 连续=true，章节覆盖=true",
+        "owner": "关卡设计师"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass",
+        "evidence": "最大相邻跳变 13%（>25% 告警）",
+        "owner": "系统设计师"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass",
+        "evidence": "第 1 关承担教学（无文字弹窗，必须用才能过）",
+        "owner": "关卡设计师"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "pass",
+        "evidence": "日经营经济：日结算是核心节奏：每日收益 = 员工产出 − 工资 − 租金；目标按天数累计。若日收益恒定，后期目标线性上涨会变成挂机等待——需要节目/场地升级提供跳变。",
+        "owner": "经济设计师"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass",
+        "evidence": "所有定义表数值均为有限正数，无 NaN/Infinity",
+        "owner": "经济设计师"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass",
+        "evidence": "save.v=1，存档走 deepMerge 迁移",
+        "owner": "程序"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass",
+        "evidence": "内容指纹 93918f755d59a49a（同种子可复现）",
+        "owner": "程序"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "pass",
+        "evidence": "按钮高度 48–62（≥44）；键盘 Esc/P/Enter/空格可用",
+        "owner": "UX"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "pass",
+        "evidence": "正文/强调/危险/成功/次要文字均 ≥4.5:1",
+        "owner": "无障碍"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass",
+        "evidence": "设置项 lowfx 可关闭震动/闪屏（P0 光敏安全）",
+        "owner": "无障碍"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass",
+        "evidence": "玩家可见字符串约 46 条 / 中文 445 字；建议抽 i18n 表",
+        "owner": "本地化"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass",
+        "evidence": "未发现 TODO/占位/待定",
+        "owner": "QA"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "pass",
+        "evidence": "Cocos 构建 23799ms",
+        "owner": "主程序"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "fail",
+        "evidence": "Cocos 快进结算：win=undefined",
+        "owner": "QA"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "未评估",
+        "evidence": "Cocos 档暂未测摆烂；HTML 档由仿真给出",
+        "owner": "QA"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "pass",
+        "evidence": "Cocos scene=play fps=4",
+        "owner": "QA"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual",
+        "evidence": "见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级",
+        "owner": "制作人"
+      }
+    ],
+    "contrast": [
+      {
+        "label": "正文 text / 深底 ink",
+        "fg": "#ffffff",
+        "bg": "#12162a",
+        "ratio": 17.89,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "正文 text / 面板 ui",
+        "fg": "#ffffff",
+        "bg": "rgba(16,20,36,.88)",
+        "ratio": 18.3,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "强调 accent / 深底 ink",
+        "fg": "#ffd76a",
+        "bg": "#12162a",
+        "ratio": 12.93,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "危险 danger / 面板 ui",
+        "fg": "#ff4d4d",
+        "bg": "rgba(16,20,36,.88)",
+        "ratio": 5.6,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "成功 ok / 面板 ui",
+        "fg": "#5ce0a0",
+        "bg": "rgba(16,20,36,.88)",
+        "ratio": 11,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "次要文字 / 天空 sky",
+        "fg": "#ffffff",
+        "bg": "#141a33",
+        "ratio": 17.14,
+        "bodyPass": true,
+        "largePass": true
+      }
+    ],
+    "lowContrast": [],
+    "placeholders": [],
+    "fingerprint": "93918f755d59a49a"
+  }
+}

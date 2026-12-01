@@ -1,0 +1,1 @@
+{"sample":"cocos-06-streamer-idle","kind":"cocos","engine_src":"git-worktree c5270ce","cmd":"node engine/forge.mjs check --dir .","exit":1,"seconds":42,"workdir":"evidence/work/base-cocos-06-streamer-idle"}

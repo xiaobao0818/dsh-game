@@ -1,0 +1,1 @@
+{"sample":"html-06-streamer-idle","kind":"html","engine_src":"git-worktree c5270ce","cmd":"node engine/forge.mjs check --dir .","exit":0,"seconds":9,"workdir":"evidence/work/base-html-06-streamer-idle"}

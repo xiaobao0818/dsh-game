@@ -1,0 +1,1 @@
+{"sample":"html-02-star-survivor","kind":"html","engine_src":"git-worktree c5270ce","cmd":"node engine/forge.mjs check --dir .","exit":0,"seconds":10,"workdir":"evidence/work/base-html-02-star-survivor"}

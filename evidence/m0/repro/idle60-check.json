@@ -1,0 +1,155 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "data",
+      "ok": true,
+      "info": {
+        "levels": 60,
+        "chapters": 6,
+        "defs": 4
+      }
+    },
+    {
+      "name": "sim",
+      "ok": true,
+      "info": {
+        "wins": 35,
+        "total": 60,
+        "minSec": 124.8,
+        "maxSec": 124.9,
+        "idleWins": 0
+      }
+    },
+    {
+      "name": "singlefile",
+      "ok": true,
+      "info": {
+        "file": "写字楼经营记.html",
+        "kb": 147.7,
+        "external": 0
+      }
+    }
+  ],
+  "failures": [
+    {
+      "name": "sim",
+      "msg": "第 36 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 37 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 38 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 39 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 40 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 41 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 42 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 43 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 44 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 45 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 46 关机器人未能通关（lost，124.9s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 47 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 48 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 49 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 50 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 51 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 52 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 53 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 54 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 55 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 56 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 57 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 58 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 59 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "第 60 关机器人未能通关（lost，124.8s）"
+    },
+    {
+      "name": "sim",
+      "msg": "机器人通关 35/60"
+    }
+  ],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 35,
+      "total": 60,
+      "minSec": 124.8,
+      "maxSec": 124.9,
+      "idleWins": 0
+    },
+    "singlefile": {
+      "file": "写字楼经营记.html",
+      "kb": 147.7,
+      "external": 0
+    }
+  }
+}

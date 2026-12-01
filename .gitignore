@@ -3,3 +3,25 @@ node_modules/
 *.log
 *.tmp
 tmp/
+
+# Cocos Creator 生成的缓存（可随时重建）
+samples/*/library/
+samples/*/temp/
+samples/*/profiles/
+samples/*/local/
+samples/*/settings/v2/packages/*.json.bak
+examples/*/library/
+examples/*/temp/
+examples/*/profiles/
+examples/*/local/
+
+# 验收过程中的大体量中间产物（保留报告/截图/构建产物）
+evidence/**/work/
+evidence/**/work-*/
+evidence/**/delivery/runs/*/staging/
+evidence/**/delivery/runs/*/archive/
+evidence/**/delivery/archive/
+samples/*/delivery/runs/*/staging/
+samples/*/delivery/runs/*/archive/
+samples/*/delivery/archive/
+samples/*/delivery/candidates/

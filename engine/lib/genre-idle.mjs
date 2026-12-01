@@ -11,6 +11,8 @@
  * ========================================================================= */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRule as createIdleRule } from '../rules/idle.js';
+import { RNG as CalRNG, silentAudio as calAudio, silentFx as calFx } from '../base/js/core.js';
 
 
 
@@ -130,6 +132,12 @@ export function buildContent({ theme, title, subtitle, tagline, levelCount = 24,
   const levels = buildLevels({ levelCount, seed, place, roles, venues, shows });
   const chapters = buildChapters(levelCount, place);
 
+  // 先搭一个临时 content，用真实规则层的机器人校准目标曲线（M4：36~60 关不再退化）
+  const provisional = {
+    slug: 'idle-dev', defs: { roles, venues, shows, events }, theme: { id: th.id, name: th.name, mood: th.mood, palette, music: th.music, vocab: V },
+  };
+  calibrateLevels(provisional, levels, { levelCount, seed });
+
   return {
     slug: 'idle-dev',
     genre: meta.id,
@@ -229,6 +237,63 @@ function buildChapters(levelCount, place) {
     if (ids.length) chapters.push({ name: names[i], levels: ids });
   }
   return chapters;
+}
+
+
+/* ---------------------- 目标曲线校准（机器人实测可达值） ----------------------
+ * 旧实现用指数曲线外推目标：24 关勉强成立，36 关以后目标超过可达收入，
+ * 机器人 35/60 通关。这里改成「先跑真实规则层机器人测可达收入/粉丝，再按
+ * 0.48→0.66（收入）与 0.45→0.57（粉丝）的比例设目标」，并验证一次；
+ * 仍失败就按 12% 递减，最多 4 轮。校准记录写进每关 calibrated 字段，便于审计。
+ */
+function simulateIdle(content, level) {
+  let result = null;
+  const svc = {
+    content, level, levelId: level.id, W: 720, H: 1280, portrait: true,
+    rng: new CalRNG('check:idle-dev:' + level.id + ':0'),
+    save: { settings: {}, data: {} }, audio: calAudio, fx: calFx, art: null,
+    finish: (p) => { if (!result) result = p; }, toast: () => {},
+  };
+  const rule = createIdleRule(svc);
+  rule.init();
+  let frames = 0, maxRev = 0, maxFans = 0;
+  const cap = 600 * 60;
+  while (rule.status === 'playing' && frames < cap) {
+    if (rule.bot) rule.bot(1 / 60);
+    rule.update(1 / 60);
+    frames++;
+    const d = rule.debug ? rule.debug() : {};
+    if (d.rev > maxRev) maxRev = d.rev;
+    if (d.fans > maxFans) maxFans = d.fans;
+  }
+  return { status: rule.status, rev: maxRev, fans: maxFans, seconds: +(frames / 60).toFixed(1) };
+}
+
+function calibrateLevels(content, levels, { levelCount }) {
+  for (const lv of levels) {
+    const t = levelCount > 1 ? (lv.id - 1) / (levelCount - 1) : 0;
+    const ratio = 0.48 + 0.18 * t;         // 目标/可达（收入）
+    const fanRatio = 0.45 + 0.12 * t;      // 目标/可达（粉丝）
+    const probe = simulateIdle(content, { ...lv, target: Infinity, fanTarget: Infinity });
+    let target = Math.max(100, Math.round(probe.rev * ratio));
+    let fanTarget = Math.max(10, Math.round(probe.fans * fanRatio));
+    let adjustments = 0, verify = null;
+    for (let i = 0; i < 4; i++) {
+      verify = simulateIdle(content, { ...lv, target, fanTarget });
+      if (verify.status === 'won') break;
+      target = Math.round(target * 0.88);
+      fanTarget = Math.round(fanTarget * 0.88);
+      adjustments++;
+    }
+    lv.target = target;
+    lv.fanTarget = fanTarget;
+    lv.calibrated = {
+      achievedRev: Math.round(probe.rev), achievedFans: Math.round(probe.fans),
+      ratio: +ratio.toFixed(3), fanRatio: +fanRatio.toFixed(3),
+      adjustments, verified: verify.status, verifyRev: Math.round(verify.rev), verifyFans: Math.round(verify.fans),
+    };
+    lv.scale = { target: +ratio.toFixed(3), fan: Math.round(fanTarget) };
+  }
 }
 
 /* ============================== CLI ============================== */

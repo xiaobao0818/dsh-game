@@ -1,0 +1,324 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "data",
+      "ok": true,
+      "info": {
+        "levels": 25,
+        "chapters": 5,
+        "defs": 9
+      }
+    },
+    {
+      "name": "sim",
+      "ok": true,
+      "info": {
+        "wins": 25,
+        "total": 25,
+        "minSec": 29.4,
+        "maxSec": 32.1,
+        "idleWins": 0
+      }
+    },
+    {
+      "name": "singlefile",
+      "ok": true,
+      "info": {
+        "file": "老小区归位.html",
+        "kb": 141.1,
+        "external": 0
+      }
+    },
+    {
+      "name": "browser",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "rule": {
+          "time": 2.88,
+          "score": 0,
+          "moves": 0,
+          "kills": 0,
+          "clears": 0,
+          "cleared": 0,
+          "total": 24,
+          "queue": 19,
+          "belt": 0,
+          "pull": 3,
+          "jam": 0,
+          "lanes": [
+            0,
+            2,
+            3
+          ],
+          "planFails": 0,
+          "status": "playing"
+        },
+        "save": {
+          "unlocked": 1,
+          "stars": 0
+        }
+      }
+    },
+    {
+      "name": "browser-result",
+      "ok": true,
+      "info": {
+        "ok": true
+      }
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 25,
+      "total": 25,
+      "minSec": 29.4,
+      "maxSec": 32.1,
+      "idleWins": 0
+    },
+    "singlefile": {
+      "file": "老小区归位.html",
+      "kb": 141.1,
+      "external": 0
+    },
+    "browser": {
+      "ok": true,
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "W": 720,
+      "H": 1280,
+      "rule": {
+        "time": 2.88,
+        "score": 0,
+        "moves": 0,
+        "kills": 0,
+        "clears": 0,
+        "cleared": 0,
+        "total": 24,
+        "queue": 19,
+        "belt": 0,
+        "pull": 3,
+        "jam": 0,
+        "lanes": [
+          0,
+          2,
+          3
+        ],
+        "planFails": 0,
+        "status": "playing"
+      },
+      "save": {
+        "unlocked": 1,
+        "stars": 0
+      }
+    }
+  },
+  "quality": {
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass",
+        "evidence": "标题/副标题/卖点/目标/操作齐备；关卡 25、章节 5",
+        "owner": "创意总监"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass",
+        "evidence": "3 条支柱 + 张力 + 反支柱已生成（见 02-游戏支柱）",
+        "owner": "创意总监"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass",
+        "evidence": "系统：beltCap / laneCap / windowMax / pullCharges / beat / scorePerClear / comboBonus / starParScale / colors",
+        "owner": "游戏设计师"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass",
+        "evidence": "id 连续=true，章节覆盖=true",
+        "owner": "关卡设计师"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass",
+        "evidence": "最大相邻跳变 12%（>25% 告警）",
+        "owner": "系统设计师"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass",
+        "evidence": "第 1 关承担教学（无文字弹窗，必须用才能过）",
+        "owner": "关卡设计师"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "pass",
+        "evidence": "分数经济：解谜经济是“步数/环道容量”而非货币：难度来自颜色数、窗口大小与初始队列。检查点是求解长度与 par 的比值（1.0~1.3 为健康）。",
+        "owner": "经济设计师"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass",
+        "evidence": "所有定义表数值均为有限正数，无 NaN/Infinity",
+        "owner": "经济设计师"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass",
+        "evidence": "save.v=1，存档走 deepMerge 迁移",
+        "owner": "程序"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass",
+        "evidence": "内容指纹 85242373bf6e1c3e（同种子可复现）",
+        "owner": "程序"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "pass",
+        "evidence": "按钮高度 48–62（≥44）；键盘 Esc/P/Enter/空格可用",
+        "owner": "UX"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "pass",
+        "evidence": "正文/强调/危险/成功/次要文字均 ≥4.5:1",
+        "owner": "无障碍"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass",
+        "evidence": "设置项 lowfx 可关闭震动/闪屏（P0 光敏安全）",
+        "owner": "无障碍"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass",
+        "evidence": "玩家可见字符串约 41 条 / 中文 410 字；建议抽 i18n 表",
+        "owner": "本地化"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass",
+        "evidence": "未发现 TODO/占位/待定",
+        "owner": "QA"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "pass",
+        "evidence": "单文件 141.1 KB / 外部引用 0",
+        "owner": "主程序"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "pass",
+        "evidence": "25/25",
+        "owner": "QA"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "pass",
+        "evidence": "不操作通关 0/25",
+        "owner": "QA"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "pass",
+        "evidence": "scene=play fps=60",
+        "owner": "QA"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual",
+        "evidence": "见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级",
+        "owner": "制作人"
+      }
+    ],
+    "contrast": [
+      {
+        "label": "正文 text / 深底 ink",
+        "fg": "#ffffff",
+        "bg": "#12162a",
+        "ratio": 17.89,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "正文 text / 面板 ui",
+        "fg": "#ffffff",
+        "bg": "rgba(16,20,36,.88)",
+        "ratio": 18.3,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "强调 accent / 深底 ink",
+        "fg": "#ffd76a",
+        "bg": "#12162a",
+        "ratio": 12.93,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "危险 danger / 面板 ui",
+        "fg": "#ff4d4d",
+        "bg": "rgba(16,20,36,.88)",
+        "ratio": 5.6,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "成功 ok / 面板 ui",
+        "fg": "#5ce0a0",
+        "bg": "rgba(16,20,36,.88)",
+        "ratio": 11,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "次要文字 / 天空 sky",
+        "fg": "#ffffff",
+        "bg": "#141a33",
+        "ratio": 17.14,
+        "bodyPass": true,
+        "largePass": true
+      }
+    ],
+    "lowContrast": [],
+    "placeholders": [],
+    "fingerprint": "85242373bf6e1c3e"
+  }
+}

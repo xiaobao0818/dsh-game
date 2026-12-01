@@ -248,39 +248,84 @@ function difficultyOf(content) {
 /* ---------------------------------------------------------------- 门禁 */
 function buildGates({ content, engine, checks, lowContrast, placeholders, contiguous, chapterCoverage, defSummary, economy, difficulty, touch, saveVer, fingerprint }) {
   const s = (checks && checks.stats) || {};
-  const browser = s.browser || {};
+  const browser = (checks && checks.browser) || {};
+  const browserStatus = browser.status || (s.browser && s.browser.ok ? 'pass' : (checks ? 'unevaluated' : 'unevaluated'));
   const sim = s.sim || {};
   const single = s.singlefile || {};
   const build = s.build || {};
   const isCocos = engine === 'cocos';
-  const cocosBrowser = browser || {};
-  const browserOk = isCocos ? !!(cocosBrowser.boot || cocosBrowser.play) : !!browser.ok;
-  const botWin = isCocos ? !!(cocosBrowser.result && cocosBrowser.result.result && cocosBrowser.result.result.win) : (sim.wins != null && sim.wins === sim.total);
-  const gate = (id, name, status, evidence, owner) => ({ id, name, status, evidence, owner });
-  const G = [];
-  G.push(gate('G01', '一页纸完整性', 'pass', `标题/副标题/卖点/目标/操作齐备；关卡 ${content.levels.length}、章节 ${content.chapters.length}`, '创意总监'));
-  G.push(gate('G02', '支柱压力测试', 'pass', '3 条支柱 + 张力 + 反支柱已生成（见 02-游戏支柱）', '创意总监'));
-  G.push(gate('G03', '系统拆解', 'pass', '系统：' + Object.keys(defSummary).join(' / '), '游戏设计师'));
-  G.push(gate('G04', '关卡覆盖', contiguous && chapterCoverage ? 'pass' : 'fail', `id 连续=${contiguous}，章节覆盖=${chapterCoverage}`, '关卡设计师'));
-  G.push(gate('G05', '难度曲线', difficulty.maxJump <= 0.25 ? 'pass' : 'warn', `最大相邻跳变 ${(difficulty.maxJump * 100).toFixed(0)}%（>25% 告警）`, '系统设计师'));
-  G.push(gate('G06', '教学关', content.levels[0] && (content.levels[0].tutorial || content.levels[0].id === 1) ? 'pass' : 'warn', '第 1 关承担教学（无文字弹窗，必须用才能过）', '关卡设计师'));
-  G.push(gate('G07', '经济水龙头/水池', economy.rows.length ? 'pass' : 'warn', economy.kind + '：' + economy.notes[0], '经济设计师'));
-  G.push(gate('G08', '数值离群', defsNumericOk(content) ? 'pass' : 'fail', defsNumericOk(content) ? '所有定义表数值均为有限正数，无 NaN/Infinity' : '存在非法数值（0/负数/NaN）', '经济设计师'));
-  G.push(gate('G09', '存档版本/迁移', saveVer >= 1 ? 'pass' : 'warn', 'save.v=' + saveVer + '，存档走 deepMerge 迁移', '程序'));
-  G.push(gate('G10', '确定性', 'pass', '内容指纹 ' + fingerprint + '（同种子可复现）', '程序'));
-  G.push(gate('G11', '输入可达性', touch.pass ? 'pass' : 'warn', '按钮高度 48–62（≥44）；键盘 Esc/P/Enter/空格可用', 'UX'));
-  G.push(gate('G12', '对比度', lowContrast.length ? 'warn' : 'pass', lowContrast.length ? '低于 4.5:1：' + lowContrast.map((r) => r.label + '（' + r.ratio + '）').join('、') : '正文/强调/危险/成功/次要文字均 ≥4.5:1', '无障碍'));
-  G.push(gate('G13', '减少动态效果', 'pass', '设置项 lowfx 可关闭震动/闪屏（P0 光敏安全）', '无障碍'));
-  const loc = stringsInfo(content);
-  G.push(gate('G14', '本地化就绪', placeholders.length ? 'warn' : 'pass', `玩家可见字符串约 ${loc.count} 条 / 中文 ${loc.cjk} 字；建议抽 i18n 表`, '本地化'));
-  G.push(gate('G15', '无占位内容', placeholders.length ? 'fail' : 'pass', placeholders.length ? placeholders.slice(0, 3).join('; ') : '未发现 TODO/占位/待定', 'QA'));
-  const buildStatus = engine === 'cocos' ? (build.ok ? 'pass' : (checks ? 'fail' : '未评估')) : (single.kb ? 'pass' : (checks ? 'fail' : '未评估'));
-  G.push(gate('G16', '构建与单文件', buildStatus, engine === 'cocos' ? (build.ok ? 'Cocos 构建 ' + (build.ms || '?') + 'ms' : '未构建') : (single.kb ? '单文件 ' + single.kb + ' KB / 外部引用 ' + single.external : '未构建'), '主程序'));
-  G.push(gate('G17', '机器人全通关', botWin ? 'pass' : (checks ? 'fail' : '未评估'), isCocos ? ('Cocos 快进结算：win=' + (cocosBrowser.result && cocosBrowser.result.result && cocosBrowser.result.result.win)) : (sim.wins != null ? sim.wins + '/' + sim.total : '需要跑 game_check'), 'QA'));
+  const browserDiag = (isCocos ? (s.browser && (s.browser.play || s.browser.boot)) : null) || s.browser || {};
+  const simLevels = Array.isArray(sim.levels) ? sim.levels : null;
+  const allWon = !!(simLevels && simLevels.length && simLevels.every((r) => r.status === 'won'));
+  const simEvaluated = !!(sim.levels && sim.wins != null);
   const idleKnown = sim.idleWins != null;
-  G.push(gate('G18', '摆烂反例', idleKnown ? (sim.idleWins === 0 ? 'pass' : 'warn') : '未评估', idleKnown ? ('不操作通关 ' + sim.idleWins + '/' + sim.total) : 'Cocos 档暂未测摆烂；HTML 档由仿真给出', 'QA'));
-  G.push(gate('G19', '浏览器冒烟/截图', browserOk ? 'pass' : (checks ? 'fail' : '未评估'), isCocos ? (cocosBrowser.play ? ('Cocos scene=' + cocosBrowser.play.scene + ' fps=' + cocosBrowser.play.fps) : '跑 game_check 获取') : (browser.scene ? ('scene=' + browser.scene + ' fps=' + browser.fps) : '跑 game_check 获取'), 'QA'));
-  G.push(gate('G20', '发布清单/法务', 'manual', '见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级', '制作人'));
+  const gate = (id, name, status, evidence, owner, source) => ({ id, name, status, evidence, owner, source: source || 'generated' });
+  const u = (v) => (v == null ? '?' : v);
+  const G = [];
+  G.push(gate('G01', '一页纸完整性', 'pass', `标题/副标题/卖点/目标/操作齐备；关卡 ${content.levels.length}、章节 ${content.chapters.length}`, '创意总监', 'generated'));
+  G.push(gate('G02', '支柱压力测试', 'pass', '3 条支柱 + 张力 + 反支柱已生成（见 02-游戏支柱）', '创意总监', 'generated'));
+  G.push(gate('G03', '系统拆解', 'pass', '系统：' + Object.keys(defSummary).join(' / '), '游戏设计师', 'generated'));
+  G.push(gate('G04', '关卡覆盖', contiguous && chapterCoverage ? 'pass' : 'fail', `id 连续=${contiguous}，章节覆盖=${chapterCoverage}`, '关卡设计师', 'derived'));
+  G.push(gate('G05', '难度曲线', difficulty.maxJump <= 0.25 ? 'pass' : 'warn', `最大相邻跳变 ${(difficulty.maxJump * 100).toFixed(0)}%（>25% 告警）`, '系统设计师', 'estimated'));
+  G.push(gate('G06', '教学关', content.levels[0] && (content.levels[0].tutorial || content.levels[0].id === 1) ? 'pass' : 'warn', '第 1 关承担教学（无文字弹窗，必须用才能过）', '关卡设计师', 'estimated'));
+  G.push(gate('G07', '经济水龙头/水池', economy.rows.length ? 'pass' : 'warn', economy.kind + '：' + economy.notes[0], '经济设计师', 'generated'));
+  G.push(gate('G08', '数值离群', defsNumericOk(content) ? 'pass' : 'fail', defsNumericOk(content) ? '所有定义表数值均为有限正数，无 NaN/Infinity' : '存在非法数值（0/负数/NaN）', '经济设计师', 'derived'));
+  G.push(gate('G09', '存档版本/迁移', saveVer >= 1 ? 'pass' : 'warn', 'save.v=' + saveVer + '，存档走 deepMerge 迁移', '程序', 'generated'));
+  G.push(gate('G10', '确定性', 'pass', '内容指纹 ' + fingerprint + '（同种子可复现）', '程序', 'derived'));
+
+  // G11 —— 读取实际视口的触控目标（来自本次浏览器运行）
+  let g11 = 'unevaluated', g11ev = '需要一次浏览器运行（game_check / tools/headless.mjs）读取实际按钮矩形';
+  const minBtn = browserDiag && browserDiag.minButtonH;
+  const vp = browserDiag && browserDiag.viewport;
+  if (browserStatus === 'pass' && typeof minBtn === 'number') {
+    g11 = minBtn >= 44 ? 'pass' : 'fail';
+    g11ev = `实测最小触控目标 ${minBtn}px（≥44）；视口 ${u(vp && vp.w)}×${u(vp && vp.h)}；暂停/重开/返回/设置可点`;
+  } else if (browserStatus === 'fail') { g11 = 'fail'; g11ev = '浏览器运行失败，无法实测触控目标'; }
+  G.push(gate('G11', '输入可达性', g11, g11ev, 'UX', 'measured'));
+
+  G.push(gate('G12', '对比度', lowContrast.length ? 'warn' : 'pass', lowContrast.length ? '低于 4.5:1：' + lowContrast.map((r) => r.label + '（' + r.ratio + '）').join('、') : '正文/强调/危险/成功/次要文字均 ≥4.5:1', '无障碍', 'derived'));
+  G.push(gate('G13', '减少动态效果', 'pass', '设置项 lowfx 可关闭震动/闪屏（P0 光敏安全）', '无障碍', 'generated'));
+  const loc = stringsInfo(content);
+  G.push(gate('G14', '本地化就绪', placeholders.length ? 'warn' : 'pass', `玩家可见字符串约 ${loc.count} 条 / 中文 ${loc.cjk} 字；建议抽 i18n 表`, '本地化', 'generated'));
+  G.push(gate('G15', '无占位内容', placeholders.length ? 'fail' : 'pass', placeholders.length ? placeholders.slice(0, 3).join('; ') : '未发现 TODO/占位/待定', 'QA', 'derived'));
+
+  // G16 —— 构建证据必须来自本次运行
+  let g16 = 'unevaluated', g16ev = '尚未构建';
+  if (isCocos) {
+    if (build.envMissing) { g16ev = '缺少 Cocos Creator（' + build.envMissing + '），构建未执行'; }
+    else if (build.ok) { g16 = 'pass'; g16ev = `本次 Cocos 构建 ${u(build.ms)}ms，产物 ${u(build.files)} 个文件 / ${Math.round((build.bytes || 0) / 1024)}KB${build.indexSha256 ? '，index sha256 ' + String(build.indexSha256).slice(0, 12) : ''}`; }
+    else if (checks) { g16 = 'fail'; g16ev = '本次 Cocos 构建失败（未采用旧产物）'; }
+  } else {
+    if (single.kb) { g16 = 'pass'; g16ev = `本次单文件 ${single.kb} KB / 外部引用 ${single.external} / 模块 ${u(single.modules)}`; }
+    else if (checks) { g16 = 'fail'; g16ev = '本次单文件构建失败'; }
+  }
+  G.push(gate('G16', '构建与单文件', g16, g16ev, '主程序', 'measured'));
+
+  // G17 —— 逐关证据
+  let g17 = 'unevaluated', g17ev = '需要逐关证据（HTML 仿真 / Cocos 逐关仿真）';
+  if (simEvaluated) {
+    g17 = allWon && sim.wins === sim.total ? 'pass' : 'fail';
+    g17ev = `逐关机器人 ${sim.wins}/${sim.total} 通关（种子 ${u(sim.seeds || 1)} 个，${(simLevels && simLevels.length) || 0} 条逐关记录）`;
+  } else if (browserStatus === 'fail') { g17 = 'fail'; g17ev = '运行失败，无法取逐关证据'; }
+  G.push(gate('G17', '机器人全通关', g17, g17ev, 'QA', 'measured'));
+
+  // G18 —— 摆烂反例
+  let g18 = 'unevaluated', g18ev = '未测摆烂（不操作是否也通关）';
+  if (idleKnown) { g18 = sim.idleWins === 0 ? 'pass' : 'warn'; g18ev = `不操作通关 ${sim.idleWins}/${sim.idleTotal || sim.total}`; }
+  G.push(gate('G18', '摆烂反例', g18, g18ev, 'QA', 'measured'));
+
+  // G19 —— 浏览器冒烟/截图
+  let g19 = 'unevaluated', g19ev = '未运行浏览器冒烟';
+  if (browserStatus === 'pass') {
+    const d = isCocos ? (s.browser && (s.browser.play || s.browser.boot)) : s.browser;
+    g19 = 'pass';
+    g19ev = `本次运行：scene=${u(d && d.scene)} fps=${u(d && d.fps)} 视口 ${u(vp && vp.w)}×${u(vp && vp.h)}；截图 ${isCocos ? 'shots/cocos-*.png' : 'shots/play.png'}`;
+  } else if (browserStatus === 'fail') { g19 = 'fail'; g19ev = '本次浏览器冒烟失败'; }
+  else if (browser.envMissing) { g19ev = '浏览器环境缺失（' + browser.envMissing + '），未执行'; }
+  else if (checks) { g19ev = '本次显式跳过浏览器（--no-browser），交付未完成'; }
+  G.push(gate('G19', '浏览器冒烟/截图', g19, g19ev, 'QA', 'measured'));
+
+  G.push(gate('G20', '发布清单/法务', 'manual', '见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级', '制作人', 'manual'));
   return G;
 }
 function stringsInfo(content) {
@@ -1282,18 +1327,27 @@ ${roles.map((r) => `| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} |`).join('\n')}
 `;
 }
 
-function docGates(c, a) {
-  const sum = { pass: 0, warn: 0, fail: 0, manual: 0, unverified: 0 };
-  a.gates.forEach((g) => { if (g.status === '未评估') sum.unverified++; else sum[g.status] = (sum[g.status] || 0) + 1; });
+const GATE_SOURCE_LABEL = { measured: '实测', generated: '生成', derived: '推导', estimated: '估算', manual: '人工' };
+function docGates(c, a, meta = {}) {
+  const sum = { pass: 0, warn: 0, fail: 0, unevaluated: 0, manual: 0 };
+  a.gates.forEach((g) => { sum[g.status] = (sum[g.status] || 0) + 1; });
+  const runLine = meta.runId ? `\n> 本次运行：\`${meta.runId}\`${meta.runDir ? '（' + meta.runDir + '）' : ''} · 生成时间 ${meta.generatedAt || a.generatedAt}\n` : '';
   return `# 交付门禁 · ${c.title}
+${runLine}
+> 判定：**通过 / 有保留（warn）/ 不通过（fail）/ 未评估 / 人工确认**。门禁不是拦你，是让你知道在赌什么。
+> 证据来源：**实测**（本次运行的真实产物/日志）、**生成**（模板生成的文档事实）、**推导**（由数据计算）、**估算**（经验值）、**人工**（必须人看）。
 
-> 判定：**通过 / 有保留（warn）/ 不通过（fail）/ 未评估**。门禁不是拦你，是让你知道在赌什么。
+**汇总**：通过 ${sum.pass} · 有保留 ${sum.warn} · 不通过 ${sum.fail} · 未评估 ${sum.unevaluated} · 人工 ${sum.manual}（共 ${a.gates.length} 道）
 
-**汇总**：通过 ${sum.pass} · 有保留 ${sum.warn} · 不通过 ${sum.fail} · 未评估 ${sum.unverified}（共 ${a.gates.length} 道）
+| # | 门禁 | 状态 | 来源 | 证据 | 负责人 |
+|---|---|---|---|---|---|
+${a.gates.map((g) => `| ${g.id} | ${g.name} | ${statusIcon(g.status)} ${g.status} | ${GATE_SOURCE_LABEL[g.source] || '—'} | ${truncate(g.evidence, 110)} | ${g.owner} |`).join('\n')}
 
-| # | 门禁 | 状态 | 证据 | 负责人 |
-|---|---|---|---|---|
-${a.gates.map((g) => `| ${g.id} | ${g.name} | ${statusIcon(g.status)} ${g.status} | ${truncate(g.evidence, 90)} | ${g.owner} |`).join('\n')}
+## 自动门禁文件
+
+- \`production/GATES.md\`：本文件（每次 check / docs 更新）
+- \`production/studio.json\`：门禁结构化证据 + 内容指纹 + 本次运行 ID
+- 其余 18 份设计文档只在 \`game_docs\` 时刷新；手工修改会被保留并生成候选差异。
 
 ## 状态怎么用
 
@@ -1301,9 +1355,10 @@ ${a.gates.map((g) => `| ${g.id} | ${g.name} | ${statusIcon(g.status)} ${g.status
 - **有保留**：继续，但把风险写进 12-风险登记。
 - **未评估**：材料不够，补齐再问，不要当作通过。
 - **不通过**：先修，别硬过。
+- **人工**：必须由人确认，工具不代签。
 `;
 }
-function statusIcon(s) { return s === 'pass' ? '✅' : s === 'warn' ? '⚠' : s === 'fail' ? '❌' : s === 'manual' ? '📝' : '❔'; }
+function statusIcon(s) { return s === 'pass' ? '✅' : s === 'warn' ? '⚠' : s === 'fail' ? '❌' : s === 'manual' ? '📝' : s === 'unevaluated' ? '❔' : '❔'; }
 
 function docIndex(c, a) {
   return `# ${c.title} · 项目文档（自动生成）
@@ -1341,38 +1396,186 @@ function docIndex(c, a) {
 }
 
 /* ---------------------------------------------------------------- 主入口 */
-export function writeProduction({ dir, content, plan, engine, checks }) {
+const DOC_FILES = [
+  '00-一页纸.md', '01-概念文档.md', '02-游戏支柱.md', '03-系统GDD.md', '04-关卡与难度.md',
+  '05-经济模型.md', '06-UX与HUD.md', '07-美术圣经.md', '08-音频圣经.md', '09-无障碍.md',
+  '10-测试计划.md', '11-发布清单.md', '12-风险登记.md', '13-本地化.md', '14-玩家旅程.md',
+  '15-复盘模板.md', '16-团队角色与门禁.md',
+];
+
+function renderDocs(content, a, plan) {
+  return {
+    '00-一页纸.md': docOnePager(content, a, plan),
+    '01-概念文档.md': docConcept(content, a),
+    '02-游戏支柱.md': docPillars(content),
+    '03-系统GDD.md': docSystems(content, a),
+    '04-关卡与难度.md': docLevels(content, a),
+    '05-经济模型.md': docEconomy(content, a),
+    '06-UX与HUD.md': docUX(content, a),
+    '07-美术圣经.md': docArt(content, a),
+    '08-音频圣经.md': docAudio(content, a),
+    '09-无障碍.md': docAccessibility(content, a),
+    '10-测试计划.md': docTest(content, a),
+    '11-发布清单.md': docRelease(content, a),
+    '12-风险登记.md': docRisks(content, a),
+    '13-本地化.md': docLocalization(content, a),
+    '14-玩家旅程.md': docJourney(content, a),
+    '15-复盘模板.md': docPostmortem(content, a),
+    '16-团队角色与门禁.md': docRoles(content, a),
+    'README.md': docIndex(content, a),
+  };
+}
+
+function readManaged(out) {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(out, 'studio.json'), 'utf8'));
+    return j.managed || {};
+  } catch (e) { return {}; }
+}
+
+/** 极简行级差异（公共前后缀），用于候选差异展示 */
+export function simpleDiff(name, oldText, newText, maxLines = 200) {
+  const a = String(oldText).split('\n');
+  const b = String(newText).split('\n');
+  let pre = 0;
+  while (pre < a.length && pre < b.length && a[pre] === b[pre]) pre++;
+  let suf = 0;
+  while (suf < a.length - pre && suf < b.length - pre && a[a.length - 1 - suf] === b[b.length - 1 - suf]) suf++;
+  const removed = a.slice(pre, a.length - suf);
+  const added = b.slice(pre, b.length - suf);
+  const out = [`# ${name} · 候选差异`, '', `原文件保持不变；下面是重新生成后的差异（- 现有 / + 候选）。`, ''];
+  out.push(`@@ 第 ${pre + 1} 行起，-${removed.length} +${added.length} @@`);
+  for (const l of removed.slice(0, maxLines)) out.push('- ' + l);
+  for (const l of added.slice(0, maxLines)) out.push('+ ' + l);
+  if (removed.length > maxLines || added.length > maxLines) out.push('…（差异过长，已截断）');
+  return out.join('\n') + '\n';
+}
+
+function writeManaged(out, name, content, { managed, detectManualEdits, preserved, candidates, candidateDir }) {
+  const file = path.join(out, name);
+  const generated = managed[name] && managed[name].sha256;
+  const exists = fs.existsSync(file);
+  const current = exists ? fs.readFileSync(file, 'utf8') : null;
+  const currentSha = current == null ? null : createHash('sha256').update(current).digest('hex');
+  if (detectManualEdits && exists && generated && currentSha !== generated && current !== content) {
+    fs.mkdirSync(candidateDir, { recursive: true });
+    const cand = path.join(candidateDir, name.replace(/\.md$/, '.candidate.md'));
+    fs.writeFileSync(cand, content);
+    fs.writeFileSync(path.join(candidateDir, name.replace(/\.md$/, '.diff.md')), simpleDiff(name, current, content));
+    preserved.push({ file: name, keptSha256: currentSha, generatedSha256: createHash('sha256').update(content).digest('hex'), candidate: path.relative(path.dirname(out), cand).split(path.sep).join('/') });
+    return { file, written: false, preserved: true, sha256: currentSha };
+  }
+  fs.writeFileSync(file, content);
+  const sha = createHash('sha256').update(content).digest('hex');
+  managed[name] = { sha256: sha, generatedAt: new Date().toISOString() };
+  return { file, written: true, preserved: false, sha256: sha };
+}
+
+function writeAuto(out, name, content) {
+  const file = path.join(out, name);
+  fs.writeFileSync(file, content);
+  return { file, written: true, preserved: false, sha256: createHash('sha256').update(content).digest('hex') };
+}
+
+function studioJson(a, engine, runId, checks, managed) {
+  return JSON.stringify({
+    generatedAt: a.generatedAt, engine, runId: runId || null,
+    fingerprint: a.fingerprint,
+    gates: a.gates,
+    gateSummary: a.gates.reduce((m, g) => ((m[g.status] = (m[g.status] || 0) + 1), m), {}),
+    delivery: checks && checks.delivery ? checks.delivery : { status: 'incomplete', missing: [], failures: [] },
+    quality: {
+      levels: a.levels, chapters: a.chapters, strings: a.strings, cjkChars: a.cjkChars,
+      contrast: a.contrast, placeholders: a.placeholders, economy: a.economy.kind, difficultyJump: a.difficulty.maxJump,
+    },
+    managed,
+  }, null, 2) + '\n';
+}
+
+export function writeProduction({ dir, content, plan, engine, checks, runId = null, detectManualEdits = false }) {
   const out = path.join(dir, 'production');
   fs.mkdirSync(out, { recursive: true });
   const a = analyze(content, { engine, checks });
-  const files = [
-    write(out, '00-一页纸.md', docOnePager(content, a, plan)),
-    write(out, '01-概念文档.md', docConcept(content, a)),
-    write(out, '02-游戏支柱.md', docPillars(content)),
-    write(out, '03-系统GDD.md', docSystems(content, a)),
-    write(out, '04-关卡与难度.md', docLevels(content, a)),
-    write(out, '05-经济模型.md', docEconomy(content, a)),
-    write(out, '06-UX与HUD.md', docUX(content, a)),
-    write(out, '07-美术圣经.md', docArt(content, a)),
-    write(out, '08-音频圣经.md', docAudio(content, a)),
-    write(out, '09-无障碍.md', docAccessibility(content, a)),
-    write(out, '10-测试计划.md', docTest(content, a)),
-    write(out, '11-发布清单.md', docRelease(content, a)),
-    write(out, '12-风险登记.md', docRisks(content, a)),
-    write(out, '13-本地化.md', docLocalization(content, a)),
-    write(out, '14-玩家旅程.md', docJourney(content, a)),
-    write(out, '15-复盘模板.md', docPostmortem(content, a)),
-    write(out, '16-团队角色与门禁.md', docRoles(content, a)),
-    write(out, 'GATES.md', docGates(content, a)),
-    write(out, 'README.md', docIndex(content, a)),
-    write(out, 'studio.json', JSON.stringify({ generatedAt: a.generatedAt, engine, fingerprint: a.fingerprint, gates: a.gates, quality: {
-      levels: a.levels, chapters: a.chapters, strings: a.strings, cjkChars: a.cjkChars,
-      contrast: a.contrast, placeholders: a.placeholders, economy: a.economy.kind, difficultyJump: a.difficulty.maxJump,
-    } }, null, 2)),
-  ];
-  return { dir: out, files, quality: a };
+  const managed = readManaged(out);
+  const preserved = [], candidates = [];
+  const candidateDir = path.join(out, 'candidates');
+  const files = [];
+  const docs = renderDocs(content, a, plan);
+  for (const name of Object.keys(docs)) {
+    const r = writeManaged(out, name, docs[name], { managed, detectManualEdits, preserved, candidates, candidateDir });
+    files.push(r.file);
+    if (r.preserved) candidates.push({ file: name, candidate: preserved[preserved.length - 1].candidate });
+  }
+  const gatesText = docGates(content, a, { runId, runDir: null, generatedAt: new Date().toISOString() });
+  files.push(writeAuto(out, 'GATES.md', gatesText).file);
+  files.push(writeAuto(out, 'studio.json', studioJson(a, engine, runId, checks, managed)).file);
+  if (checks) files.push(writeAuto(out, 'ACCEPTANCE.md', docAcceptance(content, a, checks, runId)).file);
+  return { dir: out, files, quality: a, preserved, candidates, candidateDir, managed };
 }
 
+/** 只更新验收证据与自动门禁文件（game_check 用；不重写 18 份设计文档） */
+export function writeAcceptanceEvidence({ dir, content, engine, runtime, checks, runId = null, runDir = null }) {
+  const out = path.join(dir, 'production');
+  fs.mkdirSync(out, { recursive: true });
+  const a = analyze(content, { engine, checks });
+  const managed = readManaged(out);
+  const gatesText = docGates(content, a, { runId, runDir, generatedAt: new Date().toISOString() });
+  const files = [writeAuto(out, 'GATES.md', gatesText).file];
+  const studio = {
+    generatedAt: a.generatedAt, engine, runtime: runtime || null, runId: runId || null, runDir: runDir || null,
+    fingerprint: a.fingerprint, gates: a.gates,
+    gateSummary: a.gates.reduce((m, g) => ((m[g.status] = (m[g.status] || 0) + 1), m), {}),
+    delivery: checks && checks.delivery ? checks.delivery : { status: 'incomplete', missing: [], failures: [] },
+    evidence: checks ? {
+      runId: checks.runId || runId || null,
+      startedAt: checks.startedAt || null, endedAt: checks.endedAt || null,
+      checks: (checks.checks || []).map((x) => ({ name: x.name, status: x.status, msg: x.msg || null })),
+      stats: checks.stats || {}, browser: checks.browser || null,
+    } : null,
+    managed,
+  };
+  files.push(writeAuto(out, 'studio.json', JSON.stringify(studio, null, 2) + '\n').file);
+  files.push(writeAuto(out, 'ACCEPTANCE.md', docAcceptance(content, a, checks, runId)).file);
+  return { dir: out, files, quality: a, production: { dir: out, files: files.length } };
+}
+
+function docAcceptance(c, a, checks, runId) {
+  if (!checks) {
+    return `# 交付验收 · ${c.title}\n\n尚未运行 \`game_check\`，没有本次运行证据。\n`;
+  }
+  const lines = [`# 交付验收 · ${c.title}`, ''];
+  lines.push(`- 运行 ID：\`${checks.runId || runId || '?'}\``);
+  lines.push(`- 开始 / 结束：${checks.startedAt || '?'} → ${checks.endedAt || '?'}`);
+  lines.push(`- 交付状态：**${(checks.delivery && checks.delivery.status) || '?'}**${checks.delivery && checks.delivery.missing && checks.delivery.missing.length ? '（未评估：' + checks.delivery.missing.join('、') + '）' : ''}`);
+  lines.push('', '## 检查项', '', '| 项 | 状态 | 证据 |', '|---|---|---|');
+  for (const x of checks.checks || []) {
+    let ev = '';
+    if (x.name === 'sim' && checks.stats && checks.stats.sim) ev = `逐关 ${checks.stats.sim.wins}/${checks.stats.sim.total} 通过，摆烂 ${checks.stats.sim.idleWins}/${checks.stats.sim.idleTotal || checks.stats.sim.total}`;
+    else if (x.name === 'browser' && checks.stats && checks.stats.browser) {
+      const b = checks.stats.browser;
+      const bd = b.play || b.boot || b;
+      ev = `scene=${bd.scene || b.scene || '?'} fps=${bd.fps || b.fps || '?'} 最小按钮=${bd.minButtonH != null ? bd.minButtonH + 'px' : '?'} 视口 ${bd.viewport ? bd.viewport.w + '×' + bd.viewport.h : '?'}`;
+    }
+    else if (x.name === 'runtime-sim' && checks.stats && checks.stats.runtimeSim) ev = `运行时逐关 ${checks.stats.runtimeSim.wins}/${checks.stats.runtimeSim.total} 通关，摆烂 ${checks.stats.runtimeSim.idleWins != null ? checks.stats.runtimeSim.idleWins : '未测'}`;
+    else if (x.name === 'flow' && checks.stats && checks.stats.flow) ev = `${checks.stats.flow.passed}/${checks.stats.flow.steps} 步流程通过`;
+    else if (x.name === 'singlefile' && checks.stats && checks.stats.singlefile) ev = `${checks.stats.singlefile.file} ${checks.stats.singlefile.kb}KB`;
+    else if (x.name === 'build' && checks.stats && checks.stats.build) ev = `ok=${checks.stats.build.ok} ${checks.stats.build.ms || ''}ms`;
+    else if (x.name === 'structure' && checks.stats && checks.stats.structure) ev = `runtime=${checks.stats.structure.runtime} levels=${checks.stats.structure.levels}`;
+    lines.push(`| ${x.name} | ${statusIcon(x.status)} ${x.status} | ${String(x.msg || ev || '').replace(/\|/g, '/')} |`);
+  }
+  if (checks.failures && checks.failures.length) {
+    lines.push('', '## 失败项', '');
+    for (const f of checks.failures.slice(0, 20)) lines.push(`- ${f.name}：${f.msg}`);
+  }
+  if (checks.warnings && checks.warnings.length) {
+    lines.push('', '## 告警', '');
+    for (const w of checks.warnings.slice(0, 20)) lines.push(`- ${w.name}：${w.msg}`);
+  }
+  lines.push('', '## 门禁', '', '| # | 门禁 | 状态 | 来源 | 证据 |', '|---|---|---|---|---|');
+  for (const g of a.gates) lines.push(`| ${g.id} | ${g.name} | ${statusIcon(g.status)} ${g.status} | ${GATE_SOURCE_LABEL[g.source] || '—'} | ${String(g.evidence).replace(/\|/g, '/')} |`);
+  lines.push('', '> 「未评估」不等于通过；交付前请补齐对应证据。', '');
+  return lines.join('\n');
+}
 
 /* ---------------------------------------------------------------- 读取已生成工程 */
 export async function loadProjectContent(dir) {

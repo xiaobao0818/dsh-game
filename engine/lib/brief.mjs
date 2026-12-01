@@ -61,7 +61,12 @@ export function parseBrief(brief, opts = {}) {
   const lv = text.match(/(\d{1,3})\s*(关|levels?|个?关卡|波)/i);
   if (lv) levelCount = Math.max(6, Math.min(60, parseInt(lv[1], 10)));
   if (opts.levels) levelCount = Math.max(6, Math.min(60, parseInt(opts.levels, 10)));
-  const orientation = meta.orientation;
+  // ---------- 方向：显式参数 > 描述里的横/竖屏关键词 > 基因默认 ----------
+  let orientation = meta.orientation;
+  let orientationReason = 'genre-default(' + meta.orientation + ')';
+  if (/竖屏|竖版|竖着|portrait|手机竖/i.test(text)) { orientation = 'portrait'; orientationReason = 'brief(竖屏)'; }
+  else if (/横屏|横版|横着|landscape|手机横/i.test(text)) { orientation = 'landscape'; orientationReason = 'brief(横屏)'; }
+  if (opts.orientation === 'portrait' || opts.orientation === 'landscape') { orientation = opts.orientation; orientationReason = 'explicit'; }
   const portrait = orientation === 'portrait';
 
   // ---------- 副标题 / 一句话 ----------
@@ -72,7 +77,7 @@ export function parseBrief(brief, opts = {}) {
 
   return {
     brief: text, seed: seed >>> 0, theme, genre, meta, title, subtitle, tagline,
-    levelCount, orientation, portrait, scores,
+    levelCount, orientation, portrait, orientationReason, scores,
   };
 }
 
@@ -87,5 +92,6 @@ export function explainPlan(plan) {
     title: plan.title,
     levels: plan.levelCount,
     orientation: plan.orientation,
+    orientationReason: plan.orientationReason,
   };
 }

@@ -1,17 +1,49 @@
 #!/usr/bin/env node
 /* =========================================================================
- * 单文件构建：把 js/ 下所有 ESM 模块 + CSS 内联进 dist/<TITLE>.html
- *   node tools/build-single.mjs
- * 产物：dist/<TITLE>.html（双击即玩，零外部请求）
+ * 单文件构建：把 js/ 下所有 ESM 模块 + CSS 内联进 <out>/<TITLE>.html
+ *
+ * 两种用法都支持（同一份代码）：
+ *   node tools/build-single.mjs                       # 工程内：产物写 dist/
+ *   node engine/tools/build-single.mjs --project <dir> --out <staging>/dist --json
+ *                                                     # 引擎侧：只写本次 run 的暂存目录
+ *
+ * 参数：
+ *   --project <dir>  工程目录（默认：本文件上一级）
+ *   --out <dir>      产物目录（默认：<project>/dist）
+ *   --name <file>    指定文件名（默认读 game.json / content.js 的标题）
+ *   --json           打印机器可读结果（含 file/bytes/sha256/modules）
+ * 退出码：0 成功；1 失败（不留下半成品：先写 .tmp 再改名）
  * ========================================================================= */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const has = (k) => argv.includes('--' + k);
+const argv = process.argv.slice(2);
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(arg('project', path.resolve(HERE, '..')));
+const OUT = path.resolve(arg('out', path.join(ROOT, 'dist')));
 const ENTRY = 'js/main.js';
-const NAME = '__TITLE__';
+if (!fs.existsSync(path.join(ROOT, ENTRY))) {
+  console.error(JSON.stringify({ ok: false, error: '工程缺少 js/main.js：' + ROOT }));
+  process.exit(1);
+}
+
+/* ---------- 标题：game.json > content.js 导出 > 目录名 ---------- */
+function readTitle() {
+  try {
+    const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'game.json'), 'utf8'));
+    if (g && g.title) return String(g.title);
+  } catch (e) { /* 继续 */ }
+  try {
+    const src = fs.readFileSync(path.join(ROOT, 'js/content.js'), 'utf8');
+    const m = /"title"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(src);
+    if (m) return JSON.parse('"' + m[1] + '"');
+  } catch (e) { /* 继续 */ }
+  return path.basename(ROOT);
+}
+const NAME = arg('name', readTitle()).replace(/[\\/:*?"<>|]/g, '_').slice(0, 60) || 'game';
 
 const modules = new Map();
 const order = [];
@@ -106,22 +138,45 @@ function transform(rel) {
   return `__m[${JSON.stringify(rel)}] = (function(){\n${body}\nreturn { ${exp} };\n})();\n`;
 }
 
-console.log('分析模块…');
-analyze(ENTRY);
-let bundle = `/* ${NAME} · 单文件构建（离线可玩） */\n(function(){\n"use strict";\nconst __m = Object.create(null);\n`;
-for (const rel of order) bundle += transform(rel);
-bundle += '})();\n';
-try { new Function(bundle); } catch (e) { throw new Error('打包结果语法检查失败：' + e.message); }
-if (/^\s*import\s/m.test(bundle) || /^\s*export\s/m.test(bundle)) throw new Error('打包结果仍残留 import/export');
+const result = { ok: false, project: ROOT, out: OUT, file: null, bytes: 0, kb: 0, modules: 0, sha256: null, external: 0, warnings: [] };
+try {
+  analyze(ENTRY);
+  let bundle = `/* ${NAME} · 单文件构建（离线可玩） */\n(function(){\n"use strict";\nconst __m = Object.create(null);\n`;
+  for (const rel of order) bundle += transform(rel);
+  bundle += '})();\n';
+  // 语法自检（只编译不执行）
+  new Function(bundle);
+  if (/^\s*import\s/m.test(bundle) || /^\s*export\s/m.test(bundle)) throw new Error('打包结果仍残留 import/export');
 
-let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8');
-html = html.replace(/<link\s+rel="stylesheet"\s+href="css\/style\.css"\s*\/?>/, () => `<style>\n${css}\n</style>`);
-html = html.replace(/<script\s+type="module"\s+src="js\/main\.js"\s*><\/script>/, () => `<script>\n${bundle}\n</script>`);
-if (/<script[^>]+src=/.test(html) || /<link[^>]+stylesheet/.test(html)) throw new Error('HTML 注入失败：仍有外部引用');
+  let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8');
+  html = html.replace(/<link\s+rel="stylesheet"\s+href="css\/style\.css"\s*\/?>/, () => `<style>\n${css}\n</style>`);
+  html = html.replace(/<script\s+type="module"\s+src="js\/main\.js"\s*><\/script>/, () => `<script>\n${bundle}\n</script>`);
+  if (/<script[^>]+src=/.test(html) || /<link[^>]+stylesheet/.test(html)) throw new Error('HTML 注入失败：仍有外部引用');
+  // 零外链断言（与自检口径一致）
+  const external = [];
+  for (const m of html.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
+    if (!/^(data:|#|javascript:)/.test(m[1])) external.push(m[1]);
+  }
+  if (external.length) throw new Error('单文件仍有外部引用：' + external.slice(0, 5).join(', '));
 
-fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-const outFile = path.join(ROOT, 'dist', NAME + '.html');
-fs.writeFileSync(outFile, html, 'utf8');
-const kb = (fs.statSync(outFile).size / 1024).toFixed(1);
-console.log(`✅ 单文件：dist/${NAME}.html（${kb} KB，模块 ${order.length} 个）`);
+  fs.mkdirSync(OUT, { recursive: true });
+  const outFile = path.join(OUT, NAME + '.html');
+  const tmp = outFile + '.' + process.pid + '.tmp';
+  fs.writeFileSync(tmp, html, 'utf8');
+  fs.renameSync(tmp, outFile);
+  const bytes = fs.statSync(outFile).size;
+  Object.assign(result, {
+    ok: true, file: outFile, relFile: path.relative(ROOT, outFile), bytes, kb: +(bytes / 1024).toFixed(1),
+    modules: order.length, external: 0,
+    sha256: (await import('node:crypto')).createHash('sha256').update(html).digest('hex'),
+  });
+  if (has('json')) console.log(JSON.stringify(result, null, 2));
+  else console.log(`✅ 单文件：${path.relative(ROOT, outFile) || outFile}（${result.kb} KB，模块 ${order.length} 个）`);
+  process.exit(0);
+} catch (e) {
+  result.error = String((e && e.message) || e);
+  if (has('json')) console.log(JSON.stringify(result, null, 2));
+  else console.error('❌ 单文件构建失败：' + result.error);
+  process.exit(1);
+}

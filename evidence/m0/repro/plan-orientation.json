@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "plan": {
+    "brief": "火锅店合成塔防，24关，手机横屏",
+    "seed": 1651932662,
+    "title": "火锅店进化录",
+    "subtitle": "厨房餐厅 · 面点师的冒险",
+    "tagline": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+    "genre": "merge",
+    "genreName": "合成塔防",
+    "theme": "kitchen",
+    "themeName": "厨房餐厅",
+    "levels": 24,
+    "orientation": "portrait",
+    "engine": "html",
+    "scope": "standard",
+    "reason": {
+      "theme": "kitchen",
+      "themeReason": "kitchen(2)",
+      "genre": "merge",
+      "genreReason": "合成",
+      "title": "火锅店进化录",
+      "levels": 24,
+      "orientation": "portrait",
+      "engine": "html",
+      "scope": "standard"
+    },
+    "themes": {
+      "jiangshi": 0,
+      "space": 0,
+      "forest": 0,
+      "city": 0,
+      "ocean": 0,
+      "kitchen": 2,
+      "cyber": 0,
+      "wuxia": 0,
+      "candy": 0,
+      "wasteland": 0
+    }
+  }
+}

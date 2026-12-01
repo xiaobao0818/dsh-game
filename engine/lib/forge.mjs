@@ -1,126 +1,314 @@
 /* =========================================================================
- * forge.mjs ——「一句话 → 完整游戏」编排器（HTML5 Canvas 或 Cocos Creator 3.8）
- * plan(brief) → buildContent(theme) → 写工程 → 构建 → 自检 → 回执
+ * forge.mjs ——「一句话 / 资料 → 完整游戏」编排器
+ *
+ * 运行时：html（Canvas2D 单文件）| cocos（Cocos Creator 3.8 工程）
+ *   · cocos-bridge：旧版 Canvas2D 桥（兼容路径，保留）
+ *   · cocos-native：原生 Cocos 工程（场景/Prefab/组件/序列化属性）
+ *
+ * M1 起所有构建与自检都在「本次 run」的独立暂存目录里完成，成功后原子发布；
+ * 失败保留日志、旧产物原位可回退；同一工程写操作互斥。
  * ========================================================================= */
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { parseBrief, explainPlan } from './brief.mjs';
 import { loadGenreBuilders, GENRE_META } from './genres.mjs';
 import { writeProject, renderHtml, renderCss } from './build.mjs';
 import { writeCocosProject } from './cocos-build.mjs';
-import { writeProduction, loadProjectContent } from './studio.mjs';
-import { checkCocos, buildCocos } from './cocos-check.mjs';
+import { writeNativeProject } from './cocos-native.mjs';
+import { buildNativeContent } from './native-content.mjs';
+import { writeProduction, writeAcceptanceEvidence, loadProjectContent, analyze } from './studio.mjs';
+import { checkCocos, buildCocos, publishCocosBuild, syncCocosTools } from './cocos-check.mjs';
+import { Run, acquireLock, runProcess, errorReceipt, BusyError, isDir, readLatestRun } from './run.mjs';
+import { buildSpecFromBrief, loadSpec, writeSpecArtifacts, validateSpec, specToPlan, buildTraceability } from './spec.mjs';
+import { importSources } from './sources.mjs';
+import { buildManifest, writeManifest, planUpdate, applyUpdate, renderPlan, readManifest, specHash } from './update.mjs';
 
 export const ENGINES = ['html', 'cocos'];
+export const RUNTIMES = ['cocos-native', 'cocos-bridge'];
 
+/* ------------------------------------------------------------------ 选型 */
 export function planGame(brief, opts = {}) {
   const plan = parseBrief(brief, opts);
   plan.reason = explainPlan(plan);
-  // 引擎选择：显式参数 > 描述里的 cocos 关键词 > 默认 html
-  const mentioned = /cocos|Cocos|COCOS|creator\s*3/i.test(String(brief || ''));
+  const mentioned = /cocos|creator\s*3/i.test(String(brief || ''));
   plan.engine = ENGINES.includes(opts.engine) ? opts.engine : (mentioned ? 'cocos' : 'html');
+  // 原生 Cocos 是新默认；只有显式要求桥接旧运行时才走 cocos-bridge
+  plan.runtime = plan.engine !== 'cocos' ? null
+    : (opts.runtime === 'cocos-bridge' ? 'cocos-bridge' : (plan.meta.native === false ? 'cocos-bridge' : 'cocos-native'));
   plan.scope = plan.levelCount <= 10 ? 'minimal' : plan.levelCount <= 30 ? 'standard' : 'full';
   plan.reason.engine = plan.engine;
+  if (plan.runtime) plan.reason.runtime = plan.runtime;
   plan.reason.scope = plan.scope;
   return plan;
 }
 
-function run(cwd, script, args = [], timeout = 240000) {
-  return new Promise((resolve) => {
-    const p = spawn(process.execPath, [path.join(cwd, script), ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
-    let out = '', err = '';
-    p.stdout.on('data', (d) => (out += d));
-    p.stderr.on('data', (d) => (err += d));
-    const t = setTimeout(() => { try { p.kill('SIGKILL'); } catch (e) {} resolve({ code: -1, out, err: err + '\n(timeout)' }); }, timeout);
-    p.on('close', (code) => { clearTimeout(t); resolve({ code, out, err }); });
-  });
+/** 由已确认规格得到生成计划（规格优先于一句话） */
+export function planFromSpec(spec, opts = {}) {
+  const plan = specToPlan(spec, opts);
+  plan.reason = { ...(plan.reason || {}), spec: spec.gameId, specVersion: spec.schemaVersion };
+  return plan;
 }
 
-export async function forge({ brief, dir, genre, theme, levels, title, seed, engine, check = true, overwrite = false, browser = true }) {
-  if (!brief || !String(brief).trim()) throw new Error('缺少 brief（一句话玩法描述）');
-  if (!dir) throw new Error('缺少 dir（生成目录，建议绝对路径）');
-  const target = path.resolve(dir);
-  if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
-    if (!overwrite) throw new Error(`目录已存在且非空：${target}（如确认覆盖请传 overwrite=true）`);
-  }
-  fs.mkdirSync(target, { recursive: true });
-
-  const plan = planGame(brief, { genre, theme, levels, title, seed, engine });
-  const builders = await loadGenreBuilders();
-  const builder = builders[plan.genre];
-  if (!builder || typeof builder.buildContent !== 'function') {
-    throw new Error(`玩法基因「${plan.genre}」的内容生成器尚未安装；可用基因：${Object.keys(builders).filter((k) => builders[k]).join(', ') || 'horde'}`);
-  }
-
+function buildContent(plan, builder, override = {}) {
   const content = builder.buildContent({
-    theme: plan.theme,
-    title: plan.title,
-    subtitle: plan.subtitle,
-    tagline: plan.tagline,
-    levelCount: plan.levelCount,
-    seed: plan.seed,
-    brief: plan.brief,
+    theme: plan.theme, title: plan.title, subtitle: plan.subtitle, tagline: plan.tagline,
+    levelCount: plan.levelCount, seed: plan.seed, brief: plan.brief, ...override,
   });
   content.title = content.title || plan.title;
   content.theme = content.theme || plan.theme;
-
-  const result = {
-    ok: true, engine: plan.engine, dir: target, title: content.title, genre: plan.genre, genreName: plan.meta.name,
-    theme: plan.theme.id, themeName: plan.theme.name, levels: content.levels.length,
-    orientation: content.orientation, seed: plan.seed, plan: plan.reason, checks: null, warnings: [], error: null,
-  };
-
-  if (plan.engine === 'cocos') {
-    const built = writeCocosProject({ dir: target, content, plan, ruleId: plan.genre });
-    result.engine = 'cocos';
-    result.creator = '3.8.8';
-    result.designResolution = { width: built.W, height: built.H };
-    result.webBuild = 'build/web-mobile/index.html';
-    result.files = countFiles(target);
-    if (check) {
-      const report = await checkCocos(target, { build: true, browser, level: Math.min(3, content.levels.length) });
-      result.checks = report;
-      if (!report.ok) { result.ok = false; result.warnings.push('Cocos 自检未全绿，详见 check-report.json / cocos-smoke.json'); }
-      else fs.writeFileSync(path.join(target, 'cocos-check.json'), JSON.stringify(report, null, 2));
-    } else {
-      // 至少把工程构建一次，保证交付物可运行
-      const build = await buildCocos(target);
-      result.build = build;
-      if (!build.ok) { result.ok = false; result.error = 'Cocos 构建失败：' + build.log; }
-    }
-    result.production = writeStudio(target, content, plan, 'cocos', result.checks);
-    return result;
-  }
-
-  const written = writeProject({ dir: target, content, plan, ruleId: plan.genre });
-  result.files = countFiles(target);
-  result.singleFile = null;
-
-  const build = await run(target, 'tools/build-single.mjs');
-  if (build.code !== 0) {
-    result.ok = false;
-    result.error = '单文件构建失败：' + (build.err || build.out).slice(-600);
-    return result;
-  }
-  result.singleFile = (build.out.match(/dist\/(.+\.html)/) || [])[1] || null;
-  result.singleFileKB = parseFloat((build.out.match(/（([\d.]+) KB/) || [])[1] || '0');
-
-  if (check) {
-    const reportPath = path.join(target, 'check-report.json');
-    const args = ['--json', reportPath];
-    if (!browser) args.push('--no-browser');
-    const chk = await run(target, 'tools/check.mjs', args, 600000);
-    try { result.checks = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (e) { result.checks = { ok: chk.code === 0, raw: (chk.out + chk.err).slice(-1500) }; }
-    if (chk.code !== 0) { result.ok = false; result.warnings.push('自检未全绿，详见 check-report.json'); }
-  }
-  result.production = writeStudio(target, content, plan, 'html', result.checks);
-  return result;
+  content.orientation = plan.orientation;
+  content.slug = content.slug || (plan.genre + '-' + plan.seed.toString(36));
+  content.config = { ...(content.config || {}), seed: plan.seed, orientation: plan.orientation };
+  return content;
 }
 
-function writeStudio(target, content, plan, engine, checks) {
+/* ------------------------------------------------------------------ 回执 */
+function deliveryOf(status, failures = [], missing = []) { return { status, failures, missing }; }
+
+function receiptBase(run, kind) {
+  return {
+    ok: true, engine: run.engine, runId: run.id, runDir: run.rel(run.root), kind,
+    startedAt: run.startedAt, delivery: deliveryOf('incomplete'),
+  };
+}
+
+function summarizeChecks(report) {
+  if (!report) return null;
+  return {
+    ok: report.ok, delivery: report.delivery || null, runId: report.runId || null,
+    startedAt: report.startedAt || null, endedAt: report.endedAt || null,
+    checks: (report.checks || []).map((c) => ({ name: c.name, status: c.status, msg: c.msg || null })),
+    failures: (report.failures || []).slice(0, 10),
+    warnings: (report.warnings || []).slice(0, 10),
+    stats: report.stats || {},
+    browser: report.browser ? { status: report.browser.status, attempted: report.browser.attempted, diag: report.browser.diag || null } : null,
+  };
+}
+
+function publishHtml(run, built, reportPath) {
+  const entries = [{ from: built.file, to: path.join(run.dir, 'dist', path.basename(built.file)), type: 'file' }];
+  const done = run.publish(entries);
+  // 报告 / 截图：发布到工程根（本次报告；旧值在 delivery/archive 里有归档）
+  if (fs.existsSync(reportPath)) {
+    const to = path.join(run.dir, 'check-report.json');
+    fs.copyFileSync(reportPath, to + '.next');
+    fs.renameSync(to + '.next', to);
+  }
+  const shots = path.join(path.dirname(reportPath), 'shots');
+  if (isDir(shots)) {
+    const dest = path.join(run.dir, 'shots');
+    fs.mkdirSync(dest, { recursive: true });
+    for (const f of fs.readdirSync(shots)) fs.copyFileSync(path.join(shots, f), path.join(dest, f));
+  }
+  return done[0];
+}
+
+/* ------------------------------------------------------------------ forge */
+export async function forge(opts) {
+  const { brief, dir, genre, theme, levels, title, seed, engine, check = true, overwrite = false, browser = true, specPath = '', orientation, runtime } = opts || {};
+  if (!dir) return errorReceipt(Object.assign(new Error('缺少 dir（生成目录，建议绝对路径）'), { code: 'E_ARG' }));
+  if (!brief && !specPath) return errorReceipt(Object.assign(new Error('缺少 brief（一句话玩法描述）或 spec（规格文件）'), { code: 'E_ARG' }));
+  const target = path.resolve(dir);
+  if (fs.existsSync(target) && isDir(target) && fs.readdirSync(target).filter((f) => f !== '.DS_Store').length > 0 && !overwrite) {
+    return errorReceipt(Object.assign(new Error(`目录已存在且非空：${target}（如确认覆盖请传 overwrite=true）`), { code: 'E_DIR_NOT_EMPTY' }));
+  }
+  fs.mkdirSync(target, { recursive: true });
+
+  let lock;
+  try { lock = acquireLock(target); } catch (e) {
+    if (e instanceof BusyError) return errorReceipt(e);
+    throw e;
+  }
+  const run = new Run({ dir: target, command: 'forge', engine: engine === 'cocos' || /cocos/i.test(brief || '') ? 'cocos' : 'html', argv: process.argv.slice(2) });
+  const receipt = receiptBase(run, 'forge');
   try {
-    const r = writeProduction({ dir: target, content, plan, engine, checks });
+    let plan, content, spec = null;
+    if (specPath) {
+      const loaded = loadSpec(path.resolve(specPath));
+      const v = validateSpec(loaded);
+      if (!v.ok) {
+        run.finish('fail', { error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors } });
+        fs.writeFileSync(path.join(run.root, 'receipt.json'), JSON.stringify({ ...receipt, ok: false, error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors }, delivery: deliveryOf('fail', v.errors) }, null, 2));
+        return { ...receipt, ok: false, error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors }, delivery: deliveryOf('fail', v.errors) };
+      }
+      spec = loaded;
+      plan = planFromSpec(spec, { genre, theme, levels, title, seed, engine, runtime, orientation });
+      receipt.spec = { gameId: spec.gameId, schemaVersion: spec.schemaVersion, path: path.relative(target, path.resolve(specPath)) || specPath };
+    } else {
+      plan = planGame(brief, { genre, theme, levels, title, seed, engine, runtime, orientation });
+    }
+    run.engine = plan.engine;
+    receipt.engine = plan.engine; receipt.runtime = plan.runtime;
+
+    const builders = await loadGenreBuilders();
+    const builder = builders[plan.genre];
+    if (!builder || typeof builder.buildContent !== 'function') {
+      const err = { code: 'E_GENRE', message: `玩法基因「${plan.genre}」的内容生成器尚未安装；可用基因：${Object.keys(builders).filter((k) => builders[k]).join(', ')}` };
+      run.finish('fail', { error: err });
+      return { ...receipt, ok: false, error: err, delivery: deliveryOf('fail', [err]) };
+    }
+
+    const native = plan.engine === 'cocos' && plan.runtime === 'cocos-native';
+    content = native
+      ? buildNativeContent({ plan, spec, genre: plan.genre })
+      : buildContent(plan, builder, spec ? specToContentOverride(spec, plan) : {});
+    Object.assign(receipt, {
+      ok: true, dir: target, title: content.title, genre: plan.genre, genreName: plan.meta.name,
+      theme: plan.theme.id, themeName: plan.theme.name, levels: content.levels.length,
+      orientation: content.orientation, seed: plan.seed, plan: plan.reason,
+    });
+
+    if (plan.engine === 'cocos') {
+      let written;
+      if (native) written = writeNativeProject({ dir: target, content, plan, ruleId: plan.genre, spec });
+      else { written = writeCocosProject({ dir: target, content, plan, ruleId: plan.genre }); fs.mkdirSync(path.join(target, 'delivery'), { recursive: true }); }
+      syncCocosTools(target);
+      receipt.creator = '3.8.8';
+      receipt.runtime = native ? 'cocos-native' : 'cocos-bridge';
+      receipt.designResolution = { width: written.W, height: written.H };
+      receipt.webBuild = 'build/web-mobile/index.html';
+      receipt.files = countFiles(target);
+
+      if (spec) { receipt.specArtifacts = writeSpecArtifacts(target, spec); }
+
+      let cocosReport = null;
+      if (check) {
+        const report = await checkCocos(target, { run, build: true, browser, level: Math.min(3, content.levels.length) });
+        cocosReport = report;
+        receipt.checks = summarizeChecks(report);
+        receipt.delivery = report.delivery;
+        receipt.ok = report.ok;
+        if (fs.existsSync(reportPathOf(run))) fs.copyFileSync(reportPathOf(run), path.join(target, 'cocos-check.json'));
+        report.stats = { ...(report.stats || {}) };
+        fs.writeFileSync(path.join(target, 'cocos-check.json'), JSON.stringify(report, null, 2) + '\n');
+      } else {
+        const built = await buildCocos(target, { run });
+        receipt.build = { ok: built.ok, code: built.code, ms: built.ms, creatorCodes: built.creatorCodes, log: run.rel(built.logPath), completeness: { complete: built.completeness.complete, missing: built.completeness.missing } };
+        if (built.ok) receipt.build.published = publishCocosBuild(run, built);
+        receipt.delivery = built.ok ? deliveryOf('incomplete', [], ['browser', 'sim']) : deliveryOf('fail', [{ code: 'E_BUILD', message: 'Cocos 构建失败' }]);
+        receipt.ok = built.ok;
+      }
+      if (spec) receipt.traceability = writeTraceabilityEvidence(target, spec, cocosReport, run.id);
+      receipt.production = writeStudio(target, content, plan, 'cocos', receipt.checks, run);
+      writeManifest(target, buildManifest(target, { spec, runId: run.id }));
+      receipt.manifest = { file: 'delivery/generation-manifest.json' };
+      return finishForge(run, receipt, receipt.ok, [], receipt.delivery);
+    }
+
+    /* ---------------- HTML5 ---------------- */
+    const written = writeProject({ dir: target, content, plan, ruleId: plan.genre });
+    receipt.files = countFiles(target);
+    receipt.singleFile = null;
+    if (spec) receipt.specArtifacts = writeSpecArtifacts(target, spec);
+
+    if (check) {
+      const stagedReport = path.join(run.root, 'check-report.json');
+      const stagedDist = path.join(run.staging, 'dist');
+      const args = ['--project', target, '--run-id', run.id, '--out', stagedDist, '--json', stagedReport];
+      if (!browser) args.push('--no-browser');
+      const chk = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'check.mjs'), ...args], { cwd: target, timeout: 600000, logFile: path.join(run.logDir, 'check.log') });
+      let report = null;
+      try { report = JSON.parse(fs.readFileSync(stagedReport, 'utf8')); } catch (e) { report = null; }
+      if (!report) {
+        const err = { code: 'E_CHECK_NO_REPORT', message: '本次自检没有产出报告（exit ' + chk.code + '）：' + ((chk.stderr || chk.stdout) || '').slice(-800) };
+        receipt.ok = false; receipt.error = err;
+        receipt.delivery = deliveryOf('fail', [err]);
+        return finishForge(run, receipt, false, [err], receipt.delivery);
+      }
+      receipt.checks = summarizeChecks(report);
+      receipt.delivery = report.delivery;
+      receipt.ok = report.ok;
+      const built = report.stats && report.stats.singlefile && report.stats.singlefile.file
+        ? { file: path.join(stagedDist, path.basename(report.stats.singlefile.file)), bytes: report.stats.singlefile.bytes }
+        : null;
+      if (report.delivery.status !== 'fail' && built && fs.existsSync(built.file)) {
+        receipt.stats = { singlefile: report.stats.singlefile, sim: report.stats.sim && { wins: report.stats.sim.wins, total: report.stats.sim.total }, browser: report.stats.browser };
+        receipt.singleFile = publishHtml(run, built, stagedReport).path;
+        receipt.singleFileKB = report.stats.singlefile.kb;
+      } else if (built) {
+        receipt.singleFile = path.relative(target, built.file);
+        receipt.singleFileKB = report.stats.singlefile.kb;
+      }
+      receipt.missingArtifacts = report.delivery.missing;
+    } else {
+      const stagedDist = path.join(run.staging, 'dist');
+      const b = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'build-single.mjs'), '--project', target, '--out', stagedDist, '--json'], { cwd: target, timeout: 180000, logFile: path.join(run.logDir, 'build.log') });
+      let parsed = null;
+      try { parsed = JSON.parse((b.stdout.match(/\{[\s\S]*\}\s*$/) || [''])[0]); } catch (e) { parsed = null; }
+      if (!parsed || !parsed.ok) {
+        const err = { code: 'E_BUILD', message: '单文件构建失败：' + ((b.stderr || b.stdout) || '').slice(-900) };
+        receipt.ok = false; receipt.error = err; receipt.delivery = deliveryOf('fail', [err]);
+        return finishForge(run, receipt, false, [err], receipt.delivery);
+      }
+      const published = run.publish([{ from: parsed.file, to: path.join(target, 'dist', path.basename(parsed.file)), type: 'file' }]);
+      receipt.singleFile = published[0].path;
+      receipt.singleFileKB = parsed.kb;
+      receipt.build = { ok: true, file: parsed.file, kb: parsed.kb, bytes: parsed.bytes };
+      receipt.delivery = deliveryOf('incomplete', [], ['check']);
+    }
+    receipt.production = writeStudio(target, content, plan, 'html', receipt.checks, run);
+    writeManifest(target, buildManifest(target, { spec, runId: run.id }));
+    receipt.manifest = { file: 'delivery/generation-manifest.json' };
+    return finishForge(run, receipt, receipt.ok, receipt.delivery.failures || [], receipt.delivery);
+  } catch (e) {
+    const rec = errorReceipt(e, { engine: run.engine, runId: run.id, runDir: run.rel(run.root), startedAt: run.startedAt });
+    run.finish('fail', rec);
+    return { ...receipt, ...rec };
+  } finally {
+    try { lock && lock.release(); } catch (e) { /* ignore */ }
+  }
+}
+
+function ENGINE_DIR() { return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); }
+function reportPathOf(run) { return path.join(run.root, 'cocos-check.json'); }
+
+function sourcesTextOf(sources) {
+  if (!sources || !sources.items) return '';
+  return sources.items.map((it) => (it.extraction && it.extraction.blocks ? it.extraction.blocks.map((b) => b.text).join('\n') : '')).join('\n');
+}
+
+/** HTML 档从规格生成时的内容覆盖（原生档走 buildNativeContent，不需要这里） */
+function specToContentOverride(spec, plan) {
+  return {};
+}
+
+function finishForge(run, receipt, ok, failures, delivery) {
+  receipt.delivery = delivery || deliveryOf('incomplete');
+  receipt.runId = run.id;
+  receipt.runDir = run.rel(run.root);
+  receipt.replaced = run.replaced;
+  const status = ok ? (receipt.delivery.status === 'incomplete' ? 'incomplete' : 'pass') : 'fail';
+  const record = run.finish(status, {
+    receipt: { ok: receipt.ok, engine: receipt.engine, title: receipt.title, delivery: receipt.delivery, singleFile: receipt.singleFile, checks: receipt.checks && receipt.checks.checks },
+    failures: failures || [],
+  });
+  receipt.run = { id: record.runId, dir: record.dir, root: receipt.runDir, status: record.status, startedAt: run.startedAt, endedAt: record.endedAt };
+  try { fs.writeFileSync(path.join(run.root, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n'); } catch (e) { /* ignore */ }
+  return receipt;
+}
+
+function writeTraceabilityEvidence(target, spec, report, runId) {
+  try {
+    if (!spec) return null;
+    const checkByName = Object.fromEntries(((report && report.checks) || []).map((c) => [c.name, c]));
+    const kindToCheck = { sim: 'sim', browser: 'browser', build: 'build', spec: 'data', perf: 'browser', manual: 'manual' };
+    const evidence = {};
+    for (const t of spec.tests || []) {
+      const cn = kindToCheck[t.kind] || 'browser';
+      const c = checkByName[cn] || (cn === 'browser' && (checkByName['runtime-sim'] || checkByName['flow']));
+      evidence[t.id] = c ? { status: c.status, check: c.name, runId, evidence: c.msg || 'measured' } : { status: 'unevaluated', check: null, runId };
+    }
+    const doc = buildTraceability(spec, { runId, evidence });
+    doc.evidenceSummary = { delivery: report && report.delivery, checks: ((report && report.checks) || []).map((c) => ({ name: c.name, status: c.status })) };
+    fs.writeFileSync(path.join(target, 'design', 'traceability.json'), JSON.stringify(doc, null, 2) + '\n');
+    return { file: 'design/traceability.json', rows: doc.rows.length, mapped: Object.values(evidence).filter((e) => e.status === 'pass').length };
+  } catch (e) { return { error: String(e && e.message || e) }; }
+}
+
+function writeStudio(target, content, plan, engine, checks, run) {
+  try {
+    const r = writeProduction({ dir: target, content, plan, engine, checks, runId: run && run.id });
     return { dir: r.dir, files: r.files.length, gates: r.quality.gates.map((g) => ({ id: g.id, name: g.name, status: g.status })) };
   } catch (e) {
     return { error: String(e && e.message || e) };
@@ -131,7 +319,7 @@ function countFiles(root) {
   let n = 0;
   const walk = (d) => {
     for (const f of fs.readdirSync(d)) {
-      if (['node_modules', 'library', 'temp', 'build', 'local', 'profiles', 'dist', 'shots'].includes(f)) continue;
+      if (['node_modules', 'library', 'temp', 'build', 'local', 'profiles', 'dist', 'shots', 'delivery'].includes(f)) continue;
       const abs = path.join(d, f);
       if (fs.statSync(abs).isDirectory()) walk(abs);
       else n++;
@@ -141,74 +329,336 @@ function countFiles(root) {
   return n;
 }
 
-function projectEngine(dir) {
-  try { const g = JSON.parse(fs.readFileSync(path.join(dir, 'game.json'), 'utf8')); return g.engine || 'html'; } catch (e) { return 'html'; }
+export function projectEngine(dir) {
+  try {
+    const g = JSON.parse(fs.readFileSync(path.join(dir, 'game.json'), 'utf8'));
+    return g.engine || 'html';
+  } catch (e) { return 'html'; }
+}
+export function projectRuntime(dir) {
+  try {
+    const g = JSON.parse(fs.readFileSync(path.join(dir, 'game.json'), 'utf8'));
+    return g.runtime || (g.engine === 'cocos' ? 'cocos-bridge' : null);
+  } catch (e) { return null; }
 }
 
+/* ------------------------------------------------------------------ build */
 export async function rebuild(dir) {
   const target = path.resolve(dir);
-  if (projectEngine(target) === 'cocos') {
-    const b = await buildCocos(target);
-    return { ok: b.ok, engine: 'cocos', out: (b.ok ? 'Cocos 构建成功：build/web-mobile/index.html（' + Math.round(b.ms / 1000) + 's）' : b.log) };
+  if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
+  let lock;
+  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
+  const engine = projectEngine(target);
+  const run = new Run({ dir: target, command: 'build', engine });
+  try {
+    if (engine === 'cocos') {
+      syncCocosTools(target);
+      const built = await buildCocos(target, { run });
+      const published = built.ok ? publishCocosBuild(run, built) : null;
+      const delivery = built.ok ? deliveryOf('incomplete', [], ['check']) : deliveryOf('fail', [{ code: 'E_BUILD', message: 'Cocos 构建失败', log: run.rel(built.logPath) }]);
+      const rec = run.finish(built.ok ? 'incomplete' : 'fail', { build: { ok: built.ok, code: built.code, creatorCodes: built.creatorCodes, log: run.rel(built.logPath) } });
+      return {
+        ok: built.ok, engine: 'cocos', runId: run.id, runDir: run.rel(run.root), delivery,
+        build: { ok: built.ok, code: built.code, ms: built.ms, creatorCodes: built.creatorCodes, published, log: run.rel(built.logPath), completeness: { complete: built.completeness.complete, missing: built.completeness.missing } },
+        replaced: run.replaced, error: built.ok ? null : { code: 'E_BUILD', message: 'Cocos 构建失败（本次运行失败；旧产物业已归档，可在 delivery/archive 回退）' },
+        run: { id: rec.runId, status: rec.status },
+      };
+    }
+    const stagedDist = path.join(run.staging, 'dist');
+    const b = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'build-single.mjs'), '--project', target, '--out', stagedDist, '--json'], { cwd: target, timeout: 180000, logFile: path.join(run.logDir, 'build.log') });
+    let parsed = null;
+    try { parsed = JSON.parse((b.stdout.match(/\{[\s\S]*\}\s*$/) || [''])[0]); } catch (e) { parsed = null; }
+    if (!parsed || !parsed.ok) {
+      const rec = run.finish('fail', { error: { code: 'E_BUILD', message: '单文件构建失败' }, log: run.rel(b.logFile || '') });
+      return { ok: false, engine: 'html', runId: run.id, runDir: run.rel(run.root), delivery: deliveryOf('fail', [{ code: 'E_BUILD', message: '单文件构建失败' }]), error: { code: 'E_BUILD', message: '单文件构建失败：' + ((b.stderr || b.stdout) || '').slice(-900) }, log: run.rel(b.logFile || '') };
+    }
+    const published = run.publish([{ from: parsed.file, to: path.join(target, 'dist', path.basename(parsed.file)), type: 'file' }]);
+    const rec = run.finish('incomplete', { build: { ok: true, file: parsed.file, kb: parsed.kb } });
+    return {
+      ok: true, engine: 'html', runId: run.id, runDir: run.rel(run.root),
+      delivery: deliveryOf('incomplete', [], ['check']),
+      build: { ok: true, file: published[0].path, kb: parsed.kb, bytes: parsed.bytes, sha256: parsed.sha256 },
+      replaced: run.replaced, run: { id: rec.runId, status: rec.status },
+    };
+  } catch (e) {
+    return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) };
+  } finally {
+    try { lock && lock.release(); } catch (e) { /* ignore */ }
   }
-  const build = await run(target, 'tools/build-single.mjs');
-  return { ok: build.code === 0, engine: 'html', out: (build.out + build.err).trim().slice(-1200) };
 }
 
+/* ------------------------------------------------------------------ check */
 export async function checkProject(dir, { browser = true } = {}) {
   const target = path.resolve(dir);
+  if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
+  let lock;
+  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
   const engine = projectEngine(target);
-  let report = null, raw = '';
-  if (engine === 'cocos') {
-    report = await checkCocos(target, { build: true, browser });
-    fs.writeFileSync(path.join(target, 'cocos-check.json'), JSON.stringify(report, null, 2));
-  } else {
-    const reportPath = path.join(target, 'check-report.json');
-    const args = ['--json', reportPath];
-    if (!browser) args.push('--no-browser');
-    const chk = await run(target, 'tools/check.mjs', args, 600000);
-    raw = (chk.out + chk.err).trim().slice(-1500);
-    try { report = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (e) { /* ignore */ }
-  }
-  // 重新生成工作室文档，并把本次自检证据写进门禁
-  let quality = null, production = null;
+  const runtime = projectRuntime(target);
+  const run = new Run({ dir: target, command: 'check', engine });
   try {
-    const { content } = await loadProjectContent(target);
-    const plan = { reason: { engine, scope: content.levels.length <= 10 ? 'minimal' : content.levels.length <= 30 ? 'standard' : 'full' } };
-    const r = writeProduction({ dir: target, content, plan, engine, checks: report });
-    quality = { gates: r.quality.gates, contrast: r.quality.contrast, lowContrast: r.quality.lowContrast, placeholders: r.quality.placeholders, fingerprint: r.quality.fingerprint };
-    production = { dir: r.dir, files: r.files.length };
-    if (report && typeof report === 'object') {
-      report.quality = quality;
-      const out = path.join(target, engine === 'cocos' ? 'cocos-check.json' : 'check-report.json');
-      try { fs.writeFileSync(out, JSON.stringify(report, null, 2)); } catch (e) { /* ignore */ }
+    let report = null;
+    if (engine === 'cocos') {
+      syncCocosTools(target);
+      report = await checkCocos(target, { run, build: true, browser });
+      const out = path.join(run.root, 'cocos-check.json');
+      fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
+      // 发布本次报告（旧报告归档）
+      run.publish([{ from: out, to: path.join(target, 'cocos-check.json'), type: 'file' }]);
+    } else {
+      const stagedReport = path.join(run.root, 'check-report.json');
+      const stagedDist = path.join(run.staging, 'dist');
+      const args = ['--project', target, '--run-id', run.id, '--out', stagedDist, '--json', stagedReport];
+      if (!browser) args.push('--no-browser');
+      const chk = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'check.mjs'), ...args], { cwd: target, timeout: 600000, logFile: path.join(run.logDir, 'check.log') });
+      try { report = JSON.parse(fs.readFileSync(stagedReport, 'utf8')); } catch (e) { report = null; }
+      if (!report) {
+        const rec = run.finish('fail', { error: { code: 'E_CHECK_NO_REPORT', message: '自检没有产出报告（exit ' + chk.code + '）' } });
+        return { ...errorReceipt({ code: 'E_CHECK_NO_REPORT', message: '自检没有产出报告（exit ' + chk.code + '）：' + ((chk.stderr || chk.stdout) || '').slice(-800) }), runId: run.id, runDir: run.rel(run.root), run: { id: rec.runId, status: rec.status } };
+      }
+      if (report.delivery.status !== 'fail') {
+        const sf = report.stats && report.stats.singlefile;
+        if (sf && sf.file) {
+          const staged = path.join(stagedDist, path.basename(sf.file));
+          if (fs.existsSync(staged)) run.publish([{ from: staged, to: path.join(target, 'dist', path.basename(sf.file)), type: 'file' }]);
+          const shots = path.join(path.dirname(stagedReport), 'shots');
+          if (isDir(shots)) {
+            for (const f of fs.readdirSync(shots)) { fs.copyFileSync(path.join(shots, f), path.join(target, 'shots', f)); }
+          }
+        }
+        run.publish([{ from: stagedReport, to: path.join(target, 'check-report.json'), type: 'file' }]);
+        // 报告里记录本次发布路径
+        try {
+          const published = JSON.parse(fs.readFileSync(path.join(target, 'check-report.json'), 'utf8'));
+          published.evidence = { runId: run.id, runDir: run.rel(run.root), publishedAt: new Date().toISOString() };
+          fs.writeFileSync(path.join(target, 'check-report.json'), JSON.stringify(published, null, 2) + '\n');
+          report = published;
+        } catch (e) { /* ignore */ }
+      }
     }
-  } catch (e) { /* 文档失败不影响自检结论 */ }
-  const ok = !!(report && report.ok) && (!quality || quality.gates.every((g) => g.status !== 'fail'));
-  return { ok, engine, report, quality, production, raw };
+    // 有规格时把本次运行证据写回 traceability（需求 → 来源 → 测试 → 证据）
+    let traceability = null;
+    try {
+      const specFile = path.join(target, 'design', 'game-spec.json');
+      if (fs.existsSync(specFile) && report) {
+        const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
+        const checkByName = Object.fromEntries((report.checks || []).map((c) => [c.name, c]));
+        const kindToCheck = { sim: 'sim', browser: 'browser', build: 'build', spec: 'data', perf: 'browser', manual: 'manual' };
+        const evidence = {};
+        for (const t of spec.tests || []) {
+          const cn = kindToCheck[t.kind] || 'browser';
+          const c = checkByName[cn] || (cn === 'browser' && checkByName['runtime-sim']);
+          evidence[t.id] = c ? { status: c.status, check: c.name, runId: run.id, evidence: c.msg || (c.info ? 'measured' : null) } : { status: 'unevaluated', check: null, runId: run.id };
+        }
+        const doc = buildTraceability(spec, { runId: run.id, evidence });
+        doc.evidenceSummary = { delivery: report.delivery, checks: (report.checks || []).map((c) => ({ name: c.name, status: c.status })) };
+        fs.writeFileSync(path.join(target, 'design', 'traceability.json'), JSON.stringify(doc, null, 2) + '\n');
+        traceability = { file: 'design/traceability.json', rows: doc.rows.length, mapped: Object.values(evidence).filter((e) => e.status === 'pass').length };
+      }
+    } catch (e) { traceability = { error: String(e && e.message || e) }; }
+
+    // 只更新验收证据与自动门禁文件（不重写 18 份设计文档）
+    let quality = null, acceptance = null;
+    try {
+      const { content } = await loadProjectContent(target);
+      acceptance = writeAcceptanceEvidence({ dir: target, content, engine, runtime, checks: report, runId: run.id, runDir: run.rel(run.root) });
+      quality = acceptance.quality;
+    } catch (e) { acceptance = { error: String(e && e.message || e) }; }
+    const status = report && report.delivery ? report.delivery.status : 'fail';
+    const rec = run.finish(status === 'pass' ? 'pass' : status === 'incomplete' ? 'incomplete' : 'fail', { report: { ok: report && report.ok, delivery: report && report.delivery }, acceptance: acceptance && acceptance.files });
+    return {
+      ok: !!(report && report.ok), engine, runtime, runId: run.id, runDir: run.rel(run.root),
+      delivery: (report && report.delivery) || deliveryOf('fail', [{ code: 'E_CHECK', message: '自检失败' }]),
+      report, quality, acceptance, traceability, production: acceptance && acceptance.production || null,
+      replaced: run.replaced, run: { id: rec.runId, status: rec.status },
+      latest: readLatestRun(target),
+    };
+  } catch (e) {
+    return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) };
+  } finally {
+    try { lock && lock.release(); } catch (e) { /* ignore */ }
+  }
 }
 
-/** 只刷新工作室文档（不重跑构建/浏览器） */
+/* ------------------------------------------------------------------ update */
+/**
+ * 增量更新：用（可能修改过的）规格重新生成，只应用差异；用户手改保留、冲突输出候选。
+ * - 默认从 <dir>/design/game-spec.json 读规格；可传 specPath 指向外部新规格
+ * - preview=true 只出差异预览，不落盘
+ * - check=true 更新后跑本次自检（构建 + 冒烟 + 逐关仿真）
+ */
+export async function updateProject({ dir, specPath = '', preview = false, check = true, browser = true }) {
+  const target = path.resolve(dir);
+  if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
+  const runtime = projectRuntime(target);
+  const engine = projectEngine(target);
+  if (runtime !== 'cocos-native') {
+    return errorReceipt(Object.assign(new Error('增量更新当前只支持 cocos-native 工程（实际：' + (runtime || engine) + '）'), { code: 'E_RUNTIME' }));
+  }
+  const specFile = specPath ? path.resolve(specPath) : path.join(target, 'design', 'game-spec.json');
+  if (!fs.existsSync(specFile)) return errorReceipt(Object.assign(new Error('缺少规格文件：' + specFile), { code: 'E_NO_SPEC' }));
+  const newSpec = loadSpec(specFile);
+  const v = validateSpec(newSpec);
+  if (!v.ok) return { ok: false, runId: null, delivery: deliveryOf('fail', v.errors), error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors } };
+  const prev = readManifest(target);
+  if (!prev) return errorReceipt(Object.assign(new Error('工程没有 generation-manifest.json，无法增量更新；请先用 forge 生成一次'), { code: 'E_NO_MANIFEST' }));
+
+  let lock;
+  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
+  const run = new Run({ dir: target, command: 'update', engine: 'cocos' });
+  const receipt = receiptBase(run, 'update');
+  try {
+    const plan = planFromSpec(newSpec, {});
+    run.engine = 'cocos';
+    const content = buildNativeContent({ plan, spec: newSpec, genre: plan.genre });
+    const stagedDir = path.join(run.staging, 'project');
+    writeNativeProject({ dir: stagedDir, content, plan, ruleId: plan.genre, spec: newSpec });
+    syncCocosTools(stagedDir);
+    writeSpecArtifacts(stagedDir, newSpec);
+    // design/ 是输入来源：整体以新规格为准
+    const p = planUpdate({ dir: target, stagedDir, newSpec, runId: run.id });
+    for (const e of p.entries) if (e.kind === 'managed-design') e.action = 'overwrite';
+    const previewText = renderPlan(p);
+    const previewFile = path.join(run.root, 'update-preview.md');
+    fs.writeFileSync(previewFile, previewText);
+    receipt.runId = run.id; receipt.runDir = run.rel(run.root);
+    receipt.diff = { specChanged: p.specChanged, entries: p.entries.reduce((m, e) => ((m[e.action] = (m[e.action] || 0) + 1), m), {}), preview: run.rel(previewFile) };
+    receipt.contentFields = p.mergedContent ? p.mergedContent.fields.map((f) => f.path) : [];
+    receipt.conflicts = p.conflicts;
+    if (preview) {
+      const rec = run.finish('pass', { preview: receipt.diff });
+      return { ...receipt, ok: true, preview: receipt.diff, previewText, conflicts: p.conflicts, delivery: deliveryOf('incomplete', [], ['check']), run: { id: rec.runId, status: rec.status } };
+    }
+    const applied = applyUpdate({ dir: target, stagedDir, plan: p, run });
+    // 规格与追溯：用新规格直接刷新（追溯证据稍后由 check 回填）
+    writeSpecArtifacts(target, newSpec);
+    receipt.updated = applied.updated; receipt.added = applied.added; receipt.keptUser = applied.keptUser;
+    receipt.candidates = applied.candidates; receipt.conflicts = applied.conflicts;
+    receipt.manifest = applied.manifest;
+    receipt.specHash = { before: prev.specHash, after: specHash(newSpec) };
+    // 设计文档与门禁：整包刷新（含候选保护）
+    receipt.production = writeStudio(target, content, plan, 'cocos', null, run);
+    // 更新写操作已完成：先释放互斥锁，再做自检（自检自己会加锁）
+    try { lock && lock.release(); } catch (e) { /* ignore */ }
+    lock = null;
+    if (check) {
+      const chk = await checkProject(target, { browser });
+      receipt.checks = chk.report ? summarizeChecks(chk.report) : null;
+      receipt.delivery = chk.delivery;
+      receipt.ok = chk.ok;
+      receipt.checkRun = { runId: chk.runId, runDir: chk.runDir };
+      const rec = run.finish(chk.delivery.status === 'fail' ? 'fail' : chk.delivery.status === 'incomplete' ? 'incomplete' : 'pass', { update: { updated: receipt.updated.length, conflicts: receipt.conflicts.length }, checkRun: chk.runId });
+      return { ...receipt, run: { id: rec.runId, status: rec.status } };
+    }
+    const rec = run.finish('incomplete', { update: { updated: receipt.updated.length, conflicts: receipt.conflicts.length } });
+    receipt.delivery = deliveryOf('incomplete', [], ['check']);
+    receipt.ok = true;
+    return { ...receipt, run: { id: rec.runId, status: rec.status } };
+  } catch (e) {
+    const rec = errorReceipt(e, { runId: run.id, runDir: run.rel(run.root) });
+    run.finish('fail', rec);
+    return { ...receipt, ...rec };
+  } finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
+}
+
+/* ------------------------------------------------------------------ docs */
 export async function docsProject(dir) {
   const target = path.resolve(dir);
-  const { content, engine } = await loadProjectContent(target);
-  const a = (await import('./studio.mjs')).analyze;
-  let checks = null;
-  try { checks = JSON.parse(fs.readFileSync(path.join(target, engine === 'cocos' ? 'cocos-check.json' : 'check-report.json'), 'utf8')); } catch (e) { /* 还没跑过自检 */ }
-  const quality = a(content, { engine, checks });
-  const plan = { reason: { engine, scope: content.levels.length <= 10 ? 'minimal' : content.levels.length <= 30 ? 'standard' : 'full' } };
-  const r = writeProduction({ dir: target, content, plan, engine, checks });
-  return { ok: true, dir: target, engine, production: { dir: r.dir, files: r.files.length }, quality: { fingerprint: r.quality.fingerprint, gates: r.quality.gates, contrast: r.quality.contrast, lowContrast: r.quality.lowContrast } };
+  if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
+  let lock;
+  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
+  const run = new Run({ dir: target, command: 'docs', engine: projectEngine(target) });
+  try {
+    const { content, engine } = await loadProjectContent(target);
+    const runtime = projectRuntime(target);
+    let checks = null;
+    try { checks = JSON.parse(fs.readFileSync(path.join(target, engine === 'cocos' ? 'cocos-check.json' : 'check-report.json'), 'utf8')); } catch (e) { /* 还没跑过自检 */ }
+    const r = writeProduction({ dir: target, content, plan: { reason: { engine, runtime } }, engine, checks, runId: run.id, detectManualEdits: true });
+    const rec = run.finish('pass', { production: { files: r.files.length, preserved: r.preserved.length, candidates: r.candidates.length } });
+    return {
+      ok: true, dir: target, engine, runtime, runId: run.id, runDir: run.rel(run.root),
+      delivery: deliveryOf('incomplete', [], checks ? [] : ['check']),
+      production: { dir: r.dir, files: r.files.length, candidateDir: r.candidateDir, preserved: r.preserved, candidates: r.candidates },
+      quality: { fingerprint: r.quality.fingerprint, gates: r.quality.gates, contrast: r.quality.contrast, lowContrast: r.quality.lowContrast },
+      run: { id: rec.runId, status: rec.status },
+    };
+  } catch (e) {
+    return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) };
+  } finally {
+    try { lock && lock.release(); } catch (e) { /* ignore */ }
+  }
 }
 
+/* ------------------------------------------------------------------ 资料 / 规格 */
+export async function importProjectSources({ dir, files = [], brief = '', notes = '' }) {
+  const target = path.resolve(dir || '.');
+  if (!files.length && !brief && !notes) return errorReceipt(Object.assign(new Error('没有可导入的资料：给 files / brief / notes'), { code: 'E_ARG' }));
+  fs.mkdirSync(target, { recursive: true });
+  let lock;
+  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
+  const run = new Run({ dir: target, command: 'import', engine: 'html' });
+  try {
+    const sources = importSources({ dir: target, files, brief, notes, runId: run.id });
+    const rec = run.finish('pass', { sources: { file: 'design/sources.json', count: sources.items.length, files: sources.items.map((i) => ({ id: i.id, status: i.extraction.status })) } });
+    return {
+      ok: true, runId: run.id, runDir: run.rel(run.root), dir: target,
+      sources: { file: 'design/sources.json', count: sources.items.length, items: sources.items.map((i) => ({ id: i.id, kind: i.kind, title: i.title, status: i.extraction.status, bytes: i.bytes, sha256: i.sha256, locators: i.extraction.locators })) },
+      warnings: sources.warnings, delivery: deliveryOf('incomplete', [], ['spec']),
+      run: { id: rec.runId, status: rec.status },
+    };
+  } catch (e) { return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) }; }
+  finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
+}
+
+export async function buildSpec({ dir, brief = '', files = [], engine, runtime, orientation, levels, genre, theme, seed, title, fromSources = true }) {
+  const target = path.resolve(dir || '.');
+  fs.mkdirSync(target, { recursive: true });
+  let lock;
+  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
+  const run = new Run({ dir: target, command: 'plan', engine: engine === 'cocos' ? 'cocos' : 'html' });
+  try {
+    let sources = null;
+    if (fromSources) {
+      const sf = path.join(target, 'design', 'sources.json');
+      if (fs.existsSync(sf)) { try { sources = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch (e) { sources = null; } }
+    }
+    if (!sources && (files.length || brief)) sources = importSources({ dir: target, files, brief, notes: '', runId: run.id });
+    // 从资料正文推断方向/标题/玩法关键词（资料优先于默认值；显式参数仍然最高）
+    const sourceText = sourcesTextOf(sources);
+    const h1 = (sourceText.match(/^#\s+(.+)$/m) || [])[1];
+    const planBrief = [brief || (sources && sources.brief) || '做一个塔防', sourceText.slice(0, 6000)].filter(Boolean).join('\n');
+    const plan = planGame(planBrief, { genre, theme, levels, title: title || (h1 ? h1.trim() : undefined), seed, engine, runtime, orientation });
+    const spec = buildSpecFromBrief({ plan, sources, brief: brief || (sources && sources.brief) || '' });
+    const written = writeSpecArtifacts(target, spec, { alsoSpec: true });
+    const validation = validateSpec(spec);
+    const rec = run.finish(validation.ok ? 'pass' : 'fail', { spec: { gameId: spec.gameId, errors: validation.errors.length } });
+    return {
+      ok: validation.ok, runId: run.id, runDir: run.rel(run.root), dir: target, plan: plan.reason,
+      spec: { gameId: spec.gameId, schemaVersion: spec.schemaVersion, title: spec.title, runtime: spec.runtime, orientation: spec.orientation, levels: spec.levels.table.length },
+      validation, artifacts: written, delivery: deliveryOf(validation.ok ? 'incomplete' : 'fail', validation.errors, ['forge']),
+      run: { id: rec.runId, status: rec.status },
+    };
+  } catch (e) { return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) }; }
+  finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
+}
+
+export async function validateSpecFile(file) {
+  if (!file) return errorReceipt(Object.assign(new Error('缺少 spec 路径'), { code: 'E_ARG' }));
+  try {
+    const spec = loadSpec(path.resolve(file));
+    const v = validateSpec(spec);
+    return { ok: v.ok, file: path.resolve(file), gameId: spec.gameId, schemaVersion: spec.schemaVersion, errors: v.errors, warnings: v.warnings, summary: v.summary, delivery: deliveryOf(v.ok ? 'incomplete' : 'fail', v.errors, v.ok ? ['forge'] : []) };
+  } catch (e) { return errorReceipt(e); }
+}
+
+/* ------------------------------------------------------------------ 工具 */
 export function listGenres() {
   return Object.values(GENRE_META).map((g) => ({
     id: g.id, name: g.name, orientation: g.orientation, defaultLevels: g.defaultLevels,
-    summary: g.summary, keywords: g.tags,
+    summary: g.summary, keywords: g.tags, native: g.native !== false,
   }));
 }
 
-/** 未落盘时的 HTML/CSS 预览（快速检查） */
 export function previewHtml(content) {
   return { html: renderHtml(content.theme, content.title, content.subtitle), css: renderCss(content.theme) };
 }

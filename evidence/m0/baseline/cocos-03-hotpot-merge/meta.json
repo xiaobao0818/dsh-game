@@ -1,0 +1,1 @@
+{"sample":"cocos-03-hotpot-merge","kind":"cocos","engine_src":"git-worktree c5270ce","cmd":"node engine/forge.mjs check --dir .","exit":0,"seconds":39,"workdir":"evidence/work/base-cocos-03-hotpot-merge"}

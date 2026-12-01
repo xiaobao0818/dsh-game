@@ -1,0 +1,1 @@
+{"sample":"cocos-01-zombie-defense","kind":"cocos","engine_src":"git-worktree c5270ce","cmd":"node engine/forge.mjs check --dir .","exit":0,"seconds":34,"workdir":"evidence/work/base-cocos-01-zombie-defense"}
