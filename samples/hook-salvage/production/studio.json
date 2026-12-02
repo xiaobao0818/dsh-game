@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T06:47:41.038Z",
+  "generatedAt": "2026-12-02T08:33:11.762Z",
   "engine": "cocos",
-  "runId": "20261201-144705-26388-c03416",
-  "fingerprint": "0d33d0d3266bf083",
+  "runId": "20261202-163236-70930-6a9456",
+  "fingerprint": "4901b1616a36625c",
   "gates": [
     {
       "id": "G01",
@@ -80,7 +80,7 @@
       "id": "G10",
       "name": "确定性",
       "status": "pass",
-      "evidence": "内容指纹 0d33d0d3266bf083（同种子可复现）",
+      "evidence": "内容指纹 4901b1616a36625c（同种子可复现）",
       "owner": "程序",
       "source": "derived"
     },
@@ -128,7 +128,7 @@
       "id": "G16",
       "name": "构建与单文件",
       "status": "pass",
-      "evidence": "本次 Cocos 构建 11410ms，产物 54 个文件 / 6853KB，index sha256 1556c4143076",
+      "evidence": "本次 Cocos 构建 11656ms，产物 54 个文件 / 6858KB，index sha256 a50402a5eb25",
       "owner": "主程序",
       "source": "measured"
     },
@@ -152,7 +152,7 @@
       "id": "G19",
       "name": "浏览器冒烟/截图",
       "status": "pass",
-      "evidence": "本次运行：scene=play fps=60 视口 390×844；截图 shots/cocos-*.png",
+      "evidence": "本次运行：scene=play fps=50 视口 390×844；截图 shots/cocos-*.png",
       "owner": "QA",
       "source": "measured"
     },
@@ -163,11 +163,43 @@
       "evidence": "见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级",
       "owner": "制作人",
       "source": "manual"
+    },
+    {
+      "id": "G21",
+      "name": "视觉清单/可读性",
+      "status": "pass",
+      "evidence": "节点 33 / 文字 15 / 可点 1；最小可点 52px；fail 0 / warn 0",
+      "owner": "UX",
+      "source": "measured"
+    },
+    {
+      "id": "G22",
+      "name": "策略退化反例",
+      "status": "pass",
+      "evidence": "机器人通关率 100%（p50 23.7s）；摆烂 0%；退化策略 未发现严重退化",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G23",
+      "name": "真人盲测",
+      "status": "manual",
+      "evidence": "用 playtest/ 盲测包找不了解规则的玩家试玩并填 feedback.csv；机器人只保证能通关/摆烂不通关",
+      "owner": "制作人",
+      "source": "manual"
+    },
+    {
+      "id": "G24",
+      "name": "独立审计",
+      "status": "pass",
+      "evidence": "审计 pass：通过 9 / 失败 0 / 未评估 0（规格对账、构建哈希、截图新鲜度、规则探针）",
+      "owner": "QA",
+      "source": "measured"
     }
   ],
   "gateSummary": {
-    "pass": 19,
-    "manual": 1
+    "pass": 22,
+    "manual": 2
   },
   "delivery": {
     "status": "pass",
@@ -235,76 +267,76 @@
   },
   "managed": {
     "00-一页纸.md": {
-      "sha256": "3e553aada0e5a1d06cd3d1cf9085f5fe446d95c464cf8f016584e17a5bb34bea",
-      "generatedAt": "2026-12-01T06:47:41.040Z"
+      "sha256": "455ecf1262dba1314c716a72be106c38077dce24bfc2b385a1dc8743fe5957ce",
+      "generatedAt": "2026-12-02T08:33:11.763Z"
     },
     "01-概念文档.md": {
-      "sha256": "b4d5db4327de62942411bb634a6dd2668d1119683d07650a9c573076dbcb9502",
-      "generatedAt": "2026-12-01T06:47:41.041Z"
+      "sha256": "c23d9da37f994d773b55bd3f813646a97a60f72f954a927a5500e038d29ab22f",
+      "generatedAt": "2026-12-02T08:33:11.764Z"
     },
     "02-游戏支柱.md": {
       "sha256": "b8c5588794f68a27ce65dcc023548a276aaa4b383419aacc065e3fbe80f12178",
-      "generatedAt": "2026-12-01T06:47:41.041Z"
+      "generatedAt": "2026-12-02T08:33:11.764Z"
     },
     "03-系统GDD.md": {
       "sha256": "3a86a066372976d3c2bcd468105a33d007466bfa59e497935d764632417da44d",
-      "generatedAt": "2026-12-01T06:47:41.041Z"
+      "generatedAt": "2026-12-02T08:33:11.765Z"
     },
     "04-关卡与难度.md": {
       "sha256": "e2110baf56de9adc3a9e5fe209320ad222bbb64b85e98ed6d1a098df056b1b5b",
-      "generatedAt": "2026-12-01T06:47:41.042Z"
+      "generatedAt": "2026-12-02T08:33:11.765Z"
     },
     "05-经济模型.md": {
       "sha256": "4216f53845c89c0bae4aa5ec745b119100d8899c466f5b96da6bbaf132108bc8",
-      "generatedAt": "2026-12-01T06:47:41.042Z"
+      "generatedAt": "2026-12-02T08:33:11.765Z"
     },
     "06-UX与HUD.md": {
       "sha256": "40210b07e6b50a0313ce2df024384163032eaf5bce76e45a7bd16c171ad1f49c",
-      "generatedAt": "2026-12-01T06:47:41.042Z"
+      "generatedAt": "2026-12-02T08:33:11.766Z"
     },
     "07-美术圣经.md": {
       "sha256": "472a5b2c7602d6d487a39961b725e1035a3ab9b79eafa984e3b1305ae5140eb4",
-      "generatedAt": "2026-12-01T06:47:41.043Z"
+      "generatedAt": "2026-12-02T08:33:11.766Z"
     },
     "08-音频圣经.md": {
       "sha256": "7a6f7d26e563899ac3619ac9fca6cb94a33ba2639c1e9c9841178292e4340a3c",
-      "generatedAt": "2026-12-01T06:47:41.043Z"
+      "generatedAt": "2026-12-02T08:33:11.766Z"
     },
     "09-无障碍.md": {
       "sha256": "a8985253a7c6c307977743ecd67bc268fb0fe57453319c2c23629fe54129ffe9",
-      "generatedAt": "2026-12-01T06:47:41.044Z"
+      "generatedAt": "2026-12-02T08:33:11.766Z"
     },
     "10-测试计划.md": {
       "sha256": "63bb566ca48786f6cfb9dc91bf01dbca145c2bc80a1fe130cfd917ce6d029ec1",
-      "generatedAt": "2026-12-01T06:47:41.044Z"
+      "generatedAt": "2026-12-02T08:33:11.767Z"
     },
     "11-发布清单.md": {
-      "sha256": "df1331b4ffd8cfd8f0209e64e0c4163024c810cc8b081aed9e28bf43550b93fa",
-      "generatedAt": "2026-12-01T06:47:41.045Z"
+      "sha256": "a85bad9154c73d2078713aac16d8c40569de41892b3468a36632980b28b210ea",
+      "generatedAt": "2026-12-02T08:33:11.767Z"
     },
     "12-风险登记.md": {
       "sha256": "657e5a6bf95cafc3a137720567ac28a33f61f119b95a29d788c72d75e348b1be",
-      "generatedAt": "2026-12-01T06:47:41.045Z"
+      "generatedAt": "2026-12-02T08:33:11.767Z"
     },
     "13-本地化.md": {
       "sha256": "8e15e673ce2de59521011a3479241b8fdb9599135ba91ba8c19dfa9e09b8c296",
-      "generatedAt": "2026-12-01T06:47:41.045Z"
+      "generatedAt": "2026-12-02T08:33:11.767Z"
     },
     "14-玩家旅程.md": {
       "sha256": "de31a2f02b70c9ed3d7936e52bb96bd7f172aaefbc864316524e76f12f446a04",
-      "generatedAt": "2026-12-01T06:47:41.045Z"
+      "generatedAt": "2026-12-02T08:33:11.768Z"
     },
     "15-复盘模板.md": {
-      "sha256": "72dd962879bc9cfa85a884b4b0d2bcad143f91b5902740c72323c2f84079dad4",
-      "generatedAt": "2026-12-01T06:47:41.046Z"
+      "sha256": "cf15f195617a8a472d3fb2e731131479615f94d0582deaa6c7a7744abfbf114e",
+      "generatedAt": "2026-12-02T08:33:11.768Z"
     },
     "16-团队角色与门禁.md": {
       "sha256": "abf37ad749e1bf357466ccf0f89804872c3504db6a59614fb255ed9daaec9d6b",
-      "generatedAt": "2026-12-01T06:47:41.046Z"
+      "generatedAt": "2026-12-02T08:33:11.768Z"
     },
     "README.md": {
-      "sha256": "475229d0ce928cbb4f44f7bb9be385c17aa9941a49338c0600256aa7d349687e",
-      "generatedAt": "2026-12-01T06:47:41.046Z"
+      "sha256": "dc78b41140ec69ce02b67ad922a117a2aa96de9db7dd0a218c55c201e339fc3d",
+      "generatedAt": "2026-12-02T08:33:11.768Z"
     }
   }
 }

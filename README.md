@@ -10,6 +10,7 @@
 - **原生 Cocos**：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、Unit/Enemy/Pickup/PopText 四个 Prefab（节点池复用）、可在 Inspector 改的序列化字段（颜色、timeScale、Prefab 引用）、资源 PNG/WAV + 稳定 uuid。
 - **规则与视图分离**：规则层是纯逻辑 TS（无 `cc` 依赖），既能被 Cocos 组件驱动，也能在 Node 里跑逐关仿真；视图用 Cocos 原生 Graphics/Sprite/Label/Prefab 渲染。
 - **验收不认旧账**：每次运行有唯一 `runId`，构建/自检都写本次独立暂存目录，成功才发布；旧产物归档可回退；`--no-browser` 记为**未评估**而不是通过。
+- **独立审查 + 量化试玩**（v2.1）：`audit` 不信任生成器报告、独立对账；`bot-batch` 用多策略跑出「不合成/乱点/不加速也能通关」的退化问题；`visual` 清单检查越界/裁切/压盖/对比度；`playtest-pack` 生成真人盲测包。见 [AGENT-PLAYBOOK](docs/AGENT-PLAYBOOK.md)。
 
 ![合成塔防 · 标题](samples/tower-merge/shots/cocos-title.png)
 ![合成塔防 · 战斗](samples/tower-merge/shots/cocos-play.png)
@@ -62,7 +63,14 @@ node engine/forge.mjs restore --dir /abs/proj/game --run <runId>   # 回滚被�
 node engine/tools/regress.mjs --fast       # 解析/规格/规则仿真/6 个 HTML 样例
 node engine/tools/regress.mjs --cocos      # 6 个 Cocos 样例：构建 + 冒烟
 node engine/tools/regress.mjs --fixcases   # 旧产物误报 / 跳过浏览器 / 方向 / 并发锁
-node engine/tools/native-rule-test.mjs     # 规则断言（范围/增益/回收/重量/手势/体力/胜负/确定性）
+
+# 质量与流程（v2.1）
+node engine/tools/native-rule-test.mjs     # 规则断言 + 属性测试（21 项）
+node engine/tools/visual-test.mjs          # 视觉清单纯函数测试（16 项）
+node engine/tools/audit.mjs --dir samples/tower-merge       # 独立审计
+node engine/tools/bot-batch.mjs --project samples/tower-merge --seeds 20  # 难度/退化策略
+node engine/tools/balance-probe.mjs --project samples/tower-merge --sweep waveHpMul=1,1.5,2 --per-level  # 调参台
+node engine/tools/playtest-pack.mjs --project samples/tower-merge         # 真人盲测包
 ```
 
 ## 工具
@@ -103,7 +111,7 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 - **玩家路径**：真实无头浏览器点击：标题→战斗→暂停→音频开关→继续→结算→下一关→刷新后存档恢复。
 - **界面/触控**：实测最小触控目标（≥44px）、视口、方向一致性、截图。
 - **性能**：同环境（无头 Chrome + SwiftShader 软件渲染）FPS 采样，只用于回归对比；真机需另测。
-- **门禁**：G17 只在有逐关证据时给全通关结论；G11 读取本次实际视口/按钮；未评估不冒充通过。
+- **门禁（24 道）**：G17 只在有逐关证据时给全通关结论；G11 读取本次实际视口/按钮；G21 视觉清单（越界/裁切/压盖/对比度）；G22 策略退化反例（不合成/乱点/不加速）；G23 真人盲测（人工）；G24 独立审计；未评估不冒充通过。
 
 退出码：`0` 通过；`2` 完成但必验项未评估（交付未完成）；`1` 本次失败。
 
@@ -122,6 +130,7 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 ## 文档
 
 - [资料到 Cocos 游戏施工与验收方案](docs/资料到Cocos游戏_施工与验收方案.md)
+- [《驯服 Agent 做游戏》→ 本项目落地清单](docs/AGENT-PLAYBOOK.md)
 - [原生 Cocos 流水线说明](docs/NATIVE-PIPELINE.md)
 - [AI 游戏工作室层（20 门禁）](docs/AI-STUDIO.md)
 - [交付说明](docs/DELIVERY.md)

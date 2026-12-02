@@ -8,8 +8,8 @@
 | Profile | `/Users/zhangxiaobao/.dsh/profiles/desktop` |
 | 安装前 | `dsh-xiaobao-game-engine@1.3.0`，来源 `link:/Volumes/张小宝/202611/game-studio` |
 | 操作 | `plugin_manager remove_bundle dsh-xiaobao-game-engine` → `plugin_manager install_bundle /Volumes/张小宝/202612/dsh-game` |
-| 安装后 | `dsh-xiaobao-game-engine@2.0.0 <- /Volumes/张小宝/202612/dsh-game`（启用、profile 生效） |
-| 操作日志 | `.dsh/profiles/desktop/.plugin-manager/logs/operation-dK5NSx/pnpm.log`（移除）、`operation-JgghT3/pnpm.log`（安装） |
+| 安装后 | `dsh-xiaobao-game-engine@2.0.0`（v2.1 交付时已重装为 `2.1.0`，仍指向 `/Volumes/张小宝/202612/dsh-game`） |
+| 操作日志 | v2.0：`operation-dK5NSx/pnpm.log`（移除）、`operation-JgghT3/pnpm.log`（安装）；v2.1：`operation-GpeBdi/pnpm.log`（移除）、`operation-lteZ7P/pnpm.log`（安装 2.1.0） |
 
 > 注意：安装后 profile 里的插件指向本次工作副本（v2.0.0）。若要回到旧副本，重新 remove → install `/Volumes/张小宝/202611/game-studio` 即可。
 

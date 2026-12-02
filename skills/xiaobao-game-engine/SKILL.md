@@ -210,3 +210,35 @@ docs/{DESIGN,TESTING}.md        README.md、game.json（生成记录）
 - `--no-browser` = 浏览器**未评估**，不是通过；G19/G11 会显示未评估。
 - 旧产物永远不会让本次失败变绿：构建/自检都写本次独立暂存目录，成功才发布，旧产物归档可回退。
 - 平台缺口（Android SDK/签名/真机、iOS、鸿蒙）要按项记录，不要把 Web Mobile 的结论外推。
+
+---
+
+## 质量与流程（v2.1：把「驯服 Agent」的经验变成基础设施）
+
+**原则**：AI 负责制作，人负责创作与判断；「通过了」必须能被独立验证，不能被生成器自己说。
+
+1. **先读边界**：每个工程根目录有 `AGENT-CONTRACT.md`——推荐修改路径、生成器管理文件、update 冲突语义、禁止事项、验收命令。改任何东西前先看它。
+2. **开发与审查分离**：实现完必须跑
+   ```bash
+   node engine/tools/audit.mjs --dir <工程>          # 独立审计：规格对账/构建哈希/证据诚实/规则探针
+   node engine/tools/bot-batch.mjs --project <工程> --seeds 20   # 难度与退化策略
+   ```
+   审查者只找问题、不修；不要用「门禁 pass」代替审计。
+3. **审美清单化**：原生工程 `check` 会采集 `uiInventory` 并用 `visual` 清单检查越界/文字裁切/压盖/小按钮/对比度（G21）；问题带节点路径，按路径改。
+4. **例子不是规则**：`native-rule-test.mjs`（21 项属性测试）与 `visual-test.mjs`（16 项，含随机布局）要求「换一个没见过的布局/配置也成立」。
+5. **数值别靠对话**：用 `balance-probe.mjs` 扫倍率（`--sweep waveHpMul=1,1.5,2 --per-level`），改关卡 CSV → `import` → `spec` → `forge`，记录通关率。
+6. **体验必须真人测**：`playtest-pack.mjs` 生成盲测包；G23 是人工门禁，机器人通关率不等于好玩。
+7. **退化策略是敌人**：如果「不合成/乱点/不加速」也能通关，说明核心机制不承重——用 `bot-batch` 的对应策略检出，再调数值/规则。
+
+### 常用命令
+
+```bash
+node engine/forge.mjs forge --spec design/game-spec.json --dir . --overwrite
+node engine/forge.mjs check --dir .
+node engine/tools/audit.mjs --dir .
+node engine/tools/bot-batch.mjs --project . --seeds 20
+node engine/tools/balance-probe.mjs --project . --sweep waveHpMul=1,1.5,2 --per-level
+node engine/tools/native-rule-test.mjs
+node engine/tools/visual-test.mjs
+node engine/tools/playtest-pack.mjs --project .
+```

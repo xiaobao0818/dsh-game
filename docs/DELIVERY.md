@@ -121,6 +121,16 @@ Cocos 工程内：`bash tools/build-web.sh` 构建，`node tools/cocos-smoke.mjs
 | 证据 | `delivery/runs/<runId>/`、`delivery/generation-manifest.json`、`delivery/candidates/`、`delivery/archive/` | 每次运行日志/报告/暂存；生成清单；冲突候选；可回滚归档 |
 | 文档 | `production/`（18 份 + GATES/ACCEPTANCE/studio.json） | AI 工作室层；人工修改会被保留并输出候选 |
 
+### v2.1 质量与流程（把「驯服 Agent」的经验变成基础设施）
+
+- **边界契约**：每个工程 `AGENT-CONTRACT.md`（可改/生成器管理/冲突语义/禁止事项/验收命令）。
+- **独立审计**：`node engine/tools/audit.mjs --dir <工程>`（不信任生成器报告；规格对账、构建哈希、证据诚实、截图新鲜度、摆烂/操作探针）。
+- **视觉清单**：原生 `check` 采集 UI 并检查越界/文字裁切/压盖/小按钮/对比度（G21）。
+- **量化难度**：`bot-batch.mjs` 多种子 × 多策略（摆烂/不合成/卖兵/乱点/不加速）→ G22；`balance-probe.mjs` 扫参数调数值。
+- **真人盲测**：`playtest-pack.mjs` → `playtest/`（G23 人工）；`feedback.csv` 回收体验问题。
+- **属性测试**：`native-rule-test.mjs`（21 项）、`visual-test.mjs`（16 项）——换没见过的配置/布局也要成立。
+- 门禁扩到 24 道；完整方法见 `docs/AGENT-PLAYBOOK.md`。
+
 ### 验收结论口径
 
 - `delivery: pass | incomplete | fail`，退出码 `0 | 2 | 1`。

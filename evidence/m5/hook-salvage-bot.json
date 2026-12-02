@@ -1,0 +1,7290 @@
+{
+  "ok": true,
+  "genre": "hook",
+  "project": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
+  "seeds": 20,
+  "levels": 6,
+  "policies": [
+    "bot",
+    "idle",
+    "noMerge",
+    "sellAll",
+    "spam",
+    "noBoost"
+  ],
+  "byPolicy": {
+    "bot": {
+      "total": 120,
+      "wins": 120,
+      "winRate": 1,
+      "p50Seconds": 27.4,
+      "p90Seconds": 37,
+      "maxSeconds": 45.6,
+      "avgScore": 702,
+      "avgLeaks": 0
+    },
+    "idle": {
+      "total": 120,
+      "wins": 0,
+      "winRate": 0,
+      "p50Seconds": null,
+      "p90Seconds": null,
+      "maxSeconds": null,
+      "avgScore": 0,
+      "avgLeaks": 0
+    },
+    "noMerge": {
+      "total": 120,
+      "wins": 16,
+      "winRate": 0.133,
+      "p50Seconds": 29.2,
+      "p90Seconds": 35.3,
+      "maxSeconds": 37.5,
+      "avgScore": 339,
+      "avgLeaks": 0
+    },
+    "sellAll": {
+      "total": 120,
+      "wins": 16,
+      "winRate": 0.133,
+      "p50Seconds": 29.2,
+      "p90Seconds": 35.3,
+      "maxSeconds": 37.5,
+      "avgScore": 339,
+      "avgLeaks": 0
+    },
+    "spam": {
+      "total": 120,
+      "wins": 2,
+      "winRate": 0.017,
+      "p50Seconds": 20.4,
+      "p90Seconds": 35.2,
+      "maxSeconds": 35.2,
+      "avgScore": 290,
+      "avgLeaks": 0
+    },
+    "noBoost": {
+      "total": 120,
+      "wins": 16,
+      "winRate": 0.133,
+      "p50Seconds": 29.2,
+      "p90Seconds": 35.3,
+      "maxSeconds": 37.5,
+      "avgScore": 339,
+      "avgLeaks": 0
+    }
+  },
+  "anomalies": [],
+  "rows": [
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 0,
+      "status": "won",
+      "seconds": 31.4,
+      "score": 294,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 1,
+      "status": "won",
+      "seconds": 17.1,
+      "score": 321,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 2,
+      "status": "won",
+      "seconds": 35,
+      "score": 293,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 3,
+      "status": "won",
+      "seconds": 30.5,
+      "score": 287,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 4,
+      "status": "won",
+      "seconds": 24.9,
+      "score": 294,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 5,
+      "status": "won",
+      "seconds": 28.5,
+      "score": 286,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 6,
+      "status": "won",
+      "seconds": 21.2,
+      "score": 299,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 7,
+      "status": "won",
+      "seconds": 41.1,
+      "score": 266,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 8,
+      "status": "won",
+      "seconds": 27.9,
+      "score": 291,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 9,
+      "status": "won",
+      "seconds": 38.5,
+      "score": 276,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 10,
+      "status": "won",
+      "seconds": 19,
+      "score": 305,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 11,
+      "status": "won",
+      "seconds": 34.6,
+      "score": 280,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 12,
+      "status": "won",
+      "seconds": 31.4,
+      "score": 286,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 13,
+      "status": "won",
+      "seconds": 23.2,
+      "score": 317,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 14,
+      "status": "won",
+      "seconds": 25.2,
+      "score": 314,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 15,
+      "status": "won",
+      "seconds": 31.7,
+      "score": 288,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 16,
+      "status": "won",
+      "seconds": 35.5,
+      "score": 278,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 17,
+      "status": "won",
+      "seconds": 21.3,
+      "score": 318,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 18,
+      "status": "won",
+      "seconds": 18.1,
+      "score": 316,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 1,
+      "seed": 19,
+      "status": "won",
+      "seconds": 34.5,
+      "score": 275,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 0,
+      "status": "won",
+      "seconds": 37.8,
+      "score": 307,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 1,
+      "status": "won",
+      "seconds": 33.3,
+      "score": 306,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 2,
+      "status": "won",
+      "seconds": 28.3,
+      "score": 315,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 3,
+      "status": "won",
+      "seconds": 16.7,
+      "score": 337,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 4,
+      "status": "won",
+      "seconds": 23.6,
+      "score": 336,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 5,
+      "status": "won",
+      "seconds": 26.9,
+      "score": 332,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 6,
+      "status": "won",
+      "seconds": 30.6,
+      "score": 320,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 7,
+      "status": "won",
+      "seconds": 22.6,
+      "score": 357,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 8,
+      "status": "won",
+      "seconds": 36.7,
+      "score": 322,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 9,
+      "status": "won",
+      "seconds": 37,
+      "score": 297,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 10,
+      "status": "won",
+      "seconds": 29.3,
+      "score": 315,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 11,
+      "status": "won",
+      "seconds": 22.2,
+      "score": 336,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 12,
+      "status": "won",
+      "seconds": 37.2,
+      "score": 299,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 13,
+      "status": "won",
+      "seconds": 21,
+      "score": 337,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 14,
+      "status": "won",
+      "seconds": 41.5,
+      "score": 300,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 15,
+      "status": "won",
+      "seconds": 22.8,
+      "score": 342,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 16,
+      "status": "won",
+      "seconds": 27.6,
+      "score": 337,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 17,
+      "status": "won",
+      "seconds": 45.6,
+      "score": 295,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 18,
+      "status": "won",
+      "seconds": 22.4,
+      "score": 332,
+      "boosts": 4,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 2,
+      "seed": 19,
+      "status": "won",
+      "seconds": 28.2,
+      "score": 323,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 0,
+      "status": "won",
+      "seconds": 21.7,
+      "score": 595,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 1,
+      "status": "won",
+      "seconds": 10.7,
+      "score": 563,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 2,
+      "status": "won",
+      "seconds": 22.9,
+      "score": 538,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 3,
+      "status": "won",
+      "seconds": 18.6,
+      "score": 547,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 4,
+      "status": "won",
+      "seconds": 27.3,
+      "score": 538,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 5,
+      "status": "won",
+      "seconds": 37.1,
+      "score": 526,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 6,
+      "status": "won",
+      "seconds": 41.7,
+      "score": 520,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 7,
+      "status": "won",
+      "seconds": 36.4,
+      "score": 511,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 8,
+      "status": "won",
+      "seconds": 24.2,
+      "score": 550,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 9,
+      "status": "won",
+      "seconds": 34.3,
+      "score": 587,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 10,
+      "status": "won",
+      "seconds": 22.3,
+      "score": 555,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 11,
+      "status": "won",
+      "seconds": 41,
+      "score": 498,
+      "boosts": 11,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 12,
+      "status": "won",
+      "seconds": 16.3,
+      "score": 568,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 13,
+      "status": "won",
+      "seconds": 30.9,
+      "score": 533,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 14,
+      "status": "won",
+      "seconds": 25,
+      "score": 597,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 15,
+      "status": "won",
+      "seconds": 16.7,
+      "score": 602,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 16,
+      "status": "won",
+      "seconds": 30.7,
+      "score": 544,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 17,
+      "status": "won",
+      "seconds": 28.4,
+      "score": 535,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 18,
+      "status": "won",
+      "seconds": 30.6,
+      "score": 526,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 3,
+      "seed": 19,
+      "status": "won",
+      "seconds": 27.4,
+      "score": 553,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 0,
+      "status": "won",
+      "seconds": 23.7,
+      "score": 863,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 1,
+      "status": "won",
+      "seconds": 19.6,
+      "score": 873,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 2,
+      "status": "won",
+      "seconds": 26.8,
+      "score": 772,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 3,
+      "status": "won",
+      "seconds": 31.8,
+      "score": 826,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 4,
+      "status": "won",
+      "seconds": 23.4,
+      "score": 831,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 5,
+      "status": "won",
+      "seconds": 19.7,
+      "score": 816,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 6,
+      "status": "won",
+      "seconds": 23.5,
+      "score": 785,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 7,
+      "status": "won",
+      "seconds": 33.7,
+      "score": 796,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 8,
+      "status": "won",
+      "seconds": 29.4,
+      "score": 820,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 9,
+      "status": "won",
+      "seconds": 34.6,
+      "score": 775,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 10,
+      "status": "won",
+      "seconds": 22.2,
+      "score": 851,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 11,
+      "status": "won",
+      "seconds": 28.5,
+      "score": 814,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 12,
+      "status": "won",
+      "seconds": 39.1,
+      "score": 748,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 13,
+      "status": "won",
+      "seconds": 36.7,
+      "score": 752,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 14,
+      "status": "won",
+      "seconds": 35.2,
+      "score": 776,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 15,
+      "status": "won",
+      "seconds": 41.6,
+      "score": 750,
+      "boosts": 11,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 16,
+      "status": "won",
+      "seconds": 27.7,
+      "score": 777,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 17,
+      "status": "won",
+      "seconds": 24.6,
+      "score": 785,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 18,
+      "status": "won",
+      "seconds": 23.8,
+      "score": 847,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 4,
+      "seed": 19,
+      "status": "won",
+      "seconds": 18.6,
+      "score": 795,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 0,
+      "status": "won",
+      "seconds": 20.6,
+      "score": 910,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 1,
+      "status": "won",
+      "seconds": 29.5,
+      "score": 785,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 2,
+      "status": "won",
+      "seconds": 16.9,
+      "score": 796,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 3,
+      "status": "won",
+      "seconds": 25.2,
+      "score": 810,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 4,
+      "status": "won",
+      "seconds": 24.9,
+      "score": 885,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 5,
+      "status": "won",
+      "seconds": 28.5,
+      "score": 809,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 6,
+      "status": "won",
+      "seconds": 28.5,
+      "score": 837,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 7,
+      "status": "won",
+      "seconds": 25.4,
+      "score": 823,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 8,
+      "status": "won",
+      "seconds": 26.1,
+      "score": 794,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 9,
+      "status": "won",
+      "seconds": 20.3,
+      "score": 840,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 10,
+      "status": "won",
+      "seconds": 24.7,
+      "score": 844,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 11,
+      "status": "won",
+      "seconds": 24.2,
+      "score": 806,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 12,
+      "status": "won",
+      "seconds": 32.6,
+      "score": 789,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 13,
+      "status": "won",
+      "seconds": 11.4,
+      "score": 912,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 14,
+      "status": "won",
+      "seconds": 16.2,
+      "score": 831,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 15,
+      "status": "won",
+      "seconds": 17.6,
+      "score": 815,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 16,
+      "status": "won",
+      "seconds": 30.4,
+      "score": 840,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 17,
+      "status": "won",
+      "seconds": 31.8,
+      "score": 804,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 18,
+      "status": "won",
+      "seconds": 29.7,
+      "score": 775,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 5,
+      "seed": 19,
+      "status": "won",
+      "seconds": 31.7,
+      "score": 772,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 0,
+      "status": "won",
+      "seconds": 15.6,
+      "score": 1400,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 1,
+      "status": "won",
+      "seconds": 28.9,
+      "score": 1381,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 2,
+      "status": "won",
+      "seconds": 11.9,
+      "score": 1402,
+      "boosts": 5,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 3,
+      "status": "won",
+      "seconds": 30.3,
+      "score": 1355,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 4,
+      "status": "won",
+      "seconds": 18.9,
+      "score": 1539,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 5,
+      "status": "won",
+      "seconds": 19.9,
+      "score": 1428,
+      "boosts": 6,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 6,
+      "status": "won",
+      "seconds": 28.1,
+      "score": 1434,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 7,
+      "status": "won",
+      "seconds": 28.5,
+      "score": 1528,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 8,
+      "status": "won",
+      "seconds": 31.1,
+      "score": 1473,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 9,
+      "status": "won",
+      "seconds": 24.8,
+      "score": 1373,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 10,
+      "status": "won",
+      "seconds": 27.3,
+      "score": 1346,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 11,
+      "status": "won",
+      "seconds": 30.9,
+      "score": 1348,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 12,
+      "status": "won",
+      "seconds": 23.5,
+      "score": 1423,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 13,
+      "status": "won",
+      "seconds": 23.4,
+      "score": 1485,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 14,
+      "status": "won",
+      "seconds": 27,
+      "score": 1426,
+      "boosts": 8,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 15,
+      "status": "won",
+      "seconds": 20.8,
+      "score": 1471,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 16,
+      "status": "won",
+      "seconds": 25.7,
+      "score": 1402,
+      "boosts": 7,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 17,
+      "status": "won",
+      "seconds": 41.2,
+      "score": 1374,
+      "boosts": 11,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 18,
+      "status": "won",
+      "seconds": 31.6,
+      "score": 1412,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "bot",
+      "level": 6,
+      "seed": 19,
+      "status": "won",
+      "seconds": 33.4,
+      "score": 1369,
+      "boosts": 9,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 1,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 2,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 3,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 4,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 55,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 5,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "idle",
+      "level": 6,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 12,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 26,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 72,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 105,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 39,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 52,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 33,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 69,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 39,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 51,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 54,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 26,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 45,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 1,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 138,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 70,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 99,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 28,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 75,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 66,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 35,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 140,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 212,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 70,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 129,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 109,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 13,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 7,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 7,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 41,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 2,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 178,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 293,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 389,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 57,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 366,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 134,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 23,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 143,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 8,
+      "status": "won",
+      "seconds": 27.1,
+      "score": 529,
+      "boosts": 0,
+      "fired": 14
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 209,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 115,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 168,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 324,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 163,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 8,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 371,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noMerge",
+      "level": 3,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 237,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 0,
+      "status": "won",
+      "seconds": 21.8,
+      "score": 822,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 55,
+      "score": 119,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 55,
+      "score": 671,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 55,
+      "score": 474,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 55,
+      "score": 78,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 55,
+      "score": 268,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 55,
+      "score": 607,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 55,
+      "score": 126,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 55,
+      "score": 598,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 55,
+      "score": 228,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 55,
+      "score": 220,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 55,
+      "score": 274,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 55,
+      "score": 463,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 55,
+      "score": 122,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 55,
+      "score": 542,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 55,
+      "score": 36,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 55,
+      "score": 16,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 17,
+      "status": "won",
+      "seconds": 35.3,
+      "score": 767,
+      "boosts": 0,
+      "fired": 16
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 55,
+      "score": 78,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 4,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 55,
+      "score": 337,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 50,
+      "score": 212,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 2,
+      "status": "won",
+      "seconds": 23.6,
+      "score": 816,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 50,
+      "score": 40,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 50,
+      "score": 248,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 5,
+      "status": "won",
+      "seconds": 26.2,
+      "score": 808,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 50,
+      "score": 430,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 50,
+      "score": 583,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 50,
+      "score": 144,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 50,
+      "score": 292,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 50,
+      "score": 184,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 50,
+      "score": 84,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 13,
+      "status": "won",
+      "seconds": 18.2,
+      "score": 862,
+      "boosts": 0,
+      "fired": 9
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 50,
+      "score": 102,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 50,
+      "score": 573,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 50,
+      "score": 576,
+      "boosts": 0,
+      "fired": 23
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 50,
+      "score": 698,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "noMerge",
+      "level": 5,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 50,
+      "score": 180,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1197,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 1,
+      "status": "won",
+      "seconds": 29.2,
+      "score": 1413,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 2,
+      "status": "won",
+      "seconds": 19.2,
+      "score": 1472,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1191,
+      "boosts": 0,
+      "fired": 22
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 4,
+      "status": "won",
+      "seconds": 29.5,
+      "score": 1503,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 5,
+      "status": "won",
+      "seconds": 16.6,
+      "score": 1483,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1218,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 7,
+      "status": "won",
+      "seconds": 29.9,
+      "score": 1378,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 45,
+      "score": 641,
+      "boosts": 0,
+      "fired": 23
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 45,
+      "score": 193,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 45,
+      "score": 626,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 11,
+      "status": "won",
+      "seconds": 37.5,
+      "score": 1380,
+      "boosts": 0,
+      "fired": 12
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 45,
+      "score": 285,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 13,
+      "status": "won",
+      "seconds": 31.8,
+      "score": 1374,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 14,
+      "status": "won",
+      "seconds": 34.7,
+      "score": 1350,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 15,
+      "status": "won",
+      "seconds": 32.6,
+      "score": 1375,
+      "boosts": 0,
+      "fired": 12
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 45,
+      "score": 303,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 17,
+      "status": "won",
+      "seconds": 31.2,
+      "score": 1438,
+      "boosts": 0,
+      "fired": 14
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1015,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noMerge",
+      "level": 6,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 12,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 26,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 72,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 105,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 39,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 52,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 33,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 69,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 39,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 51,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 54,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 26,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 45,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 1,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 138,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 70,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 99,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 28,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 75,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 66,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 35,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 140,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 212,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 70,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 129,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 109,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 13,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 7,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 7,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 41,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 2,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 178,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 293,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 389,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 57,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 366,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 134,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 23,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 143,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 8,
+      "status": "won",
+      "seconds": 27.1,
+      "score": 529,
+      "boosts": 0,
+      "fired": 14
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 209,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 115,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 168,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 324,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 163,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 8,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 371,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "sellAll",
+      "level": 3,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 237,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 0,
+      "status": "won",
+      "seconds": 21.8,
+      "score": 822,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 55,
+      "score": 119,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 55,
+      "score": 671,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 55,
+      "score": 474,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 55,
+      "score": 78,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 55,
+      "score": 268,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 55,
+      "score": 607,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 55,
+      "score": 126,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 55,
+      "score": 598,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 55,
+      "score": 228,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 55,
+      "score": 220,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 55,
+      "score": 274,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 55,
+      "score": 463,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 55,
+      "score": 122,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 55,
+      "score": 542,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 55,
+      "score": 36,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 55,
+      "score": 16,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 17,
+      "status": "won",
+      "seconds": 35.3,
+      "score": 767,
+      "boosts": 0,
+      "fired": 16
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 55,
+      "score": 78,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 4,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 55,
+      "score": 337,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 50,
+      "score": 212,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 2,
+      "status": "won",
+      "seconds": 23.6,
+      "score": 816,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 50,
+      "score": 40,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 50,
+      "score": 248,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 5,
+      "status": "won",
+      "seconds": 26.2,
+      "score": 808,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 50,
+      "score": 430,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 50,
+      "score": 583,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 50,
+      "score": 144,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 50,
+      "score": 292,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 50,
+      "score": 184,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 50,
+      "score": 84,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 13,
+      "status": "won",
+      "seconds": 18.2,
+      "score": 862,
+      "boosts": 0,
+      "fired": 9
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 50,
+      "score": 102,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 50,
+      "score": 573,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 50,
+      "score": 576,
+      "boosts": 0,
+      "fired": 23
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 50,
+      "score": 698,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "sellAll",
+      "level": 5,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 50,
+      "score": 180,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1197,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 1,
+      "status": "won",
+      "seconds": 29.2,
+      "score": 1413,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 2,
+      "status": "won",
+      "seconds": 19.2,
+      "score": 1472,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1191,
+      "boosts": 0,
+      "fired": 22
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 4,
+      "status": "won",
+      "seconds": 29.5,
+      "score": 1503,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 5,
+      "status": "won",
+      "seconds": 16.6,
+      "score": 1483,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1218,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 7,
+      "status": "won",
+      "seconds": 29.9,
+      "score": 1378,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 45,
+      "score": 641,
+      "boosts": 0,
+      "fired": 23
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 45,
+      "score": 193,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 45,
+      "score": 626,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 11,
+      "status": "won",
+      "seconds": 37.5,
+      "score": 1380,
+      "boosts": 0,
+      "fired": 12
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 45,
+      "score": 285,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 13,
+      "status": "won",
+      "seconds": 31.8,
+      "score": 1374,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 14,
+      "status": "won",
+      "seconds": 34.7,
+      "score": 1350,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 15,
+      "status": "won",
+      "seconds": 32.6,
+      "score": 1375,
+      "boosts": 0,
+      "fired": 12
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 45,
+      "score": 303,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 17,
+      "status": "won",
+      "seconds": 31.2,
+      "score": 1438,
+      "boosts": 0,
+      "fired": 14
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1015,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "sellAll",
+      "level": 6,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 141,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 57,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 74,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 138,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 124,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 111,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 140,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 72,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 58,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 76,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 112,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 99,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 50,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 138,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 105,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 114,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 139,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 120,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 141,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 1,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 94,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 67,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 87,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 133,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 150,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 137,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 91,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 112,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 97,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 138,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 62,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 131,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 162,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 113,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 47,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 81,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 128,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 163,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 2,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 124,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 174,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 378,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 260,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 132,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 162,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 148,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 104,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 188,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 318,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 156,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 10,
+      "status": "won",
+      "seconds": 20.4,
+      "score": 544,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 123,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 233,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 164,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 128,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 189,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 300,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 117,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 262,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 3,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 316,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 55,
+      "score": 333,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 55,
+      "score": 151,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 55,
+      "score": 559,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 55,
+      "score": 350,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 55,
+      "score": 313,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 55,
+      "score": 416,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 55,
+      "score": 208,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 55,
+      "score": 271,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 55,
+      "score": 264,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 55,
+      "score": 482,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 55,
+      "score": 333,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 55,
+      "score": 430,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 55,
+      "score": 68,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 55,
+      "score": 247,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 55,
+      "score": 252,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 55,
+      "score": 447,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 55,
+      "score": 425,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 55,
+      "score": 228,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 55,
+      "score": 264,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 4,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 55,
+      "score": 333,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 50,
+      "score": 228,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 50,
+      "score": 356,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 50,
+      "score": 124,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 50,
+      "score": 531,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 50,
+      "score": 290,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 50,
+      "score": 328,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 50,
+      "score": 406,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 50,
+      "score": 539,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 50,
+      "score": 274,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 50,
+      "score": 401,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 50,
+      "score": 602,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 50,
+      "score": 603,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 50,
+      "score": 292,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 13,
+      "status": "won",
+      "seconds": 35.2,
+      "score": 770,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 50,
+      "score": 98,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 50,
+      "score": 559,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 50,
+      "score": 439,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 50,
+      "score": 258,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 50,
+      "score": 172,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 5,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 50,
+      "score": 160,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 45,
+      "score": 848,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 45,
+      "score": 228,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1004,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 45,
+      "score": 710,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 45,
+      "score": 800,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 45,
+      "score": 228,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 45,
+      "score": 324,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1081,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 45,
+      "score": 464,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 45,
+      "score": 611,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 45,
+      "score": 754,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 45,
+      "score": 386,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 45,
+      "score": 602,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 45,
+      "score": 665,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 45,
+      "score": 452,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 45,
+      "score": 746,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 45,
+      "score": 618,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 45,
+      "score": 328,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 45,
+      "score": 858,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "spam",
+      "level": 6,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 45,
+      "score": 604,
+      "boosts": 0,
+      "fired": 0
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 12,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 26,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 72,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 105,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 39,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 52,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 33,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 69,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 39,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 51,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 54,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 26,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 45,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 1,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 138,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 70,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 99,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 28,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 75,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 66,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 35,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 60,
+      "score": 140,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 212,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 70,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 129,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 88,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 109,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 13,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 7,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 7,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 41,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 2,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 178,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 60,
+      "score": 32,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 60,
+      "score": 293,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 60,
+      "score": 389,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 60,
+      "score": 57,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 60,
+      "score": 366,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 60,
+      "score": 134,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 60,
+      "score": 23,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 60,
+      "score": 143,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 8,
+      "status": "won",
+      "seconds": 27.1,
+      "score": 529,
+      "boosts": 0,
+      "fired": 14
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 60,
+      "score": 209,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 60,
+      "score": 115,
+      "boosts": 0,
+      "fired": 35
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 60,
+      "score": 168,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 60,
+      "score": 324,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 60,
+      "score": 163,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 60,
+      "score": 8,
+      "boosts": 0,
+      "fired": 33
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 60,
+      "score": 371,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 60,
+      "score": 85,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 60,
+      "score": 0,
+      "boosts": 0,
+      "fired": 34
+    },
+    {
+      "policy": "noBoost",
+      "level": 3,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 60,
+      "score": 237,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 0,
+      "status": "won",
+      "seconds": 21.8,
+      "score": 822,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 55,
+      "score": 119,
+      "boosts": 0,
+      "fired": 32
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 2,
+      "status": "lost",
+      "seconds": 55,
+      "score": 671,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 55,
+      "score": 474,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 55,
+      "score": 78,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 5,
+      "status": "lost",
+      "seconds": 55,
+      "score": 268,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 55,
+      "score": 607,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 55,
+      "score": 126,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 55,
+      "score": 598,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 55,
+      "score": 228,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 55,
+      "score": 220,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 55,
+      "score": 274,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 55,
+      "score": 463,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 13,
+      "status": "lost",
+      "seconds": 55,
+      "score": 122,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 55,
+      "score": 542,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 55,
+      "score": 36,
+      "boosts": 0,
+      "fired": 30
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 55,
+      "score": 16,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 17,
+      "status": "won",
+      "seconds": 35.3,
+      "score": 767,
+      "boosts": 0,
+      "fired": 16
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 55,
+      "score": 78,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 4,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 55,
+      "score": 337,
+      "boosts": 0,
+      "fired": 31
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 1,
+      "status": "lost",
+      "seconds": 50,
+      "score": 212,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 2,
+      "status": "won",
+      "seconds": 23.6,
+      "score": 816,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 50,
+      "score": 40,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 4,
+      "status": "lost",
+      "seconds": 50,
+      "score": 248,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 5,
+      "status": "won",
+      "seconds": 26.2,
+      "score": 808,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 50,
+      "score": 430,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 7,
+      "status": "lost",
+      "seconds": 50,
+      "score": 583,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 50,
+      "score": 144,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 50,
+      "score": 292,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 11,
+      "status": "lost",
+      "seconds": 50,
+      "score": 184,
+      "boosts": 0,
+      "fired": 29
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 50,
+      "score": 84,
+      "boosts": 0,
+      "fired": 27
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 13,
+      "status": "won",
+      "seconds": 18.2,
+      "score": 862,
+      "boosts": 0,
+      "fired": 9
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 14,
+      "status": "lost",
+      "seconds": 50,
+      "score": 102,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 15,
+      "status": "lost",
+      "seconds": 50,
+      "score": 573,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 50,
+      "score": 576,
+      "boosts": 0,
+      "fired": 23
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 17,
+      "status": "lost",
+      "seconds": 50,
+      "score": 698,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 50,
+      "score": 0,
+      "boosts": 0,
+      "fired": 28
+    },
+    {
+      "policy": "noBoost",
+      "level": 5,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 50,
+      "score": 180,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 0,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1197,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 1,
+      "status": "won",
+      "seconds": 29.2,
+      "score": 1413,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 2,
+      "status": "won",
+      "seconds": 19.2,
+      "score": 1472,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 3,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1191,
+      "boosts": 0,
+      "fired": 22
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 4,
+      "status": "won",
+      "seconds": 29.5,
+      "score": 1503,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 5,
+      "status": "won",
+      "seconds": 16.6,
+      "score": 1483,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 6,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1218,
+      "boosts": 0,
+      "fired": 25
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 7,
+      "status": "won",
+      "seconds": 29.9,
+      "score": 1378,
+      "boosts": 0,
+      "fired": 10
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 8,
+      "status": "lost",
+      "seconds": 45,
+      "score": 641,
+      "boosts": 0,
+      "fired": 23
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 9,
+      "status": "lost",
+      "seconds": 45,
+      "score": 193,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 10,
+      "status": "lost",
+      "seconds": 45,
+      "score": 626,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 11,
+      "status": "won",
+      "seconds": 37.5,
+      "score": 1380,
+      "boosts": 0,
+      "fired": 12
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 12,
+      "status": "lost",
+      "seconds": 45,
+      "score": 285,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 13,
+      "status": "won",
+      "seconds": 31.8,
+      "score": 1374,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 14,
+      "status": "won",
+      "seconds": 34.7,
+      "score": 1350,
+      "boosts": 0,
+      "fired": 13
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 15,
+      "status": "won",
+      "seconds": 32.6,
+      "score": 1375,
+      "boosts": 0,
+      "fired": 12
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 16,
+      "status": "lost",
+      "seconds": 45,
+      "score": 303,
+      "boosts": 0,
+      "fired": 26
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 17,
+      "status": "won",
+      "seconds": 31.2,
+      "score": 1438,
+      "boosts": 0,
+      "fired": 14
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 18,
+      "status": "lost",
+      "seconds": 45,
+      "score": 1015,
+      "boosts": 0,
+      "fired": 24
+    },
+    {
+      "policy": "noBoost",
+      "level": 6,
+      "seed": 19,
+      "status": "lost",
+      "seconds": 45,
+      "score": 0,
+      "boosts": 0,
+      "fired": 24
+    }
+  ],
+  "summary": {
+    "botWinRate": 1,
+    "botP50": 27.4,
+    "botP90": 37,
+    "idleWinRate": 0,
+    "spamWinRate": 0.017,
+    "noMergeWinRate": 0.133,
+    "noBoostWinRate": 0.133,
+    "difficulty": "偏短"
+  }
+}

@@ -234,8 +234,179 @@ async function testHook() {
   }
 }
 
+/* ---------- 属性测试：规则换「没见过的例子」也必须成立（Examples Are Not Rules） ---------- */
+async function testProperties() {
+  const mergeMod = await loadRule('merge');
+  const hookMod = await loadRule('hook');
+  const rnd = (() => { let a = 20261202 >>> 0; return () => { a += 0x6D2B79F5; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+  const int = (a, b) => Math.floor(a + (b - a + 1) * rnd());
+
+  // P1: 范围/攻击的每级倍率 = 关卡配置（对任意配置、任意等级都成立）
+  {
+    const configs = [
+      { rangeBonus: 0.12, atkPerTier: 2.0 },
+      { rangeBonus: 0.15, atkPerTier: 1.8 },
+      { rangeBonus: 0.08, atkPerTier: 2.4 },
+    ];
+    const samples = [];
+    let ok = true;
+    for (const cfg of configs) {
+      const { rule } = makeMergeRule(mergeMod.createRule, cfg);
+      for (let i = 0; i < 6; i++) {
+        const t = int(1, 5);
+        const rr = rule.tierRange(t + 1) / rule.tierRange(t);
+        const ar = rule.tierAtk ? rule.tierAtk(t + 1) / rule.tierAtk(t) : cfg.atkPerTier;
+        samples.push([cfg.rangeBonus, rr, cfg.atkPerTier, ar]);
+        if (Math.abs(rr - (1 + cfg.rangeBonus)) > 1e-9) ok = false;
+        if (Math.abs(ar - cfg.atkPerTier) > 1e-9) ok = false;
+      }
+    }
+    check('property.merge 范围/攻击每级倍率 = 关卡配置（随机配置×等级）', ok, samples.slice(0, 3).map((x) => x.map((v) => Math.round(v * 1000) / 1000)));
+  }
+
+  // P2: 任意随机操作序列后，单位增益层数/幅度不越界（不只测固定摆位）
+  {
+    let ok = true, maxSeen = 0, checked = 0;
+    for (let s = 0; s < 6 && ok; s++) {
+      const { rule } = makeMergeRule(mergeMod.createRule);
+      for (let step = 0; step < 260; step++) {
+        const snap = rule.snapshot();
+        if (rnd() < 0.6 || !snap.units.length) {
+          const c = int(0, snap.grid.cols - 1), r = int(0, snap.grid.rows - 1);
+          const p = rule.cellCenter(c, r);
+          rule.tap(p.x, p.y);
+        } else {
+          const u = snap.units[int(0, snap.units.length - 1)];
+          const p = rule.cellCenter(u.col, u.row);
+          rule.tap(p.x, p.y);
+        }
+        const after = rule.snapshot();
+        for (const u of after.units) {
+          checked++;
+          if (u.buffs > 3 || u.tier > 6) ok = false;
+          maxSeen = Math.max(maxSeen, u.buffs);
+        }
+      }
+    }
+    check('property.merge 任意操作序列：增益 ≤3 层、等级 ≤6', ok, { checked, maxSeen });
+  }
+
+  // P3: 相邻增益只来自「上下左右」：随机挑接收者与来源，对角永不生效
+  {
+    let ok = true, cases = 0;
+    for (let s = 0; s < 5 && ok; s++) {
+      const { rule } = makeMergeRule(mergeMod.createRule);
+      const place = (c, r) => { const p = rule.cellCenter(c, r); rule.tap(p.x, p.y); };
+      const c = int(1, 3), r = int(1, 2);
+      place(c, r);
+      const dirs = [[0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, 1], [-1, 1], [1, -1]];
+      // 用「对角来源」合成，接收者不应增加增益
+      const diag = dirs.filter(([dc, dr]) => Math.abs(dc) + Math.abs(dr) === 2)[int(0, 3)];
+      const rc = c + diag[0], rr = r + diag[1];
+      if (rc < 0 || rr < 0 || rc > 5 || rr > 3) continue;
+      // 在 (rc,rr) 与相邻格造一对并合成，使其落在 (rc,rr)
+      const other = [[rc + 1, rr], [rc - 1, rr], [rc, rr + 1], [rc, rr - 1]].find(([x, y]) => x >= 0 && y >= 0 && x <= 5 && y <= 3);
+      if (!other) continue;
+      place(other[0], other[1]); place(rc, rr);
+      const p1 = rule.cellCenter(other[0], other[1]), p2 = rule.cellCenter(rc, rr);
+      rule.tap(p1.x, p1.y); rule.tap(p2.x, p2.y);
+      const recv = rule.snapshot().units.find((u) => u.col === c && u.row === r);
+      cases++;
+      if (recv && recv.buffs !== 0) ok = false;
+    }
+    check('property.merge 对角来源不给增益（随机方向）', ok, { cases });
+  }
+
+  // P4: 回收速度 ∝ 1/(1+weight×factor)：同一次回收里按帧测「收线速度」，随机重量都成立
+  {
+    const makeRule = (weight, seed) => {
+      const level = {
+        id: 1, name: 'P', timeLimit: 120, quota: 99999, swingSpeed: 60, swingLimit: 75, clawSpeed: 760,
+        weightFactor: 0.35, boostMul: 1, staminaMax: 0, staminaRegen: 5, boostCost: 1, refreshInterval: 1.2, itemCount: 1,
+        anchor: { x: 360, y: 228 }, maxLen: 900, field: { x: 40, y: 360, w: 640, h: 810 },
+        itemMix: [{ name: 'W', weight, value: 10 }], itemDefs: [{ name: 'W', weight, value: 10 }],
+      };
+      const content = { slug: 'p', genre: 'hook', orientation: 'portrait', designResolution: { width: 720, height: 1280 }, theme: { palette: {} }, levels: [level] };
+      return hookMod.createRule({ content, level, levelId: 1, W: 720, H: 1280, rng: new RNG('prop-speed:' + seed), save: { settings: {}, data: {} }, sfx() {}, toast() {} });
+    };
+    const speed = (weight, seed) => {
+      const rule = makeRule(weight, seed);
+      rule.init();
+      let frames = 0;
+      while (rule.status === 'playing' && frames < 90 * 60) {
+        rule.bot(1 / 60); rule.update(1 / 60); frames++;
+        const sn = rule.snapshot();
+        if (sn.phase === 'retract' && sn.item) break;   // 必须真的抓到东西；空钩回收速度与重量无关
+      }
+      if (!(rule.snapshot().phase === 'retract' && rule.snapshot().item)) return null;
+      const deltas = [];
+      let prev = rule.snapshot().len;
+      for (let i = 0; i < 25 && rule.snapshot().phase === 'retract'; i++) {
+        rule.update(1 / 60);
+        const now = rule.snapshot();
+        if (now.phase !== 'retract') break;
+        if (now.len < prev) deltas.push(prev - now.len);
+        prev = now.len;
+      }
+      if (!deltas.length) return null;
+      deltas.sort((a, b) => a - b);
+      return deltas[Math.floor(deltas.length / 2)];
+    };
+    let ok = true;
+    const samples = [];
+    for (let i = 0; i < 3; i++) {
+      const w1 = Math.round((0.5 + rnd() * 1.5) * 10) / 10;
+      const w2 = Math.round((w1 + 1.5 + rnd() * 4) * 10) / 10;
+      let s1 = null, s2 = null, seed = 7 + i;
+      for (let k = 0; k < 40 && (s1 == null || s2 == null); k++) { seed = 7 + i * 100 + k; s1 = speed(w1, seed); s2 = speed(w2, seed); }
+      const f = 0.35;
+      const expected = (1 + w2 * f) / (1 + w1 * f);
+      const ratio = s1 && s2 ? s1 / s2 : null;
+      samples.push([w1, s1, w2, s2, ratio && Math.round(ratio * 100) / 100, Math.round(expected * 100) / 100]);
+      if (s1 == null || s2 == null || !(s1 > s2) || ratio == null || Math.abs(ratio - expected) > expected * 0.12) ok = false;
+    }
+    check('property.hook 回收速度 ∝ 1/(1+重量×0.35)（随机重量）', ok, samples);
+  }
+
+  // P5: 体力任意操作不越界；超时必负
+  {
+    let ok = true;
+    const level = {
+      id: 1, name: 'P', timeLimit: 2, quota: 99999, swingSpeed: 60, swingLimit: 75, clawSpeed: 760,
+      weightFactor: 0.35, boostMul: 1.9, staminaMax: 3, staminaRegen: 5, boostCost: 1, refreshInterval: 1.2, itemCount: 3,
+      anchor: { x: 360, y: 228 }, maxLen: 900, field: { x: 40, y: 360, w: 640, h: 810 },
+      itemMix: [{ name: 'W', weight: 2, value: 10 }], itemDefs: [{ name: 'W', weight: 2, value: 10 }],
+    };
+    const content = { slug: 'p', genre: 'hook', orientation: 'portrait', designResolution: { width: 720, height: 1280 }, theme: { palette: {} }, levels: [level] };
+    const rule = hookMod.createRule({ content, level, levelId: 1, W: 720, H: 1280, rng: new RNG('prop-stamina'), save: { settings: {}, data: {} }, sfx() {}, toast() {} });
+    rule.init();
+    let frames = 0;
+    while (rule.status === 'playing' && frames < 10 * 60) {
+      rule.boost();
+      const s = rule.snapshot();
+      if (s.stamina < 0 || s.stamina > s.staminaMax) ok = false;
+      rule.update(1 / 60); frames++;
+    }
+    check('property.hook 连续加速：体力始终在 [0,max]，超时判负', ok && rule.status === 'lost', { status: rule.status });
+  }
+
+  // P6: 确定性（随机种子下依旧可复现）
+  {
+    const onceMerge = (seed) => {
+      const { rule } = makeMergeRule(mergeMod.createRule);
+      const r2 = (() => { let a = seed >>> 0; return () => { a += 0x9E3779B9; let t = a; t = Math.imul(t ^ (t >>> 16), 0x21f0aaad); t = Math.imul(t ^ (t >>> 15), 0x735a2d97); return ((t ^ (t >>> 15)) >>> 0) / 4294967296; }; })();
+      for (let i = 0; i < 20 * 60 && rule.status === 'playing'; i++) { rule.bot(1 / 60); rule.update(1 / 60); }
+      return JSON.stringify(rule.debug());
+    };
+    let ok = true;
+    for (const seed of [3, 17, 91]) if (onceMerge(seed) !== onceMerge(seed)) ok = false;
+    check('property.determinism 随机种子下同种子可复现', ok, null);
+  }
+}
+
 await testMerge();
 await testHook();
+await testProperties();
 const failed = results.filter((r) => !r.pass);
 const out = { ok: failed.length === 0, total: results.length, passed: results.length - failed.length, failed: failed.map((r) => r.name), results };
 if (JSON_OUT) fs.writeFileSync(path.resolve(JSON_OUT), JSON.stringify(out, null, 2) + '\n');

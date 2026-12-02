@@ -1,26 +1,26 @@
 # 资料到 Cocos 游戏 · 验收报告
 
-> 运行：`20261201-144930-27340-aa27b1` · 2026-12-01T06:50:13.863Z · Node v26.4.0 · darwin/arm64
+> 运行：`20261202-163909-73636-9cd25e` · 2026-12-02T08:39:57.761Z · Node v26.4.0 · darwin/arm64
 
 ## 0. 结论速览
 
 | 样例 | 规格 | 编辑器/工程 | 规则与关卡 | 玩家流程 | 构建 | 性能(无头) |
 |---|---|---|---|---|---|---|
-| tower-merge | ✅ 17 需求 / 8 关 | ✅ structure pass | ✅ 24/24（3 个种子，摆烂 0） | ✅ 8/8 步 | ✅ d25bdf6a8827 | ✅ 平均 40.9fps |
-| hook-salvage | ✅ 15 需求 / 6 关 | ✅ structure pass | ✅ 18/18（3 个种子，摆烂 0） | ✅ 8/8 步 | ✅ 1556c4143076 | ✅ 平均 60fps |
+| tower-merge | ✅ 17 需求 / 8 关 | ✅ structure pass | ✅ 24/24（3 个种子，摆烂 0） | ✅ 8/8 步 | ✅ 88f5d300f26a | ✅ 平均 20.5fps |
+| hook-salvage | ✅ 15 需求 / 6 关 | ✅ structure pass | ✅ 18/18（3 个种子，摆烂 0） | ✅ 8/8 步 | ✅ a50402a5eb25 | ✅ 平均 59.1fps |
 
 ## 1. 规格（需求 → 来源 → 测试 → 证据）
 
 ### tower-merge
 
-- `design/game-spec.json`（sha256 4c6b4a19f931e6aa…，schema 校验 exit 0）
+- `design/game-spec.json`（sha256 fe8200822ef1b057…，schema 校验 exit 0）
 - 需求 17 条（必须 13）、测试 17 条、关卡 8、素材 1
 - 追溯：`design/traceability.json` 17 行，17 条测试已绑定本次证据
-- 类型化规则：merge.gridCols=5(source)、merge.gridRows=4(source)、merge.maxTier=6(source)、merge.rangeBonus=0.12(source)、merge.adjacentBuff=0.08(source)、merge.maxBuffStacks=3(source)、economy.placeCost=20(source)、economy.sellRefund=0.5(source)、combat.leakDamage=3(engine-default)、combat.baseRange=230(engine-default)、combat.baseAtk=20(engine-default)、combat.atkPerTier=1.6(engine-default)、combat.attackInterval=0.55(engine-default)
+- 类型化规则：merge.gridCols=5(source)、merge.gridRows=4(source)、merge.maxTier=6(source)、merge.rangeBonus=0.12(source)、merge.adjacentBuff=0.08(source)、merge.maxBuffStacks=3(source)、economy.placeCost=20(source)、economy.sellRefund=0.5(source)、combat.leakDamage=3(engine-default)、combat.baseRange=230(engine-default)、combat.baseAtk=11(engine-default)、combat.atkPerTier=2(engine-default)、combat.attackInterval=0.55(engine-default)
 
 ### hook-salvage
 
-- `design/game-spec.json`（sha256 beaeb3c0b81d8bc4…，schema 校验 exit 0）
+- `design/game-spec.json`（sha256 7274f5e3573a8164…，schema 校验 exit 0）
 - 需求 15 条（必须 11）、测试 15 条、关卡 6、素材 1
 - 追溯：`design/traceability.json` 15 行，15 条测试已绑定本次证据
 - 类型化规则：hook.swingLimit=75(source)、hook.weightFactor=0.35(source)、hook.staminaMax=3(source)、hook.staminaRegen=5(source)、hook.boostCost=1(source)、hook.boostMul=1.9(engine-default)、hook.clawSpeed=760(engine-default)、hook.itemCount=10(engine-default)、hook.staminaPerBoost=1(engine-default)
@@ -50,6 +50,29 @@
 - tower-merge：8/8 步（标题→战斗→暂停→音频开关→继续→结算→下一关→刷新恢复；截图在工程 `shots/`）
 - hook-salvage：8/8 步（标题→战斗→暂停→音频开关→继续→结算→下一关→刷新恢复；截图在工程 `shots/`）
 
+## 4.5 策略与退化（Bot 批量）
+
+### tower-merge
+
+- 机器人通关率 100%（p50 85.7s / p90 98.4s）；摆烂 0%；乱点 17%；不合成 25%；不加速 0%
+- 退化告警：merge-tutorial-only(info)
+- 证据：`tower-merge-bot.json`
+### hook-salvage
+
+- 机器人通关率 100%（p50 27.4s / p90 37s）；摆烂 0%；乱点 2%；不合成 13%；不加速 13%
+- 退化告警：无
+- 证据：`hook-salvage-bot.json`
+
+## 4.6 独立审计（审查与开发分离）
+
+- tower-merge：pass（通过 12 / 失败 0 / 未评估 0）；证据 `tower-merge-audit.json`
+- hook-salvage：pass（通过 12 / 失败 0 / 未评估 0）；证据 `hook-salvage-audit.json`
+
+## 4.7 真人盲测包
+
+- tower-merge：`playtest/`（README.md、feedback.csv、media、protocol.md、session-template.md、start.sh）；需真人按 feedback.csv 填写后由人确认 G23
+- hook-salvage：`playtest/`（README.md、feedback.csv、media、protocol.md、session-template.md、start.sh）；需真人按 feedback.csv 填写后由人确认 G23
+
 ## 5. 资源与界面
 
 - 素材：程序生成占位（几何 PNG + 合成 WAV），Asset Manifest 记录在 `evidence/m5/acceptance.json` 的 samples.*.build / 工程 `delivery/generation-manifest.json`。
@@ -60,15 +83,15 @@
 
 | 样例 | 视口 | 平均 FPS | 最低 FPS | 采样 |
 |---|---|---|---|---|
-| tower-merge | 1280×720 | 40.9 | 40 | 8 次 × 1s |
-| hook-salvage | 390×844 | 60 | 60 | 8 次 × 1s |
+| tower-merge | 1280×720 | 20.5 | 14 | 8 次 × 1s |
+| hook-salvage | 390×844 | 59.1 | 58 | 8 次 × 1s |
 
 > 无头环境为软件渲染，帧率低于真机；这里用于同环境回归对比。真机性能需在目标设备复测（见缺口）。
 
 ## 7. 构建与更新
 
-- tower-merge：`build/web-mobile/index.html` sha256 d25bdf6a88278c46…；生成清单 specHash 7156d6fbcfe4e6e2…
-- hook-salvage：`build/web-mobile/index.html` sha256 1556c41430762fc6…；生成清单 specHash 85f30ad58daf9968…
+- tower-merge：`build/web-mobile/index.html` sha256 88f5d300f26ab498…；生成清单 specHash 59233df18630f760…
+- hook-salvage：`build/web-mobile/index.html` sha256 a50402a5eb25fcdd…；生成清单 specHash 3c01f993aebb3730…
 - 增量更新：`evidence/m4/update/report.json` —— 字段级合并、手工改动保留、场景/Prefab 冲突候选、同规格重跑语义一致；回滚：`node engine/forge.mjs restore --dir <工程> --run <runId>`
 
 ## 8. 缺口（需要用户/设备补齐）

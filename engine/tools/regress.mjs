@@ -88,6 +88,21 @@ async function fastCases() {
     record('native-sim.' + genre, 'fast', 'native-sim --engine --genre ' + genre, { ...v, code: ok ? 0 : 1 }, { note: j ? `通关 ${j.wins}/${j.total}，摆烂 ${j.idleWins}/${j.idleTotal}` : '无结果' });
   }
 
+  // 1.3.1 规则断言 + 属性测试（v2.1）
+  {
+    const json = path.join(OUT, 'native-rule-test.json');
+    const v = await runNode(path.join(ENGINE, 'tools', 'native-rule-test.mjs'), ['--json', json]);
+    let j = null; try { j = JSON.parse(fs.readFileSync(json, 'utf8')); } catch (e) { j = null; }
+    record('rules.assertions', 'fast', 'native-rule-test', { ...v, code: v.code === 0 ? 0 : 1 }, { note: j ? `${j.passed}/${j.total} 通过（含属性测试）` : '无结果' });
+  }
+  // 1.3.2 视觉清单纯函数测试（v2.1）
+  {
+    const json = path.join(OUT, 'visual-test.json');
+    const v = await runNode(path.join(ENGINE, 'tools', 'visual-test.mjs'), ['--json', json]);
+    let j = null; try { j = JSON.parse(fs.readFileSync(json, 'utf8')); } catch (e) { j = null; }
+    record('visual.assertions', 'fast', 'visual-test', { ...v, code: v.code === 0 ? 0 : 1 }, { note: j ? `${j.passed}/${j.total} 通过（含随机布局）` : '无结果' });
+  }
+
   // 1.4 6 个 HTML 样例：数据/仿真/单文件（不跑浏览器，快）
   const htmlSamples = ['01-zombie-defense', '02-star-survivor', '03-hotpot-merge', '04-parking-sort', '05-deepsea-hook', '06-streamer-idle'];
   for (const s of htmlSamples) {
@@ -164,6 +179,14 @@ async function fixCases() {
     const browser = j && j.report && j.report.browser;
     const ok = v.code === 2 && !!j && j.delivery && j.delivery.status === 'incomplete' && browser && browser.status === 'unevaluated';
     record('fix.no-browser', 'fix', 'forge check --no-browser', { ...v, code: ok ? 0 : 1 }, { note: ok ? 'exit 2 / incomplete / browser unevaluated' : '--no-browser 语义不对：exit ' + v.code });
+  }
+
+  // 3.35 独立审计负向：篡改内容/产物/截图/门禁/清单/桩，审计必须抓到
+  {
+    const out = path.join(OUT, 'audit-tamper');
+    const v = await runNode(path.join(ENGINE, 'tools', 'evidence-v21.mjs'), ['--project', path.join(REPO, 'samples/tower-merge'), '--out', out], { timeout: 600000 });
+    let j = null; try { j = JSON.parse(fs.readFileSync(path.join(out, 'audit-tamper.json'), 'utf8')); } catch (e) { j = null; }
+    record('fix.audit-tamper', 'fix', 'evidence-v21（6 种造假 + 恢复）', { ...v, code: v.code === 0 ? 0 : 1 }, { note: j ? `${j.totals.passed}/${j.totals.total} 篡改均被审计抓住` : '无结果' });
   }
 
   // 3.4 互斥锁语义（单元级）+ 同目录并发（CLI 级）

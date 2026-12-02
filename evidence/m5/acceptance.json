@@ -1,6 +1,6 @@
 {
-  "runId": "20261201-144930-27340-aa27b1",
-  "startedAt": "2026-12-01T06:49:30.599Z",
+  "runId": "20261202-163909-73636-9cd25e",
+  "startedAt": "2026-12-02T08:39:09.672Z",
   "samples": {
     "tower-merge": {
       "name": "tower-merge",
@@ -37,6 +37,18 @@
           {
             "name": "flow",
             "status": "pass"
+          },
+          {
+            "name": "visual",
+            "status": "pass"
+          },
+          {
+            "name": "bot-batch",
+            "status": "pass"
+          },
+          {
+            "name": "audit",
+            "status": "pass"
           }
         ],
         "sim": {
@@ -59,8 +71,8 @@
         },
         "gates": {
           "summary": {
-            "pass": 19,
-            "manual": 1
+            "pass": 22,
+            "manual": 2
           },
           "fail": [],
           "unevaluated": []
@@ -79,145 +91,145 @@
             "id": 1,
             "seed": 0,
             "status": "won",
-            "seconds": 65
+            "seconds": 69
           },
           {
             "id": 2,
             "seed": 0,
             "status": "won",
-            "seconds": 68.7
+            "seconds": 70.5
           },
           {
             "id": 3,
             "seed": 0,
             "status": "won",
-            "seconds": 78.4
+            "seconds": 89.1
           },
           {
             "id": 4,
             "seed": 0,
             "status": "won",
-            "seconds": 74.4
+            "seconds": 77.5
           },
           {
             "id": 5,
             "seed": 0,
             "status": "won",
-            "seconds": 86.3
+            "seconds": 88.3
           },
           {
             "id": 6,
             "seed": 0,
             "status": "won",
-            "seconds": 84.1
+            "seconds": 85.7
           },
           {
             "id": 7,
             "seed": 0,
             "status": "won",
-            "seconds": 96.9
+            "seconds": 98.4
           },
           {
             "id": 8,
             "seed": 0,
             "status": "won",
-            "seconds": 96.2
+            "seconds": 96.1
           },
           {
             "id": 1,
             "seed": 1,
             "status": "won",
-            "seconds": 65
+            "seconds": 69
           },
           {
             "id": 2,
             "seed": 1,
             "status": "won",
-            "seconds": 68.7
+            "seconds": 70.5
           },
           {
             "id": 3,
             "seed": 1,
             "status": "won",
-            "seconds": 78.4
+            "seconds": 89.1
           },
           {
             "id": 4,
             "seed": 1,
             "status": "won",
-            "seconds": 74.4
+            "seconds": 77.5
           },
           {
             "id": 5,
             "seed": 1,
             "status": "won",
-            "seconds": 86.3
+            "seconds": 88.3
           },
           {
             "id": 6,
             "seed": 1,
             "status": "won",
-            "seconds": 84.1
+            "seconds": 85.7
           },
           {
             "id": 7,
             "seed": 1,
             "status": "won",
-            "seconds": 96.9
+            "seconds": 98.4
           },
           {
             "id": 8,
             "seed": 1,
             "status": "won",
-            "seconds": 96.2
+            "seconds": 96.1
           },
           {
             "id": 1,
             "seed": 2,
             "status": "won",
-            "seconds": 65
+            "seconds": 69
           },
           {
             "id": 2,
             "seed": 2,
             "status": "won",
-            "seconds": 68.7
+            "seconds": 70.5
           },
           {
             "id": 3,
             "seed": 2,
             "status": "won",
-            "seconds": 78.4
+            "seconds": 89.1
           },
           {
             "id": 4,
             "seed": 2,
             "status": "won",
-            "seconds": 74.4
+            "seconds": 77.5
           },
           {
             "id": 5,
             "seed": 2,
             "status": "won",
-            "seconds": 86.3
+            "seconds": 88.3
           },
           {
             "id": 6,
             "seed": 2,
             "status": "won",
-            "seconds": 84.1
+            "seconds": 85.7
           },
           {
             "id": 7,
             "seed": 2,
             "status": "won",
-            "seconds": 96.9
+            "seconds": 98.4
           },
           {
             "id": 8,
             "seed": 2,
             "status": "won",
-            "seconds": 96.2
+            "seconds": 96.1
           }
         ],
         "ruleAssertions": "engine/tools/native-rule-test.mjs"
@@ -231,61 +243,61 @@
           "h": 720,
           "dpr": 1
         },
-        "avgFps": 40.9,
-        "minFps": 40,
+        "avgFps": 20.5,
+        "minFps": 14,
         "samples": [
           {
             "t": 1,
-            "fps": 41,
+            "fps": 14,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 2,
-            "fps": 42,
+            "fps": 14,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 3,
-            "fps": 43,
+            "fps": 24,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 4,
-            "fps": 40,
+            "fps": 22,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 5,
-            "fps": 40,
+            "fps": 23,
             "units": 6,
             "enemies": 3,
             "scene": "play"
           },
           {
             "t": 6,
-            "fps": 41,
+            "fps": 23,
             "units": 6,
-            "enemies": 4,
+            "enemies": 3,
             "scene": "play"
           },
           {
             "t": 7,
-            "fps": 40,
+            "fps": 18,
             "units": 6,
-            "enemies": 6,
+            "enemies": 5,
             "scene": "play"
           },
           {
             "t": 8,
-            "fps": 40,
+            "fps": 26,
             "units": 6,
             "enemies": 7,
             "scene": "play"
@@ -296,16 +308,16 @@
       "build": {
         "file": "build/web-mobile",
         "exists": true,
-        "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
+        "indexSha256": "88f5d300f26ab498f4ff549409e39cc221ded157ab716287cc192deab81be3b9",
         "bytes": 7,
         "manifest": {
           "file": "delivery/generation-manifest.json",
-          "specHash": "7156d6fbcfe4e6e2eee7441743d8aed86d305486881cc60d6ba86f608adce800"
+          "specHash": "59233df18630f760c36cfc875640d403e64946995f9e4cdf53b66654fa41501b"
         }
       },
       "spec": {
         "file": "design/game-spec.json",
-        "sha256": "4c6b4a19f931e6aa9121c99dc51c361faa750ced86d5c805293fc257ca2aae2c",
+        "sha256": "fe8200822ef1b057cf14ce1f9d9efb6828482f9266c6157a0f771bc0c9ad55a2",
         "gameId": "合成塔防-山门阵",
         "runtime": "cocos-native",
         "orientation": "landscape",
@@ -375,12 +387,12 @@
           },
           {
             "key": "combat.baseAtk",
-            "value": 20,
+            "value": 11,
             "origin": "engine-default"
           },
           {
             "key": "combat.atkPerTier",
-            "value": 1.6,
+            "value": 2,
             "origin": "engine-default"
           },
           {
@@ -550,6 +562,186 @@
           "passed": 6,
           "total": 6
         }
+      },
+      "botBatch": {
+        "file": "tower-merge-bot.json",
+        "exit": 0,
+        "ok": true,
+        "summary": {
+          "botWinRate": 1,
+          "botP50": 85.7,
+          "botP90": 98.4,
+          "idleWinRate": 0,
+          "spamWinRate": 0.169,
+          "noMergeWinRate": 0.25,
+          "noBoostWinRate": 0,
+          "difficulty": "适中"
+        },
+        "anomalies": [
+          {
+            "type": "merge-tutorial-only",
+            "severity": "info",
+            "detail": "仅教学关可不合成通关（40/160）"
+          }
+        ],
+        "byPolicy": {
+          "bot": {
+            "total": 160,
+            "wins": 160,
+            "winRate": 1,
+            "p50Seconds": 85.7,
+            "p90Seconds": 98.4,
+            "maxSeconds": 98.4,
+            "avgScore": 577,
+            "avgLeaks": 0
+          },
+          "idle": {
+            "total": 160,
+            "wins": 0,
+            "winRate": 0,
+            "p50Seconds": null,
+            "p90Seconds": null,
+            "maxSeconds": null,
+            "avgScore": 0,
+            "avgLeaks": 6
+          },
+          "noMerge": {
+            "total": 160,
+            "wins": 40,
+            "winRate": 0.25,
+            "p50Seconds": 69.8,
+            "p90Seconds": 75.9,
+            "maxSeconds": 75.9,
+            "avgScore": 169,
+            "avgLeaks": 4.3
+          },
+          "sellAll": {
+            "total": 160,
+            "wins": 0,
+            "winRate": 0,
+            "p50Seconds": null,
+            "p90Seconds": null,
+            "maxSeconds": null,
+            "avgScore": 0,
+            "avgLeaks": 6
+          },
+          "spam": {
+            "total": 160,
+            "wins": 27,
+            "winRate": 0.169,
+            "p50Seconds": 83.8,
+            "p90Seconds": 92.5,
+            "maxSeconds": 96.9,
+            "avgScore": 100,
+            "avgLeaks": 5.1
+          },
+          "noBoost": {
+            "total": 160,
+            "wins": 0,
+            "winRate": 0,
+            "p50Seconds": null,
+            "p90Seconds": null,
+            "maxSeconds": null,
+            "avgScore": 0,
+            "avgLeaks": 6
+          }
+        }
+      },
+      "audit": {
+        "file": "tower-merge-audit.json",
+        "exit": 0,
+        "status": "pass",
+        "counts": {
+          "pass": 12,
+          "fail": 0,
+          "unevaluated": 0
+        },
+        "checks": [
+          {
+            "id": "A1-identity",
+            "ok": true,
+            "status": "pass",
+            "detail": "gameId/title/runtime/orientation/theme 一致"
+          },
+          {
+            "id": "A2-levels",
+            "ok": true,
+            "status": "pass",
+            "detail": "关卡 8 关与规格逐项一致"
+          },
+          {
+            "id": "A3-rules",
+            "ok": true,
+            "status": "pass",
+            "detail": "13 条类型化规则与内容一致"
+          },
+          {
+            "id": "A4-manifest",
+            "ok": true,
+            "status": "pass",
+            "detail": "manifest.specHash 与当前规格一致"
+          },
+          {
+            "id": "A5-build",
+            "ok": true,
+            "status": "pass",
+            "detail": "构建产物 sha256 与报告一致"
+          },
+          {
+            "id": "A6-run",
+            "ok": true,
+            "status": "pass",
+            "detail": "报告与 latest-run 都是 20261202-163156-70666-cb7c42"
+          },
+          {
+            "id": "A7-traceability",
+            "ok": true,
+            "status": "pass",
+            "detail": "17 行追溯的 pass 证据均可核对"
+          },
+          {
+            "id": "A8-gates",
+            "ok": true,
+            "status": "pass",
+            "detail": "22 个 pass 门禁都有证据/统计支撑"
+          },
+          {
+            "id": "A9-shots",
+            "ok": true,
+            "status": "pass",
+            "detail": "截图 5 张，均为本次运行之后"
+          },
+          {
+            "id": "A10-probe",
+            "ok": true,
+            "status": "pass",
+            "detail": "摆烂 playing；机器人有真实操作（won，动作 10 次）"
+          },
+          {
+            "id": "A11-contract",
+            "ok": true,
+            "status": "pass",
+            "detail": "存在 AGENT-CONTRACT.md（生成物/可改/禁止项已声明）"
+          },
+          {
+            "id": "A12-placeholders",
+            "ok": true,
+            "status": "pass",
+            "detail": "内容与规格未发现占位标记"
+          }
+        ]
+      },
+      "playtest": {
+        "dir": "playtest",
+        "exit": 0,
+        "files": [
+          "README.md",
+          "feedback.csv",
+          "media",
+          "protocol.md",
+          "session-template.md",
+          "start.sh"
+        ]
       },
       "update": {
         "runId": "20261201-144854-27131-35776e",
@@ -847,6 +1039,18 @@
           {
             "name": "flow",
             "status": "pass"
+          },
+          {
+            "name": "visual",
+            "status": "pass"
+          },
+          {
+            "name": "bot-batch",
+            "status": "pass"
+          },
+          {
+            "name": "audit",
+            "status": "pass"
           }
         ],
         "sim": {
@@ -869,8 +1073,8 @@
         },
         "gates": {
           "summary": {
-            "pass": 19,
-            "manual": 1
+            "pass": 22,
+            "manual": 2
           },
           "fail": [],
           "unevaluated": []
@@ -889,109 +1093,109 @@
             "id": 1,
             "seed": 0,
             "status": "won",
-            "seconds": 15.2
+            "seconds": 24.5
           },
           {
             "id": 2,
             "seed": 0,
             "status": "won",
-            "seconds": 30
+            "seconds": 24.4
           },
           {
             "id": 3,
             "seed": 0,
             "status": "won",
-            "seconds": 9
+            "seconds": 18.8
           },
           {
             "id": 4,
             "seed": 0,
             "status": "won",
-            "seconds": 8
+            "seconds": 29.6
           },
           {
             "id": 5,
             "seed": 0,
             "status": "won",
-            "seconds": 8.7
+            "seconds": 22.2
           },
           {
             "id": 6,
             "seed": 0,
             "status": "won",
-            "seconds": 11.6
+            "seconds": 26.2
           },
           {
             "id": 1,
             "seed": 1,
             "status": "won",
-            "seconds": 11
+            "seconds": 20.1
           },
           {
             "id": 2,
             "seed": 1,
             "status": "won",
-            "seconds": 24.6
+            "seconds": 22.4
           },
           {
             "id": 3,
             "seed": 1,
             "status": "won",
-            "seconds": 6.5
+            "seconds": 23.1
           },
           {
             "id": 4,
             "seed": 1,
             "status": "won",
-            "seconds": 21.5
+            "seconds": 13.2
           },
           {
             "id": 5,
             "seed": 1,
             "status": "won",
-            "seconds": 4.9
+            "seconds": 31.9
           },
           {
             "id": 6,
             "seed": 1,
             "status": "won",
-            "seconds": 10.8
+            "seconds": 34.4
           },
           {
             "id": 1,
             "seed": 2,
             "status": "won",
-            "seconds": 15.8
+            "seconds": 36.5
           },
           {
             "id": 2,
             "seed": 2,
             "status": "won",
-            "seconds": 14.2
+            "seconds": 28
           },
           {
             "id": 3,
             "seed": 2,
             "status": "won",
-            "seconds": 12
+            "seconds": 16.8
           },
           {
             "id": 4,
             "seed": 2,
             "status": "won",
-            "seconds": 13.3
+            "seconds": 32.9
           },
           {
             "id": 5,
             "seed": 2,
             "status": "won",
-            "seconds": 15.5
+            "seconds": 15.9
           },
           {
             "id": 6,
             "seed": 2,
             "status": "won",
-            "seconds": 10.8
+            "seconds": 38.1
           }
         ],
         "ruleAssertions": "engine/tools/native-rule-test.mjs"
@@ -1005,8 +1209,8 @@
           "h": 844,
           "dpr": 1
         },
-        "avgFps": 60,
-        "minFps": 60,
+        "avgFps": 59.1,
+        "minFps": 58,
         "samples": [
           {
             "t": 1,
@@ -1016,7 +1220,7 @@
           },
           {
             "t": 2,
-            "fps": 60,
+            "fps": 58,
             "items": 10,
             "scene": "play"
           },
@@ -1028,7 +1232,7 @@
           },
           {
             "t": 4,
-            "fps": 60,
+            "fps": 59,
             "items": 10,
             "scene": "play"
           },
@@ -1040,13 +1244,13 @@
           },
           {
             "t": 6,
-            "fps": 60,
+            "fps": 58,
             "items": 10,
             "scene": "play"
           },
           {
             "t": 7,
-            "fps": 60,
+            "fps": 58,
             "items": 10,
             "scene": "play"
           },
@@ -1062,16 +1266,16 @@
       "build": {
         "file": "build/web-mobile",
         "exists": true,
-        "indexSha256": "1556c41430762fc649ab454448aed5d3de96361beb1016c2b18c22c81c65f179",
+        "indexSha256": "a50402a5eb25fcdda4acf693884edc0222fc8ce565611f4691ce5641069098fb",
         "bytes": 7,
         "manifest": {
           "file": "delivery/generation-manifest.json",
-          "specHash": "85f30ad58daf9968a9c305909e5b57a4c3520f9fc8f217da58ef45a9c46220e5"
+          "specHash": "3c01f993aebb37307404fbba4c630e44ccd1907209633af44a9f4e4fb9137744"
         }
       },
       "spec": {
         "file": "design/game-spec.json",
-        "sha256": "beaeb3c0b81d8bc4e1d199e3c1518fedea0c96667ed2a33c734cda6c1c90bec3",
+        "sha256": "7274f5e3573a8164e6b05e3c0b612f66ff2524e005f67f3a6bf709a9e4964f5f",
         "gameId": "深海钩爪-打捞队",
         "runtime": "cocos-native",
         "orientation": "portrait",
@@ -1137,6 +1341,180 @@
         ]
       },
       "editor": null,
+      "botBatch": {
+        "file": "hook-salvage-bot.json",
+        "exit": 0,
+        "ok": true,
+        "summary": {
+          "botWinRate": 1,
+          "botP50": 27.4,
+          "botP90": 37,
+          "idleWinRate": 0,
+          "spamWinRate": 0.017,
+          "noMergeWinRate": 0.133,
+          "noBoostWinRate": 0.133,
+          "difficulty": "偏短"
+        },
+        "anomalies": [],
+        "byPolicy": {
+          "bot": {
+            "total": 120,
+            "wins": 120,
+            "winRate": 1,
+            "p50Seconds": 27.4,
+            "p90Seconds": 37,
+            "maxSeconds": 45.6,
+            "avgScore": 702,
+            "avgLeaks": 0
+          },
+          "idle": {
+            "total": 120,
+            "wins": 0,
+            "winRate": 0,
+            "p50Seconds": null,
+            "p90Seconds": null,
+            "maxSeconds": null,
+            "avgScore": 0,
+            "avgLeaks": 0
+          },
+          "noMerge": {
+            "total": 120,
+            "wins": 16,
+            "winRate": 0.133,
+            "p50Seconds": 29.2,
+            "p90Seconds": 35.3,
+            "maxSeconds": 37.5,
+            "avgScore": 339,
+            "avgLeaks": 0
+          },
+          "sellAll": {
+            "total": 120,
+            "wins": 16,
+            "winRate": 0.133,
+            "p50Seconds": 29.2,
+            "p90Seconds": 35.3,
+            "maxSeconds": 37.5,
+            "avgScore": 339,
+            "avgLeaks": 0
+          },
+          "spam": {
+            "total": 120,
+            "wins": 2,
+            "winRate": 0.017,
+            "p50Seconds": 20.4,
+            "p90Seconds": 35.2,
+            "maxSeconds": 35.2,
+            "avgScore": 290,
+            "avgLeaks": 0
+          },
+          "noBoost": {
+            "total": 120,
+            "wins": 16,
+            "winRate": 0.133,
+            "p50Seconds": 29.2,
+            "p90Seconds": 35.3,
+            "maxSeconds": 37.5,
+            "avgScore": 339,
+            "avgLeaks": 0
+          }
+        }
+      },
+      "audit": {
+        "file": "hook-salvage-audit.json",
+        "exit": 0,
+        "status": "pass",
+        "counts": {
+          "pass": 12,
+          "fail": 0,
+          "unevaluated": 0
+        },
+        "checks": [
+          {
+            "id": "A1-identity",
+            "ok": true,
+            "status": "pass",
+            "detail": "gameId/title/runtime/orientation/theme 一致"
+          },
+          {
+            "id": "A2-levels",
+            "ok": true,
+            "status": "pass",
+            "detail": "关卡 6 关与规格逐项一致"
+          },
+          {
+            "id": "A3-rules",
+            "ok": true,
+            "status": "pass",
+            "detail": "9 条类型化规则与内容一致"
+          },
+          {
+            "id": "A4-manifest",
+            "ok": true,
+            "status": "pass",
+            "detail": "manifest.specHash 与当前规格一致"
+          },
+          {
+            "id": "A5-build",
+            "ok": true,
+            "status": "pass",
+            "detail": "构建产物 sha256 与报告一致"
+          },
+          {
+            "id": "A6-run",
+            "ok": true,
+            "status": "pass",
+            "detail": "报告与 latest-run 都是 20261202-163236-70930-6a9456"
+          },
+          {
+            "id": "A7-traceability",
+            "ok": true,
+            "status": "pass",
+            "detail": "15 行追溯的 pass 证据均可核对"
+          },
+          {
+            "id": "A8-gates",
+            "ok": true,
+            "status": "pass",
+            "detail": "22 个 pass 门禁都有证据/统计支撑"
+          },
+          {
+            "id": "A9-shots",
+            "ok": true,
+            "status": "pass",
+            "detail": "截图 5 张，均为本次运行之后"
+          },
+          {
+            "id": "A10-probe",
+            "ok": true,
+            "status": "pass",
+            "detail": "摆烂 playing；机器人有真实操作（won，动作 17 次）"
+          },
+          {
+            "id": "A11-contract",
+            "ok": true,
+            "status": "pass",
+            "detail": "存在 AGENT-CONTRACT.md（生成物/可改/禁止项已声明）"
+          },
+          {
+            "id": "A12-placeholders",
+            "ok": true,
+            "status": "pass",
+            "detail": "内容与规格未发现占位标记"
+          }
+        ]
+      },
+      "playtest": {
+        "dir": "playtest",
+        "exit": 0,
+        "files": [
+          "README.md",
+          "feedback.csv",
+          "media",
+          "protocol.md",
+          "session-template.md",
+          "start.sh"
+        ]
+      },
       "update": {
         "runId": "20261201-144854-27131-35776e",
         "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
@@ -1447,6 +1825,21 @@
     "node": "v26.4.0",
     "platform": "darwin",
     "arch": "arm64"
+  },
+  "ruleAssertions": {
+    "file": "native-rule-test.json",
+    "exit": 0,
+    "ok": true,
+    "total": 21,
+    "passed": 21,
+    "failed": []
+  },
+  "visualAssertions": {
+    "file": "visual-test.json",
+    "exit": 0,
+    "ok": true,
+    "total": 16,
+    "passed": 16
   },
   "markdown": "/Volumes/张小宝/202612/dsh-game/evidence/m5/acceptance.md"
 }

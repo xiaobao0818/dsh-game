@@ -1,7 +1,7 @@
 # 深海钩爪·打捞队 · 游戏规格
 
 - gameId：`深海钩爪-打捞队` · schema v1
-- 运行时：cocos-native · 方向：portrait（720×1280）· 种子：596083538
+- 运行时：cocos-native · 方向：portrait（720×1280）· 种子：1189332471
 - 玩法：钩爪打捞 / 题材 ocean
 - 平台：web-mobile · 关卡：6 · 素材：1
 
@@ -31,12 +31,12 @@
 
 | 关 | 名称 | Boss | 关键参数 | 来源 |
 |---|---|---|---|---|
-| 1 | 浅滩试钩 |  | timeLimit=60 quota=120 | SRC-003 |
-| 2 | 港口练习 |  | timeLimit=60 quota=160 | SRC-003 |
-| 3 | 残骸初见 |  | timeLimit=60 quota=220 | SRC-003 |
-| 4 | 旧船腹地 |  | timeLimit=55 quota=280 | SRC-003 |
-| 5 | 暗流深处 |  | timeLimit=50 quota=360 | SRC-003 |
-| 6 | 沉船之底 |  | timeLimit=45 quota=460 | SRC-003 |
+| 1 | 浅滩试钩 |  | timeLimit=60 quota=210 | SRC-003 |
+| 2 | 港口练习 |  | timeLimit=60 quota=240 | SRC-003 |
+| 3 | 残骸初见 |  | timeLimit=60 quota=450 | SRC-003 |
+| 4 | 旧船腹地 |  | timeLimit=55 quota=700 | SRC-003 |
+| 5 | 暗流深处 |  | timeLimit=50 quota=720 | SRC-003 |
+| 6 | 沉船之底 |  | timeLimit=45 quota=1300 | SRC-003 |
 
 ## 素材
 
@@ -50,7 +50,7 @@
 |---|---|---|---|---|
 | SRC-001 | markdown | design/sources/raw/简介.md | ok | a51dc0eed4d1 |
 | SRC-002 | markdown | design/sources/raw/规则.md | ok | 3d36f017bd01 |
-| SRC-003 | csv | design/sources/raw/关卡.csv | ok | 2248d8936d0c |
+| SRC-003 | csv | design/sources/raw/关卡-3.csv | ok | 96dbc51da33f |
 | SRC-004 | image | design/sources/raw/参考图.png | partial | 3c52361aeeda |
 | SRC-005 | docx | design/sources/raw/美术说明.docx | ok | 1692dd3bad89 |
 | SRC-006 | xlsx | design/sources/raw/数值表.xlsx | ok | ae4a3a7ea57e |

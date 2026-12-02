@@ -1,5 +1,5 @@
 /* =========================================================================
- * studio.mjs —— 「AI 游戏工作室」层：内容体检 + 生产文档 + 20 道交付门禁
+ * studio.mjs —— 「AI 游戏工作室」层：内容体检 + 生产文档 + 24 道交付门禁
  *
  * 设计来源：工作区外的《AI 游戏工作室》交付包（49 角色 / 7 阶段 / 35 模板，
  * 基于 Donchitos/Claude-Code-Game-Studios，MIT）。这里不复制模板原文，
@@ -124,7 +124,7 @@ export function analyze(content, opts = {}) {
   if (lowContrast.length) risks.push({ risk: '部分文字/背景对比度低于 4.5:1', probability: '已发生', impact: '中', verify: '本文件第 9 节实测值' });
   if (!(help.controls || []).length) risks.push({ risk: '缺少操作说明', probability: '已发生', impact: '高', verify: '看图/试玩' });
 
-  /* ---- 20 道门禁 ---- */
+  /* ---- 24 道门禁 ---- */
   const gates = buildGates({ content, engine: opts.engine || 'html', checks: opts.checks, lowContrast, placeholders, contiguous, chapterCoverage, defSummary, economy, difficulty, touch, saveVer, fingerprint });
 
   return {
@@ -326,6 +326,40 @@ function buildGates({ content, engine, checks, lowContrast, placeholders, contig
   G.push(gate('G19', '浏览器冒烟/截图', g19, g19ev, 'QA', 'measured'));
 
   G.push(gate('G20', '发布清单/法务', 'manual', '见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级', '制作人', 'manual'));
+
+  // G21 —— 视觉清单（越界/裁切/压盖/小按钮/对比度；来自本次浏览器采集 + 纯函数分析）
+  let g21 = 'unevaluated', g21ev = '需要一次带视觉采集的浏览器运行（原生工程 check 默认采集）';
+  if (s.visual) {
+    const vs = s.visual.stats || {};
+    const fails = (s.visual.issues || []).filter((i) => i.severity === 'fail').length;
+    const warns = (s.visual.issues || []).filter((i) => i.severity === 'warn').length;
+    g21 = fails ? 'fail' : warns ? 'warn' : 'pass';
+    g21ev = `节点 ${vs.nodes || 0} / 文字 ${vs.labels || 0} / 可点 ${vs.buttons || 0}；最小可点 ${vs.minButtonH == null ? '?' : Math.round(vs.minButtonH) + 'px'}；fail ${fails} / warn ${warns}`;
+  } else if (browserStatus === 'fail') { g21 = 'unevaluated'; g21ev = '浏览器失败，视觉清单不可用'; }
+  G.push(gate('G21', '视觉清单/可读性', g21, g21ev, 'UX', 'measured'));
+
+  // G22 —— 策略退化反例（Bot 批量：不合成/乱点/不加速是否也能通关）
+  let g22 = 'unevaluated', g22ev = '需要一次 Bot 批量运行（原生工程 check 默认跑 4 seed × 多策略）';
+  if (s.botBatch) {
+    const bb = s.botBatch;
+    const fails = (bb.anomalies || []).filter((a) => a.severity === 'fail');
+    const warns = (bb.anomalies || []).filter((a) => a.severity === 'warn');
+    g22 = !bb.ok || fails.length ? 'fail' : warns.length ? 'warn' : 'pass';
+    g22ev = `机器人通关率 ${Math.round((bb.summary && bb.summary.botWinRate || 0) * 100)}%（p50 ${(bb.summary && bb.summary.botP50) ?? '?'}s）；摆烂 ${Math.round((bb.summary && bb.summary.idleWinRate || 0) * 100)}%；退化策略 ${fails.length ? fails.map((a) => a.type).join('/') : '未发现严重退化'}`;
+  }
+  G.push(gate('G22', '策略退化反例', g22, g22ev, 'QA', 'measured'));
+
+  // G23 —— 真人盲测（机器测不出「玩家用非常规手段打破规则」；必须人看）
+  G.push(gate('G23', '真人盲测', 'manual', '用 playtest/ 盲测包找不了解规则的玩家试玩并填 feedback.csv；机器人只保证能通关/摆烂不通关', '制作人', 'manual'));
+
+  // G24 —— 独立审计（规格对账 / 构建哈希 / 证据诚实 / 规则探针）
+  let g24 = 'unevaluated', g24ev = '需要独立审计（check 内部预审或 audit 工具）';
+  if (s.audit) {
+    g24 = s.audit.status === 'pass' ? 'pass' : s.audit.status === 'fail' ? 'fail' : 'unevaluated';
+    const c = s.audit.counts || {};
+    g24ev = `审计 ${s.audit.status}：通过 ${c.pass || 0} / 失败 ${c.fail || 0} / 未评估 ${c.unevaluated || 0}（规格对账、构建哈希、截图新鲜度、规则探针）`;
+  }
+  G.push(gate('G24', '独立审计', g24, g24ev, 'QA', 'measured'));
   return G;
 }
 function stringsInfo(content) {
@@ -1385,7 +1419,7 @@ function docIndex(c, a) {
 | [14-玩家旅程](14-玩家旅程.md) | 第一分钟到回归理由 |
 | [15-复盘模板](15-复盘模板.md) | 指标 + 三件事 |
 | [16-团队角色与门禁](16-团队角色与门禁.md) | 角色、门禁、协作协议 |
-| [GATES](GATES.md) | 20 道交付门禁当前状态 |
+| [GATES](GATES.md) | 24 道交付门禁当前状态 |
 
 ## 使用方法
 
@@ -1558,6 +1592,12 @@ function docAcceptance(c, a, checks, runId) {
     }
     else if (x.name === 'runtime-sim' && checks.stats && checks.stats.runtimeSim) ev = `运行时逐关 ${checks.stats.runtimeSim.wins}/${checks.stats.runtimeSim.total} 通关，摆烂 ${checks.stats.runtimeSim.idleWins != null ? checks.stats.runtimeSim.idleWins : '未测'}`;
     else if (x.name === 'flow' && checks.stats && checks.stats.flow) ev = `${checks.stats.flow.passed}/${checks.stats.flow.steps} 步流程通过`;
+    else if (x.name === 'visual' && checks.stats && checks.stats.visual) {
+      const vs = checks.stats.visual.stats || {};
+      ev = `节点 ${vs.nodes || 0} / 文字 ${vs.labels || 0}；最小可点 ${vs.minButtonH != null ? Math.round(vs.minButtonH) + 'px' : '?'}；fail ${vs.fails || 0} / warn ${vs.warns || 0}`;
+    }
+    else if (x.name === 'bot-batch' && checks.stats && checks.stats.botBatch) ev = `机器人 ${Math.round((checks.stats.botBatch.summary && checks.stats.botBatch.summary.botWinRate || 0) * 100)}% 通关；退化策略异常 ${(checks.stats.botBatch.anomalies || []).length} 条`;
+    else if (x.name === 'audit' && checks.stats && checks.stats.audit) ev = `独立审计 ${checks.stats.audit.status}（失败 ${(checks.stats.audit.counts || {}).fail || 0} 项）`;
     else if (x.name === 'singlefile' && checks.stats && checks.stats.singlefile) ev = `${checks.stats.singlefile.file} ${checks.stats.singlefile.kb}KB`;
     else if (x.name === 'build' && checks.stats && checks.stats.build) ev = `ok=${checks.stats.build.ok} ${checks.stats.build.ms || ''}ms`;
     else if (x.name === 'structure' && checks.stats && checks.stats.structure) ev = `runtime=${checks.stats.structure.runtime} levels=${checks.stats.structure.levels}`;

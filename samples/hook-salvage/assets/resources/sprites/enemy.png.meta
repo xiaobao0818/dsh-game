@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "ed950282-afad-4aae-800e-75886edf5eb2",
+  "uuid": "9c331a74-60f7-445c-91cd-85c83813f620",
   "files": [
     ".json",
     ".png"
@@ -10,14 +10,14 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "ed950282-afad-4aae-800e-75886edf5eb2@6c48a",
+      "uuid": "9c331a74-60f7-445c-91cd-85c83813f620@6c48a",
       "displayName": "enemy",
       "id": "6c48a",
       "name": "texture",
       "userData": {
         "wrapModeS": "clamp-to-edge",
         "wrapModeT": "clamp-to-edge",
-        "imageUuidOrDatabaseUri": "ed950282-afad-4aae-800e-75886edf5eb2",
+        "imageUuidOrDatabaseUri": "9c331a74-60f7-445c-91cd-85c83813f620",
         "isUuid": true,
         "visible": false,
         "minfilter": "linear",
@@ -34,7 +34,7 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "ed950282-afad-4aae-800e-75886edf5eb2@f9941",
+      "uuid": "9c331a74-60f7-445c-91cd-85c83813f620@f9941",
       "displayName": "enemy",
       "id": "f9941",
       "name": "spriteFrame",
@@ -113,7 +113,7 @@
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "ed950282-afad-4aae-800e-75886edf5eb2@6c48a",
+        "imageUuidOrDatabaseUri": "9c331a74-60f7-445c-91cd-85c83813f620@6c48a",
         "atlasUuid": "",
         "trimType": "auto"
       },
@@ -129,6 +129,6 @@
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "ed950282-afad-4aae-800e-75886edf5eb2@6c48a"
+    "redirect": "9c331a74-60f7-445c-91cd-85c83813f620@6c48a"
   }
 }

@@ -273,7 +273,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_check',
-      description: '对已生成工程跑交付自检：HTML 档 = 数据校验 / 机器人逐关仿真（要求全通关且摆烂不通关）/ 单文件零外部引用 / 无头浏览器；Cocos 档 = 工程结构 / Cocos CLI 构建 / 无头 Chrome(WebGL) 启动·战斗·结算冒烟与截图。',
+      description: '对已生成工程跑交付自检：HTML 档 = 数据校验 / 机器人逐关仿真（要求全通关且摆烂不通关）/ 单文件零外部引用 / 无头浏览器；Cocos 档 = 工程结构 / Cocos CLI 构建 / 逐关仿真 / 无头 Chrome(WebGL) 启动·战斗·结算冒烟与截图 / 玩家流程 / 视觉清单 / Bot 批量退化检查 / 独立审计。',
       parameters: {
         type: 'object',
         properties: {
@@ -294,7 +294,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_docs',
-      description: '为已生成工程刷新「AI 工作室」文档包（production/）并重算 20 道交付门禁：一页纸、概念、支柱、系统 GDD、关卡与难度、经济模型、UX/HUD、美术/声音圣经、无障碍、测试计划、发布清单、风险、本地化、玩家旅程、复盘、团队角色、GATES。读取工程里的 content 自动填表，不重新构建。',
+      description: '为已生成工程刷新「AI 工作室」文档包（production/）并重算 24 道交付门禁（含 G21 视觉清单、G22 策略退化反例、G23 真人盲测、G24 独立审计）：一页纸、概念、支柱、系统 GDD、关卡与难度、经济模型、UX/HUD、美术/声音圣经、无障碍、测试计划、发布清单、风险、本地化、玩家旅程、复盘、团队角色、GATES。读取工程里的 content 自动填表，不重新构建。',
       parameters: {
         type: 'object',
         properties: {

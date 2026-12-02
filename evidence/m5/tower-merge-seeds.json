@@ -1,7 +1,7 @@
 {
   "ok": true,
   "genre": "merge",
-  "town": "merge-atdtf2",
+  "town": "merge-166iuod",
   "levels": 8,
   "seeds": 3,
   "wins": 24,
@@ -14,12 +14,12 @@
       "id": 1,
       "seed": 0,
       "status": "won",
-      "seconds": 65,
+      "seconds": 69,
       "debug": {
         "status": "won",
         "gold": 25,
         "baseHp": 20,
-        "time": 65,
+        "time": 69,
         "units": 6,
         "enemies": 0,
         "kills": 9,
@@ -40,19 +40,19 @@
         "kills": 9,
         "baseHp": 20,
         "merges": 2,
-        "time": 64.96666666666427
+        "time": 69.0333333333307
       }
     },
     {
       "id": 2,
       "seed": 0,
       "status": "won",
-      "seconds": 68.7,
+      "seconds": 70.5,
       "debug": {
         "status": "won",
         "gold": 26,
         "baseHp": 20,
-        "time": 68.7,
+        "time": 70.4,
         "units": 6,
         "enemies": 0,
         "kills": 12,
@@ -73,19 +73,19 @@
         "kills": 12,
         "baseHp": 20,
         "merges": 4,
-        "time": 68.69999999999739
+        "time": 70.44999999999729
       }
     },
     {
       "id": 3,
       "seed": 0,
       "status": "won",
-      "seconds": 78.4,
+      "seconds": 89.1,
       "debug": {
         "status": "won",
         "gold": 18,
         "baseHp": 18,
-        "time": 78.4,
+        "time": 89.1,
         "units": 6,
         "enemies": 0,
         "kills": 18,
@@ -106,19 +106,19 @@
         "kills": 18,
         "baseHp": 18,
         "merges": 9,
-        "time": 78.3666666666635
+        "time": 89.13333333332956
       }
     },
     {
       "id": 4,
       "seed": 0,
       "status": "won",
-      "seconds": 74.4,
+      "seconds": 77.5,
       "debug": {
         "status": "won",
         "gold": 14,
         "baseHp": 18,
-        "time": 74.4,
+        "time": 77.4,
         "units": 6,
         "enemies": 0,
         "kills": 22,
@@ -139,19 +139,19 @@
         "kills": 22,
         "baseHp": 18,
         "merges": 13,
-        "time": 74.4333333333304
+        "time": 77.44999999999689
       }
     },
     {
       "id": 5,
       "seed": 0,
       "status": "won",
-      "seconds": 86.3,
+      "seconds": 88.3,
       "debug": {
         "status": "won",
         "gold": 20,
         "baseHp": 16,
-        "time": 86.3,
+        "time": 88.2,
         "units": 6,
         "enemies": 0,
         "kills": 30,
@@ -172,19 +172,19 @@
         "kills": 30,
         "baseHp": 16,
         "merges": 20,
-        "time": 86.26666666666306
+        "time": 88.24999999999628
       }
     },
     {
       "id": 6,
       "seed": 0,
       "status": "won",
-      "seconds": 84.1,
+      "seconds": 85.7,
       "debug": {
         "status": "won",
         "gold": 30,
         "baseHp": 16,
-        "time": 84.1,
+        "time": 85.7,
         "units": 6,
         "enemies": 0,
         "kills": 35,
@@ -205,19 +205,19 @@
         "kills": 35,
         "baseHp": 16,
         "merges": 25,
-        "time": 84.13333333332984
+        "time": 85.66666666666309
       }
     },
     {
       "id": 7,
       "seed": 0,
       "status": "won",
-      "seconds": 96.9,
+      "seconds": 98.4,
       "debug": {
         "status": "won",
         "gold": 25,
         "baseHp": 14,
-        "time": 96.9,
+        "time": 98.4,
         "units": 6,
         "enemies": 0,
         "kills": 45,
@@ -238,19 +238,19 @@
         "kills": 45,
         "baseHp": 14,
         "merges": 36,
-        "time": 96.86666666666245
+        "time": 98.36666666666237
       }
     },
     {
       "id": 8,
       "seed": 0,
       "status": "won",
-      "seconds": 96.2,
+      "seconds": 96.1,
       "debug": {
         "status": "won",
         "gold": 70,
         "baseHp": 14,
-        "time": 96.2,
+        "time": 96.1,
         "units": 6,
         "enemies": 0,
         "kills": 41,
@@ -271,19 +271,19 @@
         "kills": 41,
         "baseHp": 14,
         "merges": 35,
-        "time": 96.18333333332916
+        "time": 96.1166666666625
       }
     },
     {
       "id": 1,
       "seed": 1,
       "status": "won",
-      "seconds": 65,
+      "seconds": 69,
       "debug": {
         "status": "won",
         "gold": 25,
         "baseHp": 20,
-        "time": 65,
+        "time": 69,
         "units": 6,
         "enemies": 0,
         "kills": 9,
@@ -304,19 +304,19 @@
         "kills": 9,
         "baseHp": 20,
         "merges": 2,
-        "time": 64.96666666666427
+        "time": 69.0333333333307
       }
     },
     {
       "id": 2,
       "seed": 1,
       "status": "won",
-      "seconds": 68.7,
+      "seconds": 70.5,
       "debug": {
         "status": "won",
         "gold": 26,
         "baseHp": 20,
-        "time": 68.7,
+        "time": 70.4,
         "units": 6,
         "enemies": 0,
         "kills": 12,
@@ -337,19 +337,19 @@
         "kills": 12,
         "baseHp": 20,
         "merges": 4,
-        "time": 68.69999999999739
+        "time": 70.44999999999729
       }
     },
     {
       "id": 3,
       "seed": 1,
       "status": "won",
-      "seconds": 78.4,
+      "seconds": 89.1,
       "debug": {
         "status": "won",
         "gold": 18,
         "baseHp": 18,
-        "time": 78.4,
+        "time": 89.1,
         "units": 6,
         "enemies": 0,
         "kills": 18,
@@ -370,19 +370,19 @@
         "kills": 18,
         "baseHp": 18,
         "merges": 9,
-        "time": 78.3666666666635
+        "time": 89.13333333332956
       }
     },
     {
       "id": 4,
       "seed": 1,
       "status": "won",
-      "seconds": 74.4,
+      "seconds": 77.5,
       "debug": {
         "status": "won",
         "gold": 14,
         "baseHp": 18,
-        "time": 74.4,
+        "time": 77.4,
         "units": 6,
         "enemies": 0,
         "kills": 22,
@@ -403,19 +403,19 @@
         "kills": 22,
         "baseHp": 18,
         "merges": 13,
-        "time": 74.4333333333304
+        "time": 77.44999999999689
       }
     },
     {
       "id": 5,
       "seed": 1,
       "status": "won",
-      "seconds": 86.3,
+      "seconds": 88.3,
       "debug": {
         "status": "won",
         "gold": 20,
         "baseHp": 16,
-        "time": 86.3,
+        "time": 88.2,
         "units": 6,
         "enemies": 0,
         "kills": 30,
@@ -436,19 +436,19 @@
         "kills": 30,
         "baseHp": 16,
         "merges": 20,
-        "time": 86.26666666666306
+        "time": 88.24999999999628
       }
     },
     {
       "id": 6,
       "seed": 1,
       "status": "won",
-      "seconds": 84.1,
+      "seconds": 85.7,
       "debug": {
         "status": "won",
         "gold": 30,
         "baseHp": 16,
-        "time": 84.1,
+        "time": 85.7,
         "units": 6,
         "enemies": 0,
         "kills": 35,
@@ -469,19 +469,19 @@
         "kills": 35,
         "baseHp": 16,
         "merges": 25,
-        "time": 84.13333333332984
+        "time": 85.66666666666309
       }
     },
     {
       "id": 7,
       "seed": 1,
       "status": "won",
-      "seconds": 96.9,
+      "seconds": 98.4,
       "debug": {
         "status": "won",
         "gold": 25,
         "baseHp": 14,
-        "time": 96.9,
+        "time": 98.4,
         "units": 6,
         "enemies": 0,
         "kills": 45,
@@ -502,19 +502,19 @@
         "kills": 45,
         "baseHp": 14,
         "merges": 36,
-        "time": 96.86666666666245
+        "time": 98.36666666666237
       }
     },
     {
       "id": 8,
       "seed": 1,
       "status": "won",
-      "seconds": 96.2,
+      "seconds": 96.1,
       "debug": {
         "status": "won",
         "gold": 70,
         "baseHp": 14,
-        "time": 96.2,
+        "time": 96.1,
         "units": 6,
         "enemies": 0,
         "kills": 41,
@@ -535,19 +535,19 @@
         "kills": 41,
         "baseHp": 14,
         "merges": 35,
-        "time": 96.18333333332916
+        "time": 96.1166666666625
       }
     },
     {
       "id": 1,
       "seed": 2,
       "status": "won",
-      "seconds": 65,
+      "seconds": 69,
       "debug": {
         "status": "won",
         "gold": 25,
         "baseHp": 20,
-        "time": 65,
+        "time": 69,
         "units": 6,
         "enemies": 0,
         "kills": 9,
@@ -568,19 +568,19 @@
         "kills": 9,
         "baseHp": 20,
         "merges": 2,
-        "time": 64.96666666666427
+        "time": 69.0333333333307
       }
     },
     {
       "id": 2,
       "seed": 2,
       "status": "won",
-      "seconds": 68.7,
+      "seconds": 70.5,
       "debug": {
         "status": "won",
         "gold": 26,
         "baseHp": 20,
-        "time": 68.7,
+        "time": 70.4,
         "units": 6,
         "enemies": 0,
         "kills": 12,
@@ -601,19 +601,19 @@
         "kills": 12,
         "baseHp": 20,
         "merges": 4,
-        "time": 68.69999999999739
+        "time": 70.44999999999729
       }
     },
     {
       "id": 3,
       "seed": 2,
       "status": "won",
-      "seconds": 78.4,
+      "seconds": 89.1,
       "debug": {
         "status": "won",
         "gold": 18,
         "baseHp": 18,
-        "time": 78.4,
+        "time": 89.1,
         "units": 6,
         "enemies": 0,
         "kills": 18,
@@ -634,19 +634,19 @@
         "kills": 18,
         "baseHp": 18,
         "merges": 9,
-        "time": 78.3666666666635
+        "time": 89.13333333332956
       }
     },
     {
       "id": 4,
       "seed": 2,
       "status": "won",
-      "seconds": 74.4,
+      "seconds": 77.5,
       "debug": {
         "status": "won",
         "gold": 14,
         "baseHp": 18,
-        "time": 74.4,
+        "time": 77.4,
         "units": 6,
         "enemies": 0,
         "kills": 22,
@@ -667,19 +667,19 @@
         "kills": 22,
         "baseHp": 18,
         "merges": 13,
-        "time": 74.4333333333304
+        "time": 77.44999999999689
       }
     },
     {
       "id": 5,
       "seed": 2,
       "status": "won",
-      "seconds": 86.3,
+      "seconds": 88.3,
       "debug": {
         "status": "won",
         "gold": 20,
         "baseHp": 16,
-        "time": 86.3,
+        "time": 88.2,
         "units": 6,
         "enemies": 0,
         "kills": 30,
@@ -700,19 +700,19 @@
         "kills": 30,
         "baseHp": 16,
         "merges": 20,
-        "time": 86.26666666666306
+        "time": 88.24999999999628
       }
     },
     {
       "id": 6,
       "seed": 2,
       "status": "won",
-      "seconds": 84.1,
+      "seconds": 85.7,
       "debug": {
         "status": "won",
         "gold": 30,
         "baseHp": 16,
-        "time": 84.1,
+        "time": 85.7,
         "units": 6,
         "enemies": 0,
         "kills": 35,
@@ -733,19 +733,19 @@
         "kills": 35,
         "baseHp": 16,
         "merges": 25,
-        "time": 84.13333333332984
+        "time": 85.66666666666309
       }
     },
     {
       "id": 7,
       "seed": 2,
       "status": "won",
-      "seconds": 96.9,
+      "seconds": 98.4,
       "debug": {
         "status": "won",
         "gold": 25,
         "baseHp": 14,
-        "time": 96.9,
+        "time": 98.4,
         "units": 6,
         "enemies": 0,
         "kills": 45,
@@ -766,19 +766,19 @@
         "kills": 45,
         "baseHp": 14,
         "merges": 36,
-        "time": 96.86666666666245
+        "time": 98.36666666666237
       }
     },
     {
       "id": 8,
       "seed": 2,
       "status": "won",
-      "seconds": 96.2,
+      "seconds": 96.1,
       "debug": {
         "status": "won",
         "gold": 70,
         "baseHp": 14,
-        "time": 96.2,
+        "time": 96.1,
         "units": 6,
         "enemies": 0,
         "kills": 41,
@@ -799,7 +799,7 @@
         "kills": 41,
         "baseHp": 14,
         "merges": 35,
-        "time": 96.18333333332916
+        "time": 96.1166666666625
       }
     }
   ],

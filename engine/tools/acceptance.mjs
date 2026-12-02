@@ -111,11 +111,36 @@ for (const s of SAMPLES) {
     note: '无头 Chrome 使用 SwiftShader 软件渲染；真机/有 GPU 环境通常更高，本数据只用于同环境回归对比',
   };
   one.editor = s.name === 'tower-merge' ? (readJson(path.join(REPO, 'evidence/m3/editor-edit/report.json')) || null) : null;
+  /* ---------- 7. Bot 批量（多策略退化反例）---------- */
+  const botJson = path.join(OUT, s.name + '-bot.json');
+  const botRun = await run(process.execPath, [path.join(ENGINE, 'tools', 'bot-batch.mjs'), '--project', s.dir, '--seeds', '20', '--json', botJson], { timeout: 600000 });
+  const bot = readJson(botJson);
+  one.botBatch = { file: path.basename(botJson), exit: botRun.code, ok: bot && bot.ok, summary: bot && bot.summary, anomalies: bot && bot.anomalies, byPolicy: bot && bot.byPolicy };
+  /* ---------- 8. 独立审计 ---------- */
+  const auditJson = path.join(OUT, s.name + '-audit.json');
+  const auditRun = await run(process.execPath, [path.join(ENGINE, 'tools', 'audit.mjs'), '--dir', s.dir, '--json', auditJson], { timeout: 300000 });
+  const audit = readJson(auditJson);
+  one.audit = { file: path.basename(auditJson), exit: auditRun.code, status: audit && audit.status, counts: audit && audit.counts, checks: audit && audit.checks };
+  /* ---------- 9. 盲测包 ---------- */
+  const ptRun = await run(process.execPath, [path.join(ENGINE, 'tools', 'playtest-pack.mjs'), '--project', s.dir], { timeout: 60000 });
+  one.playtest = { dir: 'playtest', exit: ptRun.code, files: fs.existsSync(path.join(s.dir, 'playtest')) ? fs.readdirSync(path.join(s.dir, 'playtest')) : [] };
   one.update = readJson(path.join(REPO, 'evidence/m4/update/report.json')) || null;
   report.samples[s.name] = one;
 }
 
 /* ---------------- 交付缺口 ---------------- */
+/* ---------- 10. 规则目标断言（属性测试）---------- */
+{
+  const rulesJson = path.join(OUT, 'native-rule-test.json');
+  const rr = await run(process.execPath, [path.join(ENGINE, 'tools', 'native-rule-test.mjs'), '--json', rulesJson], { timeout: 300000 });
+  const rj = readJson(rulesJson);
+  report.ruleAssertions = { file: path.basename(rulesJson), exit: rr.code, ok: rj && rj.ok, total: rj && rj.total, passed: rj && rj.passed, failed: rj && rj.failed };
+  const visJson = path.join(OUT, 'visual-test.json');
+  const vr = await run(process.execPath, [path.join(ENGINE, 'tools', 'visual-test.mjs'), '--json', visJson], { timeout: 120000 });
+  const vj = readJson(visJson);
+  report.visualAssertions = { file: path.basename(visJson), exit: vr.code, ok: vj && vj.ok, total: vj && vj.total, passed: vj && vj.passed };
+}
+
 report.gaps = [
   { item: 'Android 构建/安装包', status: 'not-verified', reason: '未安装 Android SDK/NDK 平台支持与签名证书；Web Mobile 已通过，Android 需在 Cocos Creator 构建面板导出并真机验收', owner: '用户/发布方' },
   { item: 'iOS 构建/IPA', status: 'not-verified', reason: '需要 Xcode、开发者证书与真机；本机未配置', owner: '用户/发布方' },
@@ -166,6 +191,25 @@ for (const [name, one] of Object.entries(report.samples)) {
 L.push('## 4. 玩家流程（真实输入）', '');
 for (const [name, one] of Object.entries(report.samples)) {
   L.push(`- ${name}：${one.checks.flow ? one.checks.flow.passed + '/' + one.checks.flow.steps + ' 步' : '未记录'}（标题→战斗→暂停→音频开关→继续→结算→下一关→刷新恢复；截图在工程 \`shots/\`）`);
+}
+L.push('', '## 4.5 策略与退化（Bot 批量）', '');
+for (const [name, one] of Object.entries(report.samples)) {
+  const b = one.botBatch || {};
+  const sm = (b.summary) || {};
+  L.push(`### ${name}`, '');
+  L.push(`- 机器人通关率 ${Math.round((sm.botWinRate || 0) * 100)}%（p50 ${sm.botP50 ?? '?'}s / p90 ${sm.botP90 ?? '?'}s）；摆烂 ${Math.round((sm.idleWinRate || 0) * 100)}%；乱点 ${Math.round((sm.spamWinRate || 0) * 100)}%${sm.noMergeWinRate != null ? '；不合成 ' + Math.round(sm.noMergeWinRate * 100) + '%' : ''}${sm.noBoostWinRate != null ? '；不加速 ' + Math.round(sm.noBoostWinRate * 100) + '%' : ''}`);
+  const ans = b.anomalies || [];
+  L.push(`- 退化告警：${ans.length ? ans.map((a) => a.type + '(' + a.severity + ')').join('、') : '无'}`);
+  L.push(`- 证据：\`${b.file || '-'}\``);
+}
+L.push('', '## 4.6 独立审计（审查与开发分离）', '');
+for (const [name, one] of Object.entries(report.samples)) {
+  const a = one.audit || {};
+  L.push(`- ${name}：${a.status || '未执行'}（通过 ${(a.counts && a.counts.pass) || 0} / 失败 ${(a.counts && a.counts.fail) || 0} / 未评估 ${(a.counts && a.counts.unevaluated) || 0}）；证据 \`${a.file || '-'}\``);
+}
+L.push('', '## 4.7 真人盲测包', '');
+for (const [name, one] of Object.entries(report.samples)) {
+  L.push(`- ${name}：\`${one.playtest && one.playtest.dir}/\`（${(one.playtest && one.playtest.files || []).join('、')}）；需真人按 feedback.csv 填写后由人确认 G23`);
 }
 L.push('', '## 5. 资源与界面', '');
 L.push('- 素材：程序生成占位（几何 PNG + 合成 WAV），Asset Manifest 记录在 `evidence/m5/acceptance.json` 的 samples.*.build / 工程 `delivery/generation-manifest.json`。');

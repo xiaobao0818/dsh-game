@@ -31,8 +31,8 @@ export function createRule(svc) {
   const attackInterval = level.attackInterval || 0.55;
   const leakDamage = level.leakDamage != null ? level.leakDamage : 3;
   const sellRefund = level.sellRefund != null ? level.sellRefund : 0.5;
-  const baseAtk = level.baseAtk || 20;
-  const atkPerTier = level.atkPerTier || 1.6;
+  const baseAtk = level.baseAtk || 11;
+  const atkPerTier = level.atkPerTier || 2.0;
   const enemyRadius = level.enemyRadius || 16;
   const targetX = -40;
 

@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runProcess, sha256File } from './run.mjs';
+import { analyzeVisual, summarizeVisual } from './visual.mjs';
+import { auditProject } from './audit.mjs';
 
 const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SMOKE_SRC = path.join(ENGINE, 'cocos', 'tools', 'cocos-smoke.mjs');
@@ -175,7 +177,7 @@ export async function checkCocos(dir, { run, build = true, browser = true, level
     const smokeReport = path.join(run.root, 'cocos-smoke.json');
     const pageRel = path.relative(dir, path.join(built.stagingDir, 'index.html')).split(path.sep).join('/');
     if (!fs.existsSync(path.join(dir, 'tools', 'cocos-smoke.mjs'))) syncCocosTools(dir);
-    const extra = native ? ['--simall', '--flow'] : [];
+    const extra = native ? ['--simall', '--flow', '--visual'] : [];
     const r = await runProcess(process.execPath, [path.join(dir, 'tools/cocos-smoke.mjs'), '--project', dir, '--buildDir', built.stagingDir, '--pageRel', pageRel, '--level', String(lv), '--w', String(vw), '--h', String(vh), '--out', shotsDir, '--json', smokeReport, ...extra], { cwd: dir, timeout: 240000, logFile: path.join(run.logDir, 'cocos-smoke.log') });
     let smoke = null;
     try { smoke = JSON.parse(fs.readFileSync(smokeReport, 'utf8')); } catch (e) { smoke = null; }
@@ -209,6 +211,37 @@ export async function checkCocos(dir, { run, build = true, browser = true, level
       if (bad.length) record('flow', 'fail', report.stats.flow, '玩家流程失败：' + bad.map((x) => x.id + '(' + x.error + ')').join('; '));
       else record('flow', 'pass', { steps: smoke.flow.length, ids: smoke.flow.map((x) => x.id) });
     }
+    // 4.1) 视觉清单（可计算：越界/裁切/压盖/小按钮/对比度）
+    if (native) {
+      if (smoke.uiVisual && smoke.uiVisual.inventory) {
+        const vis = analyzeVisual({ inventory: smoke.uiVisual.inventory, layout: smoke.uiVisual.layout, palette: smoke.uiVisual.palette });
+        report.stats.visual = { ok: vis.ok, stats: vis.stats, issues: (vis.issues || []).slice(0, 24) };
+        if (!vis.ok) record('visual', 'fail', { stats: vis.stats, issues: vis.issues.slice(0, 8) }, summarizeVisual(vis));
+        else record('visual', 'pass', { stats: vis.stats, issues: vis.issues.filter((i) => i.severity === 'warn').slice(0, 8) });
+        const warns = (vis.issues || []).filter((i) => i.severity === 'warn');
+        if (warns.length) warn('visual', '视觉清单有 ' + warns.length + ' 条告警：' + warns.slice(0, 3).map((i) => i.type + (i.path ? '(' + i.path + ')' : '')).join('、'));
+      } else {
+        record('visual', 'unevaluated', null, '本次冒烟没有采集视觉清单（--visual 未生效或页面缺少 uiInventory）');
+      }
+    }
+
+    // 4.2) Bot 批量：难度与退化策略（不合成/乱点/不加速等是否也能通关）
+    if (native) {
+      const batchJson = path.join(run.root, 'bot-batch.json');
+      const br = await runProcess(process.execPath, [path.join(ENGINE, 'tools', 'bot-batch.mjs'), '--project', dir, '--seeds', '4', '--policies', 'bot,idle,noMerge,sellAll,spam,noBoost', '--json', batchJson], { cwd: dir, timeout: 300000, logFile: path.join(run.logDir, 'bot-batch.log') });
+      let batch = null;
+      try { batch = JSON.parse(fs.readFileSync(batchJson, 'utf8')); } catch (e) { batch = null; }
+      if (!batch) record('bot-batch', 'unevaluated', { exit: br.code }, 'bot 批量未产出结果（exit ' + br.code + '）');
+      else {
+        report.stats.botBatch = { ok: batch.ok, summary: batch.summary, byPolicy: batch.byPolicy, anomalies: batch.anomalies };
+        const fails = (batch.anomalies || []).filter((a) => a.severity === 'fail');
+        const warns = (batch.anomalies || []).filter((a) => a.severity === 'warn');
+        if (fails.length) record('bot-batch', 'fail', { summary: batch.summary, anomalies: batch.anomalies }, fails.map((a) => a.type + '：' + a.detail).join('；'));
+        else record('bot-batch', 'pass', { summary: batch.summary, warnings: warns.map((a) => a.type) });
+        for (const w of warns) warn('bot-batch', w.type + '：' + w.detail);
+      }
+    }
+
     // 冒烟截图发布到工程 shots/
     if (built.ok) {
       const pubShots = path.join(run.staging, 'shots');
@@ -228,6 +261,18 @@ export async function checkCocos(dir, { run, build = true, browser = true, level
         fs.mkdirSync(path.dirname(e.to), { recursive: true });
         fs.copyFileSync(e.from, e.to);
       }
+    }
+  }
+  // 6) 独立预审（规格对账/哈希/截图/规则探针）；门禁与追溯由最终审计再做
+  if (native) {
+    try {
+      const audit = await auditProject({ dir, write: true, reportOverride: report, skip: ['A4', 'A6', 'A7', 'A8'] });
+      report.stats.audit = { ok: audit.ok, status: audit.status, counts: audit.counts, checks: (audit.checks || []).map((c) => ({ id: c.id, status: c.status })) };
+      if (audit.status === 'fail') record('audit', 'fail', report.stats.audit, '独立审计发现问题：' + (audit.checks || []).filter((c) => c.status === 'fail').map((c) => c.id + ' ' + c.detail).slice(0, 3).join('；'));
+      else if (audit.status === 'incomplete') record('audit', 'unevaluated', report.stats.audit, '独立审计缺证据（' + (audit.checks || []).filter((c) => c.status === 'unevaluated').map((c) => c.id).slice(0, 4).join(',') + '）');
+      else record('audit', 'pass', report.stats.audit);
+    } catch (e) {
+      record('audit', 'unevaluated', { error: String(e && e.message || e) }, '独立审计执行失败：' + String(e && e.message || e));
     }
   }
   report.endedAt = new Date().toISOString();

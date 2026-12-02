@@ -10,11 +10,11 @@
     },
     "cocos-play": {
       "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/hook-salvage-perf-shots/cocos-play.png",
-      "bytes": 24156
+      "bytes": 23226
     },
     "cocos-result": {
       "file": "/Volumes/张小宝/202612/dsh-game/evidence/m5/hook-salvage-perf-shots/cocos-result.png",
-      "bytes": 10706
+      "bytes": 10905
     }
   },
   "errors": [],
@@ -37,7 +37,7 @@
         "scene": "play",
         "level": 3,
         "status": "playing",
-        "fps": 60,
+        "fps": 58,
         "W": 720,
         "H": 1280,
         "portrait": true,
@@ -51,22 +51,22 @@
         "rule": {
           "status": "playing",
           "phase": "swing",
-          "score": 70,
-          "quota": 220,
-          "time": 54.8,
-          "angle": -73.8,
+          "score": 148,
+          "quota": 450,
+          "time": 48,
+          "angle": -12,
           "len": 74,
-          "stamina": 0,
+          "stamina": 1,
           "carried": null,
-          "fired": 1,
-          "hits": 1,
+          "fired": 3,
+          "hits": 3,
           "misses": 0,
           "boosts": 3,
-          "items": 9
+          "items": 10
         },
         "save": {
-          "unlocked": 4,
-          "stars": 1
+          "unlocked": 1,
+          "stars": 0
         }
       }
     },
@@ -90,7 +90,7 @@
           },
           {
             "t": 2,
-            "fps": 60,
+            "fps": 58,
             "items": 10,
             "scene": "play"
           },
@@ -102,7 +102,7 @@
           },
           {
             "t": 4,
-            "fps": 60,
+            "fps": 59,
             "items": 10,
             "scene": "play"
           },
@@ -114,13 +114,13 @@
           },
           {
             "t": 6,
-            "fps": 60,
+            "fps": 58,
             "items": 10,
             "scene": "play"
           },
           {
             "t": 7,
-            "fps": 60,
+            "fps": 58,
             "items": 10,
             "scene": "play"
           },
@@ -131,8 +131,8 @@
             "scene": "play"
           }
         ],
-        "avgFps": 60,
-        "minFps": 60,
+        "avgFps": 59.1,
+        "minFps": 58,
         "maxFps": 60,
         "keyObjects": {}
       }
@@ -146,7 +146,7 @@
         "scene": "result",
         "level": 3,
         "status": "won",
-        "fps": 46,
+        "fps": 47,
         "W": 720,
         "H": 1280,
         "portrait": true,
@@ -160,18 +160,18 @@
         "rule": {
           "status": "won",
           "phase": "swing",
-          "score": 383,
-          "quota": 220,
-          "time": 40.8,
-          "angle": 34.5,
+          "score": 539,
+          "quota": 450,
+          "time": 12.2,
+          "angle": -15.1,
           "len": 74,
           "stamina": 0,
           "carried": null,
-          "fired": 5,
-          "hits": 5,
+          "fired": 14,
+          "hits": 14,
           "misses": 0,
-          "boosts": 6,
-          "items": 7
+          "boosts": 11,
+          "items": 9
         },
         "save": {
           "unlocked": 4,
@@ -196,12 +196,12 @@
       }
     }
   ],
-  "durationMs": 21691,
+  "durationMs": 20788,
   "boot": {
     "ok": true,
     "scene": "title",
     "level": 0,
-    "fps": 59,
+    "fps": 45,
     "W": 720,
     "H": 1280,
     "portrait": true,
@@ -223,7 +223,7 @@
     "scene": "play",
     "level": 3,
     "status": "playing",
-    "fps": 60,
+    "fps": 58,
     "W": 720,
     "H": 1280,
     "portrait": true,
@@ -237,22 +237,22 @@
     "rule": {
       "status": "playing",
       "phase": "swing",
-      "score": 70,
-      "quota": 220,
-      "time": 54.8,
-      "angle": -73.8,
+      "score": 148,
+      "quota": 450,
+      "time": 48,
+      "angle": -12,
       "len": 74,
-      "stamina": 0,
+      "stamina": 1,
       "carried": null,
-      "fired": 1,
-      "hits": 1,
+      "fired": 3,
+      "hits": 3,
       "misses": 0,
       "boosts": 3,
-      "items": 9
+      "items": 10
     },
     "save": {
-      "unlocked": 4,
-      "stars": 1
+      "unlocked": 1,
+      "stars": 0
     }
   },
   "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
@@ -272,7 +272,7 @@
       },
       {
         "t": 2,
-        "fps": 60,
+        "fps": 58,
         "items": 10,
         "scene": "play"
       },
@@ -284,7 +284,7 @@
       },
       {
         "t": 4,
-        "fps": 60,
+        "fps": 59,
         "items": 10,
         "scene": "play"
       },
@@ -296,13 +296,13 @@
       },
       {
         "t": 6,
-        "fps": 60,
+        "fps": 58,
         "items": 10,
         "scene": "play"
       },
       {
         "t": 7,
-        "fps": 60,
+        "fps": 58,
         "items": 10,
         "scene": "play"
       },
@@ -313,8 +313,8 @@
         "scene": "play"
       }
     ],
-    "avgFps": 60,
-    "minFps": 60,
+    "avgFps": 59.1,
+    "minFps": 58,
     "maxFps": 60,
     "keyObjects": {}
   },
@@ -324,7 +324,7 @@
     "scene": "result",
     "level": 3,
     "status": "won",
-    "fps": 46,
+    "fps": 47,
     "W": 720,
     "H": 1280,
     "portrait": true,
@@ -338,18 +338,18 @@
     "rule": {
       "status": "won",
       "phase": "swing",
-      "score": 383,
-      "quota": 220,
-      "time": 40.8,
-      "angle": 34.5,
+      "score": 539,
+      "quota": 450,
+      "time": 12.2,
+      "angle": -15.1,
       "len": 74,
       "stamina": 0,
       "carried": null,
-      "fired": 5,
-      "hits": 5,
+      "fired": 14,
+      "hits": 14,
       "misses": 0,
-      "boosts": 6,
-      "items": 7
+      "boosts": 11,
+      "items": 9
     },
     "save": {
       "unlocked": 4,

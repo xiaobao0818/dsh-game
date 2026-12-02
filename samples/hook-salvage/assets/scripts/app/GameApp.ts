@@ -4,7 +4,7 @@
  */
 import {
   _decorator, Component, Node, Label, Graphics, Button, UITransform, Color, Vec3,
-  Prefab, SpriteFrame, resources, input, Input, profiler,
+  Prefab, SpriteFrame, resources, input, Input, profiler, director, UIOpacity, Canvas,
 } from 'cc';
 import { CONTENT } from '../game/content';
 import { RuleBridge } from './RuleBridge';
@@ -486,6 +486,62 @@ export class GameApp extends Component {
       },
       onUp() {},
       get tuning() { return { timeScale: app.timeScale, spawnSeed: app.spawnSeed, accent: app.hexOfAccent() }; },
+      // ---- 验收/审美清单用：把「画面里有什么」变成可计算的事实（只读） ----
+      uiInventory() {
+        const scene = director.getScene();
+        let canvasNode = scene && scene.getChildByName('Canvas');
+        if (!canvasNode) canvasNode = (scene && scene.children.find((c) => c.getComponent(Canvas))) || null;
+        const canvasTf = canvasNode && canvasNode.getComponent(UITransform);
+        if (!canvasTf) return { worldCanvas: { x: 0, y: 0, w: app.W, h: app.H }, design: { W: app.W, H: app.H }, nodes: [] };
+        const cb = canvasTf.getBoundingBoxToWorld();
+        const nodes: any[] = [];
+        const walk = (n: Node, parentPath: string) => {
+          n.children.forEach((c) => {
+            const tf = c.getComponent(UITransform);
+            const path = parentPath ? parentPath + '/' + c.name : c.name;
+            const item: any = { name: c.name, path, parent: parentPath, active: c.activeInHierarchy, opacity: 255 };
+            const op = c.getComponent(UIOpacity); if (op) item.opacity = op.opacity;
+            if (tf) { const b = tf.getBoundingBoxToWorld(); item.world = { x: b.x, y: b.y, w: b.width, h: b.height }; }
+            const lb = c.getComponent(Label);
+            if (lb) item.label = { text: lb.string || '', fontSize: lb.fontSize, overflow: lb.overflow, align: lb.horizontalAlign, color: '#' + (lb.color && lb.color.toHEX ? lb.color.toHEX('#rrggbb') : 'ffffff') };
+            if (c.getComponent(Button)) item.button = true;
+            nodes.push(item);
+            walk(c, path);
+          });
+        };
+        walk(canvasNode, 'Canvas');
+        return { worldCanvas: { x: cb.x, y: cb.y, w: cb.width, h: cb.height }, design: { W: app.W, H: app.H }, nodes };
+      },
+      layoutInfo() {
+        const lv: any = app.bridge.level || {};
+        const playAreas: any[] = [];
+        const W = app.W, H = app.H;
+        if (app.content.genre === 'merge' && lv.grid) {
+          const g = lv.grid;
+          playAreas.push({ name: 'grid', rect: { x: g.x - W / 2, y: H / 2 - g.y - g.rows * g.cell, w: g.cols * g.cell, h: g.rows * g.cell } });
+        } else if (app.content.genre === 'hook' && lv.field) {
+          const f = lv.field;
+          playAreas.push({ name: 'field', rect: { x: f.x - W / 2, y: H / 2 - f.y - f.h, w: f.w, h: f.h } });
+        }
+        return { W, H, playAreas, hud: { x: -W / 2, y: H / 2 - 82, w: W, h: 82 } };
+      },
+      paletteInfo() {
+        const p: any = app.pal || {};
+        const ink = p.ink || '#0d1024';
+        const ui = p.ui || 'rgba(14,18,32,.86)';
+        const sky = (p.sky && p.sky[1]) || '#2a1633';
+        return {
+          pairs: [
+            { label: '正文 text / 深底 ink', fg: p.text || '#ffffff', bg: ink },
+            { label: '强调 accent / 深底 ink', fg: p.accent || '#ffcf5c', bg: ink },
+            { label: '正文 text / 面板 ui', fg: p.text || '#ffffff', bg: ui },
+            { label: '危险 danger / 面板 ui', fg: p.danger || '#ff5d5d', bg: ui },
+            { label: '成功 ok / 面板 ui', fg: p.ok || '#62d68f', bg: ui },
+            { label: '正文 text / 天空 sky', fg: p.text || '#ffffff', bg: sky },
+          ],
+          colors: p,
+        };
+      },
     };
     window.__game = api;
     window.__gs = { W: this.W, H: this.H, genre: this.content.genre, runtime: 'cocos-native' };

@@ -1,9 +1,9 @@
 {
   "name": "dsh-xiaobao-game-engine",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "小宝游戏引擎（Xiaobao Game Engine）：一句话或一份资料（策划案/规则/关卡表/素材）→ 可在 Cocos Creator 3.8 编辑、可构建、可游玩验收、可增量更新的原生 Cocos 工程；也支持 HTML5 单文件。内置资料索引、结构化规格、逐关仿真、无头浏览器玩家流程验收与 20 道交付门禁。",
+  "description": "小宝游戏引擎（Xiaobao Game Engine）：一句话或一份资料（策划案/规则/关卡表/素材）→ 可在 Cocos Creator 3.8 编辑、可构建、可游玩验收、可增量更新的原生 Cocos 工程；也支持 HTML5 单文件。内置资料索引、结构化规格、逐关仿真、独立审计、视觉清单、Bot 批量难度验证、真人盲测包与 24 道交付门禁。",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

@@ -2,10 +2,10 @@
   "ok": true,
   "engine": "cocos",
   "runtime": "cocos",
-  "runId": "20261201-144741-26601-f8ca43",
+  "runId": "20261202-163156-70666-cb7c42",
   "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
-  "startedAt": "2026-12-01T06:47:41.148Z",
-  "endedAt": "2026-12-01T06:48:15.824Z",
+  "startedAt": "2026-12-02T08:31:56.973Z",
+  "endedAt": "2026-12-02T08:32:36.324Z",
   "checks": [
     {
       "name": "structure",
@@ -34,56 +34,56 @@
             "id": 1,
             "seed": 0,
             "status": "won",
-            "seconds": 65,
+            "seconds": 69,
             "score": 242
           },
           {
             "id": 2,
             "seed": 0,
             "status": "won",
-            "seconds": 68.7,
+            "seconds": 70.5,
             "score": 289
           },
           {
             "id": 3,
             "seed": 0,
             "status": "won",
-            "seconds": 78.4,
+            "seconds": 89.1,
             "score": 395
           },
           {
             "id": 4,
             "seed": 0,
             "status": "won",
-            "seconds": 74.4,
+            "seconds": 77.5,
             "score": 473
           },
           {
             "id": 5,
             "seed": 0,
             "status": "won",
-            "seconds": 86.3,
+            "seconds": 88.3,
             "score": 631
           },
           {
             "id": 6,
             "seed": 0,
             "status": "won",
-            "seconds": 84.1,
+            "seconds": 85.7,
             "score": 734
           },
           {
             "id": 7,
             "seed": 0,
             "status": "won",
-            "seconds": 96.9,
+            "seconds": 98.4,
             "score": 951
           },
           {
             "id": 8,
             "seed": 0,
             "status": "won",
-            "seconds": 96.2,
+            "seconds": 96.1,
             "score": 903
           }
         ],
@@ -131,7 +131,7 @@
       "ok": true,
       "info": {
         "ok": true,
-        "ms": 10886,
+        "ms": 13977,
         "creatorCodes": [
           {
             "pass": 1,
@@ -139,8 +139,8 @@
           }
         ],
         "files": 54,
-        "bytes": 7025341,
-        "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
+        "bytes": 7030714,
+        "indexSha256": "88f5d300f26ab498f4ff549409e39cc221ded157ab716287cc192deab81be3b9",
         "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
         "envMissing": null,
         "published": {
@@ -168,7 +168,7 @@
         "boot": "title",
         "play": {
           "scene": "play",
-          "fps": 39,
+          "fps": 29,
           "minButtonH": 52
         },
         "result": "result",
@@ -205,6 +205,108 @@
         ]
       },
       "msg": null
+    },
+    {
+      "name": "visual",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "stats": {
+          "nodes": 31,
+          "labels": 11,
+          "buttons": 1,
+          "minButtonH": 52,
+          "minButtonW": 62,
+          "checkedContrast": 6,
+          "worstContrast": {
+            "label": "危险 danger / 面板 ui",
+            "ratio": 6.34,
+            "need": 4.5
+          },
+          "fails": 0,
+          "warns": 0,
+          "canvas": {
+            "x": -640,
+            "y": -360,
+            "w": 1280,
+            "h": 720
+          }
+        },
+        "issues": []
+      },
+      "msg": null
+    },
+    {
+      "name": "bot-batch",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "summary": {
+          "botWinRate": 1,
+          "botP50": 85.7,
+          "botP90": 98.4,
+          "idleWinRate": 0,
+          "spamWinRate": 0.125,
+          "noMergeWinRate": 0.25,
+          "noBoostWinRate": 0,
+          "difficulty": "适中"
+        },
+        "warnings": []
+      },
+      "msg": null
+    },
+    {
+      "name": "audit",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "status": "pass",
+        "counts": {
+          "pass": 9,
+          "fail": 0,
+          "unevaluated": 0
+        },
+        "checks": [
+          {
+            "id": "A1-identity",
+            "status": "pass"
+          },
+          {
+            "id": "A2-levels",
+            "status": "pass"
+          },
+          {
+            "id": "A3-rules",
+            "status": "pass"
+          },
+          {
+            "id": "A4-manifest",
+            "status": "pass"
+          },
+          {
+            "id": "A5-build",
+            "status": "pass"
+          },
+          {
+            "id": "A9-shots",
+            "status": "pass"
+          },
+          {
+            "id": "A10-probe",
+            "status": "pass"
+          },
+          {
+            "id": "A11-contract",
+            "status": "pass"
+          },
+          {
+            "id": "A12-placeholders",
+            "status": "pass"
+          }
+        ]
+      },
+      "msg": null
     }
   ],
   "failures": [],
@@ -227,56 +329,56 @@
           "id": 1,
           "seed": 0,
           "status": "won",
-          "seconds": 65,
+          "seconds": 69,
           "score": 242
         },
         {
           "id": 2,
           "seed": 0,
           "status": "won",
-          "seconds": 68.7,
+          "seconds": 70.5,
           "score": 289
         },
         {
           "id": 3,
           "seed": 0,
           "status": "won",
-          "seconds": 78.4,
+          "seconds": 89.1,
           "score": 395
         },
         {
           "id": 4,
           "seed": 0,
           "status": "won",
-          "seconds": 74.4,
+          "seconds": 77.5,
           "score": 473
         },
         {
           "id": 5,
           "seed": 0,
           "status": "won",
-          "seconds": 86.3,
+          "seconds": 88.3,
           "score": 631
         },
         {
           "id": 6,
           "seed": 0,
           "status": "won",
-          "seconds": 84.1,
+          "seconds": 85.7,
           "score": 734
         },
         {
           "id": 7,
           "seed": 0,
           "status": "won",
-          "seconds": 96.9,
+          "seconds": 98.4,
           "score": 951
         },
         {
           "id": 8,
           "seed": 0,
           "status": "won",
-          "seconds": 96.2,
+          "seconds": 96.1,
           "score": 903
         }
       ],
@@ -318,7 +420,7 @@
     },
     "build": {
       "ok": true,
-      "ms": 10886,
+      "ms": 13977,
       "creatorCodes": [
         {
           "pass": 1,
@@ -326,8 +428,8 @@
         }
       ],
       "files": 54,
-      "bytes": 7025341,
-      "indexSha256": "d25bdf6a88278c4613b4125830b939dec5a3cd28eaa61702eac8fae0d36f352d",
+      "bytes": 7030714,
+      "indexSha256": "88f5d300f26ab498f4ff549409e39cc221ded157ab716287cc192deab81be3b9",
       "notes": "Creator CLI 退出码非零，但本次产物完整（3.8.8 CLI 已知行为），以产物为准",
       "envMissing": null,
       "published": {
@@ -338,27 +440,27 @@
     "browser": {
       "ok": true,
       "project": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
-      "build": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/staging/build/web-mobile",
-      "page": "delivery/runs/20261201-144741-26601-f8ca43/staging/build/web-mobile/index.html",
+      "build": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/staging/build/web-mobile",
+      "page": "delivery/runs/20261202-163156-70666-cb7c42/staging/build/web-mobile/index.html",
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-title.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-title.png",
           "bytes": 70861
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-play.png",
-          "bytes": 51558
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-play.png",
+          "bytes": 52236
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-result.png",
           "bytes": 20592
         },
         "cocos-pause": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-pause.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-pause.png",
           "bytes": 14482
         },
         "cocos-result-flow": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result-flow.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-result-flow.png",
           "bytes": 20111
         }
       },
@@ -382,7 +484,7 @@
             "scene": "play",
             "level": 3,
             "status": "playing",
-            "fps": 39,
+            "fps": 29,
             "W": 1280,
             "H": 720,
             "portrait": false,
@@ -426,7 +528,7 @@
             "scene": "result",
             "level": 3,
             "status": "won",
-            "fps": 34,
+            "fps": 18,
             "W": 1280,
             "H": 720,
             "portrait": false,
@@ -441,7 +543,7 @@
               "status": "won",
               "gold": 18,
               "baseHp": 18,
-              "time": 78.4,
+              "time": 89.2,
               "units": 6,
               "enemies": 0,
               "kills": 18,
@@ -495,12 +597,12 @@
           }
         }
       ],
-      "durationMs": 23591,
+      "durationMs": 24264,
       "boot": {
         "ok": true,
         "scene": "title",
         "level": 0,
-        "fps": 44,
+        "fps": 36,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -522,7 +624,7 @@
         "scene": "play",
         "level": 3,
         "status": "playing",
-        "fps": 39,
+        "fps": 29,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -557,13 +659,922 @@
         }
       },
       "softwareRenderNote": "无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps",
+      "uiVisual": {
+        "inventory": {
+          "worldCanvas": {
+            "x": 0,
+            "y": 5.684341886080802e-14,
+            "w": 1280,
+            "h": 720
+          },
+          "design": {
+            "W": 1280,
+            "H": 720
+          },
+          "nodes": [
+            {
+              "name": "Camera",
+              "path": "Canvas/Camera",
+              "parent": "Canvas",
+              "active": true,
+              "opacity": 255
+            },
+            {
+              "name": "GameRoot",
+              "path": "Canvas/GameRoot",
+              "parent": "Canvas",
+              "active": true,
+              "opacity": 255
+            },
+            {
+              "name": "WorldRoot",
+              "path": "Canvas/GameRoot/WorldRoot",
+              "parent": "Canvas/GameRoot",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "World_merge",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge",
+              "parent": "Canvas/GameRoot/WorldRoot",
+              "active": true,
+              "opacity": 255
+            },
+            {
+              "name": "MergeBg",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeBg",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 590,
+                "y": 310.00000000000006,
+                "w": 100,
+                "h": 100
+              }
+            },
+            {
+              "name": "MergeGrid",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeGrid",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 590,
+                "y": 310.00000000000006,
+                "w": 100,
+                "h": 100
+              }
+            },
+            {
+              "name": "MergeUnits",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge",
+              "active": true,
+              "opacity": 255
+            },
+            {
+              "name": "Unit",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 234.8,
+                "y": 384.80000000000007,
+                "w": 70.39999999999998,
+                "h": 70.39999999999998
+              }
+            },
+            {
+              "name": "Tier",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit/Tier",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 234.8,
+                "y": 384.80000000000007,
+                "w": 70.39999999999998,
+                "h": 70.39999999999998
+              },
+              "label": {
+                "text": "2",
+                "fontSize": 20,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Unit",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 434.8,
+                "y": 384.80000000000007,
+                "w": 70.39999999999998,
+                "h": 70.39999999999998
+              }
+            },
+            {
+              "name": "Tier",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit/Tier",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 434.8,
+                "y": 384.80000000000007,
+                "w": 70.39999999999998,
+                "h": 70.39999999999998
+              },
+              "label": {
+                "text": "2",
+                "fontSize": 20,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Unit",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 539.28,
+                "y": 389.2800000000001,
+                "w": 61.440000000000055,
+                "h": 61.43999999999994
+              }
+            },
+            {
+              "name": "Tier",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit/Tier",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 539.28,
+                "y": 389.2800000000001,
+                "w": 61.440000000000055,
+                "h": 61.43999999999994
+              },
+              "label": {
+                "text": "1↑1",
+                "fontSize": 20,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Unit",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 139.28,
+                "y": 289.2800000000001,
+                "w": 61.44,
+                "h": 61.43999999999994
+              }
+            },
+            {
+              "name": "Tier",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit/Tier",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 139.28,
+                "y": 289.2800000000001,
+                "w": 61.44,
+                "h": 61.43999999999994
+              },
+              "label": {
+                "text": "1",
+                "fontSize": 20,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Unit",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 239.28,
+                "y": 289.2800000000001,
+                "w": 61.440000000000026,
+                "h": 61.43999999999994
+              }
+            },
+            {
+              "name": "Tier",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit/Tier",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 239.28,
+                "y": 289.2800000000001,
+                "w": 61.440000000000026,
+                "h": 61.43999999999994
+              },
+              "label": {
+                "text": "1↑1",
+                "fontSize": 20,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Unit",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 339.28,
+                "y": 289.2800000000001,
+                "w": 61.440000000000055,
+                "h": 61.43999999999994
+              }
+            },
+            {
+              "name": "Tier",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit/Tier",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeUnits/Unit",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 339.28,
+                "y": 289.2800000000001,
+                "w": 61.440000000000055,
+                "h": 61.43999999999994
+              },
+              "label": {
+                "text": "1",
+                "fontSize": 20,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "MergeEnemies",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge",
+              "active": true,
+              "opacity": 255
+            },
+            {
+              "name": "Enemy",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1181.0199999999988,
+                "y": 541.02,
+                "w": 57.960000000000036,
+                "h": 57.960000000000036
+              }
+            },
+            {
+              "name": "Tag",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy/Tag",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1181.0199999999988,
+                "y": 541.02,
+                "w": 57.960000000000036,
+                "h": 57.960000000000036
+              },
+              "label": {
+                "text": "",
+                "fontSize": 12,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Enemy",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1191.819999999999,
+                "y": 541.02,
+                "w": 57.960000000000036,
+                "h": 57.960000000000036
+              }
+            },
+            {
+              "name": "Tag",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy/Tag",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1191.819999999999,
+                "y": 541.02,
+                "w": 57.960000000000036,
+                "h": 57.960000000000036
+              },
+              "label": {
+                "text": "",
+                "fontSize": 12,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Enemy",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1202.6199999999992,
+                "y": 541.02,
+                "w": 57.960000000000036,
+                "h": 57.960000000000036
+              }
+            },
+            {
+              "name": "Tag",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy/Tag",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge/MergeEnemies/Enemy",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1202.6199999999992,
+                "y": 541.02,
+                "w": 57.960000000000036,
+                "h": 57.960000000000036
+              },
+              "label": {
+                "text": "",
+                "fontSize": 12,
+                "overflow": 1,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "MergeFx",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergeFx",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 590,
+                "y": 310.00000000000006,
+                "w": 100,
+                "h": 100
+              }
+            },
+            {
+              "name": "MergePopups",
+              "path": "Canvas/GameRoot/WorldRoot/World_merge/MergePopups",
+              "parent": "Canvas/GameRoot/WorldRoot/World_merge",
+              "active": true,
+              "opacity": 255
+            },
+            {
+              "name": "UIRoot",
+              "path": "Canvas/GameRoot/UIRoot",
+              "parent": "Canvas/GameRoot",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "TitleScreen",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "TitleBg",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/TitleBg",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 376.01171875,
+                "y": 521.82,
+                "w": 527.9765625,
+                "h": 108.3599999999999
+              },
+              "label": {
+                "text": "合成塔防·山门阵",
+                "fontSize": 72,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffe9b0"
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 354,
+                "y": 493.62000000000006,
+                "w": 572,
+                "h": 32.76000000000005
+              },
+              "label": {
+                "text": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+                "fontSize": 22,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Btn_start",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_start",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 410,
+                "y": 247.00000000000006,
+                "w": 460,
+                "h": 82
+              },
+              "button": true
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_start/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_start",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 580,
+                "y": 265.32000000000005,
+                "w": 120,
+                "h": 45.360000000000014
+              },
+              "label": {
+                "text": "开始游戏",
+                "fontSize": 30,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Btn_选关",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_选关",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 413,
+                "y": 161.00000000000006,
+                "w": 220,
+                "h": 54
+              },
+              "button": true
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_选关/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_选关",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 502,
+                "y": 172.25000000000006,
+                "w": 42,
+                "h": 31.5
+              },
+              "label": {
+                "text": "选关",
+                "fontSize": 21,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffe9b0"
+              }
+            },
+            {
+              "name": "Btn_设置",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_设置",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 647,
+                "y": 161.00000000000006,
+                "w": 220,
+                "h": 54
+              },
+              "button": true
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_设置/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen/Btn_设置",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 736,
+                "y": 172.25000000000006,
+                "w": 42,
+                "h": 31.5
+              },
+              "label": {
+                "text": "设置",
+                "fontSize": 21,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffe9b0"
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 257.5,
+                "y": 105.40000000000006,
+                "w": 765,
+                "h": 25.19999999999999
+              },
+              "label": {
+                "text": "目标：在网格上放兵，把同级单位两两合成：合成后攻击范围提升，并给相邻单位叠加增益。守住山门",
+                "fontSize": 17,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/TitleScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/TitleScreen",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 526.243896484375,
+                "y": 18.660000000000057,
+                "w": 227.51220703125,
+                "h": 22.680000000000003
+              },
+              "label": {
+                "text": "原生 Cocos · 触控/鼠标 · 本地存档",
+                "fontSize": 15,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "LevelsScreen",
+              "path": "Canvas/GameRoot/UIRoot/LevelsScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "PlayScreen",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "HudBg",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/HudBg",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 26,
+                "y": 670.88,
+                "w": 148.896484375,
+                "h": 30.24000000000001
+              },
+              "label": {
+                "text": "第3关 · 双路来袭",
+                "fontSize": 20,
+                "overflow": 0,
+                "align": 0,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1115.3203125,
+                "y": 670.88,
+                "w": 56.6796875,
+                "h": 30.24000000000001
+              },
+              "label": {
+                "text": "金币 0",
+                "fontSize": 20,
+                "overflow": 0,
+                "align": 2,
+                "color": "#ffd76a"
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 22,
+                "y": 649.4,
+                "w": 231.46728515625,
+                "h": 25.200000000000045
+              },
+              "label": {
+                "text": "山门 18/18 · 波次 3/18 · 击杀 0",
+                "fontSize": 17,
+                "overflow": 0,
+                "align": 0,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/Label",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 22,
+                "y": 14.030000000000056,
+                "w": 238.21875,
+                "h": 23.939999999999998
+              },
+              "label": {
+                "text": "点空格放兵 · 点两个同级单位合成",
+                "fontSize": 16,
+                "overflow": 0,
+                "align": 0,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "Btn_pause",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/Btn_pause",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1203,
+                "y": 656,
+                "w": 62,
+                "h": 52
+              },
+              "button": true
+            },
+            {
+              "name": "Label",
+              "path": "Canvas/GameRoot/UIRoot/PlayScreen/Btn_pause/Label",
+              "parent": "Canvas/GameRoot/UIRoot/PlayScreen/Btn_pause",
+              "active": true,
+              "opacity": 255,
+              "world": {
+                "x": 1226.4400024414062,
+                "y": 663.73,
+                "w": 15.1199951171875,
+                "h": 36.539999999999964
+              },
+              "label": {
+                "text": "⏸",
+                "fontSize": 24,
+                "overflow": 0,
+                "align": 1,
+                "color": "#ffffff"
+              }
+            },
+            {
+              "name": "ResultScreen",
+              "path": "Canvas/GameRoot/UIRoot/ResultScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "PauseScreen",
+              "path": "Canvas/GameRoot/UIRoot/PauseScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "SettingsScreen",
+              "path": "Canvas/GameRoot/UIRoot/SettingsScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            },
+            {
+              "name": "EndingScreen",
+              "path": "Canvas/GameRoot/UIRoot/EndingScreen",
+              "parent": "Canvas/GameRoot/UIRoot",
+              "active": false,
+              "opacity": 255,
+              "world": {
+                "x": 0,
+                "y": 5.684341886080802e-14,
+                "w": 1280,
+                "h": 720
+              }
+            }
+          ]
+        },
+        "layout": {
+          "W": 1280,
+          "H": 720,
+          "playAreas": [
+            {
+              "name": "grid",
+              "rect": {
+                "x": -520,
+                "y": -290,
+                "w": 500,
+                "h": 400
+              }
+            }
+          ],
+          "hud": {
+            "x": -640,
+            "y": 278,
+            "w": 1280,
+            "h": 82
+          }
+        },
+        "palette": {
+          "pairs": [
+            {
+              "label": "正文 text / 深底 ink",
+              "fg": "#ffffff",
+              "bg": "#0d1024"
+            },
+            {
+              "label": "强调 accent / 深底 ink",
+              "fg": "#ffcf5c",
+              "bg": "#0d1024"
+            },
+            {
+              "label": "正文 text / 面板 ui",
+              "fg": "#ffffff",
+              "bg": "rgba(14,18,32,.86)"
+            },
+            {
+              "label": "危险 danger / 面板 ui",
+              "fg": "#ff5d5d",
+              "bg": "rgba(14,18,32,.86)"
+            },
+            {
+              "label": "成功 ok / 面板 ui",
+              "fg": "#62d68f",
+              "bg": "rgba(14,18,32,.86)"
+            },
+            {
+              "label": "正文 text / 天空 sky",
+              "fg": "#ffffff",
+              "bg": "#2a1633"
+            }
+          ],
+          "colors": {
+            "sky": [
+              "#0d1024",
+              "#2a1633"
+            ],
+            "ground": "#3b2b3f",
+            "groundDark": "#211827",
+            "accent": "#ffcf5c",
+            "accent2": "#ff7a59",
+            "hero": "#8fd3ff",
+            "hero2": "#3f7ea8",
+            "enemy": "#c85a6a",
+            "enemy2": "#6f2436",
+            "gold": "#ffd76a",
+            "danger": "#ff5d5d",
+            "ok": "#62d68f",
+            "ui": "rgba(14,18,32,.86)",
+            "ui2": "rgba(255,255,255,.12)",
+            "ink": "#0d1024",
+            "text": "#ffffff"
+          }
+        }
+      },
       "fastForward": "won",
       "result": {
         "ok": true,
         "scene": "result",
         "level": 3,
         "status": "won",
-        "fps": 34,
+        "fps": 18,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -578,7 +1589,7 @@
           "status": "won",
           "gold": 18,
           "baseHp": 18,
-          "time": 78.4,
+          "time": 89.2,
           "units": 6,
           "enemies": 0,
           "kills": 18,
@@ -604,42 +1615,42 @@
           {
             "id": 1,
             "status": "won",
-            "seconds": 65
+            "seconds": 69
           },
           {
             "id": 2,
             "status": "won",
-            "seconds": 68.7
+            "seconds": 70.5
           },
           {
             "id": 3,
             "status": "won",
-            "seconds": 78.4
+            "seconds": 89.1
           },
           {
             "id": 4,
             "status": "won",
-            "seconds": 74.4
+            "seconds": 77.5
           },
           {
             "id": 5,
             "status": "won",
-            "seconds": 86.3
+            "seconds": 88.3
           },
           {
             "id": 6,
             "status": "won",
-            "seconds": 84.1
+            "seconds": 85.7
           },
           {
             "id": 7,
             "status": "won",
-            "seconds": 96.9
+            "seconds": 98.4
           },
           {
             "id": 8,
             "status": "won",
-            "seconds": 96.2
+            "seconds": 96.1
           }
         ]
       },
@@ -657,7 +1668,7 @@
           "id": "回到标题",
           "ok": true,
           "result": "title",
-          "ms": 505
+          "ms": 506
         },
         {
           "id": "标题→开始战斗",
@@ -666,7 +1677,7 @@
             "button": "继续游戏 · 第4关",
             "level": 4
           },
-          "ms": 711
+          "ms": 704
         },
         {
           "id": "暂停",
@@ -675,7 +1686,7 @@
             "button": "⏸",
             "scene": "pause"
           },
-          "ms": 412
+          "ms": 405
         },
         {
           "id": "暂停面板切换音乐",
@@ -684,13 +1695,13 @@
             "before": true,
             "after": false
           },
-          "ms": 605
+          "ms": 608
         },
         {
           "id": "继续游戏",
           "ok": true,
           "result": "play",
-          "ms": 412
+          "ms": 403
         },
         {
           "id": "快进到结算",
@@ -699,7 +1710,7 @@
             "status": "won",
             "win": "won"
           },
-          "ms": 431
+          "ms": 417
         },
         {
           "id": "结算→下一关",
@@ -709,7 +1720,7 @@
             "scene": "play",
             "level": 5
           },
-          "ms": 704
+          "ms": 708
         },
         {
           "id": "刷新后存档恢复",
@@ -724,7 +1735,7 @@
               "lowfx": false
             }
           },
-          "ms": 6509
+          "ms": 6512
         }
       ]
     },
@@ -735,48 +1746,202 @@
         {
           "id": 1,
           "status": "won",
-          "seconds": 65
+          "seconds": 69
         },
         {
           "id": 2,
           "status": "won",
-          "seconds": 68.7
+          "seconds": 70.5
         },
         {
           "id": 3,
           "status": "won",
-          "seconds": 78.4
+          "seconds": 89.1
         },
         {
           "id": 4,
           "status": "won",
-          "seconds": 74.4
+          "seconds": 77.5
         },
         {
           "id": 5,
           "status": "won",
-          "seconds": 86.3
+          "seconds": 88.3
         },
         {
           "id": 6,
           "status": "won",
-          "seconds": 84.1
+          "seconds": 85.7
         },
         {
           "id": 7,
           "status": "won",
-          "seconds": 96.9
+          "seconds": 98.4
         },
         {
           "id": 8,
           "status": "won",
-          "seconds": 96.2
+          "seconds": 96.1
         }
       ]
     },
     "flow": {
       "steps": 8,
       "passed": 8
+    },
+    "visual": {
+      "ok": true,
+      "stats": {
+        "nodes": 31,
+        "labels": 11,
+        "buttons": 1,
+        "minButtonH": 52,
+        "minButtonW": 62,
+        "checkedContrast": 6,
+        "worstContrast": {
+          "label": "危险 danger / 面板 ui",
+          "ratio": 6.34,
+          "need": 4.5
+        },
+        "fails": 0,
+        "warns": 0,
+        "canvas": {
+          "x": -640,
+          "y": -360,
+          "w": 1280,
+          "h": 720
+        }
+      },
+      "issues": []
+    },
+    "botBatch": {
+      "ok": true,
+      "summary": {
+        "botWinRate": 1,
+        "botP50": 85.7,
+        "botP90": 98.4,
+        "idleWinRate": 0,
+        "spamWinRate": 0.125,
+        "noMergeWinRate": 0.25,
+        "noBoostWinRate": 0,
+        "difficulty": "适中"
+      },
+      "byPolicy": {
+        "bot": {
+          "total": 32,
+          "wins": 32,
+          "winRate": 1,
+          "p50Seconds": 85.7,
+          "p90Seconds": 98.4,
+          "maxSeconds": 98.4,
+          "avgScore": 577,
+          "avgLeaks": 0
+        },
+        "idle": {
+          "total": 32,
+          "wins": 0,
+          "winRate": 0,
+          "p50Seconds": null,
+          "p90Seconds": null,
+          "maxSeconds": null,
+          "avgScore": 0,
+          "avgLeaks": 6
+        },
+        "noMerge": {
+          "total": 32,
+          "wins": 8,
+          "winRate": 0.25,
+          "p50Seconds": 69.8,
+          "p90Seconds": 75.9,
+          "maxSeconds": 75.9,
+          "avgScore": 169,
+          "avgLeaks": 4.3
+        },
+        "sellAll": {
+          "total": 32,
+          "wins": 0,
+          "winRate": 0,
+          "p50Seconds": null,
+          "p90Seconds": null,
+          "maxSeconds": null,
+          "avgScore": 0,
+          "avgLeaks": 6
+        },
+        "spam": {
+          "total": 32,
+          "wins": 4,
+          "winRate": 0.125,
+          "p50Seconds": 69.6,
+          "p90Seconds": 89.2,
+          "maxSeconds": 89.2,
+          "avgScore": 94,
+          "avgLeaks": 5.3
+        },
+        "noBoost": {
+          "total": 32,
+          "wins": 0,
+          "winRate": 0,
+          "p50Seconds": null,
+          "p90Seconds": null,
+          "maxSeconds": null,
+          "avgScore": 0,
+          "avgLeaks": 6
+        }
+      },
+      "anomalies": [
+        {
+          "type": "merge-tutorial-only",
+          "severity": "info",
+          "detail": "仅教学关可不合成通关（8/32）"
+        }
+      ]
+    },
+    "audit": {
+      "ok": true,
+      "status": "pass",
+      "counts": {
+        "pass": 9,
+        "fail": 0,
+        "unevaluated": 0
+      },
+      "checks": [
+        {
+          "id": "A1-identity",
+          "status": "pass"
+        },
+        {
+          "id": "A2-levels",
+          "status": "pass"
+        },
+        {
+          "id": "A3-rules",
+          "status": "pass"
+        },
+        {
+          "id": "A4-manifest",
+          "status": "pass"
+        },
+        {
+          "id": "A5-build",
+          "status": "pass"
+        },
+        {
+          "id": "A9-shots",
+          "status": "pass"
+        },
+        {
+          "id": "A10-probe",
+          "status": "pass"
+        },
+        {
+          "id": "A11-contract",
+          "status": "pass"
+        },
+        {
+          "id": "A12-placeholders",
+          "status": "pass"
+        }
+      ]
     }
   },
   "browser": {
@@ -787,7 +1952,7 @@
         "ok": true,
         "scene": "title",
         "level": 0,
-        "fps": 44,
+        "fps": 36,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -809,7 +1974,7 @@
         "scene": "play",
         "level": 3,
         "status": "playing",
-        "fps": 39,
+        "fps": 29,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -848,7 +2013,7 @@
         "scene": "result",
         "level": 3,
         "status": "won",
-        "fps": 34,
+        "fps": 18,
         "W": 1280,
         "H": 720,
         "portrait": false,
@@ -863,7 +2028,7 @@
           "status": "won",
           "gold": 18,
           "baseHp": 18,
-          "time": 78.4,
+          "time": 89.2,
           "units": 6,
           "enemies": 0,
           "kills": 18,
@@ -889,23 +2054,23 @@
       },
       "shots": {
         "cocos-title": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-title.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-title.png",
           "bytes": 70861
         },
         "cocos-play": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-play.png",
-          "bytes": 51558
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-play.png",
+          "bytes": 52236
         },
         "cocos-result": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-result.png",
           "bytes": 20592
         },
         "cocos-pause": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-pause.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-pause.png",
           "bytes": 14482
         },
         "cocos-result-flow": {
-          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261201-144741-26601-f8ca43/evidence/shots/cocos-result-flow.png",
+          "file": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/delivery/runs/20261202-163156-70666-cb7c42/evidence/shots/cocos-result-flow.png",
           "bytes": 20111
         }
       }
@@ -917,7 +2082,7 @@
     "failures": []
   },
   "build": {
-    "logPath": "delivery/runs/20261201-144741-26601-f8ca43/logs/cocos-build.log",
+    "logPath": "delivery/runs/20261202-163156-70666-cb7c42/logs/cocos-build.log",
     "code": 0,
     "timedOut": false
   },

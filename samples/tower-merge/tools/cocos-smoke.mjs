@@ -28,6 +28,7 @@ const LEVEL = parseInt(arg('level', '3'), 10);
 const WAIT = parseInt(arg('wait', '5000'), 10);
 const FLOW = has('flow');
 const PERF = parseInt(arg('perf', '0'), 10);
+const VISUAL = has('visual');
 const CHROME = process.env.CHROME || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
@@ -172,6 +173,17 @@ try {
     if (play && play.fps && play.fps < 20) warn('FPS 偏低（无头软件渲染）：' + play.fps);
     else if (play && play.fps) report.softwareRenderNote = '无头 Chrome 使用软件渲染；真机/有 GPU 环境通常 60fps';
     await shot('cocos-play');
+
+    // 2.4) 审美/可读性清单采集：把画面节点、布局、调色板原样带回 Node 侧分析
+    if (VISUAL) {
+      try {
+        const inv = await evalJS('(()=>{const g=window.__game; return g.uiInventory?g.uiInventory():null;})()');
+        const layout = await evalJS('(()=>{const g=window.__game; return g.layoutInfo?g.layoutInfo():null;})()');
+        const palette = await evalJS('(()=>{const g=window.__game; return g.paletteInfo?g.paletteInfo():null;})()');
+        report.uiVisual = { inventory: inv, layout, palette };
+        if (!inv) warn('visual', '页面没有 uiInventory 接口（旧工程或生成器过旧），视觉清单缺失');
+      } catch (e) { warn('visual', '视觉清单采集失败：' + String(e && e.message || e)); }
+    }
 
     // 2.5) 性能采样（可复跑）：每秒记录 fps 与关键对象数
     if (PERF > 0) {

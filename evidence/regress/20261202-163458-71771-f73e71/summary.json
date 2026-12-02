@@ -1,0 +1,249 @@
+{
+  "runId": "20261202-163458-71771-f73e71",
+  "startedAt": "2026-12-02T08:39:09.616Z",
+  "repo": "/Volumes/张小宝/202612/dsh-game",
+  "node": "v26.4.0",
+  "cases": [
+    {
+      "name": "plan.orientation",
+      "kind": "fast",
+      "cmd": "forge plan --brief ...手机横屏",
+      "exit": 0,
+      "ms": 68,
+      "ok": true,
+      "note": "横屏生效"
+    },
+    {
+      "name": "spec.tower-merge",
+      "kind": "fast",
+      "cmd": "validate-spec --spec /Volumes/张小宝/202612/dsh-game/samples/tower-merge/design/game-spec.json",
+      "exit": 0,
+      "ms": 58,
+      "ok": true,
+      "note": "需求 17 / 关卡 8"
+    },
+    {
+      "name": "spec.hook-salvage",
+      "kind": "fast",
+      "cmd": "validate-spec --spec /Volumes/张小宝/202612/dsh-game/samples/hook-salvage/design/game-spec.json",
+      "exit": 0,
+      "ms": 62,
+      "ok": true,
+      "note": "需求 15 / 关卡 6"
+    },
+    {
+      "name": "native-sim.merge",
+      "kind": "fast",
+      "cmd": "native-sim --engine --genre merge",
+      "exit": 0,
+      "ms": 146,
+      "ok": true,
+      "note": "通关 8/8，摆烂 0/8"
+    },
+    {
+      "name": "native-sim.hook",
+      "kind": "fast",
+      "cmd": "native-sim --engine --genre hook",
+      "exit": 0,
+      "ms": 81,
+      "ok": true,
+      "note": "通关 6/6，摆烂 0/6"
+    },
+    {
+      "name": "rules.assertions",
+      "kind": "fast",
+      "cmd": "native-rule-test",
+      "exit": 0,
+      "ms": 123,
+      "ok": true,
+      "note": "21/21 通过（含属性测试）"
+    },
+    {
+      "name": "visual.assertions",
+      "kind": "fast",
+      "cmd": "visual-test",
+      "exit": 0,
+      "ms": 55,
+      "ok": true,
+      "note": "16/16 通过（含随机布局）"
+    },
+    {
+      "name": "html.01-zombie-defense",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy>（含无头浏览器）",
+      "exit": 0,
+      "ms": 4830,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/html-01-zombie-defense"
+    },
+    {
+      "name": "html.02-star-survivor",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy>（含无头浏览器）",
+      "exit": 0,
+      "ms": 5149,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/html-02-star-survivor"
+    },
+    {
+      "name": "html.03-hotpot-merge",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy>（含无头浏览器）",
+      "exit": 0,
+      "ms": 4542,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/html-03-hotpot-merge"
+    },
+    {
+      "name": "html.04-parking-sort",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy>（含无头浏览器）",
+      "exit": 0,
+      "ms": 4470,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/html-04-parking-sort"
+    },
+    {
+      "name": "html.05-deepsea-hook",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy>（含无头浏览器）",
+      "exit": 0,
+      "ms": 4396,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/html-05-deepsea-hook"
+    },
+    {
+      "name": "html.06-streamer-idle",
+      "kind": "fast",
+      "cmd": "forge check --dir <copy>（含无头浏览器）",
+      "exit": 0,
+      "ms": 4392,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/html-06-streamer-idle"
+    },
+    {
+      "name": "cocos.01-zombie-defense",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 32137,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/cocos-01-zombie-defense"
+    },
+    {
+      "name": "cocos.02-star-survivor",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 36364,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/cocos-02-star-survivor"
+    },
+    {
+      "name": "cocos.03-hotpot-merge",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 34404,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/cocos-03-hotpot-merge"
+    },
+    {
+      "name": "cocos.04-parking-sort",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 36701,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/cocos-04-parking-sort"
+    },
+    {
+      "name": "cocos.05-deepsea-hook",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 41710,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/cocos-05-deepsea-hook"
+    },
+    {
+      "name": "cocos.06-streamer-idle",
+      "kind": "cocos",
+      "cmd": "forge check --dir <copy>",
+      "exit": 0,
+      "ms": 38344,
+      "ok": true,
+      "note": "structure:pass,build:pass,browser:pass",
+      "workdir": "evidence/regress/20261202-163458-71771-f73e71/work/cocos-06-streamer-idle"
+    },
+    {
+      "name": "fix.stale-report",
+      "kind": "fix",
+      "cmd": "预放旧绿报告/旧 dist + 本次内容损坏 → forge check",
+      "exit": 0,
+      "ms": 200,
+      "ok": true,
+      "note": "本次失败如实报告（exit 1），旧报告没有被当成结果",
+      "runId": "20261202-163906-73572-009aa3"
+    },
+    {
+      "name": "fix.stale-build",
+      "kind": "fix",
+      "cmd": "预放旧 build/web-mobile + 无 Cocos → forge check",
+      "exit": 0,
+      "ms": 122,
+      "ok": true,
+      "note": "构建未评估 / 交付未完成（exit 2），旧构建没有被当成本次产物",
+      "runId": "20261202-163907-73576-65e683"
+    },
+    {
+      "name": "fix.no-browser",
+      "kind": "fix",
+      "cmd": "forge check --no-browser",
+      "exit": 0,
+      "ms": 408,
+      "ok": true,
+      "note": "exit 2 / incomplete / browser unevaluated"
+    },
+    {
+      "name": "fix.audit-tamper",
+      "kind": "fix",
+      "cmd": "evidence-v21（6 种造假 + 恢复）",
+      "exit": 0,
+      "ms": 1602,
+      "ok": true,
+      "note": "8/8 篡改均被审计抓住"
+    },
+    {
+      "name": "fix.lock",
+      "kind": "fix",
+      "cmd": "互斥锁单元语义 + 同目录并发 check",
+      "exit": 0,
+      "ms": 72,
+      "ok": true,
+      "note": "第二个持锁者被拒绝（E_BUSY）、死锁可回收、并发后 latest-run 合法",
+      "out": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"E_BUSY\",\n    \"message\": \"工程正在被另一个本次运行占用：pid=73627 runId=20261202-163909-73627-787392（0s 前开始）\",\n    \"detail\": {\n      \"dir\": \"/Volumes/张小宝/202612/dsh-game/evidence/regress/20261202-163458-71771-f73e71/work/fix-lock\",\n      \"holder\": {\n        \"pid\": 73627,\n        \"runId\": \"20261202-163909-73627-787392\",\n        \"startedAt\": \"2026-12-02T08:39:09.408Z\",\n        \"cwd\": \"/Volumes/张小宝/202612/dsh-game\"\n      },\n      \"lockFile\": \"/Volumes/张小宝/202612/dsh-game/evidence/regress/20261202-163458-71771-f73e71/work/fix-lock/.dsh-run.lock\"\n    }\n  },\n  \"delivery\": {\n    \"status\": \"fail\",\n    \"missing\": [],\n    \"failures\": [\n      {\n        \"code\": \"E_BUSY\",\n        \"message\": \"工程正在被另一个本次运行占用：pid=73627 runId=20261202-163909-73627-787392（0s 前开始）\"\n      }\n    ]\n  }\n}\n\n--- first run exit=2"
+    }
+  ],
+  "totals": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "modes": [
+    "fast",
+    "cocos",
+    "fixcases"
+  ]
+}

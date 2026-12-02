@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "total": 16,
+  "passed": 16,
+  "failed": [],
+  "results": [
+    {
+      "name": "contrast 黑白=21:1",
+      "pass": true,
+      "detail": 21
+    },
+    {
+      "name": "contrast 同色=1:1",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "contrast 半透明前景先叠底",
+      "pass": true,
+      "detail": {
+        "half": 5.92,
+        "quarter": 2.16
+      }
+    },
+    {
+      "name": "parseColor 支持 3/6/8 位与 rgba",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "estimateTextWidth CJK 全宽 > ASCII",
+      "pass": true,
+      "detail": {
+        "cjk": 40,
+        "ascii": 22.400000000000002
+      }
+    },
+    {
+      "name": "worldToDesign 恒等（1:1）",
+      "pass": true,
+      "detail": {
+        "x": -540,
+        "y": -160,
+        "w": 64,
+        "h": 32
+      }
+    },
+    {
+      "name": "worldToDesign 缩放归一（半屏）",
+      "pass": true,
+      "detail": {
+        "x": -640,
+        "y": -360,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "name": "干净布局通过",
+      "pass": true,
+      "detail": {
+        "nodes": 2,
+        "labels": 2,
+        "buttons": 1,
+        "minButtonH": 92,
+        "minButtonW": 460,
+        "checkedContrast": 1,
+        "worstContrast": {
+          "label": "正文/深底",
+          "ratio": 19.1,
+          "need": 4.5
+        },
+        "fails": 0,
+        "warns": 0,
+        "canvas": {
+          "x": -640,
+          "y": -360,
+          "w": 1280,
+          "h": 720
+        }
+      }
+    },
+    {
+      "name": "summarizeVisual 可读",
+      "pass": true,
+      "detail": "节点 2 / 文字 2 / 可点 1；最小可点 92px；无越界/裁切/压盖/低对比问题"
+    },
+    {
+      "name": "文字裁切被抓住",
+      "pass": true,
+      "detail": [
+        {
+          "severity": "fail",
+          "type": "text-clip",
+          "path": "ClipText",
+          "detail": "CLAMP 文字估算 360px > 节点 30px（\"这是一个很长的标题文字会被裁掉\"）",
+          "rect": {
+            "x": -620,
+            "y": -60,
+            "w": 30,
+            "h": 30
+          },
+          "estimatedWidth": 360
+        }
+      ]
+    },
+    {
+      "name": "越界被抓住",
+      "pass": true,
+      "detail": [
+        {
+          "severity": "fail",
+          "type": "offscreen",
+          "path": "Off",
+          "detail": "节点超出画面 120.0px",
+          "rect": {
+            "x": 560,
+            "y": 140,
+            "w": 200,
+            "h": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "小按钮被抓住",
+      "pass": true,
+      "detail": [
+        {
+          "severity": "fail",
+          "type": "touch-small",
+          "path": "Tiny",
+          "detail": "可点区域 30×30 < 44",
+          "rect": {
+            "x": -40,
+            "y": 240,
+            "w": 30,
+            "h": 30
+          }
+        }
+      ]
+    },
+    {
+      "name": "HUD 压战斗区被抓住",
+      "pass": true,
+      "detail": [
+        {
+          "severity": "warn",
+          "type": "hud-overlap",
+          "path": "HudBtn",
+          "detail": "HUD 元素与 grid 重叠",
+          "rect": {
+            "x": -340,
+            "y": 300,
+            "w": 80,
+            "h": 60
+          },
+          "area": "grid"
+        }
+      ]
+    },
+    {
+      "name": "低对比被抓住",
+      "pass": true,
+      "detail": [
+        {
+          "severity": "fail",
+          "type": "contrast",
+          "path": null,
+          "detail": "浅底白字 对比度 1.12:1 < 4.5:1",
+          "fg": "#ffffff",
+          "bg": "#fff1d6",
+          "ratio": 1.12,
+          "need": 4.5
+        }
+      ]
+    },
+    {
+      "name": "随机布局：结论自洽（ok ⇔ 无 fail）且不崩溃",
+      "pass": true,
+      "detail": {
+        "seeds": 40
+      }
+    },
+    {
+      "name": "随机布局：同种子可复现",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

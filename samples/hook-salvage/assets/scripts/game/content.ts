@@ -1,13 +1,13 @@
 // @ts-nocheck
 /* 全部玩法内容（由游戏工坊从 game-spec.json 生成；可直接手改后重新构建） */
 export const CONTENT = {
-  "slug": "hook-9uw502",
+  "slug": "hook-jo3it3",
   "gameId": "深海钩爪-打捞队",
   "genre": "hook",
   "engine": "cocos",
   "runtime": "cocos-native",
   "title": "深海钩爪·打捞队",
-  "subtitle": "海底打捞 · 船长的冒险",
+  "subtitle": "海底打捞 · 水手的冒险",
   "tagline": "摆钩抓宝，越重越慢；限时达标，升级钩爪。",
   "orientation": "portrait",
   "designResolution": {
@@ -15,7 +15,7 @@ export const CONTENT = {
     "height": 1280
   },
   "config": {
-    "seed": 596083538,
+    "seed": 1189332471,
     "maxLevel": 6,
     "fixedStep": 0.016666666666666666
   },
@@ -132,7 +132,7 @@ export const CONTENT = {
       "name": "浅滩试钩",
       "boss": false,
       "timeLimit": 60,
-      "quota": 120,
+      "quota": 210,
       "swingSpeed": 55,
       "swingLimit": 75,
       "clawSpeed": 760,
@@ -203,7 +203,7 @@ export const CONTENT = {
       "name": "港口练习",
       "boss": false,
       "timeLimit": 60,
-      "quota": 160,
+      "quota": 240,
       "swingSpeed": 58,
       "swingLimit": 75,
       "clawSpeed": 760,
@@ -274,7 +274,7 @@ export const CONTENT = {
       "name": "残骸初见",
       "boss": false,
       "timeLimit": 60,
-      "quota": 220,
+      "quota": 450,
       "swingSpeed": 62,
       "swingLimit": 75,
       "clawSpeed": 760,
@@ -355,7 +355,7 @@ export const CONTENT = {
       "name": "旧船腹地",
       "boss": false,
       "timeLimit": 55,
-      "quota": 280,
+      "quota": 700,
       "swingSpeed": 66,
       "swingLimit": 75,
       "clawSpeed": 760,
@@ -426,7 +426,7 @@ export const CONTENT = {
       "name": "暗流深处",
       "boss": false,
       "timeLimit": 50,
-      "quota": 360,
+      "quota": 720,
       "swingSpeed": 70,
       "swingLimit": 75,
       "clawSpeed": 760,
@@ -497,7 +497,7 @@ export const CONTENT = {
       "name": "沉船之底",
       "boss": false,
       "timeLimit": 45,
-      "quota": 460,
+      "quota": 1300,
       "swingSpeed": 74,
       "swingLimit": 75,
       "clawSpeed": 760,

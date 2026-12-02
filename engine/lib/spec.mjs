@@ -36,7 +36,7 @@ const RULE_DEFAULTS = {
     'merge.gridCols': 5, 'merge.gridRows': 4, 'merge.maxTier': 6,
     'merge.rangeBonus': 0.12, 'merge.adjacentBuff': 0.08, 'merge.maxBuffStacks': 3,
     'economy.placeCost': 20, 'economy.sellRefund': 0.5, 'combat.leakDamage': 3,
-    'combat.baseRange': 230, 'combat.baseAtk': 20, 'combat.atkPerTier': 1.6, 'combat.attackInterval': 0.55,
+    'combat.baseRange': 230, 'combat.baseAtk': 11, 'combat.atkPerTier': 2.0, 'combat.attackInterval': 0.55,
   },
   hook: {
     'hook.swingLimit': 75, 'hook.weightFactor': 0.35, 'hook.staminaMax': 3, 'hook.staminaRegen': 5,

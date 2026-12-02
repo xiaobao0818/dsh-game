@@ -1,0 +1,90 @@
+{
+  "runId": "v21-20261202083907",
+  "project": "samples/tower-merge",
+  "work": "evidence/regress/20261202-163458-71771-f73e71/audit-tamper/work/project",
+  "totals": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "原工程审计通过（起始条件）",
+      "pass": true,
+      "detail": {
+        "pass": 12,
+        "fail": 0,
+        "unevaluated": 0
+      }
+    },
+    {
+      "name": "篡改内容数值（不改规格）→ 审计 fail(A2)",
+      "pass": true,
+      "detail": {
+        "id": "A2-levels",
+        "ok": false,
+        "status": "fail",
+        "detail": "#1 startGold: spec=120 content=127"
+      }
+    },
+    {
+      "name": "篡改构建产物 → 审计 fail(A5)",
+      "pass": true,
+      "detail": {
+        "id": "A5-build",
+        "ok": false,
+        "status": "fail",
+        "detail": "构建产物哈希与报告不一致（产物=ce4d77d37449… 报告=88f5d300f26a…）"
+      }
+    },
+    {
+      "name": "删掉截图 → 审计 fail(A9，不能口头过 G19)",
+      "pass": true,
+      "detail": {
+        "id": "A9-shots",
+        "ok": false,
+        "status": "fail",
+        "detail": "shots/ 没有截图（G19 不能凭口头通过）"
+      }
+    },
+    {
+      "name": "门禁塞无证据 pass → 审计 fail(A8)",
+      "pass": true,
+      "detail": {
+        "id": "A8-gates",
+        "ok": false,
+        "status": "fail",
+        "detail": "G16 pass 但证据为空"
+      }
+    },
+    {
+      "name": "伪造 manifest specHash → 审计 fail(A4)",
+      "pass": true,
+      "detail": {
+        "id": "A4-manifest",
+        "ok": false,
+        "status": "fail",
+        "detail": "manifest.specHash=000000000000… 与当前规格 59233df18630… 不一致（改过规格但没 update）"
+      }
+    },
+    {
+      "name": "规则层加「直接胜利」桩 → 审计 fail(A10 摆烂探针)",
+      "pass": true,
+      "detail": {
+        "id": "A10-probe",
+        "ok": false,
+        "status": "fail",
+        "detail": "摆烂 40s 仍能通关，难度/规则可疑"
+      }
+    },
+    {
+      "name": "全部恢复后审计仍通过",
+      "pass": true,
+      "detail": {
+        "pass": 12,
+        "fail": 0,
+        "unevaluated": 0
+      }
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import { Run, acquireLock, runProcess, errorReceipt, BusyError, isDir, readLates
 import { buildSpecFromBrief, loadSpec, writeSpecArtifacts, validateSpec, specToPlan, buildTraceability } from './spec.mjs';
 import { importSources } from './sources.mjs';
 import { buildManifest, writeManifest, planUpdate, applyUpdate, renderPlan, readManifest, specHash } from './update.mjs';
+import { writeAgentContract } from './contract.mjs';
 
 export const ENGINES = ['html', 'cocos'];
 export const RUNTIMES = ['cocos-native', 'cocos-bridge'];
@@ -171,6 +172,8 @@ export async function forge(opts) {
       receipt.files = countFiles(target);
 
       if (spec) { receipt.specArtifacts = writeSpecArtifacts(target, spec); }
+      // 边界契约：让人和 Agent 都清楚哪些能改、哪些会被覆盖
+      receipt.contract = writeAgentContract(target, { content, spec, runtime: native ? 'cocos-native' : 'cocos-bridge', engine: 'cocos', runId: run.id });
 
       let cocosReport = null;
       if (check) {
@@ -248,6 +251,7 @@ export async function forge(opts) {
       receipt.delivery = deliveryOf('incomplete', [], ['check']);
     }
     receipt.production = writeStudio(target, content, plan, 'html', receipt.checks, run);
+    receipt.contract = writeAgentContract(target, { content, spec, runtime: 'html', engine: 'html', runId: run.id });
     writeManifest(target, buildManifest(target, { spec, runId: run.id }));
     receipt.manifest = { file: 'delivery/generation-manifest.json' };
     return finishForge(run, receipt, receipt.ok, receipt.delivery.failures || [], receipt.delivery);

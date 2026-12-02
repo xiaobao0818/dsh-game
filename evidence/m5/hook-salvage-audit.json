@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "status": "pass",
+  "dir": "/Volumes/张小宝/202612/dsh-game/samples/hook-salvage",
+  "runtime": "cocos-native",
+  "engine": "cocos",
+  "runId": "20261202-163236-70930-6a9456",
+  "spec": {
+    "gameId": "深海钩爪-打捞队",
+    "title": "深海钩爪·打捞队",
+    "levels": 6
+  },
+  "checks": [
+    {
+      "id": "A1-identity",
+      "ok": true,
+      "status": "pass",
+      "detail": "gameId/title/runtime/orientation/theme 一致"
+    },
+    {
+      "id": "A2-levels",
+      "ok": true,
+      "status": "pass",
+      "detail": "关卡 6 关与规格逐项一致"
+    },
+    {
+      "id": "A3-rules",
+      "ok": true,
+      "status": "pass",
+      "detail": "9 条类型化规则与内容一致"
+    },
+    {
+      "id": "A4-manifest",
+      "ok": true,
+      "status": "pass",
+      "detail": "manifest.specHash 与当前规格一致"
+    },
+    {
+      "id": "A5-build",
+      "ok": true,
+      "status": "pass",
+      "detail": "构建产物 sha256 与报告一致"
+    },
+    {
+      "id": "A6-run",
+      "ok": true,
+      "status": "pass",
+      "detail": "报告与 latest-run 都是 20261202-163236-70930-6a9456"
+    },
+    {
+      "id": "A7-traceability",
+      "ok": true,
+      "status": "pass",
+      "detail": "15 行追溯的 pass 证据均可核对"
+    },
+    {
+      "id": "A8-gates",
+      "ok": true,
+      "status": "pass",
+      "detail": "22 个 pass 门禁都有证据/统计支撑"
+    },
+    {
+      "id": "A9-shots",
+      "ok": true,
+      "status": "pass",
+      "detail": "截图 5 张，均为本次运行之后"
+    },
+    {
+      "id": "A10-probe",
+      "ok": true,
+      "status": "pass",
+      "detail": "摆烂 playing；机器人有真实操作（won，动作 17 次）"
+    },
+    {
+      "id": "A11-contract",
+      "ok": true,
+      "status": "pass",
+      "detail": "存在 AGENT-CONTRACT.md（生成物/可改/禁止项已声明）"
+    },
+    {
+      "id": "A12-placeholders",
+      "ok": true,
+      "status": "pass",
+      "detail": "内容与规格未发现占位标记"
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "pass": 12,
+    "fail": 0,
+    "unevaluated": 0
+  },
+  "auditedAt": "2026-12-02T08:39:57.504Z",
+  "specPath": ""
+}

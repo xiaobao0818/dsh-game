@@ -1,13 +1,13 @@
 // @ts-nocheck
 /* 全部玩法内容（由游戏工坊从 game-spec.json 生成；可直接手改后重新构建） */
 export const CONTENT = {
-  "slug": "merge-atdtf2",
+  "slug": "merge-166iuod",
   "gameId": "合成塔防-山门阵",
   "genre": "merge",
   "engine": "cocos",
   "runtime": "cocos-native",
   "title": "合成塔防·山门阵",
-  "subtitle": "中式僵尸 · 法师的冒险",
+  "subtitle": "中式僵尸 · 弩手的冒险",
   "tagline": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
   "orientation": "landscape",
   "designResolution": {
@@ -15,7 +15,7 @@ export const CONTENT = {
     "height": 720
   },
   "config": {
-    "seed": 654015278,
+    "seed": 2550536653,
     "maxLevel": 8,
     "fixedStep": 0.016666666666666666
   },
@@ -30,8 +30,8 @@ export const CONTENT = {
     "economy.sellRefund": 0.5,
     "combat.leakDamage": 3,
     "combat.baseRange": 230,
-    "combat.baseAtk": 20,
-    "combat.atkPerTier": 1.6,
+    "combat.baseAtk": 11,
+    "combat.atkPerTier": 2,
     "combat.attackInterval": 0.55
   },
   "theme": {
@@ -168,8 +168,8 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
@@ -244,8 +244,8 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
@@ -320,15 +320,15 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
         {
           "at": 6,
           "count": 3,
-          "hp": 90,
+          "hp": 252,
           "speed": 24,
           "reward": 7,
           "boss": false
@@ -336,7 +336,7 @@ export const CONTENT = {
         {
           "at": 18,
           "count": 4,
-          "hp": 120,
+          "hp": 336,
           "speed": 26,
           "reward": 8,
           "boss": false
@@ -344,7 +344,7 @@ export const CONTENT = {
         {
           "at": 32,
           "count": 5,
-          "hp": 150,
+          "hp": 420,
           "speed": 28,
           "reward": 9,
           "boss": false
@@ -352,7 +352,7 @@ export const CONTENT = {
         {
           "at": 48,
           "count": 6,
-          "hp": 185,
+          "hp": 518,
           "speed": 30,
           "reward": 10,
           "boss": false
@@ -404,15 +404,15 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
         {
           "at": 5,
           "count": 4,
-          "hp": 110,
+          "hp": 165,
           "speed": 26,
           "reward": 8,
           "boss": false
@@ -420,7 +420,7 @@ export const CONTENT = {
         {
           "at": 16,
           "count": 5,
-          "hp": 145,
+          "hp": 218,
           "speed": 28,
           "reward": 9,
           "boss": false
@@ -428,7 +428,7 @@ export const CONTENT = {
         {
           "at": 30,
           "count": 6,
-          "hp": 180,
+          "hp": 270,
           "speed": 30,
           "reward": 10,
           "boss": false
@@ -436,7 +436,7 @@ export const CONTENT = {
         {
           "at": 46,
           "count": 7,
-          "hp": 220,
+          "hp": 330,
           "speed": 32,
           "reward": 11,
           "boss": false
@@ -488,15 +488,15 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
         {
           "at": 5,
           "count": 4,
-          "hp": 135,
+          "hp": 202,
           "speed": 28,
           "reward": 9,
           "boss": false
@@ -504,7 +504,7 @@ export const CONTENT = {
         {
           "at": 15,
           "count": 5,
-          "hp": 170,
+          "hp": 255,
           "speed": 30,
           "reward": 10,
           "boss": false
@@ -512,7 +512,7 @@ export const CONTENT = {
         {
           "at": 28,
           "count": 6,
-          "hp": 210,
+          "hp": 315,
           "speed": 32,
           "reward": 11,
           "boss": false
@@ -520,7 +520,7 @@ export const CONTENT = {
         {
           "at": 42,
           "count": 7,
-          "hp": 255,
+          "hp": 382,
           "speed": 34,
           "reward": 12,
           "boss": false
@@ -528,7 +528,7 @@ export const CONTENT = {
         {
           "at": 58,
           "count": 8,
-          "hp": 300,
+          "hp": 450,
           "speed": 36,
           "reward": 13,
           "boss": false
@@ -580,15 +580,15 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
         {
           "at": 5,
           "count": 5,
-          "hp": 160,
+          "hp": 240,
           "speed": 30,
           "reward": 10,
           "boss": false
@@ -596,7 +596,7 @@ export const CONTENT = {
         {
           "at": 14,
           "count": 6,
-          "hp": 200,
+          "hp": 300,
           "speed": 32,
           "reward": 11,
           "boss": false
@@ -604,7 +604,7 @@ export const CONTENT = {
         {
           "at": 26,
           "count": 7,
-          "hp": 245,
+          "hp": 368,
           "speed": 34,
           "reward": 12,
           "boss": false
@@ -612,7 +612,7 @@ export const CONTENT = {
         {
           "at": 40,
           "count": 8,
-          "hp": 295,
+          "hp": 442,
           "speed": 36,
           "reward": 13,
           "boss": false
@@ -620,7 +620,7 @@ export const CONTENT = {
         {
           "at": 56,
           "count": 9,
-          "hp": 350,
+          "hp": 525,
           "speed": 38,
           "reward": 14,
           "boss": false
@@ -672,15 +672,15 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
         {
           "at": 4,
           "count": 5,
-          "hp": 190,
+          "hp": 285,
           "speed": 32,
           "reward": 11,
           "boss": false
@@ -688,7 +688,7 @@ export const CONTENT = {
         {
           "at": 12,
           "count": 6,
-          "hp": 235,
+          "hp": 352,
           "speed": 34,
           "reward": 12,
           "boss": false
@@ -696,7 +696,7 @@ export const CONTENT = {
         {
           "at": 24,
           "count": 7,
-          "hp": 285,
+          "hp": 428,
           "speed": 36,
           "reward": 13,
           "boss": false
@@ -704,7 +704,7 @@ export const CONTENT = {
         {
           "at": 38,
           "count": 8,
-          "hp": 340,
+          "hp": 510,
           "speed": 38,
           "reward": 14,
           "boss": false
@@ -712,7 +712,7 @@ export const CONTENT = {
         {
           "at": 54,
           "count": 9,
-          "hp": 400,
+          "hp": 600,
           "speed": 40,
           "reward": 15,
           "boss": false
@@ -720,7 +720,7 @@ export const CONTENT = {
         {
           "at": 70,
           "count": 10,
-          "hp": 465,
+          "hp": 698,
           "speed": 42,
           "reward": 16,
           "boss": false
@@ -772,15 +772,15 @@ export const CONTENT = {
       "sellRefund": 0.5,
       "leakDamage": 3,
       "attackInterval": 0.55,
-      "baseAtk": 20,
-      "atkPerTier": 1.6,
+      "baseAtk": 11,
+      "atkPerTier": 2,
       "enemyRadius": 16,
       "designWidth": 1280,
       "waves": [
         {
           "at": 4,
           "count": 6,
-          "hp": 220,
+          "hp": 330,
           "speed": 34,
           "reward": 12,
           "boss": false
@@ -788,7 +788,7 @@ export const CONTENT = {
         {
           "at": 12,
           "count": 7,
-          "hp": 270,
+          "hp": 405,
           "speed": 36,
           "reward": 13,
           "boss": false
@@ -796,7 +796,7 @@ export const CONTENT = {
         {
           "at": 24,
           "count": 8,
-          "hp": 325,
+          "hp": 488,
           "speed": 38,
           "reward": 14,
           "boss": false
@@ -804,7 +804,7 @@ export const CONTENT = {
         {
           "at": 38,
           "count": 9,
-          "hp": 385,
+          "hp": 578,
           "speed": 40,
           "reward": 15,
           "boss": false
@@ -812,7 +812,7 @@ export const CONTENT = {
         {
           "at": 54,
           "count": 10,
-          "hp": 450,
+          "hp": 675,
           "speed": 42,
           "reward": 16,
           "boss": false
@@ -820,7 +820,7 @@ export const CONTENT = {
         {
           "at": 72,
           "count": 1,
-          "hp": 1440,
+          "hp": 2160,
           "speed": 20,
           "reward": 60,
           "boss": true
@@ -868,42 +868,42 @@ export const CONTENT = {
       {
         "tier": 1,
         "name": "守军 Lv.1",
-        "atk": 20,
+        "atk": 11,
         "range": 230,
         "sell": 10
       },
       {
         "tier": 2,
         "name": "守军 Lv.2",
-        "atk": 32,
+        "atk": 22,
         "range": 258,
         "sell": 20
       },
       {
         "tier": 3,
         "name": "守军 Lv.3",
-        "atk": 51.2,
+        "atk": 44,
         "range": 289,
         "sell": 30
       },
       {
         "tier": 4,
         "name": "守军 Lv.4",
-        "atk": 81.9,
+        "atk": 88,
         "range": 323,
         "sell": 40
       },
       {
         "tier": 5,
         "name": "守军 Lv.5",
-        "atk": 131.1,
+        "atk": 176,
         "range": 362,
         "sell": 50
       },
       {
         "tier": 6,
         "name": "守军 Lv.6",
-        "atk": 209.7,
+        "atk": 352,
         "range": 405,
         "sell": 60
       }
@@ -922,32 +922,32 @@ export const CONTENT = {
       {
         "name": "来敌·档 3",
         "gold": 8,
-        "hp": 90
+        "hp": 252
       },
       {
         "name": "来敌·档 4",
         "gold": 9,
-        "hp": 110
+        "hp": 165
       },
       {
         "name": "来敌·档 5",
         "gold": 10,
-        "hp": 135
+        "hp": 202
       },
       {
         "name": "来敌·档 6",
         "gold": 11,
-        "hp": 160
+        "hp": 240
       },
       {
         "name": "来敌·档 7",
         "gold": 12,
-        "hp": 190
+        "hp": 285
       },
       {
         "name": "来敌·档 8",
         "gold": 13,
-        "hp": 220
+        "hp": 330
       },
       {
         "name": "来敌·档 9",

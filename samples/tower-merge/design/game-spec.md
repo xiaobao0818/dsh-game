@@ -1,7 +1,7 @@
 # 合成塔防·山门阵 · 游戏规格
 
 - gameId：`合成塔防-山门阵` · schema v1
-- 运行时：cocos-native · 方向：landscape（1280×720）· 种子：654015278
+- 运行时：cocos-native · 方向：landscape（1280×720）· 种子：2550536653
 - 玩法：合成塔防 / 题材 jiangshi
 - 平台：web-mobile · 关卡：8 · 素材：1
 
@@ -54,7 +54,7 @@
 |---|---|---|---|---|
 | SRC-001 | markdown | design/sources/raw/简介.md | ok | 8b8ff1f5bda9 |
 | SRC-002 | markdown | design/sources/raw/规则.md | ok | 23603112bdac |
-| SRC-003 | csv | design/sources/raw/关卡.csv | ok | c5fa30d435f2 |
+| SRC-003 | csv | design/sources/raw/关卡-3.csv | ok | 67f5c945854a |
 | SRC-004 | image | design/sources/raw/参考图.png | partial | 6e8f37779fbf |
 | SRC-005 | docx | design/sources/raw/美术说明.docx | ok | 72905bb23ece |
 | SRC-006 | xlsx | design/sources/raw/数值表.xlsx | ok | 235ee351944e |

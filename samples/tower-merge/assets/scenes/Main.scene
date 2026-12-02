@@ -25,7 +25,7 @@
     "_globals": {
       "__id__": 8
     },
-    "_id": "e7204e82-89c0-4c6e-8351-ea98d1839242"
+    "_id": "3a52c997-e3bf-4687-985d-fba379f5ecc3"
   },
   {
     "__type__": "cc.Node",
@@ -1027,7 +1027,7 @@
     }
   },
   {
-    "__type__": "44feefLXi1OF6Ng3snLzBAr",
+    "__type__": "8482dy2SpBCvrko3TqBCpsa",
     "_name": "",
     "_objFlags": 0,
     "node": {
@@ -1064,16 +1064,16 @@
       "__id__": 32
     },
     "unitPrefab": {
-      "__uuid__": "3f644a48-95ca-48b0-a582-ab2c4bdd448c"
+      "__uuid__": "00cbb125-4297-4dd9-90a0-202f18ca7add"
     },
     "enemyPrefab": {
-      "__uuid__": "efab2a52-521f-415e-a5a7-0bec6c685082"
+      "__uuid__": "7bc35ea5-1f3f-4f59-a100-d49b69025f7d"
     },
     "pickupPrefab": {
-      "__uuid__": "398f1eea-a98f-487a-960f-64a621ca78e6"
+      "__uuid__": "3f0d47b7-2786-4c2b-8561-2f6d87deecef"
     },
     "popupPrefab": {
-      "__uuid__": "1b74b9b8-aece-4c68-a37f-9f38a6cf6ac4"
+      "__uuid__": "b25f64d7-e44b-44f7-af22-6ccf46cf05c3"
     },
     "timeScale": 1,
     "spawnSeed": 0,
