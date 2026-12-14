@@ -5,7 +5,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 
 # 小宝游戏引擎 · 作业手册
 
-一句话或一份资料 → 完整游戏。本技能配套 7 个工具：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`。
+一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及 v2.2 实时工作台的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
 支持两种运行时：
 
 - **HTML5（默认）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；
@@ -26,8 +26,61 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 | "改玩法/加机制/修 bug" | 编辑工程 `js/rules/<genre>.js` 或 `js/content.js` → `game_build` → `game_check` |
 | "上线前检查/手机能不能玩" | `game_check({dir})`，看 `shots/` 截图与 `check-report.json` |
 | "生成的新游戏打不开/不好玩" | 先 `game_check` 拿到失败项，再按 §10 的坑排查 |
+| "打开实时预览 / 在右边看游戏 / 选一块让它改" | 顶栏「🎮 游戏」打开右侧栏工作台；或 `game_preview({action:"status"|"projects"|"select_project"|"last_selection"|"capture"})`；用户做了选区（选区卡片/配置）时按 §1.9 的选区约定处理 |
+| "下一步做什么 / 给我几个优化方案 / 评审一下" | `game_director({action:"review", dir?, focus?})`（多智能体 5 角色+制作人，约 40–60s）；或读 `game_director({action:"latest"})`；面板里「采用并执行」的方案会以用户消息形式发来 |
+| "录一段演示视频 / 看看视频有什么问题" | `game_video({action:"record", dir?, level?, seconds?, review?})` → `game_video({action:"review", videoId?})`；视频在 `<工程>/videos/<id>/` |
+| "就改这一块 / 把暂停按钮放大 / 按选区直接改" | 优先 `game_ai_edit({instruction, dir?, selectionId?, dryRun?})`（不经过对话直接改+验收+失败回滚）；复杂/涉及数值走 `game_spec` 或对话修改 |
 
 `dir` 用工作区内新目录（英文/拼音），例如 `<workspace>/games/moon-defense`。默认不覆盖非空目录。
+
+## 1.9 实时工作台与选区修改（v2.2）
+
+工作台由 `client.js`（右侧栏「游戏预览」+「AI 引导」，顶栏「🎮 游戏」）与 `engine/studio/`（本机回环服务 + 工具）组成；详细操作见 `docs/PREVIEW.md`。Agent 需要知道的行为约定：
+
+### 选区消息（「发送给 AI 修改」/ 方案「采用并执行」）
+
+用户点「发送给 AI 修改」时，会收到一条**用户消息**（可能是带图片附件的多模态消息），格式固定：
+
+```
+【选区修改 · 小宝游戏引擎】
+- 工程：<标题>（<引擎>，<关卡数>），目录：<绝对路径>
+- 画面：<场景/关卡>
+- 命中：按钮「<label>」· <节点路径>  或  区域（未命中按钮/文字节点）
+- 选区：x=… y=… w=… h=…（约 WxH px，归一化画布坐标）
+- 截图：已保存 <工程>/.xiaobao/selections/sel-….png（可能已附在消息里；也可 read_image 打开）
+- 我的修改要求：<用户输入>
+要求：1) 先看截图与相关源码，只改与选中区域/指令相关的部分，保持现有手感与已过门禁；
+2) 涉及数值/规则参数改 design/game-spec.json 后 game_spec update，不要手改生成字段；
+3) 改完必须 game_build 与 game_check（不跳过浏览器与审计），失败修到通过或如实报告；
+4) 最后 2–4 句总结：改了什么（文件/位置）、验收结果（runId/门禁）、需要确认的取舍。
+```
+
+处理原则：**只改选中区域/指令直接相关的部分**；不要顺手重做无关玩法/数值/美术；改完必须跑完整验收；别动用户其它工程。选区元数据最新一份在 `<工程>/.xiaobao/selections/latest.json`（`game_preview({action:"last_selection", dir?})` 可读）。
+
+### AI 直接改（`game_ai_edit` / 面板「AI 直接改」）
+
+- 同一套 `quick-edit`：按指令/选区挑源码上下文 → 模型输出 `{summary, design, edits:[{file,find,replace}], risk, needSpecUpdate?}` → 每条 find 唯一匹配且 edits 互不重叠（否则自动纠错重试最多 2 轮）→ 备份 `.xiaobao/backups/<editId>/` → 应用 → `forge check` 完整验收 → **通过保留 / 失败回滚并恢复现场** → 记录 `.xiaobao/edits/`。
+- 只改**源码文本**；不自动改二进制资源、不改 `design/game-spec.json`（`needSpecUpdate` 时返回 `NEED_SPEC_UPDATE` 提示）；无模型返回 `E_NO_LLM`。
+- 适合：按钮位置/大小/文案/配色、HUD、提示语、简单绘制/逻辑；耗时 HTML 5–10s、Cocos 40–90s。涉及数值/关卡/新机制请走正常对话或 `game_spec`。
+- `dryRun:true` 只生成并校验编辑计划不落盘；失败后旧源码在备份目录可恢复，工程 `cocos-check.json`/`check-report.json` 回到修改前状态。
+
+### 多智能体开发引导（`game_director` / 「AI 引导」）
+
+- 5 角色并行：关卡与玩法 / 系统与数值 / 玩家体验 / 美术与 UI（附真实截图）/ QA 与发布风险；输入是 `collectFacts` 的真实数据（验收报告、门禁、关卡+BOT 时长/退化策略、规格、截图、视频、历史评审）；制作人综合为 3–5 个方案（含 whyNow/evidence/plan/effort/impact/risk/files/prompt/recommended）+ 现状判断/问题/分歧/待拍板问题。
+- 自动评审触发：`game_forge/game_build/game_check/game_spec update|import|build` 成功 3.5s、快改 2.5s、录制 2.5s、源码/构建/报告变化去抖 7s（最小间隔 40s）；面板右上角可关；自动评审会写 `.xiaobao/reviews/`（保留 12 次）并在预览面板横幅提示。
+- 失败分级降级：单角色失败→其余角色继续（partial/role-fallback）；制作人失败→角色意见合并；全失败/无模型→规则引擎启发式并用界面明确标注「规则引擎（AI 不可用）」；**不得把启发式结果冒充多智能体结果**。
+- 用户点「采用并执行」= 把方案 `prompt` 作为用户消息发来（带工程/目录/要求）；按方案步骤执行并验收；「放入输入框」只插入草稿；「复制方案」仅复制。
+
+### 视频与审片（`game_video` / 面板「录制」「视频」）
+
+- `record`：无头 Chrome 打开预览壳页，自动进典型关卡并演示 → `captureStream` + `MediaRecorder`(VP9) → 上传 → ffmpeg 转 `gameplay.mp4`(H.264)/`gameplay.gif`/`poster.png`/`storyboard.png`(3×2) + `meta.json`，写 `<工程>/videos/<id>/`；`seconds` 2–30（面板 5/8/12），`review:true` 顺带审片；`level` 可指定。
+- `review`：多模态模型看海报+分镜+GIF 关键帧+验收摘要 → `{score, verdict(ship/polish/rework), summary, strengths, issues[{area,issue,evidence,severity,suggestion}], suggestions[{title,detail,priority}]}`；写 `review.json` 回写 meta；无模型时启发式（`source: heuristic`）。审片是发现问题，不替代 `game_check`/人工验收。
+- 录制无音频、实时（8s 视频约 12–15s 完成）；generic/旧工程无 `__game`/`setAuto` 时自动演示/命中降级（外部 `rule.bot` 或静态录制 / 区域选择）。
+
+### 预览与安全
+
+- 服务只监听回环 `127.0.0.1:57321..57348`（`DSH_XB_PORT` 覆盖）；`/p/<projectId>/` 壳页、`/g/<projectId>/*` 实时源文件或 `build/web-mobile`、`/media` 仅白名单目录；写操作只落在已发现工程目录的 `.xiaobao/`、`videos/`；预览/评审只读。
+- 工作台数据不手工改；不要清 `.xiaobao/` 里用户的选区/评审/备份（除非用户同意）。测试工作台/快改/录制请用 `samples/*` 或 `examples/*` 或副本，**不要动用户的真实工程**（如工作区的 `yangcun-jam` 堵羊啦、`cocos-niandai-zahuopu`；堵羊啦只读预览，`cocos-niandai-zahuopu` 无 `__game` 仅区域/静态）。
 
 ## 1.5 两种运行时怎么选
 

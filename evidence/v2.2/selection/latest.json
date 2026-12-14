@@ -1,0 +1,58 @@
+{
+  "id": "sel-20261214182749-dda6",
+  "projectId": "tower-merge-a67ad1",
+  "at": "2026-12-14T18:27:49.003Z",
+  "sessionId": "session-e6ae48c1-8ba6-40c2-831b-0b3c854a1f2c",
+  "rect": {
+    "x": 0.9395243282498184,
+    "y": 0.016666666666666666,
+    "w": 0.04840232389251997,
+    "h": 0.07222222222222222
+  },
+  "pixel": {
+    "w": 89,
+    "h": 75
+  },
+  "hit": {
+    "scene": "play",
+    "levelId": 1,
+    "sceneLabel": "第 1 关 · 新兵试阵",
+    "status": "playing",
+    "kind": "element",
+    "engine": "cocos",
+    "path": "Canvas/GameRoot/UIRoot/PlayScreen/Btn_pause",
+    "name": "Btn_pause",
+    "label": "⏸",
+    "button": true,
+    "rect": {
+      "x": 0.9395243282498184,
+      "y": 0.016666666666666666,
+      "w": 0.04840232389251997,
+      "h": 0.07222222222222222
+    },
+    "hitCount": 2
+  },
+  "status": {
+    "ready": true,
+    "generic": false,
+    "hasGame": true,
+    "engine": "cocos",
+    "scene": "play",
+    "sceneLabel": "第 1 关 · 新兵试阵",
+    "levelId": 1,
+    "levelName": "新兵试阵",
+    "paused": false,
+    "status": "playing",
+    "auto": false,
+    "fps": 60,
+    "title": "合成塔防·山门阵",
+    "W": 1280,
+    "H": 720
+  },
+  "pngPath": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge/.xiaobao/selections/sel-20261214182749-dda6.png",
+  "pngRel": ".xiaobao/selections/sel-20261214182749-dda6.png",
+  "image": {
+    "width": 89,
+    "height": 75
+  }
+}

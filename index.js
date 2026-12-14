@@ -11,10 +11,20 @@
  *   game_forge   一句话 → 完整工程 + 单文件 + 自检（核心工具）
  *   game_build   重新构建单文件
  *   game_check   数据/无头仿真/单文件/浏览器自检
+ *   game_docs    刷新 AI 工作室文档包 + 24 道门禁
+ *   game_spec    资料 → 规格 → 增量更新
+ *   game_preview 实时预览工作台（Agent 侧）：工程/选区/预览截图
+ *   game_director 多智能体开发引导：5 角色评审 + 制作人综合 → 3–5 个下一步方案
+ *   game_video   录制游戏演示视频（MP4/GIF/分镜）+ 多模态 AI 审片
+ *   game_ai_edit AI 直接修改：精确替换 → 自动验收 → 失败回滚
+ *
+ * 另含：/xb-game 命令（给 Web 界面提供预览端口/评审/录制入口）与实时工作台
+ * （预览服务 + 自动评审），实现见 engine/studio/。
  */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHub } from './engine/studio/hub.mjs';
 
 export const name = 'dsh-xiaobao-game-engine';
 export const inject = ['tools'];
@@ -44,9 +54,16 @@ function runEngine(argv, { timeout = 900000 } = {}) {
 }
 
 function parseJson(out) {
-  const start = out.indexOf('{');
+  const s = String(out || '');
+  // 引擎/构建日志可能混在 stdout 前面且含 {；优先解析最后一个行首 JSON 对象
+  let idx = s.lastIndexOf('\n{');
+  while (idx >= 0) {
+    try { return JSON.parse(s.slice(idx + 1).trim()); } catch (e) { /* try earlier */ }
+    idx = s.lastIndexOf('\n{', idx - 1);
+  }
+  const start = s.indexOf('{');
   if (start < 0) return null;
-  try { return JSON.parse(out.slice(start)); } catch (e) { return null; }
+  try { return JSON.parse(s.slice(start)); } catch (e) { return null; }
 }
 
 async function engineCall(argv, timeout) {
@@ -144,6 +161,14 @@ const SPEC_PARAM = {
 };
 
 export function apply(ctx) {
+  const hub = createHub(ctx, { engineDir: ENGINE });
+  try {
+    ctx.effect(() => () => { try { hub.dispose(); } catch (e) { /* ignore */ } }, 'dsh-xiaobao-game-engine: studio hub');
+  } catch (e) { /* ignore */ }
+  try { hub.ensureServer().catch(() => {}); } catch (e) { /* ignore */ }
+  const notify = (exec, dir, tool) => {
+    try { if (dir) hub.noteToolComplete({ agent: exec && exec.agent, dir: String(dir), tool }); } catch (e) { /* ignore */ }
+  };
   const definitions = [
     {
       name: 'game_genres',
@@ -205,7 +230,7 @@ export function apply(ctx) {
       output: { schema: outSchema, render },
       isConcurrencySafe: () => false,
       timeoutMs: 900000,
-      execute: async (args) => {
+      execute: async (args, exec) => {
         if (!args.brief && !args.spec) throw new Error('game_forge 需要 brief 或 spec');
         const argv = ['forge', '--dir', String(args.dir)];
         if (args.brief) argv.push('--brief', String(args.brief));
@@ -222,7 +247,9 @@ export function apply(ctx) {
         if (args.browser === false) argv.push('--no-browser');
         if (args.overwrite) argv.push('--overwrite');
         const data = await engineCall(argv, 900000);
-        return compactForge(data);
+        const out = compactForge(data);
+        if (data && data.ok !== false) notify(exec, data.dir || String(args.dir), 'game_forge');
+        return out;
       },
     },
     {
@@ -237,7 +264,11 @@ export function apply(ctx) {
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
       timeoutMs: 180000,
-      execute: async (args) => engineCall(['build', '--dir', String(args.dir)], 180000),
+      execute: async (args, exec) => {
+        const r = await engineCall(['build', '--dir', String(args.dir)], 180000);
+        if (r && r.ok !== false) notify(exec, String(args.dir), 'game_build');
+        return r;
+      },
     },
     {
       name: 'game_spec',
@@ -262,13 +293,16 @@ export function apply(ctx) {
       output: { schema: outSchema, render },
       isConcurrencySafe: () => false,
       timeoutMs: 900000,
-      execute: async (args) => {
+      execute: async (args, exec) => {
         const action = String(args.action || '');
-        if (action === 'import') return engineCall(['import', '--dir', String(args.dir), ...(args.files ? ['--files', String(args.files)] : []), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.notes ? ['--notes', String(args.notes)] : [])], 300000);
-        if (action === 'build') return engineCall(['spec', '--dir', String(args.dir), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.files ? ['--files', String(args.files)] : []), ...(args.engine ? ['--engine', String(args.engine)] : []), ...(args.runtime ? ['--runtime', String(args.runtime)] : []), ...(args.orientation ? ['--orientation', String(args.orientation)] : []), ...(args.levels ? ['--levels', String(args.levels)] : [])], 600000);
-        if (action === 'validate') return engineCall(['validate-spec', '--spec', String(args.spec || path.join(String(args.dir), 'design', 'game-spec.json'))], 60000);
-        if (action === 'update' || action === 'preview') return engineCall(['update', '--dir', String(args.dir), ...(args.spec ? ['--spec', String(args.spec)] : []), ...(action === 'preview' ? ['--preview'] : [])], 900000);
-        return { ok: false, error: { code: 'E_ACTION', message: '未知 action：' + action } };
+        let r;
+        if (action === 'import') r = await engineCall(['import', '--dir', String(args.dir), ...(args.files ? ['--files', String(args.files)] : []), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.notes ? ['--notes', String(args.notes)] : [])], 300000);
+        else if (action === 'build') r = await engineCall(['spec', '--dir', String(args.dir), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.files ? ['--files', String(args.files)] : []), ...(args.engine ? ['--engine', String(args.engine)] : []), ...(args.runtime ? ['--runtime', String(args.runtime)] : []), ...(args.orientation ? ['--orientation', String(args.orientation)] : []), ...(args.levels ? ['--levels', String(args.levels)] : [])], 600000);
+        else if (action === 'validate') r = await engineCall(['validate-spec', '--spec', String(args.spec || path.join(String(args.dir), 'design', 'game-spec.json'))], 60000);
+        else if (action === 'update' || action === 'preview') r = await engineCall(['update', '--dir', String(args.dir), ...(args.spec ? ['--spec', String(args.spec)] : []), ...(action === 'preview' ? ['--preview'] : [])], 900000);
+        else return { ok: false, error: { code: 'E_ACTION', message: '未知 action：' + action } };
+        if (r && r.ok !== false && action !== 'validate' && action !== 'preview') notify(exec, String(args.dir), 'game_spec:' + action);
+        return r;
       },
     },
     {
@@ -286,8 +320,9 @@ export function apply(ctx) {
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
       timeoutMs: 600000,
-      execute: async (args) => {
+      execute: async (args, exec) => {
         const data = await engineCall(['check', '--dir', String(args.dir), ...(args.browser === false ? ['--no-browser'] : [])], 600000);
+        if (data && data.ok !== false) notify(exec, String(args.dir), 'game_check');
         if (data && data.report) return { ok: data.ok, report: data.report, quality: data.quality || data.report.quality || null, production: data.production || null };
         return lossless(data);
       },
@@ -308,11 +343,111 @@ export function apply(ctx) {
       timeoutMs: 120000,
       execute: async (args) => engineCall(['docs', '--dir', String(args.dir)], 120000),
     },
+    {
+      name: 'game_preview',
+      description: '实时预览工作台（Agent 侧）：查看当前工程/预览地址；列出工作区里的游戏工程并切换；读取用户在右侧预览面板里最新一次选区（区域、命中元素、截图路径）；用无头浏览器对预览截图（可进入指定关卡并自动演示）。用户在预览里框选/点选区域并提交修改时，会作为【小宝引擎 · 选区修改】消息发给你；也可用 action=last_selection 主动取最近选区。默认操作 action=status。',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', description: 'status（默认）| projects | select_project | last_selection | capture' },
+          dir: { type: 'string', description: '工程目录或工程 id/名称（可选；默认当前会话工程）' },
+          level: { type: 'integer', description: 'capture 时要进入的关卡（默认 1）' },
+          auto: { type: 'boolean', description: 'capture 时是否开启机器人自动演示（默认 true）' },
+          seconds: { type: 'integer', description: 'capture 前等待秒数（默认 2）' },
+        },
+        additionalProperties: false,
+      },
+      output: { schema: outSchema, render },
+      isConcurrencySafe: () => true,
+      timeoutMs: 60000,
+      execute: async (args, exec) => lossless(await hub.toolPreview({ agent: exec && exec.agent, action: args.action || 'status', projectParam: args.dir || '', level: args.level ?? 1, auto: args.auto !== false, seconds: args.seconds ?? 2 })),
+    },
+    {
+      name: 'game_director',
+      description: '多智能体开发引导（AI Director）：5 个独立角色（关卡与玩法/系统与数值/玩家体验/美术与 UI/QA 与风险）并行评审当前游戏，再由制作人综合出 3–5 个排序后的下一步方案（每个方案含依据、步骤、工作量/影响/风险，以及可直接发给实现 Agent 的 prompt）。结果显示在右侧「开发引导」面板。action=review 立即重新评审（可传 focus 聚焦，如“关卡节奏”）；action=latest 读取最近评审。每次 game_check / game_build / game_forge / game_ai_edit 完成后也会自动触发评审。',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', description: 'review（默认，重新评审）| latest（读最近评审）' },
+          focus: { type: 'string', description: '本次评审关注点（可选，例如“关卡 20 关之后怎么扩展”“美术观感”）' },
+          dir: { type: 'string', description: '工程目录或工程 id/名称（可选；默认当前会话工程）' },
+        },
+        additionalProperties: false,
+      },
+      output: { schema: outSchema, render },
+      isConcurrencySafe: () => true,
+      timeoutMs: 300000,
+      execute: async (args, exec) => lossless(await hub.toolDirector({ agent: exec && exec.agent, action: args.action || 'review', focus: args.focus || '', projectParam: args.dir || '' })),
+    },
+    {
+      name: 'game_video',
+      description: '游戏视频能力：用无头 Chrome 打开实时预览，壳页以 canvas.captureStream + MediaRecorder 录下真实游戏画面（默认机器人自动演示；不依赖界面打开），再用 ffmpeg 转 MP4（H.264）/GIF/海报/3×2 分镜，存到工程 videos/<id>/。action=record（默认）录制（可带 seconds/level/fps/review）；action=review 用多模态模型审片（画面+验收数据 → 评分/问题/建议，写入 videos/<id>/review.json）；action=list 列出已录视频。',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', description: 'record（默认）| review | list' },
+          dir: { type: 'string', description: '工程目录或工程 id/名称（可选；默认当前会话工程）' },
+          level: { type: 'integer', description: '录制关卡（默认自动选典型关卡）' },
+          seconds: { type: 'integer', description: '录制秒数 2–30（默认 8）' },
+          fps: { type: 'integer', description: '录制帧率（默认 30）' },
+          review: { type: 'boolean', description: '录制后立刻做 AI 审片（默认 false）' },
+          videoId: { type: 'string', description: 'review 指定视频 id（默认最新）' },
+        },
+        additionalProperties: false,
+      },
+      output: { schema: outSchema, render },
+      isConcurrencySafe: () => false,
+      timeoutMs: 300000,
+      execute: async (args, exec) => lossless(await hub.toolVideo({ agent: exec && exec.agent, action: args.action || 'record', projectParam: args.dir || '', level: args.level, seconds: Math.max(2, Math.min(30, Number(args.seconds) || 8)), fps: Number(args.fps) || 30, review: !!args.review, videoId: args.videoId || '' })),
+    },
+    {
+      name: 'game_ai_edit',
+      description: 'AI 直接修改（代码构建模型）：按自然语言指令（可带最近的选区 selectionId）让模型对当前工程源文件产出「精确 find/replace」编辑 → 校验唯一匹配 → 自动备份并应用 → 运行 game_check（含构建/浏览器/审计）→ 成功保留；失败自动回滚并恢复原验收状态。适合颜色/字号/文案/布局/按钮/绘制/规则逻辑等展示与实现修改；若涉及关卡数值/规则参数等规格字段，会返回 NEED_SPEC_UPDATE 提示改走 game_spec update（或让对话 Agent 完成）。',
+      parameters: {
+        type: 'object',
+        properties: {
+          instruction: { type: 'string', description: '自然语言修改要求（例如“把顶部金币文字再大一点、颜色更亮” / “暂停按钮移到右上角并放大到 64px”）' },
+          dir: { type: 'string', description: '工程目录或工程 id/名称（可选；默认当前会话工程）' },
+          selectionId: { type: 'string', description: '预览选区 id（可选；默认用最近一次选区）' },
+          dryRun: { type: 'boolean', description: '只生成并校验编辑计划，不写入/不验收（默认 false）' },
+        },
+        required: ['instruction'],
+        additionalProperties: false,
+      },
+      output: { schema: outSchema, render },
+      isConcurrencySafe: () => false,
+      timeoutMs: 900000,
+      execute: async (args, exec) => lossless(await hub.toolQuickEdit({ agent: exec && exec.agent, instruction: String(args.instruction || ''), selectionId: args.selectionId || '', projectParam: args.dir || '', dryRun: !!args.dryRun })),
+    },
   ];
 
   for (const def of definitions) {
     ctx.effect(() => ctx.tools.register(def), 'dsh-xiaobao-game-engine: ' + def.name);
   }
+
+  // /xb-game 命令：给 Web 界面（右侧工作台）提供预览端口/评审/录制入口；也方便脚本调用。
+  // recordInput:false 避免把内部 info 参数写进对话记录（只记录命令运行本身）。
+  try {
+    const registerCommand = (c) => {
+      try {
+        if (!c.commands || typeof c.commands.register !== 'function') return;
+        c.effect(() => c.commands.register({
+          name: 'xb-game',
+          description: '小宝游戏引擎工作台：查看预览端口/工程（info）、评审（review [关注点]）、录制视频（video [秒数]）、预览地址（preview）',
+          input: { hint: 'info | status | review [关注点] | video [秒数] | preview' },
+          recordInput: false,
+          handler: async (inv) => {
+            try { return await hub.bootstrapForCommand({ agent: inv.agent, rawInput: inv.rawInput || '', signal: inv.signal }); }
+            catch (e) { return { kind: 'error', text: '小宝工作台命令失败：' + String((e && e.message) || e) }; }
+          },
+        }), 'dsh-xiaobao-game-engine: /xb-game');
+      } catch (e) {
+        try { ctx.logger?.warn?.('xiaobao-game-engine /xb-game 注册失败: ' + String(e && e.message || e)); } catch (err) { /* ignore */ }
+      }
+    };
+    if (typeof ctx.inject === 'function') ctx.inject(['commands'], (c) => registerCommand(c));
+    else if (ctx.commands) registerCommand(ctx);
+  } catch (e) { /* 命令可选，失败不影响工具面 */ }
 
   // 随包 skill：与工具配套的「游戏开发方法论 + 流水线作业指导」
   const registerSkill = (c) => {

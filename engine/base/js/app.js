@@ -33,6 +33,7 @@ export class App {
     this.toasts = [];
     this.levelId = 0; this.rule = null; this.pendingResult = null; this.finishing = 0;
     this.paused = false;
+    this.autoPlay = false;
     this.started = false;
     this.externalLoop = !!opts.externalLoop;
     this.fixedViewport = !!opts.fixedViewport;
@@ -104,7 +105,16 @@ export class App {
   }
   step(dt) {
     if (!this.rule) return;
+    // 自动演示：由实时预览壳页/录制打开；直接驱动规则层机器人（不影响玩家正常操作）
+    if (this.autoPlay && this.scene === 'play' && !this.paused && typeof this.rule.bot === 'function') this.rule.bot(dt);
     this.rule.update(dt);
+  }
+  /* 实时预览/录制用：打开或关闭机器人自动演示（不修改存档与关卡数据） */
+  setAuto(v) {
+    this.autoPlay = !!v;
+    if (!this.autoPlay) return;
+    try { this.begin(); } catch (e) { /* ignore */ }
+    if (this.scene !== 'play') { try { this.startLevel(this.save && this.save.data && this.save.data.unlocked ? this.save.data.unlocked : 1); } catch (e) { /* ignore */ } }
   }
   /* 测试用：用机器人策略快进 n 秒（不渲染），返回当前状态 */
   fastForward(seconds) {
@@ -220,8 +230,25 @@ export class App {
     this.fx.flashDraw(ctx, W, H);
   }
   mkButton(ctx, r, label, fn, o = {}) {
-    this.buttons.push({ r, fn, disabled: !!o.disabled });
+    this.buttons.push({ r, fn, disabled: !!o.disabled, label: String(label == null ? '' : label), id: o.id || '' });
     R.button(ctx, r, label, o);
+  }
+  /* 实时预览/选区命中用：把当前可点按钮的矩形换算成归一化视口坐标（0..1） */
+  uiInventory() {
+    try {
+      if (typeof window === 'undefined' || !this.canvas) return null;
+      const rect = this.canvas.getBoundingClientRect();
+      const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+      const map = (r) => ({ x: (rect.left + (r.x / this.W) * rect.width) / vw, y: (rect.top + (r.y / this.H) * rect.height) / vh, w: (r.w / this.W) * rect.width / vw, h: (r.h / this.H) * rect.height / vh });
+      const lv = this.content && Array.isArray(this.content.levels) ? this.content.levels.find((l) => String(l.id) === String(this.levelId)) : null;
+      let ruleInfo = null;
+      try { if (this.rule && typeof this.rule.debug === 'function') { const d = this.rule.debug() || {}; ruleInfo = {}; for (const k of Object.keys(d)) if (typeof d[k] !== 'object') ruleInfo[k] = d[k]; } } catch (e) { /* ignore */ }
+      return {
+        engine: 'html', scene: this.scene, levelId: this.levelId, levelName: (lv && lv.name) || '', status: (this.rule && this.rule.status) || null,
+        paused: !!this.paused, auto: !!this.autoPlay, W: this.W, H: this.H, rule: ruleInfo,
+        buttons: this.buttons.map((b, i) => ({ label: b.label || '', id: b.id || '', path: b.id || b.label || ('button[' + i + ']'), button: true, disabled: !!b.disabled, rect: map(b.r) })),
+      };
+    } catch (e) { return null; }
   }
   drawBg(ctx, groundY) {
     this.art.scene(ctx, this.W, this.H, this.demoT, { groundY });
@@ -324,7 +351,7 @@ export class App {
       R.text(ctx, lv.name || '', x + w / 2, y + h * 0.64, { size: Math.min(11, w * 0.137), color: 'rgba(255,255,255,.62)', align: 'center', weight: 600 });
       for (let i = 0; i < 3; i++) R.star(ctx, x + w / 2 + (i - 1) * Math.min(17, w * 0.2), y + h * 0.84, Math.min(7, w * 0.09), i < st);
     }
-    this.buttons.push({ r, fn: () => { if (unlocked) this.startLevel(lv.id); } });
+    this.buttons.push({ r, fn: () => { if (unlocked) this.startLevel(lv.id); }, label: (lv.name ? lv.name + ' ' : '') + '第' + lv.id + '关', id: 'level-' + lv.id, disabled: !unlocked });
   }
   /* 战斗场景 */
   drawPlay(ctx) {
@@ -346,7 +373,7 @@ export class App {
     const pr = { x: W - 74, y: 16, w: 56, h: 56 };
     R.panel(ctx, pr.x, pr.y, pr.w, pr.h, { r: 14, fill: 'rgba(10,14,24,.62)', stroke: 'rgba(255,255,255,.2)' });
     R.icon(ctx, 'pause', pr.x + pr.w / 2, pr.y + pr.h / 2, 22, '#fff');
-    this.buttons.push({ r: pr, fn: () => this.setPaused(true) });
+    this.buttons.push({ r: pr, fn: () => this.setPaused(true), label: '暂停', id: 'pause' });
   }
   /* 暂停 */
   drawPause(ctx) {
@@ -380,7 +407,7 @@ export class App {
     R.roundRect(ctx, kr.x, kr.y, kr.w, kr.h, kr.h / 2); ctx.fillStyle = on ? '#ffd76a' : 'rgba(255,255,255,.2)'; ctx.fill();
     ctx.beginPath(); ctx.arc(kr.x + (on ? kr.w - kr.h / 2 : kr.h / 2), kr.y + kr.h / 2, kr.h / 2 - 3, 0, Math.PI * 2);
     ctx.fillStyle = on ? '#241a06' : '#888'; ctx.fill();
-    this.buttons.push({ r: { x, y, w, h }, fn: () => fn(!on) });
+    this.buttons.push({ r: { x, y, w, h }, fn: () => fn(!on), label: label + (on ? '（开）' : '（关）'), id: 'toggle-' + label });
   }
   /* 结算 */
   drawResult(ctx) {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "Xiaobao Game Engine — turn one sentence into a complete playable game (offline single-file HTML5 or a Cocos Creator 3.8 project), and automatically produce an AI-studio documentation pack (one-pager, pillars, systems GDD, levels, economy, UX, accessibility, test plan, release checklist) plus 20 delivery gates, with bot playthrough simulation, Cocos CLI builds and headless-browser checks.",
+    "description": "Xiaobao Game Engine v2.2: turn one sentence or a set of design docs into a complete playable game (single-file HTML5 or Cocos Creator 3.8 project) with a full AI game-studio doc pack and 24 delivery gates. New in v2.2: live Studio — preview the real game in the right sidebar, select any region/element to send a screenshot + hit context to AI or let the code-building model edit and verify (auto-rollback on failure), a multi-agent AI Director (5 roles + producer) proposing 3–5 executable next steps, and real gameplay video recording (MP4/GIF/storyboard) with multimodal AI review.",
     "detail": "docs/PREVIEW.md"
   }
 }

@@ -1,0 +1,111 @@
+{
+  "id": "qa",
+  "name": "QA 与发布风险",
+  "ok": true,
+  "verdict": "门禁虽全绿，但存在事实源冲突、未评估门禁、退化策略风险、平台与存档证据缺口，不建议直接发布。",
+  "findings": [
+    {
+      "issue": "事实源冲突：设计文档、规格规则、帮助文案与目标需求对网格、出售返还、范围显示和炮塔等级成长不一致，可能导致实现与验收标准错位。",
+      "evidence": "Design Note 写 6x3 网格 18 格，但 R-002 与规则 merge.gridCols/Rows 为 5x4；content.help 写出售返还 40%，而 R-012/经济规则为 50%；帮助文案写“范围 +26”，R-004 要求每级 +12% 累乘；规则含 combat.atkPerTier=",
+      "severity": "high"
+    },
+    {
+      "issue": "审计与门禁未闭环：存在未评估的 must 需求，且当前 audit checks 为空、manual 门禁未给出证据，无法证明关键要求已被独立验证。",
+      "evidence": "REQ-016、REQ-017 为 must/pending，内容涉及版本化存档和 Web Mobile 构建可运行；gates 显示 manual=2；audit 虽 status=pass，但 checks=[]、counts 未映射到具体需求；本轮仅见 5 张截图，没有 1280×720 与 2340×1080 ",
+      "severity": "high"
+    },
+    {
+      "issue": "退化策略风险：随机关卡 bot 批量结果中，不合成在部分关卡仍可通关，乱点也有一定通关率；虽有明确策略统计（noBoost/sellAll 为 0），但合成与增益的教学/挑战节奏可能仍可被低质量操作绕过。",
+      "evidence": "botBatch：noMerge winRate=25%（8/32），spam winRate=12.5%，anomalies 记录“仅教学关可不合成通关（8/32）”；noBoost=0、idle=0、sellAll=0，bot winRate=100%，但缺少按关卡、按策略逐关明细和教学关是否允许不合成通关的验收判",
+      "severity": "high"
+    },
+    {
+      "issue": "真机与平台证据不足，且录制视频未审核：当前主要依赖 browser/cocos 运行结果，缺少 Android/iOS 构建与真机截图/日志，视频 review 为空。",
+      "evidence": "runtime 报告仅 cocos/browser：browser scene=play、fps=57；build 仅 files=54，未列出各平台包；shots 仅 title/result/result-flow/play/pause 五张；videos 中 v20261214183423 review=null",
+      "severity": "medium"
+    }
+  ],
+  "proposals": [
+    {
+      "title": "收敛规则事实源并补齐需求级审计",
+      "why": "当前多份文档和帮助文案互相冲突，且 audit 没有具体检查映射，必须先统一口径才能可靠验收。",
+      "how": [
+        "以 R-001~R-012 及 REQ-013~REQ-017 为唯一事实源，确认 5×4 网格、+12% 范围累乘、8% 邻域增益与 50% 出售返还；同步更新 Design Note、帮助文案和关卡说明。",
+        "把 engine-default 攻击/射程/等级成长数值显式写入规格或标注为可接受默认值，避免未确认规则混入发布。",
+        "为每个 must/should 需求建立自动断言或人工检查项：存档刷新/清档、暂停不跳帧、1280×720 与 2340×1080 截图、金币和波次表结算。",
+        "将 audit 输出改为需求级清单，并记录失败/未评估原因，确保 pending 项不得以 pass 门禁替代。"
+      ],
+      "effort": "M",
+      "impact": "high"
+    },
+    {
+      "title": "补跑退化策略与平台/真机验收，修复结算页空按钮和战果摘要",
+      "why": "现有数据表明 noMerge/spam 可在部分关卡通关，且结算页的近期审查指出空按钮；同时缺少 Android/iOS 真机与双视口证据，无法判断发布风险。",
+      "how": [
+        "按关卡输出 idle、noMerge、spam、noBoost、sellAll 策略的逐关胜负、时长和损失生命，设定可接受阈值（至少教学关外禁止 noMerge 大面积通关）并调整 3–7 关曲线。",
+        "修复结算页空按钮，补充本关胜负、星级、击杀/金币/剩余基地生命摘要，并截图验收 title、play、pause、result、result-flow。",
+        "在 Android/iOS 上构建并跑通第 1 关与第 8 关 Boss 流程，记录设备型号、分辨率、FPS、音频开关和存档刷新结果；同时补 1280×720 与 2340×1080 截图。",
+        "审核或重录 gameplay 视频，确保 review 非空，并将平台证据关联到 REQ-011/REQ-017。"
+      ],
+      "effort": "L",
+      "impact": "high"
+    }
+  ],
+  "error": null,
+  "ms": 6213,
+  "raw": {
+    "role": "QA 与发布风险",
+    "verdict": "门禁虽全绿，但存在事实源冲突、未评估门禁、退化策略风险、平台与存档证据缺口，不建议直接发布。",
+    "findings": [
+      {
+        "issue": "事实源冲突：设计文档、规格规则、帮助文案与目标需求对网格、出售返还、范围显示和炮塔等级成长不一致，可能导致实现与验收标准错位。",
+        "evidence": "Design Note 写 6x3 网格 18 格，但 R-002 与规则 merge.gridCols/Rows 为 5x4；content.help 写出售返还 40%，而 R-012/经济规则为 50%；帮助文案写“范围 +26”，R-004 要求每级 +12% 累乘；规则含 combat.atkPerTier=2、baseAtk=11 等 engine-default 数值，但源需求未完整确认。",
+        "severity": "high"
+      },
+      {
+        "issue": "审计与门禁未闭环：存在未评估的 must 需求，且当前 audit checks 为空、manual 门禁未给出证据，无法证明关键要求已被独立验证。",
+        "evidence": "REQ-016、REQ-017 为 must/pending，内容涉及版本化存档和 Web Mobile 构建可运行；gates 显示 manual=2；audit 虽 status=pass，但 checks=[]、counts 未映射到具体需求；本轮仅见 5 张截图，没有 1280×720 与 2340×1080 双视口对照证据。",
+        "severity": "high"
+      },
+      {
+        "issue": "退化策略风险：随机关卡 bot 批量结果中，不合成在部分关卡仍可通关，乱点也有一定通关率；虽有明确策略统计（noBoost/sellAll 为 0），但合成与增益的教学/挑战节奏可能仍可被低质量操作绕过。",
+        "evidence": "botBatch：noMerge winRate=25%（8/32），spam winRate=12.5%，anomalies 记录“仅教学关可不合成通关（8/32）”；noBoost=0、idle=0、sellAll=0，bot winRate=100%，但缺少按关卡、按策略逐关明细和教学关是否允许不合成通关的验收判定。",
+        "severity": "high"
+      },
+      {
+        "issue": "真机与平台证据不足，且录制视频未审核：当前主要依赖 browser/cocos 运行结果，缺少 Android/iOS 构建与真机截图/日志，视频 review 为空。",
+        "evidence": "runtime 报告仅 cocos/browser：browser scene=play、fps=57；build 仅 files=54，未列出各平台包；shots 仅 title/result/result-flow/play/pause 五张；videos 中 v20261214183423 review=null；Android/iOS 仅在需求中被列为后续目标，REQ-017 仍 pending。",
+        "severity": "medium"
+      }
+    ],
+    "proposals": [
+      {
+        "title": "收敛规则事实源并补齐需求级审计",
+        "why": "当前多份文档和帮助文案互相冲突，且 audit 没有具体检查映射，必须先统一口径才能可靠验收。",
+        "how": [
+          "以 R-001~R-012 及 REQ-013~REQ-017 为唯一事实源，确认 5×4 网格、+12% 范围累乘、8% 邻域增益与 50% 出售返还；同步更新 Design Note、帮助文案和关卡说明。",
+          "把 engine-default 攻击/射程/等级成长数值显式写入规格或标注为可接受默认值，避免未确认规则混入发布。",
+          "为每个 must/should 需求建立自动断言或人工检查项：存档刷新/清档、暂停不跳帧、1280×720 与 2340×1080 截图、金币和波次表结算。",
+          "将 audit 输出改为需求级清单，并记录失败/未评估原因，确保 pending 项不得以 pass 门禁替代。"
+        ],
+        "expected": "所有规则字段与帮助文案一致，must/should 需求均有可追溯门禁与证据，不再存在“文档冲突但报告全绿”。",
+        "effort": "M",
+        "impact": "high"
+      },
+      {
+        "title": "补跑退化策略与平台/真机验收，修复结算页空按钮和战果摘要",
+        "why": "现有数据表明 noMerge/spam 可在部分关卡通关，且结算页的近期审查指出空按钮；同时缺少 Android/iOS 真机与双视口证据，无法判断发布风险。",
+        "how": [
+          "按关卡输出 idle、noMerge、spam、noBoost、sellAll 策略的逐关胜负、时长和损失生命，设定可接受阈值（至少教学关外禁止 noMerge 大面积通关）并调整 3–7 关曲线。",
+          "修复结算页空按钮，补充本关胜负、星级、击杀/金币/剩余基地生命摘要，并截图验收 title、play、pause、result、result-flow。",
+          "在 Android/iOS 上构建并跑通第 1 关与第 8 关 Boss 流程，记录设备型号、分辨率、FPS、音频开关和存档刷新结果；同时补 1280×720 与 2340×1080 截图。",
+          "审核或重录 gameplay 视频，确保 review 非空，并将平台证据关联到 REQ-011/REQ-017。"
+        ],
+        "expected": "退化策略被收敛到合理难度，结算页可用，Web Mobile 双视口与 Android/iOS 真机均有可审计证据，pending 项可关闭或明确降级。",
+        "effort": "L",
+        "impact": "high"
+      }
+    ]
+  },
+  "rawText": "{\n  \"role\": \"QA 与发布风险\",\n  \"verdict\": \"门禁虽全绿，但存在事实源冲突、未评估门禁、退化策略风险、平台与存档证据缺口，不建议直接发布。\",\n  \"findings\": [\n    {\n      \"issue\": \"事实源冲突：设计文档、规格规则、帮助文案与目标需求对网格、出售返还、范围显示和炮塔等级成长不一致，可能导致实现与验收标准错位。\",\n      \"evidence\": \"Design Note 写 6x3 网格 18 格，但 R-002 与规则 merge.gridCols/Rows 为 5x4；content.help 写出售返还 40%，而 R-012/经济规则为 50%；帮助文案写“范围 +26”，R-004 要求每级 +12% 累乘；规则含 combat.atkPerTier=2、baseAtk=11 等 engine-default 数值，但源需求未完整确认。\",\n      \"severity\": \"high\"\n    },\n    {\n      \"issue\": \"审计与门禁未闭环：存在未评估的 must 需求，且当前 audit checks 为空、manual 门禁未给出证据，无法证明关键要求已被独立验证。\",\n      \"evidence\": \"REQ-016、REQ-017 为 must/pending，内容涉及版本化存档和 Web Mobile 构建可运行；gates 显示 manual=2；audit 虽 status=pass，但 checks=[]、counts 未映射到具体需求；本轮仅见 5 张截图，没有 1280×720 与 2340×1080 双视口对照证据。\",\n      \"severity\": \"high\"\n    },\n    {\n      \"issue\": \"退化策略风险：随机关卡 bot 批量结果中，不合成在部分关卡仍可通关，乱点也有一定通关率；虽有明确策略统计（noBoost/sellAll 为 0），但合成与增益的教学/挑战节奏可能仍可被低质量操作绕过。\",\n      \"evidence\": \"botBatch：noMerge winRate=25%（8/32），spam winRate=12.5%，anomalies 记录“仅教学关可不合成通关（8/32）”；noBoost=0、idle=0、sellAll=0，bot winRate=100%，但缺少按关卡、按策略逐关明细和教学关是否允许不合成通关的验收判定。\",\n      \"severity\": \"high\"\n    },\n    {\n      \"issue\": \"真机与平台证据不足，且录制视频未审核：当前主要依赖 browser/cocos 运行结果，缺少 Android/iOS 构建与真机截图/日志，视频 review 为空。\",\n      \"evidence\": \"runtime 报告仅 cocos/browser：browser scene=play、fps=57；build 仅 files=54，未列出各平台包；shots 仅 title/result/result-flow/play/pause 五张；videos 中 v20261214183423 review=null；Android/iOS 仅在需求中被列为后续目标，REQ-017 仍 pending。\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"title\": \"收敛规则事实源并补齐需求级审计\",\n      \"why\": \"当前多份文档和帮助文案互相冲突，且 audit 没有具体检查映射，必须先统一口径才能可靠验收。\",\n      \"how\": [\n        \"以 R-001~R-012 及 REQ-013~REQ-017 为唯一事实源，确认 5×4 网格、+12% 范围累乘、8% 邻域增益与 50% 出售返还；同步更新 Design Note、帮助文案和关卡说明。\",\n        \"把 engine-default 攻击/射程/等级成长数值显式写入规格或标注为可接受默认值，避免未确认规则混入发布。\",\n        \"为每个 must/should 需求建立自动断言或人工检查项：存档刷新/清档、暂停不跳帧、1280×720 与 2340×1080 截图、金币和波次表结算。\",\n        \"将 audit 输出改为需求级清单，并记录失败/未评估原因，确保 pending 项不得以 pass 门禁替代。\"\n      ],\n      \"expected\": \"所有规则字段与帮助文案一致，must/should 需求均有可追溯门禁与证据，不再存在“文档冲突但报告全绿”。\",\n      \"effort\": \"M\",\n      \"impact\": \"high\"\n    },\n    {\n      \"title\": \"补跑退化策略与平台/真机验收，修复结算页空按钮和战果摘要\",\n      \"why\": \"现有数据表明 noMerge/spam 可在部分关卡通关，且结算页的近期审查指出空按钮；同时缺少 Android/iOS 真机与双视口证据，无法判断发布风险。\",\n      \"how\": [\n        \"按关卡输出 idle、noMerge、spam、noBoost、sellAll 策略的逐关胜负、时长和损失生命，设定可接受阈值（至少教学关外禁止 noMerge 大面积通关）并调整 3–7 关曲线。\",\n        \"修复结算页空按钮，补充本关胜负、星级、击杀/金币/剩余基地生命摘要，并截图验收 title、play、pause、result、result-flow。\",\n        \"在 Android/iOS 上构建并跑通第 1 关与第 8 关 Boss 流程，记录设备型号、分辨率、FPS、音频开关和存档刷新结果；同时补 1280×720 与 2340×1080 截图。\",\n        \"审核或重录 gameplay 视频，确保 review 非空，并将平台证据关联到 REQ-011/REQ-017。\"\n      ],\n      \"expected\": \"退化策略被收敛到合理难度，结算页可用，Web Mobile 双视口与 Android/iOS 真机均有可审计证据，pending 项可关闭或明确降级。\",\n      \"effort\": \"L\",\n      \"impact\": \"high\"\n    }\n  ]\n}"
+}

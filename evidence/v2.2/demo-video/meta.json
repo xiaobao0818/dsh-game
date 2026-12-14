@@ -1,0 +1,62 @@
+{
+  "id": "v20261214183423",
+  "projectId": "tower-merge-a67ad1",
+  "title": "合成塔防·山门阵",
+  "dir": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+  "level": 5,
+  "seconds": 8,
+  "fps": 30,
+  "orientation": "landscape",
+  "engine": "cocos",
+  "createdAt": "2026-12-14T18:34:35.874Z",
+  "trigger": "video",
+  "recorder": {
+    "mime": "video/webm;codecs=vp9",
+    "bytes": 329017,
+    "canvas": {
+      "w": 1280,
+      "h": 720
+    },
+    "status": {
+      "ready": true,
+      "generic": false,
+      "hasGame": true,
+      "engine": "cocos",
+      "scene": "play",
+      "sceneLabel": "第 5 关 · 三路混战",
+      "levelId": 5,
+      "levelName": "三路混战",
+      "paused": false,
+      "status": "playing",
+      "auto": false,
+      "fps": 60,
+      "title": "合成塔防·山门阵",
+      "W": 1280,
+      "H": 720
+    },
+    "hasDebug": true
+  },
+  "files": {
+    "webm": "gameplay.webm",
+    "mp4": "gameplay.mp4",
+    "gif": "gameplay.gif",
+    "poster": "poster.png",
+    "storyboard": "storyboard.png"
+  },
+  "sizes": {
+    "webm": 329017,
+    "mp4": 56954,
+    "gif": 174248,
+    "poster": 58365,
+    "storyboard": 94686
+  },
+  "ms": 12542,
+  "durationSec": 8,
+  "ffmpeg": true,
+  "review": {
+    "score": 52,
+    "summary": "机制可跑通（合成、金币、山门血量都在），但画面第一眼像开发期占位：全屏纯色块、无单位/敌人/山门美术，右侧三分之二大面积空黑，题材“山门阵”的气质几乎为零。",
+    "verdict": "rework",
+    "source": "llm"
+  }
+}

@@ -25,3 +25,11 @@ samples/*/delivery/runs/*/staging/
 samples/*/delivery/runs/*/archive/
 samples/*/delivery/archive/
 samples/*/delivery/candidates/
+
+# 小宝引擎工作台运行时数据（预览选区/评审/视频/快速修改备份）——不进仓库
+.xiaobao/
+samples/*/.xiaobao/
+samples/*/videos/
+examples/*/.xiaobao/
+examples/*/videos/
+playground/
