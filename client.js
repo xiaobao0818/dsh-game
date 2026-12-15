@@ -3474,7 +3474,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
 
     /* ============================== 插件详情 · 3D 演示 ============================== */
     const INTRO3D_CSS = `
-.xb3di { margin: 36px 0 10px; font-family: inherit; color: var(--dsw-alias-label-primary, #e9edf8); }
+.xb3di { margin: 36px 0 10px; scroll-margin-top: 28px; font-family: inherit; color: var(--dsw-alias-label-primary, #e9edf8); }
 .xb3di-kicker { font-size: 9.5px; letter-spacing: 2.8px; color: var(--dsw-alias-state-warn-primary, #c99a57); font-weight: 650; }
 .xb3di-h2 { margin: 6px 0 4px; font-size: 26px; line-height: 1.25; font-weight: 650; letter-spacing: .3px; }
 .xb3di-sub { margin: 0 0 16px; font-size: 13px; line-height: 1.75; color: var(--dsw-alias-label-secondary, #9aa0b5); max-width: 780px; }
