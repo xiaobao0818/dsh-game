@@ -1,80 +1,255 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="小宝游戏引擎 · 实时工作台">
+<!-- 小宝游戏引擎 · 插件图标（v2.5 泰迪狗创作者）
+     小宝：暖杏色泰迪狗，卷毛垂耳、奶白吻部、黑亮圆眼与吐舌笑；
+     两只爪子握着紫罗兰游戏手柄（青十字键 / 金・粉・紫按钮 / 中央星键），
+     耳后别一支金色星笔，右上金星与像素方块碎光 —— 游戏 + 创作。
+     viewBox 36×36 透明底（DSH Plugin Manager 自绘底板）；无脚本/文字/外链。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="小宝游戏引擎 · 泰迪狗创作者小宝">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#242252"/>
-      <stop offset=".48" stop-color="#151539"/>
-      <stop offset="1" stop-color="#0b1030"/>
+    <linearGradient id="a-fur" x1=".22" y1=".05" x2=".78" y2="1">
+      <stop offset="0" stop-color="#ffe1ad"/>
+      <stop offset=".32" stop-color="#ffc47c"/>
+      <stop offset=".68" stop-color="#e0924c"/>
+      <stop offset="1" stop-color="#b96432"/>
     </linearGradient>
-    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8d7bff"/>
-      <stop offset=".55" stop-color="#5b7cff"/>
-      <stop offset="1" stop-color="#3aa7ff"/>
+    <linearGradient id="a-ear" x1=".25" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#e9a05d"/>
+      <stop offset=".55" stop-color="#c77740"/>
+      <stop offset="1" stop-color="#984c28"/>
     </linearGradient>
-    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#dde3ff"/>
+    <linearGradient id="a-ear-in" x1=".3" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#c27a48"/>
+      <stop offset="1" stop-color="#864224"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe08a"/>
-      <stop offset="1" stop-color="#ffa83e"/>
+    <linearGradient id="a-cream" x1=".35" y1="0" x2=".65" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".55" stop-color="#ffedcc"/>
+      <stop offset="1" stop-color="#ffd39a"/>
     </linearGradient>
-    <radialGradient id="glowA" cx="0.18" cy="0.12" r="0.75">
-      <stop offset="0" stop-color="#8d7bff" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#8d7bff" stop-opacity="0"/>
+    <linearGradient id="a-nose" x1=".4" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#5a323a"/>
+      <stop offset=".5" stop-color="#341b25"/>
+      <stop offset="1" stop-color="#1c0b15"/>
+    </linearGradient>
+    <linearGradient id="a-tongue" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#ffb0be"/>
+      <stop offset="1" stop-color="#f26d8c"/>
+    </linearGradient>
+    <linearGradient id="a-hood" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#3a408f"/>
+      <stop offset=".55" stop-color="#22275f"/>
+      <stop offset="1" stop-color="#101330"/>
+    </linearGradient>
+    <linearGradient id="a-collar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a6f7ff"/>
+      <stop offset=".5" stop-color="#59d9f4"/>
+      <stop offset="1" stop-color="#2e9fdd"/>
+    </linearGradient>
+    <linearGradient id="a-pad" x1=".25" y1="0" x2=".75" y2="1">
+      <stop offset="0" stop-color="#9282ff"/>
+      <stop offset=".4" stop-color="#6657f2"/>
+      <stop offset="1" stop-color="#33249e"/>
+    </linearGradient>
+    <linearGradient id="a-pad-hi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="a-dpad" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#d9fdff"/>
+      <stop offset=".45" stop-color="#7cecff"/>
+      <stop offset="1" stop-color="#2eb4dd"/>
+    </linearGradient>
+    <linearGradient id="a-gold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#fff8ca"/>
+      <stop offset=".42" stop-color="#ffdc6d"/>
+      <stop offset=".8" stop-color="#ffb637"/>
+      <stop offset="1" stop-color="#f28b25"/>
+    </linearGradient>
+    <linearGradient id="a-pink" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffc2e5"/>
+      <stop offset=".52" stop-color="#ff86c8"/>
+      <stop offset="1" stop-color="#e750ab"/>
+    </linearGradient>
+    <linearGradient id="a-violetb" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#d5ceff"/>
+      <stop offset="1" stop-color="#8d7bff"/>
+    </linearGradient>
+    <radialGradient id="a-star-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe58a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe58a" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowB" cx="0.92" cy="0.92" r="0.7">
-      <stop offset="0" stop-color="#3ad6ff" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#3ad6ff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowC" cx="0.86" cy="0.14" r="0.42">
-      <stop offset="0" stop-color="#ffcf5c" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4"/>
-    </filter>
   </defs>
 
-  <!-- 圆角星夜底板 -->
-  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#bg)"/>
-  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#glowA)"/>
-  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#glowB)"/>
-  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#glowC)"/>
-  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="none" stroke="#8d7bff" stroke-opacity=".42" stroke-width="2"/>
-  <rect x="4" y="4" width="120" height="120" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1.2"/>
+  <!-- tiny magic sparkles behind -->
+  <circle cx="33.0" cy="15.2" r=".5" fill="#ffe58a" opacity=".8"/>
+  <circle cx="31.5" cy="19.2" r=".38" fill="#a6f4ff" opacity=".65"/>
+  <circle cx="30.1" cy="21.6" r=".3" fill="#ffe58a" opacity=".5"/>
+  <circle cx="5.6" cy="20.4" r=".38" fill="#ffe58a" opacity=".6"/>
 
-  <!-- 星点 -->
-  <circle cx="104" cy="31" r="2.2" fill="#9ef0ff" opacity=".9"/>
-  <circle cx="96" cy="20" r="1.4" fill="#9ef0ff" opacity=".65"/>
-  <circle cx="27" cy="28" r="1.6" fill="#c9c1ff" opacity=".7"/>
-  <circle cx="18" cy="46" r="1.1" fill="#c9c1ff" opacity=".5"/>
-  <circle cx="111" cy="95" r="1.5" fill="#9ef0ff" opacity=".55"/>
-
-  <!-- 品牌光晕 + 主体手柄 -->
-  <ellipse cx="64" cy="76" rx="46" ry="30" fill="#4d5bff" opacity=".5" filter="url(#soft)"/>
-  <g>
-    <path d="M32 51.5h64c11.6 0 20.7 8.6 22.3 19.7l2.5 16.6c2.3 15.2-9.1 24.7-19.7 24.7-6 0-11.1-2.6-14.7-7.3l-5.2-6.9c-3.7-4.9-9.8-4.9-13.5 0l-5.2 6.9c-3.6 4.7-8.7 7.3-14.7 7.3-10.6 0-22-9.5-19.7-24.7l2.5-16.6C18.3 60.1 27.4 51.5 39 51.5Z" fill="url(#pad)"/>
-    <path d="M32 51.5h64c11.6 0 20.7 8.6 22.3 19.7l.8 5.2c-8.2-3.4-17.4-5.4-27-5.8-7.4-.3-14.5.4-21.2 2-10.9 2.6-20.3 7.8-28.2 14.9l-.6-2.3C18.3 60.1 27.4 51.5 39 51.5Z" fill="#ffffff" opacity=".55"/>
-    <!-- 摇杆十字键 -->
-    <path d="M47.6 61.8v10.4M42.4 67h10.4" stroke="#5955c7" stroke-width="7.4" stroke-linecap="round"/>
-    <path d="M47.6 62.4v9.2M42.8 67h9.6" stroke="#7b76e8" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
-    <!-- 按键 -->
-    <circle cx="82.5" cy="63.6" r="6.6" fill="url(#gold)"/>
-    <circle cx="82.5" cy="63.6" r="6.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/>
-    <circle cx="95.2" cy="73.8" r="5.8" fill="#ff8fda"/>
-    <circle cx="95.2" cy="73.8" r="5.4" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/>
-    <circle cx="70.2" cy="77.2" r="3.9" fill="#3ad6ff"/>
-    <circle cx="70.2" cy="77.2" r="3.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
-    <!-- 高光 -->
-    <path d="M40 55.5c5.2-1.7 12.4-2.2 20-2.2" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- creator pencil tucked behind the ear -->
+  <g id="a-pencil" transform="translate(6.25 7.35) rotate(-30)">
+    <rect x="-0.82" y="-4.55" width="1.64" height="9.2" rx="0.42" fill="url(#a-gold)" stroke="#6e3a12" stroke-width=".5"/>
+    <rect x="-0.62" y="-4.0" width=".42" height="8.0" rx=".21" fill="#fffbe0" opacity=".62"/>
+    <path d="M-0.8 -4.55 H0.8 L0.36 -5.9 H-0.36 Z" fill="#ffe7b5" stroke="#6e3a12" stroke-width=".42" stroke-linejoin="round"/>
+    <path d="M-0.36 -5.9 H0.36 L0 -7.0 Z" fill="#3b2a3d" stroke="#2b1c2b" stroke-width=".32" stroke-linejoin="round"/>
+    <path d="M-0.26 -5.85 L0 -6.9" fill="none" stroke="#8a718f" stroke-width=".28" stroke-linecap="round" opacity=".85"/>
+    <path d="M0.4 -5.2 L0.12 -4.6" fill="none" stroke="#e9b470" stroke-width=".3" stroke-linecap="round" opacity=".8"/>
   </g>
 
-  <!-- 创造星芒 -->
-  <g>
-    <circle cx="98" cy="26" r="15" fill="#ffcf5c" opacity=".25" filter="url(#soft)"/>
-    <path d="M97 12.5l3.4 8.7 8.7 3.4-8.7 3.4-3.4 8.7-3.4-8.7-8.7-3.4 8.7-3.4 3.4-8.7Z" fill="url(#gold)"/>
-    <path d="M97 18.4l1.5 4.1 4.1 1.5-4.1 1.5-1.5 4.1-1.5-4.1-4.1-1.5 4.1-1.5 1.5-4.1Z" fill="#fff8dc" opacity=".9"/>
-    <circle cx="110.5" cy="43" r="2.4" fill="#ffe08a"/>
-    <circle cx="84" cy="20.5" r="1.8" fill="#9ef0ff"/>
+  <!-- fluffy ear (left) -->
+  <g id="a-ear-l">
+    <path d="M11.2 9.7 C10.2 7.8 7.6 7.6 6.2 9.2 C5.2 10.2 4.7 11.4 4.8 12.6 C3.8 13.2 3.3 14.5 3.7 15.7 C2.9 16.8 3.1 18.4 4.1 19.2 C3.8 20.5 4.5 21.8 5.7 22.3 C6.2 23.4 7.6 24.0 8.9 23.7 C10.6 23.4 12.1 22.2 12.7 20.4 C13.1 18.6 12.9 16.8 12.8 15.4 C12.6 13.3 12.7 11.4 11.2 9.7 Z" fill="url(#a-ear)" stroke="#5d2f1e" stroke-width=".75" stroke-linejoin="round"/>
+    <path d="M9.6 10.7 C8.5 10.0 7.2 10.4 6.6 11.5 C6.1 12.4 6.3 13.5 7.0 14.0 C6.3 15.2 6.2 16.7 6.7 18.0 C7.2 19.4 8.4 20.4 9.7 20.2 C8.8 19.3 8.4 18.0 8.6 16.5 C8.8 14.8 9.7 13.5 9.8 12.2 C9.9 11.5 9.8 11.0 9.6 10.7 Z" fill="url(#a-ear-in)" opacity=".55"/>
+    <path d="M8.4 13.2 C7.8 12.5 8.3 11.6 9.2 11.8 C9.8 12.0 10.1 12.7 9.7 13.3" fill="none" stroke="#ffddb0" stroke-width=".8" stroke-linecap="round" opacity=".85"/>
+    <path d="M7.4 18.7 C7.9 16.8 9.3 15.4 10.7 15.2" fill="none" stroke="#ffdcb0" stroke-width=".65" stroke-linecap="round" opacity=".45"/>
+    <path d="M6.5 13.7 C6.0 14.5 6.0 15.5 6.6 16.2" fill="none" stroke="#ffd9aa" stroke-width=".62" stroke-linecap="round" opacity=".6"/>
+    <path d="M7.1 19.3 C6.5 20.0 6.6 21.0 7.6 21.4" fill="none" stroke="#ffd9aa" stroke-width=".62" stroke-linecap="round" opacity=".55"/>
+    <path d="M9.4 14.7 C8.9 15.3 8.9 16.2 9.4 16.8" fill="none" stroke="#ffd9aa" stroke-width=".5" stroke-linecap="round" opacity=".45"/>
   </g>
+
+  <!-- fluffy ear (right) -->
+  <g id="a-ear-r" transform="translate(36 0) scale(-1 1)">
+    <path d="M11.2 9.7 C10.2 7.8 7.6 7.6 6.2 9.2 C5.2 10.2 4.7 11.4 4.8 12.6 C3.8 13.2 3.3 14.5 3.7 15.7 C2.9 16.8 3.1 18.4 4.1 19.2 C3.8 20.5 4.5 21.8 5.7 22.3 C6.2 23.4 7.6 24.0 8.9 23.7 C10.6 23.4 12.1 22.2 12.7 20.4 C13.1 18.6 12.9 16.8 12.8 15.4 C12.6 13.3 12.7 11.4 11.2 9.7 Z" fill="url(#a-ear)" stroke="#5d2f1e" stroke-width=".75" stroke-linejoin="round"/>
+    <path d="M9.6 10.7 C8.5 10.0 7.2 10.4 6.6 11.5 C6.1 12.4 6.3 13.5 7.0 14.0 C6.3 15.2 6.2 16.7 6.7 18.0 C7.2 19.4 8.4 20.4 9.7 20.2 C8.8 19.3 8.4 18.0 8.6 16.5 C8.8 14.8 9.7 13.5 9.8 12.2 C9.9 11.5 9.8 11.0 9.6 10.7 Z" fill="url(#a-ear-in)" opacity=".55"/>
+    <path d="M8.4 13.2 C7.8 12.5 8.3 11.6 9.2 11.8 C9.8 12.0 10.1 12.7 9.7 13.3" fill="none" stroke="#ffddb0" stroke-width=".8" stroke-linecap="round" opacity=".85"/>
+    <path d="M7.4 18.7 C7.9 16.8 9.3 15.4 10.7 15.2" fill="none" stroke="#ffdcb0" stroke-width=".65" stroke-linecap="round" opacity=".45"/>
+    <path d="M6.5 13.7 C6.0 14.5 6.0 15.5 6.6 16.2" fill="none" stroke="#ffd9aa" stroke-width=".62" stroke-linecap="round" opacity=".6"/>
+    <path d="M7.1 19.3 C6.5 20.0 6.6 21.0 7.6 21.4" fill="none" stroke="#ffd9aa" stroke-width=".62" stroke-linecap="round" opacity=".55"/>
+    <path d="M9.4 14.7 C8.9 15.3 8.9 16.2 9.4 16.8" fill="none" stroke="#ffd9aa" stroke-width=".5" stroke-linecap="round" opacity=".45"/>
+  </g>  <!-- cozy hoodie shoulders -->
+  <path d="M10.6 22.6 C6.5 23.4 4.4 25.8 4.0 29.1 C3.8 30.8 4.1 32.6 5.0 33.7 C6.0 34.9 8.0 35.3 10.3 35.3 L25.7 35.3 C28.0 35.3 30.0 34.9 31.0 33.7 C31.9 32.6 32.2 30.8 32.0 29.1 C31.6 25.8 29.5 23.4 25.4 22.6 Z" fill="url(#a-hood)" stroke="#101236" stroke-width=".75" stroke-linejoin="round"/>
+  <path d="M8.6 26.4 C7.1 27.3 6.1 28.8 5.7 30.7" fill="none" stroke="#8c93e0" stroke-width="1.0" stroke-linecap="round" opacity=".5"/>
+
+  <!-- cyan collar -->
+  <path d="M10.6 22.2 C12.7 24.7 15.2 25.6 18 25.6 C20.8 25.6 23.3 24.7 25.4 22.2 L26.3 23.8 C23.9 26.4 21.1 27.3 18 27.3 C14.9 27.3 12.1 26.4 9.7 23.8 Z" fill="url(#a-collar)" stroke="#17638a" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M12.5 24.2 C14.2 25.5 16.1 26.0 18 26.0" fill="none" stroke="#fff" stroke-width=".65" stroke-linecap="round" opacity=".65"/>
+
+  <!-- head silhouette — fluffy cloud lobed -->
+  <path d="M18 4.9
+           C16.9 4.9 16.0 5.5 15.7 6.4
+           C14.9 6.2 14.1 6.4 13.4 6.9
+           C12.7 6.7 11.8 6.9 11.2 7.6
+           C10.6 8.1 10.4 8.8 10.6 9.6
+           C9.9 10.0 9.6 10.8 9.7 11.7
+           C9.9 12.3 10.3 12.8 10.9 13.0
+           C10.5 14.4 10.5 15.9 10.9 17.4
+           C11.4 19.8 12.9 21.9 15.1 23.1
+           C16.0 23.7 17.0 24.0 18 24.0
+           C19.0 24.0 20.0 23.7 20.9 23.1
+           C23.1 21.9 24.6 19.8 25.1 17.4
+           C25.5 15.9 25.5 14.4 25.1 13.0
+           C25.7 12.8 26.1 12.3 26.3 11.7
+           C26.4 10.8 26.1 10.0 25.4 9.6
+           C25.6 8.8 25.4 8.1 24.8 7.6
+           C24.2 6.9 23.3 6.7 22.6 6.9
+           C21.9 6.4 21.1 6.2 20.3 6.4
+           C20.0 5.5 19.1 4.9 18 4.9 Z"
+        fill="url(#a-fur)" stroke="#5a2d1c" stroke-width=".8" stroke-linejoin="round"/>
+
+  <!-- fur curls -->
+  <path d="M14.5 8.9 C14.0 7.9 14.8 7.0 15.8 7.0 C16.6 7.0 17.2 7.5 17.1 8.3" fill="none" stroke="#ffe7bb" stroke-width=".95" stroke-linecap="round" opacity=".9"/>
+  <path d="M19.4 6.7 C20.4 5.9 21.8 6.1 22.4 7.0 C22.8 7.8 22.4 8.5 21.6 8.6" fill="none" stroke="#ffe7bb" stroke-width=".95" stroke-linecap="round" opacity=".85"/>
+  <path d="M11.0 13.0 C11.7 13.5 12.1 14.2 12.1 15.2" fill="none" stroke="#ffe7bb" stroke-width=".75" stroke-linecap="round" opacity=".65"/>
+  <path d="M25.0 13.0 C24.3 13.5 23.9 14.2 23.9 15.2" fill="none" stroke="#ffe7bb" stroke-width=".75" stroke-linecap="round" opacity=".65"/>
+  <path d="M17.5 6.1 C17.8 5.4 18.6 5.2 19.2 5.6" fill="none" stroke="#fff3d6" stroke-width=".75" stroke-linecap="round" opacity=".7"/>
+  <path d="M15.6 10.2 C15.9 9.4 16.8 9.0 17.6 9.3 C18.2 9.5 18.4 10.2 18.0 10.7" fill="none" stroke="#ffe9c0" stroke-width=".78" stroke-linecap="round" opacity=".8"/>
+  <path d="M20.3 10.4 C20.8 9.6 21.8 9.4 22.5 9.9" fill="none" stroke="#ffe9c0" stroke-width=".72" stroke-linecap="round" opacity=".7"/>
+
+  <!-- cream muzzle -->
+  <ellipse cx="18" cy="19.8" rx="5.5" ry="4.5" fill="url(#a-cream)"/>
+  <ellipse cx="18" cy="18.9" rx="4.4" ry="2.3" fill="#fffaf0" opacity=".55"/>
+
+  <!-- blush -->
+  <ellipse cx="13.5" cy="19.8" rx="1.25" ry=".62" fill="#ff9a78" opacity=".42"/>
+  <ellipse cx="22.5" cy="19.8" rx="1.25" ry=".62" fill="#ff9a78" opacity=".42"/>
+
+  <!-- eyes -->
+  <g id="a-eye-l">
+    <ellipse cx="13.55" cy="15.25" rx="1.72" ry="1.95" fill="#24121c"/>
+    <ellipse cx="13.55" cy="15.85" rx="1.15" ry=".92" fill="#8a4f2a" opacity=".9"/>
+    <ellipse cx="13.0" cy="14.55" rx=".55" ry=".62" fill="#fff"/>
+    <circle cx="14.15" cy="16.05" r=".26" fill="#ffe6c4" opacity=".95"/>
+    <path d="M11.9 14.2 C12.3 13.4 13.1 13.0 13.9 13.1" fill="none" stroke="#4a211a" stroke-width=".55" stroke-linecap="round" opacity=".65"/>
+  </g>
+  <g id="a-eye-r">
+    <ellipse cx="22.45" cy="15.25" rx="1.72" ry="1.95" fill="#24121c"/>
+    <ellipse cx="22.45" cy="15.85" rx="1.15" ry=".92" fill="#8a4f2a" opacity=".9"/>
+    <ellipse cx="21.9" cy="14.55" rx=".55" ry=".62" fill="#fff"/>
+    <circle cx="23.05" cy="16.05" r=".26" fill="#ffe6c4" opacity=".95"/>
+    <path d="M20.8 14.2 C21.2 13.4 22.0 13.0 22.8 13.1" fill="none" stroke="#4a211a" stroke-width=".55" stroke-linecap="round" opacity=".65"/>
+  </g>
+
+  <!-- brows -->
+  <path d="M11.7 11.6 C12.3 11.0 13.2 10.9 13.9 11.4" fill="none" stroke="#ffe9c2" stroke-width=".9" stroke-linecap="round" opacity=".9"/>
+  <path d="M24.3 11.6 C23.7 11.0 22.8 10.9 22.1 11.4" fill="none" stroke="#ffe9c2" stroke-width=".9" stroke-linecap="round" opacity=".9"/>
+
+  <!-- nose -->
+  <path d="M16.55 17.0 C16.85 16.25 17.4 15.95 18 15.95 C18.6 15.95 19.15 16.25 19.45 17.0 C19.95 17.85 19.4 18.65 18.4 18.9 C18.2 18.95 17.8 18.95 17.6 18.9 C16.6 18.65 16.05 17.85 16.55 17.0 Z" fill="url(#a-nose)"/>
+  <ellipse cx="17.25" cy="16.8" rx=".58" ry=".28" fill="#fff" opacity=".8" transform="rotate(-16 17.25 16.8)"/>
+  <circle cx="18.85" cy="18.3" r=".2" fill="#fff" opacity=".55"/>
+
+  <!-- mouth + tongue -->
+  <path d="M16.35 20.8 C16.55 23.35 19.45 23.35 19.65 20.8 Z" fill="url(#a-tongue)" stroke="#982f48" stroke-width=".35" stroke-linejoin="round"/>
+  <path d="M18 20.4 L18 21.6" fill="none" stroke="#d64c6a" stroke-width=".35" stroke-linecap="round" opacity=".8"/>
+  <path d="M18 18.9 L18 19.55" fill="none" stroke="#4c2319" stroke-width=".85" stroke-linecap="round"/>
+  <path d="M18 19.55 C17.35 20.65 16.2 20.95 15.25 20.35" fill="none" stroke="#4c2319" stroke-width=".85" stroke-linecap="round"/>
+  <path d="M18 19.55 C18.65 20.65 19.8 20.95 20.75 20.35" fill="none" stroke="#4c2319" stroke-width=".85" stroke-linecap="round"/>
+
+  <!-- whisker dots -->
+  <circle cx="15.0" cy="19.6" r=".22" fill="#b97a4b" opacity=".7"/>
+  <circle cx="14.55" cy="20.45" r=".22" fill="#b97a4b" opacity=".7"/>
+  <circle cx="21.0" cy="19.6" r=".22" fill="#b97a4b" opacity=".7"/>
+  <circle cx="21.45" cy="20.45" r=".22" fill="#b97a4b" opacity=".7"/>
+
+  <!-- gold tag -->
+  <circle cx="18" cy="25.35" r="1.75" fill="url(#a-gold)" stroke="#a45c17" stroke-width=".55"/>
+  <circle cx="18" cy="25.35" r="1.25" fill="none" stroke="#fff8cf" stroke-width=".35" opacity=".65"/>
+  <path d="M17.25 24.45 L19.05 25.35 L17.25 26.25 Z" fill="#4a2c7c"/>
+
+  <!-- gamepad -->
+  <g id="a-padg">
+    <path d="M11 26.8 H25 C27.4 26.8 29.3 28.1 30.5 29.8 L31.8 32 C32.9 33.6 32.5 35.15 31 35.15 C29.9 35.15 29.0 34.7 28.2 33.9 L26.4 32.2 C25.3 31.15 23.9 30.6 22.5 30.6 H13.5 C12.1 30.6 10.7 31.15 9.6 32.2 L7.8 33.9 C7.0 34.7 6.1 35.15 5.0 35.15 C3.5 35.15 3.1 33.6 4.2 32 L5.5 29.8 C6.7 28.1 8.6 26.8 11 26.8 Z" fill="url(#a-pad)" stroke="#b7a9ff" stroke-opacity=".55" stroke-width="1.45" stroke-linejoin="round"/>
+    <path d="M9.7 28.1 C8.1 28.7 6.7 29.8 5.8 31.2" fill="none" stroke="url(#a-pad-hi)" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M12.9 27.2 H23.1" fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" opacity=".35"/>
+    <path d="M20.2 28.0 C22.4 27.6 25.1 28.0 27.3 29.2" fill="none" stroke="#cfc6ff" stroke-width=".55" stroke-linecap="round" opacity=".5"/>
+    <!-- dpad -->
+    <path d="M9.15 28.05 C9.55 28.05 9.85 28.35 9.85 28.75 V29.85 H11.02 C11.42 29.85 11.72 30.15 11.72 30.55 C11.72 30.95 11.42 31.25 11.02 31.25 H9.85 V32.38 C9.85 32.78 9.55 33.08 9.15 33.08 C8.75 33.08 8.45 32.78 8.45 32.38 V31.25 H7.28 C6.88 31.25 6.58 30.95 6.58 30.55 C6.58 30.15 6.88 29.85 7.28 29.85 H8.45 V28.75 C8.45 28.35 8.75 28.05 9.15 28.05 Z" fill="url(#a-dpad)" stroke="#125f87" stroke-width=".55" stroke-linejoin="round"/>
+    <path d="M8.85 28.7 C8.95 28.5 9.25 28.5 9.35 28.7" fill="none" stroke="#fff" stroke-width=".45" stroke-linecap="round" opacity=".8"/>
+    <!-- face buttons -->
+    <circle cx="23.5" cy="29.35" r="1.45" fill="url(#a-gold)" stroke="#8f531c" stroke-width=".5"/>
+    <circle cx="26.15" cy="30.9" r="1.45" fill="url(#a-pink)" stroke="#8c2c64" stroke-width=".5"/>
+    <circle cx="22.35" cy="32.0" r="1.38" fill="url(#a-violetb)" stroke="#4c3da8" stroke-width=".5"/>
+    <circle cx="22.99" cy="28.86" r=".4" fill="#fff" opacity=".8"/>
+    <circle cx="25.66" cy="30.4" r=".4" fill="#fff" opacity=".8"/>
+    <circle cx="21.86" cy="31.5" r=".38" fill="#fff" opacity=".8"/>
+    <!-- centre star button -->
+    <circle cx="17.2" cy="30.2" r="1.45" fill="#2a1b66" stroke="#8f80ff" stroke-width=".42"/>
+    <path d="M17.2 28.95 L17.72 29.68 L18.55 29.9 L17.95 30.55 L18.05 31.38 L17.2 31.0 L16.35 31.38 L16.45 30.55 L15.85 29.9 L16.68 29.68 Z" fill="url(#a-gold)"/>
+    <!-- highlight sides -->
+    <path d="M28.6 31.2 C29.2 32.0 29.9 32.8 30.7 33.5" fill="none" stroke="#b6a9ff" stroke-width=".5" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- paws -->
+  <g transform="rotate(-16 8.2 26.6)">
+    <ellipse cx="8.2" cy="26.6" rx="2.55" ry="1.95" fill="url(#a-cream)" stroke="#6b3b21" stroke-width=".75"/>
+    <path d="M7.3 26.4 C7.5 26.0 7.9 25.9 8.2 26.1" fill="none" stroke="#b07a4c" stroke-width=".45" stroke-linecap="round"/>
+    <path d="M8.6 25.8 C8.9 25.8 9.3 26.1 9.4 26.5" fill="none" stroke="#b07a4c" stroke-width=".45" stroke-linecap="round"/>
+    <path d="M7.2 25.4 C7.2 24.8 7.7 24.5 8.3 24.6" fill="none" stroke="#fff6df" stroke-width=".55" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g transform="rotate(16 27.8 26.6)">
+    <ellipse cx="27.8" cy="26.6" rx="2.55" ry="1.95" fill="url(#a-cream)" stroke="#6b3b21" stroke-width=".75"/>
+    <path d="M28.7 26.4 C28.5 26.0 28.1 25.9 27.8 26.1" fill="none" stroke="#b07a4c" stroke-width=".45" stroke-linecap="round"/>
+    <path d="M27.4 25.8 C27.1 25.8 26.7 26.1 26.6 26.5" fill="none" stroke="#b07a4c" stroke-width=".45" stroke-linecap="round"/>
+    <path d="M28.8 25.4 C28.8 24.8 28.3 24.5 27.7 24.6" fill="none" stroke="#fff6df" stroke-width=".55" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- creation star + pixels -->
+  <circle cx="30.9" cy="5.2" r="5.3" fill="url(#a-star-glow)"/>
+  <path d="M30.7 1.2 C31.15 3.05 31.85 4.05 33.7 4.95 C33.95 5.08 33.95 5.28 33.7 5.4 C31.85 6.3 31.15 7.3 30.7 9.15 C30.55 9.5 30.25 9.5 30.1 9.15 C29.65 7.3 28.95 6.3 27.1 5.4 C26.85 5.28 26.85 5.08 27.1 4.95 C28.95 4.05 29.65 3.05 30.1 1.2 C30.25.85 30.55.85 30.7 1.2 Z" fill="url(#a-gold)" stroke="#a35f16" stroke-width=".55" stroke-linejoin="round"/>
+  <path d="M30.65 3.35 C30.95 4.3 31.35 4.75 32.3 5.18 C31.35 5.6 30.95 6.05 30.65 7.0 C30.35 6.05 29.95 5.6 29.0 5.18 C29.95 4.75 30.35 4.3 30.65 3.35 Z" fill="#fffbe2" opacity=".8"/>
+  <path d="M26.8 2.6 C27.0 3.5 27.35 3.95 28.25 4.35 C27.35 4.75 27.0 5.2 26.8 6.1 C26.6 5.2 26.25 4.75 25.35 4.35 C26.25 3.95 26.6 3.5 26.8 2.6 Z" fill="#ffe58a" opacity=".95"/>
+  <rect x="29.7" y="10.95" width="1.4" height="1.4" rx=".3" fill="#b6a6ff" transform="rotate(16 30.4 11.65)" opacity=".95"/>
+  <rect x="31.75" y="10.55" width="1.0" height="1.0" rx=".22" fill="#7deeff" transform="rotate(-12 32.25 11.05)" opacity=".92"/>
+  <circle cx="33.1" cy="8.6" r=".35" fill="#fff4c7" opacity=".9"/>
 </svg>

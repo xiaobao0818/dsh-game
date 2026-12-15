@@ -1,7 +1,10 @@
 # v2.5 证据包 · WebGL 3D 直接开发 + AI 引导 2.0
 
-> 生成时间：2026-12-15（Asia/Shanghai）· 版本 `2.5.0` · 本机 macOS
+> 生成时间：2026-12-15（Asia/Shanghai）· 版本 `2.5.0` → `2.5.1` · 本机 macOS
 > 4 个新样例 · 3 个真 3D 基因 + 1 个 2D 弹球 · 4 套新题材 · 新渲染器与壳层 · 新手向导 2.0
+>
+> **v2.5.1 追加**：新插件图标「**泰迪狗创作者小宝**」→ [`icon/README.md`](icon/README.md)
+> （设计展示板 `icon/icon-showcase.png`、透明 PNG、DSH 插件详情 / 插件列表行 / 工作台 BrandMark 实拍）。
 
 ## 1. 交付物一览
 

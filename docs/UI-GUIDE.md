@@ -73,10 +73,11 @@
 - 有意义的动态：选区准星脉动、加载品牌标识双环旋转 + 进度条不确定态、录制 REC 红点呼吸、AI 直接改轨道环旋转 + 流程步进、视频审片扫描线、`已更新` 4.6s 后自动消失。
 - `prefers-reduced-motion: reduce` 下所有动画/过渡缩短到 0.001s。
 
-### 2.5 品牌标识与图标
+### 2.5 品牌标识与图标（v2.5.1 泰迪狗创作者）
 
-- **插件图标** [`icon.svg`](../icon.svg)：深靛紫圆角底板 + 星云 + 白色游戏手柄（紫色十字键、金色 A / 粉色 B / 青色摇杆）+ 金色四角星芒。32/20px 下仍能识别（见 `evidence/v2.3/screenshots/16-plugin-icon.jpg`）。
-- **面板 BrandMark**：与图标同构的 32px 渐变圆角方块 + 白色手柄 + 金/粉/青点缀；出现在两个面板 appbar、功能地图、加载/空态与顶栏入口按钮。
+- **插件图标** [`icon.svg`](../icon.svg)：**泰迪狗小宝 · 游戏创作者** —— 暖杏色卷毛垂耳泰迪狗（奶白吻部 / 黑亮圆眼 / 吐舌笑）、双爪握紫罗兰游戏手柄（青十字键 / 金·粉·紫按钮 / 中央星键 / 「▶」金铭牌）、耳后金色星笔、右上四角金星与紫/青像素方块。36×36 viewBox、透明底、18.8 KB、纯本地渐变 + 图形（无文字/脚本/外链）。**遵循 DSH `artwork.md`：不画底板，由 Plugin Manager 自绘圆角深色底板**；深/浅底与 80/56/40/30/24/20px 预览见 [`icon-showcase.png`](icon-showcase.png)（另附透明 [`icon-1024.png`](icon-1024.png)）。
+- **面板 BrandMark**：`client.js` 的 `BrandMark` 用同一份 `icon.svg`（`BRAND_ICON_SVG` → `data:image/svg+xml` → `<img>`）装进深空靛蓝小底板；两个面板 appbar、功能地图、加载/空态与顶栏入口按钮全部同步为泰迪狗。旧版白色手柄 BrandMark 已移除。
+- **DSH 实拍**：插件详情页 / 插件列表行 / 工作台面板头三处均用 CUA 验证（[`evidence/v2.5/icon/README.md`](../evidence/v2.5/icon/README.md)）。
 - **线性图标**：24×24 手写 SVG path（`ICON_PATHS`），1.8 描边、圆头圆角；功能图标都有语义：选区=target、AI 直接改=wandSpark、AI 引导=sparkles、视频=video/film、构建=hammer、历史=history、角色=layers/sliders/heart/palette/shield。
 
 ---
@@ -188,7 +189,7 @@
 - **视频 `<video controls>`** 依赖浏览器原生控制条；录制视频没有音频，海报/分镜由 ffmpeg 生成。AI 审片偶发 JSON 截断：已提高 token 预算到 2800 并加一次「精炼输出」重试；仍失败会明确标注「规则引擎降级」而不是伪装成 AI 结论。
 - **窄栏 320–400px** 已按容器查询实现两行工具栏/单列布局，但真机只覆盖到约 448px 分屏与 830px 全屏；更窄的极限宽度未逐像素截图。
 - Windows / Linux 未实机验证（界面用系统字体回退与 Chromium 标准能力：container query、ResizeObserver、backdrop-filter）。
-- 插件列表图标（`icon.svg`）的大小由 DSH 插件中心决定；本地用 256/64/32/20px 预览验证可辨识度（16-plugin-icon.jpg）。
+- 插件列表图标（`icon.svg`）的大小由 DSH 插件中心决定；v2.5.1 新图标用 80/56/40/30/24/20px 多尺寸 + 深/浅底预览（`docs/icon-showcase.png`），并实拍 DSH 插件详情与插件行确认。
 
 ---
 
@@ -200,7 +201,8 @@
 | `engine/studio/director.mjs` | 角色 findings/proposals 进入保存后的 `review.roles`；分歧 `takeaway` 随 `disagreements` 落盘 |
 | `engine/studio/video.mjs` | 视频审片：2800 token + 截断后的「精炼 JSON」重试；`listVideos` 合并完整 `review.json` 给前端 |
 | `engine/studio/shell.mjs` | 预览壳页加载/错误盖层升级（BrandMark + 双环 + 渐变进度条） |
-| `icon.svg` | 插件图标（与 BrandMark 同构） |
+| `icon.svg` | 插件图标：泰迪狗创作者小宝（36×36 透明底；BrandMark 与它同稿） |
+| `docs/icon-showcase.png` / `docs/icon-1024.png` | 图标设计展示板（1600×1120）/ 透明 PNG 导出 |
 | `docs/DETAIL.zh.md` / `docs/DETAIL.en.md` | 插件详情页的「介绍」：**只有一行 3D 封面图**（中 / 英各一份，alt 完整描述）；`locale` 的 `meta.detail` 指向它们 |
 | `docs/preview3d.zh.webp` / `preview3d.en.webp` | 1280×720 3D 概念封面（由 `intro3d/cover.html` + `stills/step-01-concept.webp` 合成；~114 KB）；详情区 `.document` 内一屏看完 |
 | `engine/studio/intro3d/` | **3D 概念演示《星陨之门》**：`scene.js` / `app.js` / `index.html`（HUD + 4 阶段 + i18n）/ `cover.html` / `stills/` / `tools/`；实机入口 `GET /intro3d/*`（hub）；说明见 `docs/3D-SHOWCASE.md` |

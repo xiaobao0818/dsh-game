@@ -1,6 +1,7 @@
 # 小宝游戏引擎 · Xiaobao Game Engine
 
 > **一句话或一份资料 → 一款完整可玩、可编辑、可构建、可验收的三引擎游戏。**
+> **v2.5.1 新图标：泰迪狗创作者小宝** —— 卷毛垂耳泰迪狗 × 紫罗兰游戏手柄 × 耳后金色星笔 × 星芒与像素方块；插件图标与工作台 BrandMark 一起焕新（[icon-showcase](docs/icon-showcase.png)）。
 > **v2.5 新：WebGL 3D 直接开发 + AI 引导 2.0** —— 真 3D 星轨跑酷 / 星环飞行 / 叠叠高，2D 弹球打砖块，4 套新题材；AI 引导变成「7 步路线 → 全流程体检 → 现在就做这一件事」的新手向导（规则引擎降级也给完整引导）。
 > **三引擎可选**：**HTML5 / JavaScript 单文件**（默认 · 首推首版原型与实时预览）、**Cocos Creator 3.8 原生工程**（场景 / Prefab / 组件 / 序列化属性）、**Godot 4.8 / GDScript 原生工程**（逐关仿真 + 真机截图 + Web 导出 + 工作台实测可玩；原生支持 merge / hook）。
 > 自带验收：逐关机器人仿真（bot 全通关 + 摆烂反例）→ 引擎构建/加载 → 真机或浏览器截图 → 24 道交付门禁。**选型建议见 [docs/ENGINE-CHOICE.md](docs/ENGINE-CHOICE.md)。**
@@ -42,6 +43,16 @@
 ![合成塔防 · 标题](samples/tower-merge/shots/cocos-title.png)
 ![合成塔防 · 战斗](samples/tower-merge/shots/cocos-play.png)
 ![深海钩爪 · 战斗](samples/hook-salvage/shots/cocos-play.png)
+
+## v2.5.1 新图标：泰迪狗创作者小宝
+
+![icon showcase](docs/icon-showcase.png)
+
+> 小宝是一只**泰迪狗**：云朵般的卷毛、垂耳、奶白吻部、黑亮圆眼与吐舌笑。它双爪握着紫罗兰游戏手柄（青十字键、金/粉/紫按钮、中央星键、金色「▶」铭牌），耳后别着金色星笔，右上落着四角金星与紫/青像素方块 —— 一眼是**游戏**，再看是**创作**。
+
+- **文件**：`icon.svg`（36×36 viewBox、透明底、纯本地渐变/图形、无文字/脚本/外链、18.8 KB；DSH Plugin Manager 自绘圆角底板）；`docs/icon-showcase.png`（设计展示板）、`docs/icon-1024.png`（透明 PNG）。
+- **BrandMark 同稿**：`client.js` 的 `BrandMark` 换成同一只泰迪狗（data URI SVG），`.xb-brandmark` 底板改为深空靛蓝；工作台「游戏预览 / AI 开发引导」面板头与顶栏入口一起焕新。
+- **DSH 实拍验收**：插件详情页、插件列表行（30px）、工作台 BrandMark 均已用 CUA 实拍确认；深/浅底 × 80/56/40/30/24/20px 预览见 `docs/icon-showcase.png`。证据：[`evidence/v2.5/icon/README.md`](evidence/v2.5/icon/README.md)。
 
 ## v2.5 新：WebGL 3D 直接开发 + AI 引导 2.0
 
