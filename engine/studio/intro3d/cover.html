@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星陨之门 · STARFALL GATE — 3D Showcase</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #04060f; overflow: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif; color: #eef3ff; -webkit-font-smoothing: antialiased; }
+  .cover { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #04060f; }
+  .cover > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover .veil-l { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,3,10,.94) 0%, rgba(2,3,10,.86) 28%, rgba(2,3,10,.55) 46%, rgba(2,3,10,.08) 68%, rgba(2,3,10,0) 82%); }
+  .cover .veil-t { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,3,10,.55) 0%, rgba(2,3,10,0) 22%, rgba(2,3,10,0) 72%, rgba(2,3,10,.68) 100%); }
+  .cover .veil-r { position: absolute; inset: 0; background: radial-gradient(ellipse at 68% 48%, rgba(70,50,160,.16), transparent 55%); mix-blend-mode: screen; }
+
+  .topbar { position: absolute; left: 46px; right: 46px; top: 30px; display: flex; align-items: center; justify-content: space-between; }
+  .tb-l { display: flex; align-items: center; gap: 11px; }
+  .tb-l svg { width: 30px; height: 30px; }
+  .tb-l .t { font-size: 10px; letter-spacing: 3.4px; color: #e5edff; font-weight: 600; }
+  .tb-l .s { margin-top: 3px; font-size: 8px; letter-spacing: 2.8px; color: #8f9fc4; }
+  .tb-r { display: flex; align-items: center; gap: 8px; }
+  .pill { height: 25px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(160,190,255,.25); border-radius: 999px; background: rgba(5,8,20,.55); backdrop-filter: blur(8px); font-size: 8.5px; letter-spacing: 1.6px; color: #d5e1fb; }
+  .pill .dot { width: 5px; height: 5px; border-radius: 50%; background: #75efbf; box-shadow: 0 0 8px #75efbf; }
+  .pill.gold { border-color: rgba(255,207,138,.4); color: #ffe2b6; }
+
+  .hero { position: absolute; left: 58px; top: 156px; width: 520px; }
+  .kicker { font-size: 9.5px; letter-spacing: 3.4px; color: #ffc87e; font-weight: 600; }
+  .kicker .num { color: #ffdba6; border: 1px solid rgba(255,207,138,.35); border-radius: 4px; padding: 1px 6px; font-family: "SF Mono", Menlo, monospace; font-size: 8px; letter-spacing: 1px; margin-right: 8px; vertical-align: 1px; }
+  h1 { margin: 13px 0 0; font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-weight: 700; font-size: 90px; line-height: 1.05; letter-spacing: 10px;
+    background: linear-gradient(180deg, #fffdf7 5%, #f7ead3 42%, #d6b487 78%, #a98762 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 26px rgba(255,200,120,.12)); }
+  .en-title { margin: 12px 0 0 4px; font-size: 15px; letter-spacing: 10px; color: #dbe4fa; font-weight: 500; }
+  .rule { margin: 20px 0 0 4px; width: 410px; height: 1px; background: linear-gradient(90deg, rgba(255,207,138,.75), rgba(255,207,138,.12) 70%, transparent); }
+  .tag { margin: 18px 0 0 4px; font-size: 24px; font-weight: 500; letter-spacing: 1.2px; color: #f4f6ff; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+  .tag em { font-style: normal; color: #ffd596; }
+  .sub { margin: 10px 0 0 5px; font-size: 11.5px; line-height: 1.75; letter-spacing: .5px; color: #a9b6d6; max-width: 400px; }
+
+  .flow { position: absolute; left: 62px; bottom: 54px; display: flex; align-items: center; gap: 7px; }
+  .flow .st { display: inline-flex; align-items: center; height: 27px; padding: 0 11px; border-radius: 6px; border: 1px solid rgba(165,190,255,.22); background: rgba(6,10,24,.55); font-size: 10.5px; letter-spacing: 1.5px; color: #d6e0f8; }
+  .flow .st b { font-family: "SF Mono", Menlo, monospace; font-weight: 500; font-size: 8px; color: #ffcf8a; margin-right: 5px; letter-spacing: .4px; }
+  .flow .st.hot { border-color: rgba(255,207,138,.55); background: rgba(255,183,96,.12); color: #ffebcd; }
+  .flow .arr { color: #6d7fa7; font-size: 9px; margin: 0 1px; }
+  .bottomline { position: absolute; left: 62px; bottom: 27px; font-family: "SF Mono", Menlo, monospace; font-size: 7.5px; letter-spacing: 1.6px; color: #7e8db0; }
+  .bottomline b { color: #b2c0df; font-weight: 500; }
+  .scroll { position: absolute; right: 48px; bottom: 30px; font-size: 8.5px; letter-spacing: 1.4px; color: #96a4c5; text-align: right; line-height: 1.8; }
+  .scroll b { color: #ffd9a4; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <img class="bg" src="./stills/step-01-concept.webp" alt="" />
+  <div class="veil-l"></div><div class="veil-t"></div><div class="veil-r"></div>
+
+  <div class="topbar">
+    <div class="tb-l">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0cc"/><stop offset=".5" stop-color="#ffc478"/><stop offset="1" stop-color="#ff9748"/></linearGradient></defs>
+        <circle cx="24" cy="24" r="18.6" stroke="url(#g1)" stroke-width="2.2"/><circle cx="24" cy="24" r="14.3" stroke="#ffd89a" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="1.6 3.4"/><circle cx="24" cy="24" r="7.4" fill="#04060e" stroke="url(#g1)" stroke-width="1.7"/><path d="M24 2.4l1.9 5.8 5.8 1.9-5.8 1.9L24 17.8l-1.9-5.8-5.8-1.9 5.8-1.9L24 2.4Z" fill="url(#g1)"/><path d="M24 30.2l1.9 5.8 5.8 1.9-5.8 1.9-1.9 5.8-1.9-5.8-5.8-1.9 5.8-1.9 1.9-5.8Z" fill="url(#g1)" opacity=".8"/>
+      </svg>
+      <div><div class="t">XIAOBAO GAME ENGINE</div><div class="s">DSH PLUGIN · 3D SHOWCASE</div></div>
+    </div>
+    <div class="tb-r">
+      <span class="pill"><span class="dot"></span><span data-en="LIVE WEBGL · REAL-TIME">实时 WebGL · 实时渲染</span></span>
+      <span class="pill gold">100% CODE-GENERATED</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker"><span class="num">3D</span><span data-en="CONCEPT SHOWCASE · HOW A 3D GAME IS MADE">概念演示 · 一部 3D 游戏是怎么做出来的</span></div>
+    <h1 data-en="STARFALL GATE" data-zh="星陨之门">星陨之门</h1>
+    <div class="en-title" data-en="EVERNIGHT ECHO · CHAPTER I">STARFALL GATE</div>
+    <div class="rule"></div>
+    <div class="tag" data-en="How is a 3D game actually made?">一部 <em>3D 游戏</em>，是怎么做出来的？</div>
+    <div class="sub" data-en="A real-time WebGL scene, six production passes, every pixel generated by code — from one sentence to a playable world.">一页实时渲染的 WebGL 场景，六道制作工序，每一帧都由代码生成 —— 从一句话，到一个可玩的世界。</div>
+  </div>
+
+  <div class="flow">
+    <span class="st"><b>01</b><span data-en="Concept">概念</span></span><span class="arr">→</span>
+    <span class="st"><b>02</b><span data-en="Blockout">白模</span></span><span class="arr">→</span>
+    <span class="st"><b>03</b><span data-en="Wireframe">线框</span></span><span class="arr">→</span>
+    <span class="st"><b>04</b><span data-en="Lighting">灯光</span></span><span class="arr">→</span>
+    <span class="st"><b>05</b><span data-en="Final">成片</span></span><span class="arr">→</span>
+    <span class="st hot"><b>06</b><span data-en="Delivery">交付</span></span>
+  </div>
+  <div class="bottomline"><b>STARRY STUDIO</b> &nbsp;·&nbsp; <span data-en="REAL-TIME WEBGL · 4 SWITCHABLE PASSES · 6-STEP MAKING OF">实时 WebGL · 4 道制作阶段可切换 · 6 道工序全解析</span></div>
+  <div class="scroll"><span data-en="↓ LIVE 3D DEMO + MAKING OF BELOW">↓ 下方：实机演示 + 制作全流程</span><br /><b data-en="SCROLL">向下滚动</b></div>
+</div>
+<script>
+(function(){
+  var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  if (lang === 'en') {
+    document.querySelectorAll('[data-en]').forEach(function(el){ el.textContent = el.getAttribute('data-en'); });
+    document.querySelector('.hero').style.width = '600px';
+    document.querySelector('h1').style.fontSize = '70px';
+    document.querySelector('h1').style.letterSpacing = '2px';
+    document.querySelector('.tag').style.fontSize = '31px';
+    document.querySelector('.tag').style.fontFamily = '-apple-system, "PingFang SC", sans-serif';
+    document.querySelector('.tag').style.fontWeight = '600';
+    document.querySelector('.tag').style.letterSpacing = '-.2px';
+    document.querySelector('.sub').style.maxWidth = '430px';
+  }
+})();
+</script>
+</body>
+</html>

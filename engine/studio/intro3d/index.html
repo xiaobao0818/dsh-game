@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星陨之门 · STARFALL GATE — 3D 实时演示</title>
+<style>
+  :root { --gold: #ffcf8a; --gold-soft: #ffb45c; --cyan: #8fe6ff; --ink: #eaf1ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #04060f; overflow: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #xb3d-canvas-wrap { position: fixed; inset: 0; }
+  #xb3d-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+
+  #xb3d-ui { position: fixed; inset: 0; z-index: 5; pointer-events: none; user-select: none; }
+  #xb3d-ui button { font: inherit; color: inherit; cursor: pointer; pointer-events: auto; border: 0; background: none; }
+  .shade { position: absolute; left: 0; right: 0; pointer-events: none; }
+  .shade.top { top: 0; height: 34%; background: linear-gradient(180deg, rgba(2,4,13,.82) 0%, rgba(2,4,13,.36) 38%, rgba(2,4,13,0) 100%); }
+  .shade.bottom { bottom: 0; height: 42%; background: linear-gradient(0deg, rgba(2,4,13,.88) 0%, rgba(2,4,13,.42) 42%, rgba(2,4,13,0) 100%); }
+  .shade.left { left: 0; top: 0; bottom: 0; width: 24%; background: linear-gradient(90deg, rgba(2,4,13,.42), rgba(2,4,13,0)); }
+
+  /* brand / title lockup */
+  .brand { position: absolute; left: 30px; top: 24px; display: flex; align-items: flex-start; gap: 13px; }
+  .emblem { width: 42px; height: 42px; margin-top: 3px; filter: drop-shadow(0 0 14px rgba(255,200,120,.45)); }
+  .brand .t1 { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-size: 31px; font-weight: 700; letter-spacing: 5px; line-height: 1.08;
+    background: linear-gradient(180deg, #fffdf5 6%, #f5e7c9 48%, #c9a978 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  .brand .t2 { display: flex; align-items: center; gap: 9px; margin-top: 5px; font-size: 9.5px; letter-spacing: 4.2px; color: #b9c5e2; font-weight: 600; }
+  .brand .t2 i { display: inline-block; width: 16px; height: 1px; background: linear-gradient(90deg, rgba(255,207,138,0), rgba(255,207,138,.8)); }
+  .brand .t3 { margin-top: 9px; display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 9px; border: 1px solid rgba(255,207,138,.35); border-radius: 999px; background: rgba(16,14,24,.4); font-size: 9px; letter-spacing: 1.8px; color: #ffd9a5; }
+  .brand .t3 b { color: #fff3d9; font-weight: 600; }
+
+  /* top-right live indicators */
+  .top-right { position: absolute; right: 28px; top: 26px; display: flex; align-items: center; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 999px; background: rgba(7,12,29,.58); border: 1px solid rgba(154,190,255,.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 10.5px; letter-spacing: 1px; color: #dfe9ff; }
+  .pill .live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #7bf2c4; box-shadow: 0 0 4px #7bf2c4, 0 0 10px rgba(123,242,196,.8); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .pill .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .2px; color: #cfe2ff; }
+  .pill.dim { color: #a8b5d6; letter-spacing: 1.4px; }
+
+  /* boss bar */
+  .boss { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); width: 330px; text-align: center; }
+  .boss .name { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 11px; letter-spacing: 2.2px; color: #f5e7d2; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+  .boss .name small { font-size: 8.5px; letter-spacing: 1px; color: #d8b57c; border: 1px solid rgba(255,207,138,.35); padding: 1px 5px; border-radius: 3px; }
+  .boss .name:before, .boss .name:after { content: ""; width: 5px; height: 5px; transform: rotate(45deg); background: #ffcf8a; opacity: .85; box-shadow: 0 0 8px rgba(255,190,90,.9); }
+  .boss .bar { position: relative; height: 4px; margin-top: 7px; border-radius: 3px; background: rgba(255,255,255,.13); overflow: hidden; box-shadow: 0 0 0 1px rgba(255,207,138,.14); }
+  .boss .bar i { display: block; height: 100%; width: 67%; border-radius: 3px; background: linear-gradient(90deg, #ff6a86, #ffb263 70%, #ffe3a4); box-shadow: 0 0 12px rgba(255,140,110,.8); animation: bossbreathe 4.8s ease-in-out infinite; }
+  @keyframes bossbreathe { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+  .boss .sub { margin-top: 5px; font-size: 8.5px; letter-spacing: 2.4px; color: #aab9dd; }
+
+  /* hero hud bottom-left */
+  .hero-hud { position: absolute; left: 30px; bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .hero-hud .portrait { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid rgba(255,207,138,.7); background: radial-gradient(circle at 36% 30%, #34456f, #0b1122 70%); display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(6,10,22,.6), 0 0 18px rgba(255,200,120,.25); position: relative; }
+  .hero-hud .portrait svg { width: 34px; height: 34px; }
+  .hero-hud .portrait:after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed rgba(255,207,138,.28); }
+  .hero-hud .info { display: flex; flex-direction: column; gap: 4px; }
+  .hero-hud .row1 { display: flex; align-items: baseline; gap: 8px; }
+  .hero-hud .nm { font-size: 15px; letter-spacing: 2px; font-family: "Songti SC", "STSong", serif; font-weight: 700; color: #f8efdd; text-shadow: 0 1px 10px rgba(0,0,0,.85); }
+  .hero-hud .lv { font-family: "SF Mono", Menlo, monospace; font-size: 9px; letter-spacing: 1px; color: #ffd294; }
+  .hudbar { position: relative; width: 224px; height: 6px; border-radius: 4px; background: rgba(2,6,14,.7); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .hudbar > i { display: block; height: 100%; border-radius: 4px; }
+  .hudbar.hp > i { width: 86%; background: linear-gradient(90deg, #6de0d0, #b9f6dc 55%, #ffd794); box-shadow: 0 0 8px rgba(120,235,215,.5); }
+  .hudbar.en { width: 176px; height: 4px; }
+  .hudbar.en > i { width: 63%; background: linear-gradient(90deg, #6f8cff, #a37cff); box-shadow: 0 0 8px rgba(130,120,255,.6); }
+  .hero-hud .nums { display: flex; justify-content: space-between; width: 224px; font-family: "SF Mono", Menlo, monospace; font-size: 8px; color: #a9b8db; letter-spacing: .5px; }
+  .hero-hud .nums b { color: #ecf3ff; font-weight: 500; }
+
+  /* skills bottom-center */
+  .skills { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 10px; }
+  .skill { position: relative; width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(160,190,255,.24); background: linear-gradient(180deg, rgba(22,30,62,.78), rgba(7,10,24,.84)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; place-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.1); }
+  .skill svg { width: 20px; height: 20px; color: #c7dcff; filter: drop-shadow(0 0 6px rgba(140,190,255,.5)); }
+  .skill kbd { position: absolute; right: 3px; bottom: 2px; font-family: "SF Mono", Menlo, monospace; font-size: 6.5px; color: #a9b8d8; background: rgba(3,6,14,.7); border: 1px solid rgba(160,190,255,.2); border-radius: 3px; padding: 0 3px; line-height: 10px; }
+  .skill.active { border-color: rgba(255,207,138,.8); background: linear-gradient(180deg, rgba(70,46,26,.82), rgba(16,10,9,.86)); box-shadow: 0 0 18px rgba(255,181,96,.35), inset 0 1px 0 rgba(255,235,200,.25); }
+  .skill.active svg { color: #ffe2b1; filter: drop-shadow(0 0 7px rgba(255,190,110,.8)); }
+  .skill.active kbd { color: #ffe3b6; border-color: rgba(255,207,138,.4); }
+  .skill.ult { width: 54px; height: 54px; border-radius: 16px; border-color: rgba(255,207,138,.55); }
+  .skill.ult svg { width: 25px; height: 25px; color: #ffe7bb; }
+  .skill.ult:before { content: ""; position: absolute; inset: -5px; border-radius: 19px; border: 1px solid rgba(255,207,138,.28); border-top-color: rgba(255,207,138,.95); animation: spin 8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .skills .cap { position: absolute; top: -19px; left: 0; right: 0; text-align: center; font-size: 8px; letter-spacing: 2.4px; color: #aebcda; white-space: nowrap; }
+
+  /* objective bottom-right */
+  .objective { position: absolute; right: 30px; bottom: 30px; display: flex; align-items: center; gap: 12px; text-align: right; }
+  .objective .txt { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+  .objective .k { font-size: 8px; letter-spacing: 3px; color: #ffd79d; }
+  .objective .v { font-size: 13px; letter-spacing: 1.5px; color: #f2f1e7; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+  .objective .d { font-family: "SF Mono", Menlo, monospace; font-size: 8px; letter-spacing: 1px; color: #93a4c8; }
+  .objective .ring { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,207,138,.38); display: grid; place-items: center; background: radial-gradient(circle, rgba(255,197,110,.16), rgba(6,10,22,.4)); }
+  .objective .ring svg { width: 21px; height: 21px; color: #ffd89f; }
+  .objective .ring:after { content: ""; position: absolute; }
+
+  /* stage (making-of) switcher */
+  .stages { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); width: 194px; padding: 13px 12px 11px; border-radius: 14px; background: linear-gradient(180deg, rgba(8,12,28,.78), rgba(4,7,17,.82)); border: 1px solid rgba(150,180,255,.18); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 34px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.07); }
+  .stages .hd { display: flex; align-items: center; justify-content: space-between; padding: 0 3px 8px; border-bottom: 1px solid rgba(150,180,255,.12); margin-bottom: 6px; }
+  .stages .hd .k { font-size: 9px; letter-spacing: 2.6px; color: #ffd9a5; }
+  .stages .hd .n { font-family: "SF Mono", Menlo, monospace; font-size: 7.5px; letter-spacing: 1.2px; color: #7f8fb3; }
+  .stages button.st { display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 7px; border-radius: 8px; text-align: left; color: #b9c5e1; transition: .2s; }
+  .stages button.st:hover { background: rgba(140,170,255,.08); color: #e5edff; }
+  .stages button.st .no { font-family: "SF Mono", Menlo, monospace; font-size: 8px; color: #7385aa; width: 14px; }
+  .stages button.st .lb { font-size: 11px; letter-spacing: 1.2px; }
+  .stages button.st .en { font-family: "SF Mono", Menlo, monospace; font-size: 7.5px; letter-spacing: .5px; color: #7485a8; margin-left: auto; }
+  .stages button.st .bar { display: inline-block; width: 12px; height: 1px; background: rgba(150,180,255,.25); }
+  .stages button.st.on { background: linear-gradient(90deg, rgba(255,194,110,.2), rgba(255,194,110,.04)); color: #ffe6be; }
+  .stages button.st.on .no { color: #ffd08d; }
+  .stages button.st.on .lb { color: #fff0d5; }
+  .stages button.st.on .en { color: #d4aa72; }
+  .stages button.st.on .bar { background: #ffc87c; box-shadow: 0 0 6px #ffc87c; }
+  .stages .desc { margin: 8px 3px 2px; padding-top: 8px; border-top: 1px solid rgba(150,180,255,.12); font-size: 8.5px; line-height: 1.55; letter-spacing: .4px; color: #99a9c8; min-height: 26px; }
+
+  .foot { position: absolute; left: 30px; bottom: 7px; font-family: "SF Mono", Menlo, monospace; font-size: 6.5px; letter-spacing: 1.6px; color: #5f6f94; }
+  .foot b { color: #94a4c4; font-weight: 500; }
+  .hint { position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); font-size: 8px; letter-spacing: 1.6px; color: #7b89ab; white-space: nowrap; }
+
+  body:not([data-stage="final"]) .hud-final,
+  body:not([data-stage="final"]) .hud-boss,
+  body:not([data-stage="final"]) .hud-hero { opacity: 0; pointer-events: none; }
+  .hud-final, .hud-boss, .hud-hero { transition: opacity .35s ease; }
+  body[data-stage="wireframe"] .shade.top, body[data-stage="wireframe"] .shade.bottom, body[data-stage="wireframe"] .shade.left,
+  body[data-stage="blockout"] .shade.top, body[data-stage="blockout"] .shade.bottom, body[data-stage="blockout"] .shade.left { opacity: .5; }
+  body.nohud #xb3d-ui { display: none; }
+  body.shot #xb3d-ui { display: none; }
+
+  @media (max-width: 980px) {
+    .hint { display: none; }
+    .brand .t1 { font-size: 25px; letter-spacing: 3px; }
+    .brand { left: 18px; top: 16px; }
+    .top-right { right: 16px; top: 18px; }
+    .boss { top: 82px; width: 260px; }
+    .stages { right: 12px; width: 166px; }
+    .hero-hud { left: 16px; bottom: 18px; }
+    .objective { right: 16px; bottom: 18px; }
+    .skills { bottom: 18px; }
+  }
+  @media (max-width: 760px) {
+    .boss, .objective, .foot { display: none; }
+    .stages { top: auto; bottom: 86px; transform: none; width: 148px; }
+    .hero-hud .hudbar, .hero-hud .nums { width: 150px; }
+    .skills { transform: translateX(-50%) scale(.82); transform-origin: bottom center; }
+  }
+</style>
+</head>
+<body data-stage="final">
+<div id="xb3d-canvas-wrap"></div>
+
+<div id="xb3d-ui">
+  <div class="shade top"></div>
+  <div class="shade bottom"></div>
+  <div class="shade left"></div>
+
+  <div class="brand">
+    <svg class="emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="eg1" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff0cc"/><stop offset=".5" stop-color="#ffc478"/><stop offset="1" stop-color="#ff9748"/>
+        </linearGradient>
+        <radialGradient id="eg2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 24) rotate(90) scale(9)">
+          <stop stop-color="#fff9ed"/><stop offset=".45" stop-color="#ffd694"/><stop offset="1" stop-color="#a35b2e" stop-opacity=".1"/>
+        </radialGradient>
+      </defs>
+      <circle cx="24" cy="24" r="18.6" stroke="url(#eg1)" stroke-width="2.2"/>
+      <circle cx="24" cy="24" r="14.3" stroke="#ffd89a" stroke-opacity=".45" stroke-width="0.8" stroke-dasharray="1.6 3.4"/>
+      <circle cx="24" cy="24" r="7.4" fill="#04060e" stroke="url(#eg1)" stroke-width="1.7"/>
+      <circle cx="24" cy="24" r="8.6" stroke="#ffe7b8" stroke-opacity=".5" stroke-width="0.7"/>
+      <path d="M24 2.4l1.9 5.8 5.8 1.9-5.8 1.9L24 17.8l-1.9-5.8-5.8-1.9 5.8-1.9L24 2.4Z" fill="url(#eg1)"/>
+      <path d="M24 30.2l1.9 5.8 5.8 1.9-5.8 1.9-1.9 5.8-1.9-5.8-5.8-1.9 5.8-1.9 1.9-5.8Z" fill="url(#eg1)" opacity=".8"/>
+    </svg>
+    <div>
+      <div class="t1">星陨之门</div>
+      <div class="t2"><i></i>STARFALL GATE<span style="opacity:.55">/</span><span id="xb-echo">永夜回响</span><i style="transform:scaleX(-1)"></i></div>
+      <div class="t3"><b>3D</b> · CONCEPT SHOWCASE · <b>REALTIME</b></div>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <div class="pill"><span class="live"></span><span id="xb-live">实时预览</span></div>
+    <div class="pill"><span class="mono"><span id="xb-fps">60</span> FPS</span><span style="opacity:.35">·</span><span class="mono">WebGL 2</span></div>
+    <div class="pill dim">HDR · PBR · BLOOM</div>
+  </div>
+
+  <div class="boss hud-boss">
+    <div class="name"><span id="xb-boss-name">星陨守卫 · 守望者</span> <small>LV. 30</small></div>
+    <div class="bar"><i></i></div>
+    <div class="sub" id="xb-stage-sub">STAGE 1 / 3 &nbsp;·&nbsp; 门之回响</div>
+  </div>
+
+  <div class="hero-hud hud-hero hud-final">
+    <div class="portrait">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="color:#ffdba2">
+        <path d="M12 2.6l2.2 5.8 5.8 2.2-5.8 2.2L12 18.6l-2.2-5.8L4 10.6l5.8-2.2L12 2.6Z" fill="rgba(255,215,150,.16)"/>
+        <path d="M12 17.2v4.6M9.2 19.6h5.6" stroke-width="1.1"/>
+        <circle cx="12" cy="10.6" r="1.4" fill="#fff2d7" stroke="none"/>
+      </svg>
+    </div>
+    <div class="info">
+      <div class="row1"><span class="nm" id="xb-hero-name">星行者</span><span class="lv" id="xb-hero-sub">LV. 12 &nbsp;·&nbsp; 无名之刃</span></div>
+      <div class="hudbar hp"><i></i></div>
+      <div class="nums"><span>HP <b>2,340</b> / 2,600</span><span id="xb-energy">星能 <b>63</b>%</span></div>
+      <div class="hudbar en"><i></i></div>
+    </div>
+  </div>
+
+  <div class="skills hud-hero hud-final">
+    <div class="cap">SKILLS · 1 — 4</div>
+    <button class="skill" aria-label="星刃斩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M15.5 4.5L19.5 8.5M4 15.5l4 4"/><path d="M11 8l5 5" opacity=".5"/></svg><kbd>1</kbd></button>
+    <button class="skill active" aria-label="残影步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l4 5-4 5M10 7l4 5-4 5M17 7l4 5-4 5"/></svg><kbd>2</kbd></button>
+    <button class="skill" aria-label="星环守"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.4c0 4.3-2.9 7.6-7 9.6-4.1-2-7-5.3-7-9.6V6l7-3Z"/><circle cx="12" cy="11" r="2.2"/></svg><kbd>3</kbd></button>
+    <button class="skill ult" aria-label="星陨"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.1L20.5 12l-6.1 2.4L12 20.5l-2.4-6.1L3.5 12l6.1-3.9L12 2Z"/><circle cx="12" cy="12" r="7.8" stroke-dasharray="1.4 3.1" opacity=".6"/><circle cx="12" cy="12" r="1.6" fill="#fff0d5" stroke="none"/></svg><kbd>4</kbd></button>
+  </div>
+
+  <div class="objective hud-final">
+    <div class="txt">
+      <span class="k" id="xb-obj-k">主线目标 · OBJECTIVE</span>
+      <span class="v" id="xb-obj-v">唤醒沉眠的星门</span>
+      <span class="d" id="xb-obj-d">距离 24m &nbsp;·&nbsp; 星核 0 / 3</span>
+    </div>
+    <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.2"/><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3"/></svg></div>
+  </div>
+
+  <aside class="stages" aria-label="制作阶段 / Making of">
+    <div class="hd"><span class="k" id="xb-mk">制作阶段</span><span class="n">MAKING OF</span></div>
+    <button class="st" data-stage="blockout"><span class="no">01</span><span class="lb" data-lb="blockout">白模</span><span class="bar"></span><span class="en">BLOCKOUT</span></button>
+    <button class="st" data-stage="wireframe"><span class="no">02</span><span class="lb" data-lb="wireframe">线框</span><span class="bar"></span><span class="en">WIREFRAME</span></button>
+    <button class="st" data-stage="lighting"><span class="no">03</span><span class="lb" data-lb="lighting">灯光</span><span class="bar"></span><span class="en">LIGHTING</span></button>
+    <button class="st" data-stage="final"><span class="no">04</span><span class="lb" data-lb="final">成片</span><span class="bar"></span><span class="en">FINAL</span></button>
+    <div class="desc" id="stage-desc">PBR 材质 · HDR 灯光 · Bloom · 体积光 · 实时粒子 · 调色</div>
+  </aside>
+
+  <div class="foot"><b>STARRY STUDIO</b> &nbsp;·&nbsp; 3D SHOWCASE &nbsp;·&nbsp; 100% CODE-GENERATED</div>
+  <div class="hint" id="xb-hint">移动鼠标 · 镜头视差 &nbsp;/&nbsp; 点击右侧切换制作阶段</div>
+</div>
+
+<script>
+  var XB3D_LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+  if (XB3D_LANG === 'en') document.documentElement.lang = 'en';
+  var XB3D_T = {
+    zh: {
+      echo: '永夜回响', live: '实时预览', boss: '星陨守卫 · 守望者', stageSub: 'STAGE 1 / 3 \u00a0·\u00a0 门之回响',
+      hero: '星行者', heroSub: 'LV. 12 \u00a0·\u00a0 无名之刃', energy: '星能 <b>63</b>%',
+      objK: '主线目标 · OBJECTIVE', objV: '唤醒沉眠的星门', objD: '距离 24m \u00a0·\u00a0 星核 0 / 3',
+      mk: '制作阶段', hint: '移动鼠标 · 镜头视差 \u00a0/\u00a0 点击右侧切换制作阶段',
+      lb: { blockout: '白模', wireframe: '线框', lighting: '灯光', final: '成片' },
+      desc: {
+        blockout: '白模 Blockout — 先定机位、尺度与动线：全部素材退成素模，只留构图。',
+        wireframe: '线框 Wireframe — 检查拓扑与弧线：石环、符文、碎岛逐件建出。',
+        lighting: '灯光 Lighting — PBR 材质 × HDR 冷暖光 × 体积雾，建立世界的情绪。',
+        final: '成片 Final — PBR 材质 · HDR 灯光 · Bloom · 体积光 · 实时粒子 · 调色'
+      }
+    },
+    en: {
+      echo: 'EVERNIGHT ECHO', live: 'Live preview', boss: 'Starfall Warden', stageSub: 'STAGE 1 / 3 \u00a0·\u00a0 ECHO OF THE GATE',
+      hero: 'Starwalker', heroSub: 'LV. 12 \u00a0·\u00a0 Nameless Blade', energy: 'ENERGY <b>63</b>%',
+      objK: 'MAIN OBJECTIVE', objV: 'Awaken the sleeping gate', objD: '24m away \u00a0·\u00a0 Star core 0 / 3',
+      mk: 'Stages', hint: 'Move mouse · camera parallax \u00a0/\u00a0 switch passes on the right',
+      lb: { blockout: 'Blockout', wireframe: 'Wireframe', lighting: 'Lighting', final: 'Final' },
+      desc: {
+        blockout: 'Blockout — camera, scale and route first: everything drops to clay so only composition stays.',
+        wireframe: 'Wireframe — check topology and silhouettes: ring stones, runes, shards and blade.',
+        lighting: 'Lighting — PBR materials × HDR warm/cool lights × volumetric haze build the mood.',
+        final: 'Final — PBR · HDR lighting · bloom · volumetric light · live particles · ACES grade.'
+      }
+    }
+  };
+  var XB3D_STR = XB3D_T[XB3D_LANG];
+  (function () {
+    function set(id, text, html) { var e = document.getElementById(id); if (!e) return; if (html) e.innerHTML = text; else e.textContent = text; }
+    set('xb-echo', XB3D_STR.echo); set('xb-live', XB3D_STR.live); set('xb-boss-name', XB3D_STR.boss);
+    set('xb-stage-sub', XB3D_STR.stageSub, true); set('xb-hero-name', XB3D_STR.hero); set('xb-hero-sub', XB3D_STR.heroSub, true);
+    set('xb-energy', XB3D_STR.energy, true); set('xb-obj-k', XB3D_STR.objK); set('xb-obj-v', XB3D_STR.objV); set('xb-obj-d', XB3D_STR.objD, true);
+    set('xb-mk', XB3D_STR.mk); set('xb-hint', XB3D_STR.hint, true);
+    var lbs = document.querySelectorAll('.stages .st .lb');
+    for (var i = 0; i < lbs.length; i++) lbs[i].textContent = XB3D_STR.lb[lbs[i].getAttribute('data-lb')] || lbs[i].textContent;
+    var d = document.getElementById('stage-desc');
+    if (d) d.textContent = XB3D_STR.desc[document.body.getAttribute('data-stage') || 'final'] || '';
+  })();
+  window.__XB3D_HOOK = function (stage) {
+    var b = document.body;
+    if (b) b.dataset.stage = stage;
+    var sts = document.querySelectorAll('.stages .st');
+    for (var i = 0; i < sts.length; i++) sts[i].classList.toggle('on', sts[i].getAttribute('data-stage') === stage);
+    var d = document.getElementById('stage-desc');
+    if (d) d.textContent = XB3D_STR.desc[stage] || '';
+  };
+</script>
+<script src="./app.js"></script>
+<script>
+  (function () {
+    var sts = document.querySelectorAll('.stages .st');
+    for (var i = 0; i < sts.length; i++) (function (el) {
+      el.addEventListener('click', function () {
+        try { window.__XB3D && window.__XB3D.setStage(el.getAttribute('data-stage')); } catch (e) {}
+      });
+    })(sts[i]);
+    setInterval(function () {
+      try { var el = document.getElementById('xb-fps'); if (el && window.__XB3D) el.textContent = String(Math.round(window.__XB3D.fps || 60)); } catch (e) {}
+    }, 500);
+  })();
+</script>
+</body>
+</html>

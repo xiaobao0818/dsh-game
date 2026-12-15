@@ -6,12 +6,21 @@
 > 环境：macOS arm64 · DSH Desktop（Electron）· 1920×1080 · Chrome 158 · Cocos Creator 3.8.8 · `deepseek-account/deepseek-flash · max`
 > 设计规范：[docs/UI-GUIDE.md](docs/UI-GUIDE.md) · 操作手册：[docs/PREVIEW.md](docs/PREVIEW.md) · 证据：[evidence/v2.3/](evidence/v2.3/README.md)
 
+### 追加（同日 · v2.3.1）：3D 概念演示《星陨之门》 — 插件页实时 WebGL 3D 游戏演示 + 六道 3D 制作工序
+
+| 用户要求 | 交付 | 验证 |
+|---|---|---|
+| 「更酷炫的图片／实时预览要是 3D 游戏演示／整讲一个 3D 游戏怎么去做／顶级画面质量、3A 制作水平／只在 DSH 插件里渲染」 | ① **`plugins.detail.section` 实时 3D 区块**：Three.js + 自定义 GLSL + 程序化 Canvas 天空 + `Reflector` 镜面海 + `GodRays → Bloom → ACES → Grade` 后处理；《星陨之门 · 永夜回响》星门/日食漩涡/孤塔/栈道/碎岛/星行者/灯火/760 粒子/星芒。② **四道制作阶段**（白模 / 线框 / 灯光 / 成片）右侧一键切；**六道工序卡**（概念→白模→线框→灯光→成片→24 门禁表盘）；`plugins.detail.badge`「▶ 3D 实机演示」。③ 封面 `docs/preview3d.{zh,en}.webp`（1280×720）+ DETAIL alt + 新 `meta.description`；`engine/studio/intro3d/`（`scene.js` ~1080 行 / `app.js` 627KB / `index.html` / `cover.html` / `stills/` / `tools/`）。 | ✅ 深色实拍 `evidence/v2.3/plugin-intro-3d/01..04`（v2.3.1、3D 封面、131 FPS 实时块、六卡、点白模实时切换）；浅色 + English `05/06`；`?shot` / `?still` / `?lang=en` CDP 验证 |
+| 3A 级画面 & 火力全开 | 画面：2048×1024 程序化星空（星云/极光/银河/带环行星/螺旋星系/远山/尖塔/断拱）、实时平面反射海、对数极坐标 fbm 星门 portal、34 符文环、PBR+PMREM、体积雾、GodRays、UnrealBloom、ACES、split-tone/CA/暗角/grain；HUD（Boss 条 / 角色 / 技能 / 目标 / 制作阶段 / FPS）；中英双语；`108–145 FPS`。 | ✅ 实机 DSH 窗口 + CDP 静帧（`stills/step-01..05*.webp` 1280×720）；工具 `tools/build.sh` / `tools/capture.mjs` 可复现；`docs/3D-SHOWCASE.md` |
+| 只讲 DSH 插件里渲染，不假装引擎会做 3D | 页面标注 `3D · CONCEPT SHOWCASE`；脚注与 `meta.description` 明确「3D 为介绍用概念视觉；引擎当前产出 HTML5 / Cocos Creator 3.8 游戏」；未改引擎能力/工具契约。 | ✅ 文案核对：zh/en description + section 脚注；`engine/studio/intro3d/README.md` 同样注明 |
+| 版本 / 缓存 / 集成 | `2.3.0 → 2.3.1`；`docs/preview3d.*` 新文件名；`hub.mjs` `/intro3d/*` 路由；`package.json` 加 `@deepseek-ai/dsh-client-ui-plugin-manager`；`client.js` 新增 `Intro3DSection`/`Intro3DBadge`；删除旧 `docs/poster` 与旧 `plugin-intro`。 | ✅ 发现 DSH detail 缓存 key=`(name,version,language)`：不改版本会读旧 detail/旧图；bump 后 v2.3.1 新封面生效；`evidence/v2.3/README.md`、`CHANGELOG` 记录 |
+
 ### 追加（同日 · v2.3.0）：插件介绍页「一图看懂」代码生成主视觉
 
 | 用户要求 | 交付 | 验证 |
 |---|---|---|
 | 插件介绍不要大量文字，直接用代码生成酷炫顶级的渲染图 / 示意图功能讲解图 | ① `meta.detail` 从整本 `docs/PREVIEW.md` 改为 **只有一行图片** 的 `docs/DETAIL.zh.md` / `DETAIL.en.md`；`meta.description` 压到 3 行内。② **代码生成主视觉** `docs/preview.{zh,en}.webp`（640×300 设计稿 / 1280×600 2×，~96KB）：星夜实景渲染（一句话气泡 → 合成棋盘实时预览 → 选区准星 → AI 开发引导浮卡 → 演示视频审片）+ 底部 6 格功能图例（一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 门禁）。③ 生成器 `docs/poster/generate.mjs`：HTML/CSS/内联 SVG + 中英短文案 + Chrome headless + cwebp；3× 大图供 README。 | ✅ DSH 插件页深/浅主题实拍 `evidence/v2.3/plugin-intro/plugin-detail-{dark,light}.jpg`（+ before）；旧长文消失、无诊断、一屏看完；WebP 96KB；中英版本与 alt 齐全；`package.json.files` 已含 docs |
-| 火力全开 | 主视觉包含 1 个代码绘制游戏棋盘（5×3、3 级单位、合成弧光）、5 角色头像、3 条方案、选区准星与标签、胶片带、金/紫/蓝极光、星点/星芒、透视网格、玻璃卡片、3 枚状态药丸；同一张图讲完 6 大能力 + 顶栏入口 | ✅ 生成器可一条命令复现：`node docs/poster/generate.mjs --large`；`docs/poster/README.md` 有内容地图/设计说明 |
+| 火力全开 | 主视觉包含 1 个代码绘制游戏棋盘（5×3、3 级单位、合成弧光）、5 角色头像、3 条方案、选区准星与标签、胶片带、金/紫/蓝极光、星点/星芒、透视网格、玻璃卡片、3 枚状态药丸；同一张图讲完 6 大能力 + 顶栏入口 | ✅ 生成器可一条命令复现：`node docs/poster/generate.mjs --large`（旧 2D 生成器，已随 v2.3.1 清理） |
 
 
 

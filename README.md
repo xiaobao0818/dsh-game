@@ -6,12 +6,12 @@
 
 这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 **11 个模型工具**、`/xb-game` 命令、一个随包 skill，以及 **v2.3「星夜工作台」右侧栏实时游戏工作台**（`client.js`）。
 
-## 插件介绍：一图看懂（代码生成的主视觉）
+## 插件介绍：3D 概念演示《星陨之门》（实时 WebGL）
 
-![一图看懂：小宝游戏引擎 DSH 插件介绍主视觉](docs/poster/preview.zh.large.webp)
+![星陨之门 · 3D 概念演示主视觉](docs/preview3d.zh.webp)
 
-> DSH 插件页「小宝游戏引擎 → 介绍」现在展示的就是这张 **640×300 主视觉**（2× 输出 WebP）+ 3 行精简描述，不再铺整本操作手册。
-> 画面由 [`docs/poster/generate.mjs`](docs/poster/generate.mjs) 用代码生成（HTML/CSS/SVG → Chrome headless → WebP；中英双语两版）：一句话/资料 → 实时预览 → 选区 AI 直接改 → 5 角色 AI 引导 → 演示视频 AI 审片 → 24 门禁。设计说明/重生成命令见 [`docs/poster/README.md`](docs/poster/README.md)；详情文档 [`docs/DETAIL.zh.md`](docs/DETAIL.zh.md) / [`docs/DETAIL.en.md`](docs/DETAIL.en.md)；完整手册仍在 [`docs/PREVIEW.md`](docs/PREVIEW.md)。
+> DSH 插件页「小宝游戏引擎 → 介绍」在 v2.3.1 升级为一场**可直接操作的 3D 概念演示**：实时 WebGL 渲染《星陨之门 · 永夜回响》+ 四道制作阶段（白模 / 线框 / 灯光 / 成片，右侧面板一键切换）+ 六道 3D 制作工序卡片（概念 → 白模 → 线框 → 灯光 → 成片 → 交付）。标题旁「▶ 3D 实机演示」可一键跳到演示；移动鼠标有镜头视差。**全部像素由代码生成**——Three.js + 自定义 GLSL + 程序化 Canvas 天空 + 实时镜面海反射 + Bloom / GodRays / ACES；没有预渲染视频、外链素材或模型文件。源码：[`engine/studio/intro3d/`](engine/studio/intro3d/)；说明：[`docs/3D-SHOWCASE.md`](docs/3D-SHOWCASE.md)。
+> 详情文档仍只有一行图片：[`docs/DETAIL.zh.md`](docs/DETAIL.zh.md) / [`docs/DETAIL.en.md`](docs/DETAIL.en.md)（`docs/preview3d.{zh,en}.webp`，1280×720）。完整操作手册见 [`docs/PREVIEW.md`](docs/PREVIEW.md)。3D 演示为介绍用概念视觉；引擎当前产出 HTML5 / Cocos Creator 3.8 游戏。
 
 - **资料工作流**：导入资料 → 结构化规格（`game-spec.json`）→ 原生 Cocos 生成 → 构建/游玩验收 → 用改过的规格增量更新。
 - **原生 Cocos**：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、Unit/Enemy/Pickup/PopText 四个 Prefab（节点池复用）、可在 Inspector 改的序列化字段（颜色、timeScale、Prefab 引用）、资源 PNG/WAV + 稳定 uuid。

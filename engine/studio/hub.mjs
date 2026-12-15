@@ -30,7 +30,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE_DIR = path.resolve(HERE, '..');
 const REPO_DIR = path.resolve(ENGINE_DIR, '..');
 const CLI = path.join(ENGINE_DIR, 'forge.mjs');
-const VERSION = '2.3.0';
+const VERSION = '2.3.1';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.map': 'application/json', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
@@ -205,6 +205,18 @@ export function createHub(ctx, { engineDir = ENGINE_DIR } = {}) {
     if (method === 'OPTIONS' && pathname.startsWith('/api/')) {
       if (!originAllowed(req.headers.origin)) { res.writeHead(403); res.end(); return; }
       res.writeHead(204, { ...corsHeaders(req), 'Access-Control-Max-Age': '600' }); res.end(); return;
+    }
+    // 3D 概念演示（DSH 插件详情页内嵌）：静态资源，仅本机回环可达
+    if ((pathname === '/intro3d' || pathname.startsWith('/intro3d/')) && (method === 'GET' || method === 'HEAD')) {
+      const root = path.join(ENGINE_DIR, 'studio', 'intro3d');
+      const rel = pathname === '/intro3d' || pathname === '/intro3d/' ? 'index.html' : pathname.slice('/intro3d/'.length);
+      const abs = path.resolve(root, rel);
+      if (!abs.startsWith(root + path.sep) || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('404'); return; }
+      const ext = path.extname(abs).toLowerCase();
+      const body = fs.readFileSync(abs);
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Content-Length': body.length, 'X-Content-Type-Options': 'nosniff' });
+      if (method === 'HEAD') res.end(); else res.end(body);
+      return;
     }
     // 预览壳页
     let m = /^\/p\/([^/]+)\/?$/.exec(pathname);

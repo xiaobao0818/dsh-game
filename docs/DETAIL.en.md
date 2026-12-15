@@ -1,1 +1,1 @@
-![Starry Studio key visual: one sentence or a docs pack becomes a complete game — live preview, selection AI direct edit, a 5-role AI Director, demo video AI review, and 24 delivery gates](preview.en.webp)
+![Starfall Gate 3D concept key visual: a live WebGL ring-gate over a starry abyss with a lone swordbearer; below it, a switchable Blockout / Wireframe / Lighting / Final 3D demo and the six-step making-of: Concept, Blockout, Wireframe, Lighting, Final, Delivery](preview3d.en.webp)

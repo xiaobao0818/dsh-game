@@ -1,14 +1,31 @@
 # 更新日志
 
+## v2.3.1 · 插件介绍升级：实时 3D 概念演示《星陨之门》 + 六道 3D 制作工序
+
+> 用户原话：「我想要的是更酷炫的图片。你的实时预览我希望是一个 3D 游戏的一个演示，然后介绍里面也是整讲一个 3D 游戏怎么去做的，要有顶级的画面质量，3A 的制作水平。注意，我只是讲在 DSH 的插件里面要去渲染这样一个东西。火力全开，不限预算，做到你能做到的最好，你能想到的最好水平。」
+
+### 不是换图，是把「介绍」换成一场实时渲染的 3D 游戏演示
+- **新增插件详情槽位区块（`plugins.detail.section`）**：`client.js` 的 `Intro3DSection` 在来源信息后渲染 16:9 的 **实时 WebGL iframe**（`<hub>/intro3d/?lang=zh|en`）+ 六道工序卡片 + 24 门禁表盘 + 概念演示脚注；`Intro3DBadge` 注册 `plugins.detail.badge` → 标题旁「▶ 3D 实机演示」药丸，点击平滑滚到区块。`package.json.dsh.client.inject` 增加 `@deepseek-ai/dsh-client-ui-plugin-manager`。
+- **《星陨之门 · 永夜回响》——100% 代码生成的 3D 场景**（`engine/studio/intro3d/scene.js`，~1080 行）：14m 石环星门 + 日食紫色旋涡 portal（自定义对数极坐标 fbm shader）+ 16 石墩 + 34 符文环；镜面海（`Reflector` + 自定义 `StarfallWater`：实时平面反射 / 波纹 / 菲涅尔 / 星门辉光 / 雾）；6 孤塔、11 段栈道、26 碎岛、前景岩、芦苇、灯火、760 粒子、14 星芒；程序化 Canvas 天空（星云 / 极光 / 银河 / 带环行星 / 螺旋星系 / 远山 / 尖塔 / 断拱 / 1100 星）；星行者主角（rim shader / 程序化剑刃 / 围巾）；PBR + PMREM 环境反射 + 冷月/暖金/紫金点光 + FogExp2 + 雾团；后处理 `GodRays → UnrealBloomPass → OutputPass(ACES) → GradePass`（split-tone / CA / 暗角 / film grain）。**无预渲染视频、外链素材、模型或字体文件**。
+- **四道制作阶段实时可切**（右侧「制作阶段」面板）：`01 白模 Blockout`（灰模 + 网格 + 暗色背景，HUD 自动隐藏）→ `02 线框 Wireframe` → `03 灯光 Lighting`（无 Bloom/调色/HUD）→ `04 成片 Final`（全量后处理 + 粒子 + HUD）。`setStage()` 同时更新阶段说明、高亮、HUD 显隐；切回成片即恢复。
+- **六道 3D 制作工序**：概念 → 白模 → 线框 → 灯光 → 成片 → 交付。前五张卡为同一场景的确定性截帧（`stills/step-01..05*.webp`，1280×720；成片有中/英两版），第 6 张为纯 CSS/SVG「24 GATES」交付表盘。中英双语（`Intro3DSection` 按 `document.documentElement.lang` 选 lang；iframe 的 `?lang=en` 切换整套 HUD / 阶段名 / 阶段描述）。
+- **实时交互**：鼠标移动 → 镜头视差；镜头慢漂移 + 呼吸；`requestAnimationFrame` 全实时（DSH 硬件 WebGL 实测 **108–145 FPS**）。`?shot=1&stage=...` 为无 HUD 静帧，`?still=1&t=2.2&lang=` 为带 HUD 确定性帧；`?t` 指定时间。
+- **详情封面替换**：`docs/DETAIL.zh.md` / `DETAIL.en.md` → `docs/preview3d.{zh,en}.webp`（1280×720，`cover.html` 用 clean still 合成标题 lockup + 流程条；~114 KB）；旧 2D `docs/preview.*.webp` 删除。`meta.description` 重写：3D 概念演示 + 六工序 → 真实工作流 → 边界；并明确「3D 为介绍用概念视觉；引擎当前产出 HTML5 / Cocos Creator 3.8 游戏」。
+- **缓存坑（已解决并记录）**：DSH detail 缓存 key = `(name, version, language)`（`detail-store.ts`）。只改 detail 文档/图片、不改版本 → 仍读旧 detail（旧图路径）。**bump `2.3.0 → 2.3.1`** + 新文件名 `preview3d.*` 后生效。`hub.mjs` 新增 `GET /intro3d/*` 本机回环静态路由（`engine/studio/intro3d`）。
+- **真机验收**：DSH v2.3.1 深色：封面 + 徽标 + 3 行新描述 → 3D 区块（131 FPS）→ 六卡 → CUA 点「白模」实时切阶段 → 切回「成片」；浅色主题、English UI 实拍；`evidence/v2.3/plugin-intro-3d/`（01–06）。`docs/3D-SHOWCASE.md` / `engine/studio/intro3d/README.md` / `tools/{build.sh,capture.mjs}` 记录重建、截帧与坑。
+- **清理**：删除 v2.3.0 的 `docs/poster/`（2D 生成器 / large webp）、`evidence/v2.3/plugin-intro/`（2D 实拍）、旧 `docs/preview.*.webp`；README / UI-GUIDE §10 / PREVIEW / DELIVERY / evidence README 同步为 3D 版本。
+
+---
+
 ## v2.3.0 · 追加：DSH 插件介绍页「一图看懂」代码生成主视觉
 
 > 同日追加（版本号仍为 v2.3.0；界面/功能不变，只改插件介绍页与美术资产）。用户原话：「我想要给小宝引擎 DeepSeek 插件里面的介绍，你直接用代码生成非常酷炫顶级的渲染图和示意图功能讲解图，在小宝引擎插件 DSH 里插件里面不要有大量的文字，直接用代码生成的酷炫图片来讲解，做出介绍。火力全开。」
 
 ### 插件详情页：从「整本手册」变成「一张图」
 - **`locale` 的 `meta.detail` 改指向 `docs/DETAIL.zh.md` / `DETAIL.en.md`**（此前指向 `docs/PREVIEW.md`，插件页会展开整本操作手册 → 大量文字）。两个 DETAIL 文档严格 **只有一行图片**（DSH 插件详情规范：one feature image per bundle），带完整中文/英文 alt；`meta.description` 压缩为 3 行内（能力 + 顶栏「游戏」入口 + AI 模型/本机回环/只改所选工程等边界）。
-- **主视觉 `docs/preview.zh.webp` / `preview.en.webp`**：640×300 设计稿（2× 输出 1280×600，~96KB），**全部由代码生成**：[`docs/poster/generate.mjs`](docs/poster/generate.mjs) = HTML/CSS + 内联 SVG 棋盘/单位/星点 + 中英短文案表 → Chrome headless 截图 → cwebp。无外部图片/字体/设计稿。
+- **主视觉 `docs/preview.zh.webp` / `preview.en.webp`**：640×300 设计稿（2× 输出 1280×600，~96KB），**全部由代码生成**：`docs/poster/generate.mjs`（已随 v2.3.1 清理） = HTML/CSS + 内联 SVG 棋盘/单位/星点 + 中英短文案表 → Chrome headless 截图 → cwebp。无外部图片/字体/设计稿。
   - 画面 =「渲染」+「示意图」：顶栏 BrandMark + 一句话 tagline + `自动验收 9/9 / DSH PLUGIN / v2.3` 药丸；左「一句话 / 一份资料」玻璃气泡（MD·CSV·XLSX·PDF·IMG）→ 中央「实时预览」合成棋盘（5×3 格、青/紫/金单位、合成弧光、开始游戏/选关/齿轮、**选区准星 + `选区 → AI 直接改`**）；右 **AI 开发引导**浮卡（5 角色头像 `关/数/玩/美/QA` + 制作人、3 条带排名/★首选的方案）；左下 **演示视频 · AI 审片 38** 胶片带；底部 6 格功能图例：一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 道门禁。
-  - 3× 大图（1920×900）用于 README：`docs/poster/preview.{zh,en}.large.webp`；生成/设计说明见 [`docs/poster/README.md`](docs/poster/README.md)；旧 `docs/preview.svg` 不再使用，删除。
+  - 3× 大图（1920×900）用于 README：`docs/poster/preview.{zh,en}.large.webp`；生成说明见 `docs/poster/README.md`（已随 v2.3.1 清理）；旧 `docs/preview.svg` 不再使用，删除。
 - **真机验收**：`set_plugin` 重载后 DSH 插件页（深色 + 浅色主题）显示 3 行描述 + 主视觉，旧长文消失、无元数据诊断/回退；图片按页面宽度约 900px 清晰显示、一屏看完无内层滚动；`evidence/v2.3/plugin-intro/` 留前后 + 深/浅实拍。WebP 98/95KB（预算 ≤1MiB / 5MiB 上限）。
 - 文档：README 顶部加「插件介绍：一图看懂」+ 大图；`docs/UI-GUIDE.md` §10 新增主视觉说明与文件地图；`docs/PREVIEW.md` 顶部注明插件页只显示一图、本文件仍是完整手册；`CHANGELOG` / `DELIVERY-REPORT` / `evidence/v2.3/README.md` 同步；`.gitignore` 忽略 `docs/poster/build/`。
 

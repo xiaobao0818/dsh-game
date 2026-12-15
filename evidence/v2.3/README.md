@@ -1,6 +1,6 @@
 # evidence/v2.3 · 星夜工作台界面升级
 
-> 2026-12-15 · 真机 DSH Desktop（Electron，1920×1080 点 / 3840×2160 截屏）· 仓库 `dsh-game` v2.3.0
+> 2026-12-15 · 真机 DSH Desktop（Electron，1920×1080 点 / 3840×2160 截屏）· 仓库 `dsh-game` v2.3.0 → v2.3.1
 > 设计规范与验收清单见 [`docs/UI-GUIDE.md`](../../docs/UI-GUIDE.md)；操作手册见 [`docs/PREVIEW.md`](../../docs/PREVIEW.md)。
 
 本目录是 v2.3 界面重做的真机证据。所有截图来自实际运行的 DSH 右侧栏（不是设计稿/模拟图），由 `screencapture -x` 截取 3840×2160 后压成 1920 宽 JPEG（质量 88），保留完整界面与上下文。截图中的测试工程是 `samples/tower-merge`（合成塔防·山门阵），测试后已恢复原状；18 是还原后宿主自动重评的干净状态，随后再次清理 `.xiaobao` 验证空态（17）。`.xiaobao`/`videos` 为运行时 gitignore 数据，不在提交中。
@@ -28,21 +28,24 @@
 | 17 | `screenshots/17-empty-guide-state.jpg` | 无评审空态：轨道星芒插画 + 5 角色胶囊 + 说明 + 「让导师团开始分析」CTA（清理 `.xiaobao` 后实拍） |
 | 18 | `screenshots/18-restored-sample-final-state.jpg` | 样例 `git restore` 后、宿主自动重评（新 1 条）的干净状态：原始标题页 + 新评审 1，历史评审 1 条 |
 
-## 插件介绍页「一图看懂」代码生成主视觉（同日追加）
+## 3D 概念演示《星陨之门》（v2.3.1 升级）
 
-`plugin-intro/`：DSH 插件详情页（插件 → 小宝游戏引擎 → 介绍）从整本 `docs/PREVIEW.md` 长文，改为 **3 行描述 + 一张代码生成的 640×300 主视觉**（`docs/preview.zh.webp` / `preview.en.webp`，2× = 1280×600）。生成器：[`docs/poster/generate.mjs`](../../docs/poster/generate.mjs)；说明：[`docs/poster/README.md`](../../docs/poster/README.md)。
+`plugin-intro-3d/`：插件详情页「介绍」从 v2.3.0 的「一图看懂」2D 主视觉，升级为 **实时 WebGL 3D 概念演示 + 六道 3D 制作工序**（v2.3.1；DSH 详情缓存按 `(name, version, language)`，所以随版本一起 bump）。源码：[`engine/studio/intro3d/`](../../engine/studio/intro3d/)；说明：[`docs/3D-SHOWCASE.md`](../../docs/3D-SHOWCASE.md)。3D 为介绍用概念视觉（页面已标注）；引擎当前产出 HTML5 / Cocos Creator 3.8 游戏。
 
 | 文件 | 内容 |
 |---|---|
-| `plugin-intro/plugin-detail-before.jpg` | 改造前：插件详情页铺开整本 `docs/PREVIEW.md`（大量文字、需要滚动） |
-| `plugin-intro/plugin-detail-dark.jpg` | 改造后（深色主题）：3 行精简描述 + 主视觉整屏展示；旧长文消失、无诊断 |
-| `plugin-intro/plugin-detail-light.jpg` | 改造后（浅色主题）：深色主视觉卡片在浅色页面上依然清晰、与页面无冲突 |
-| `plugin-intro/plugin-detail-en.jpg` | 改造后（English UI + 英文主视觉）：Description、DETAIL.en.md、preview.en.webp 全链路生效，无中文残留/回退 |
-| `../docs/poster/preview.zh.large.webp` / `.en.large.webp` | 1920×900 3× 大图（README / 文档用） |
-| `../docs/preview.zh.webp` / `.en.webp` | 插件详情实际加载的 2× 主视觉（~96 KB，预算 ≤1 MiB） |
-| `../docs/DETAIL.zh.md` / `.en.md` | 详情文档（严格只有一行图片 + 完整 alt） |
+| `plugin-intro-3d/01-cover-desc-badge.jpg` | 深色：v2.3.1 标题、3 行新描述、标题旁「▶ 3D 实机演示」徽标、1280×720 封面（`docs/preview3d.zh.webp`） |
+| `plugin-intro-3d/02-live-3d-demo.jpg` | `INTERACTIVE · 3D SHOWCASE` 标题 + 16:9 实时 iframe：星陨之门 HUD、FPS≈131、WebGL 2、制作阶段面板 |
+| `plugin-intro-3d/03-making-of-six-steps.jpg` | 六道工序卡片（概念 · 白模 · 线框 · 灯光 · 成片 · 24 道门禁交付表盘） |
+| `plugin-intro-3d/04-blockout-stage.jpg` | 在 iframe 内点「01 白模」后实时切换：素模 + 网格、HUD 自动隐藏、阶段描述同步 |
+| `plugin-intro-3d/05-light-theme.jpg` | 浅色主题 · 3D 区块：host token 标题/文案/卡片/脚注在浅色下仍清晰，3D 深色框对比明确 |
+| `plugin-intro-3d/05b-light-theme-cover.jpg` | 浅色主题 · 封面 + 描述 + 徽标 |
+| `plugin-intro-3d/06-english-cover.jpg` | English UI：English description + English cover（STARFALL GATE）+「▶ 3D showcase」徽标 |
+| `plugin-intro-3d/07-english-live.jpg` | English UI：英文区块标题 + 英文 HUD（Live preview / Starwalker / Awaken the sleeping gate / Stages）+ English cards |
 
-> 设计：渲染图 = 星夜工作台实景（一句话气泡 → 合成棋盘「实时预览」→ 选区准星 → AI 开发引导浮卡 → 演示视频/审片）；示意图 = 底部 6 格功能图例（一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 道门禁）。全部由 HTML/CSS/内联 SVG 代码生成，无外部素材。
+> 验证后已恢复：中文界面、外观「跟随系统」、DSH 停在插件详情页顶部。
+> 卡片图 `engine/studio/intro3d/stills/*.webp`：01 概念=clean-final、02 白模=clean-blockout、03 线框=clean-wireframe、04 灯光=clean-lighting、05 成片=HUD（中/英两版）；06 为 CSS/SVG 表盘。均为 1280×720（step-05 由 900×506 @2x 缩放）。
+> 旧 v2.3.0 的 2D「一图看懂」主视觉（`plugin-intro/`、`docs/poster/`、`docs/preview.*.webp`）已被本轮取代并移除。
 
 ## 真机验证记录（v2.3）
 
@@ -73,7 +76,7 @@ evidence/v2.3/
 ├─ quick-edit/
 │  ├─ quick-edit-result.json        快改记录（edits / backupDir / check）
 │  └─ director-review-after-quick-edit.json  快改后自动触发的第 5 次评审
-└─ plugin-intro/          插件详情页「一图看懂」主视觉：before / dark / light 实拍
+└─ plugin-intro-3d/       插件详情页 3D 概念演示：cover / 实机 / 六工序 / 白模阶段 / 浅色 / 英文 实拍
 ```
 
 ## 复现

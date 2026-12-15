@@ -201,9 +201,10 @@
 | `engine/studio/video.mjs` | 视频审片：2800 token + 截断后的「精炼 JSON」重试；`listVideos` 合并完整 `review.json` 给前端 |
 | `engine/studio/shell.mjs` | 预览壳页加载/错误盖层升级（BrandMark + 双环 + 渐变进度条） |
 | `icon.svg` | 插件图标（与 BrandMark 同构） |
-| `docs/DETAIL.zh.md` / `docs/DETAIL.en.md` | DSH 插件详情页的「介绍」：**只有一行主视觉图片**（中文 / 英文各一份，alt 完整描述）；`locale` 的 `meta.detail` 指向它们 |
-| `docs/preview.zh.webp` / `preview.en.webp` | 代码生成的 640×300 功能讲解主视觉（2× 1280×600）；3× 大图在 `docs/poster/` |
-| `docs/poster/generate.mjs` | 主视觉生成器（HTML/CSS/SVG + Chrome headless + cwebp，中英双语）；设计与重生成说明见 `docs/poster/README.md` |
+| `docs/DETAIL.zh.md` / `docs/DETAIL.en.md` | 插件详情页的「介绍」：**只有一行 3D 封面图**（中 / 英各一份，alt 完整描述）；`locale` 的 `meta.detail` 指向它们 |
+| `docs/preview3d.zh.webp` / `preview3d.en.webp` | 1280×720 3D 概念封面（由 `intro3d/cover.html` + `stills/step-01-concept.webp` 合成；~114 KB）；详情区 `.document` 内一屏看完 |
+| `engine/studio/intro3d/` | **3D 概念演示《星陨之门》**：`scene.js` / `app.js` / `index.html`（HUD + 4 阶段 + i18n）/ `cover.html` / `stills/` / `tools/`；实机入口 `GET /intro3d/*`（hub）；说明见 `docs/3D-SHOWCASE.md` |
+| `client.js` 的 `Intro3DSection` / `Intro3DBadge` | `plugins.detail.section`：实时 iframe + 六工序卡片 + 24 门禁表盘；`plugins.detail.badge`：标题旁「▶ 3D 实机演示」滚到演示 |
 | `docs/PREVIEW.md` | 工作台完整操作手册 / API / 安全 / 验证 |
 | `evidence/v2.3/` | 本轮 16 张截图、演示视频与审片 JSON、快改结果 JSON |
 
@@ -219,14 +220,54 @@
 
 ---
 
-## 10. 插件详情页「介绍」主视觉（一图看懂）
+## 10. 插件详情页「介绍」· 3D 概念演示《星陨之门》
 
-DSH 的插件详情页（插件 → 小宝游戏引擎）里，**介绍不再是一篇长文**：`meta.description` 压到 3 行内，`meta.detail` 指向只有一行图片的 [`DETAIL.zh.md`](../docs/DETAIL.zh.md) / [`DETAIL.en.md`](../docs/DETAIL.en.md)，图片是 **640×300 的功能讲解主视觉**（2× = 1280×600 WebP，中英两版）。
+v2.3.1 起，DSH 插件页（插件 → 小宝游戏引擎）的介绍不是长文、也不是一张 2D 图，而是 **一场在插件页内实时渲染的 3D 概念演示 + 六道制作工序**。3D 为介绍用概念视觉；引擎当前产出 HTML5 / Cocos 3.8 游戏（页面与 description 均已标注）。
 
-- **渲染/示意图内容**：顶栏 BrandMark + 一句话 tagline；左「一句话 / 一份资料」玻璃气泡（MD·CSV·XLSX·PDF·IMG chips）→ 中央「实时预览」合成棋盘（5×3 格、青/紫/金三级单位、合成弧光、开始游戏/选关/齿轮按钮、选区准星 + `选区 → AI 直接改` 标签）；右「AI 开发引导」浮卡（5 角色头像 + 制作人、3 条带排名/首选的方案）；左下「演示视频 · AI 审片 38」胶片带；底部 6 格功能图例：一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 道门禁。
-- **为什么不放长图/多图**：DSH 插件详情规范是「one feature image per bundle」，且 `.document` 有 `max-height: min(560px, 60vh)` 滚动区；实测插件页图片显示约 900px 宽，1280×600（2×）清晰且一屏看完，不出现内层滚动。完整手册仍在 `docs/PREVIEW.md`（不在插件详情页出现）。
-- **代码生成**：`docs/poster/generate.mjs`（无外部图片/字体/设计稿；`COPY` 中英文案表 + `boardSvg()` + `starsSvg()` + 一份 CSS + Chrome headless 2×/3× 截图 + cwebp）。重生成：`node docs/poster/generate.mjs [--large]`。
-- **验证**：DSH 插件页实拍深/浅主题（`evidence/v2.3/plugin-intro/plugin-detail-dark.jpg` / `plugin-detail-light.jpg`）；旧长文（`docs/PREVIEW.md` 作为 detail）已消失；无元数据诊断；`meta.description` 3 行；中英 DETAIL 各 1 行图片；包内 `docs` 包含这些文件。
-- **图片规范**：WebP 支持由 DSH `detailImage()` 确认（PNG/JPEG/GIF/WebP/AVIF/SVG）；大小 98KB / 95KB（预算 ≤1 MiB，远低 5 MiB 上限）；alt 为完整能力描述；不依赖页面主题（深色画面配圆角，在深/浅页面都清晰）。
+### 页面结构（自上而下）
+1. **3 行描述**（`locale/*.json` 的 `meta.description`）：3D 概念演示 + 六工序 → 真实工作流 → 边界。
+2. **3D 封面**（`docs/DETAIL.*.md` 一行图片 → `docs/preview3d.*.webp`，1280×720）：`星陨之门` 标题 lockup + 一句话 + 六工序 flow chips + 场景（`cover.html` 用 clean still 合成）。
+3. **标题旁徽标**「▶ 3D 实机演示」：`plugins.detail.badge` 槽位（`Intro3DBadge`），点击平滑滚到 3D 区块。
+4. **3D 实时演示区块**：`plugins.detail.section` 槽位（`Intro3DSection`，在来源信息之后）：
+   - `INTERACTIVE · 3D SHOWCASE` / 「一部 3D 游戏，是怎么做出来的？」/ 一句说明；
+   - 16:9 `<iframe src="<hub>/intro3d/?lang=zh|en">`，`aspect-ratio:16/9`，`border-radius:16`，边框/阴影用页面 token；加载前显示「正在连接 3D 实时渲染…」；无 hub 时优雅显示空态；
+   - 提示行：实时渲染 · WebGL 2 / PBR / Bloom / 0 张预渲染素材；移动鼠标看镜头视差；
+   - `MAKING OF · SIX STEPS` 六张卡片（01 概念 → 02 白模 → 03 线框 → 04 灯光 → 05 成片 → 06 交付）：前五张来自 `intro3d/stills/step-0*.webp`（同一个场景的确定性截帧；05 有 en 专用 `step-05-final-en.webp`），第 6 张是纯 CSS/SVG 的 24 门禁表盘；
+   - 脚注说明：3D 为概念演示；真实工作流 = 星夜工作台（预览 / 选区 AI 改 / 5 角色引导 / 视频审片 / 24 门禁）。
+5. **iframe 内部**（`intro3d/index.html`，900×506 在 DSH 中实测）：
+   - 游戏 HUD：品牌 `星陨之门 / STARFALL GATE / 永夜回响`、`3D · CONCEPT SHOWCASE · REALTIME`、实时预览 pill + FPS + `WebGL 2` + `HDR · PBR · BLOOM`；Boss 条（星陨守卫 · 守望者 LV.30 · STAGE 1/3）；角色 HUD（星行者 Lv.12 · HP / 星能）；4 技能位；主线目标；底部小字；
+   - **制作阶段面板**（右侧）：`01 白模 → 02 线框 → 03 灯光 → 04 成片`；点击调 `window.__XB3D.setStage()`；面板下方显示当前阶段一句说明；当前阶段金色高亮；非成片阶段自动隐藏 Boss/角色/技能 HUD；
+   - `?lang=en`：整套 HUD、阶段面板与阶段说明切英文（`XB3D_T` / `XB3D_HOOK`）；`?shot=1` 隐藏 HUD 用作洁净截帧，`?still=1` 为确定性带 HUD 帧，`?t=2.2` 指定时间；
+   - 鼠标移动 → 相机 `pointer` 视差；镜头慢漂移 + 呼吸；`requestAnimationFrame` 全实时（硬件 WebGL 实测 108–145 FPS）。
+6. **`meta.detail` 缓存**：DSH 的详情缓存 key 是 `(name, version, language)`（`detail-store.ts`）；**只改介绍内容也要 bump 版本或重命名图片**。v2.3.0 → v2.3.1 即因此升级（新版本号 + 新文件名 `preview3d.*`），否则页面会一直读旧 detail 文档（旧图路径 `preview.zh.webp`）。
 
-设计说明、完整内容地图与重新生成流程见 [`docs/poster/README.md`](../docs/poster/README.md)。
+### 3D 场景（`engine/studio/intro3d/scene.js`，~1080 行）
+- 天空：2048×1024 Canvas 程序化（星云/极光/银河/带环行星/螺旋星系/远山/尖塔/断拱/1100 星）；
+- 海：`Reflector` + `StarfallWater` shader（实时平面反射、波 normals、菲涅尔、星门辉光、雾）；
+- 星门：石环 + 16 石墩 + 金/青环 + 34 符文环 + portal shader（对数极坐标旋涡、fbm、filaments、金环、日食 + 光晕）；
+- 资产：6 孤塔、11 段栈道、26 碎岛、前景岩、芦苇、星行者（rim shader、程序化剑刃、围巾）、灯火、760 粒子、星芒；
+- 光/后：PBR + PMREM env + 冷月/暖金/紫金点光 + FogExp2 + 雾团；`RenderPass → GodRays → UnrealBloomPass → OutputPass (ACES) → GradePass`（split tone/CA/暗角/grain）；
+- 阶段：`setStage('blockout'|'wireframe'|'lighting'|'final')`；`window.__XB3D` 暴露 `setStage / fps`（`?shot` 时 `fps:60`）；`window.__XB3D_HOOK(stage)` 更新 HUD 与文案。
+
+### 文件与职责
+| 位置 | 职责 |
+|---|---|
+| `engine/studio/intro3d/scene.js` + `app.js` | 3D 源码 / esbuild 打包产物（Three.js 0.187 已内含，无外链） |
+| `engine/studio/intro3d/index.html` | 实时页 HUD / 阶段面板 / i18n / `?shot` `?still` 模式 |
+| `engine/studio/intro3d/cover.html` | 详情封面（1280×720；`?lang=en`） |
+| `engine/studio/intro3d/stills/*.webp` | 六张卡片图（05 中/英；1280×720） |
+| `engine/studio/intro3d/tools/` | `build.sh`（scene → app.js）、`capture.mjs`（CDP 无头截图） |
+| `engine/studio/hub.mjs` | `GET /intro3d/*` 静态路由（`ENGINE_DIR/studio/intro3d`） |
+| `client.js` | `INTRO3D_CSS` / `INTRO3D_STEPS` / `Intro3DSection` / `Intro3DBadge`；注册 `plugins.detail.section` + `plugins.detail.badge` |
+| `package.json` | `dsh.client.inject` 增加 `@deepseek-ai/dsh-client-ui-plugin-manager`；`version 2.3.1` |
+| `locale/*.json` | 新 description（中英）；`meta.detail` 仍指 `docs/DETAIL.*.md` |
+
+### 验证（v2.3.1）
+- 实拍证据：`evidence/v2.3/plugin-intro-3d/`（01 封面+徽标+描述；02 实时 3D 区块；03 六工序卡；04 点「白模」后的阶段切换；05/05b 浅色；06/07 英文）。
+- 深/浅主题：标题/卡片/脚注用 `--dsw-alias-label-*` / `--dsw-alias-border-l2` / `--dsw-alias-bg-layer-3` 等 host token；3D 画面本身深色，浅色页下仍清晰（圆角 + 边框）。
+- 英文：DSH `document.documentElement.lang` → `Intro3DSection` 选 `lang=en`；iframe HUD 全英文；卡片 05 用英文 still；封面 `preview3d.en.webp`。
+- 实测阶段切换（CUA 点击 iframe 内「01 白模」→ 画面切素模 + 描述切白模；切回「04 成片」）。`?shot` 静帧、`?still` + `?lang=en` 经 CDP 验证。
+- 包体：`app.js` 627 KB、`stills` 约 590 KB、封面 114 KB；`npm pack --dry-run` 含 `engine/studio/intro3d` 与 docs。
+- 详见 [`docs/3D-SHOWCASE.md`](../docs/3D-SHOWCASE.md)；工程构建/截帧见 [`engine/studio/intro3d/README.md`](../engine/studio/intro3d/README.md)。
+
+> 旧 v2.3.0 的 2D「一图看懂」主视觉已归档移除（`docs/poster/` 删除）；历史记录见 `CHANGELOG.md`。

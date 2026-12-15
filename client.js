@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     const NS = 'xbGame';
-    const VERSION = '2.3.0';
+    const VERSION = '2.3.1';
     const TAB_ID_PREVIEW = 'dsh-xiaobao-game-engine/preview';
     const TAB_ID_GUIDE = 'dsh-xiaobao-game-engine/guide';
     const KIND_PREVIEW = 'xb-game-preview';
@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
         'header.autoOpened': '已打开游戏工作台',
         'app.previewTitle': '游戏预览', 'app.previewSub': '小宝游戏引擎 · 实时工作台',
         'app.guideTitle': 'AI 开发引导', 'app.guideSub': '小宝游戏引擎 · 多智能体评审',
-        'app.version': 'v2.3.0 · 实时工作台',
+        'app.version': 'v2.3.1 · 实时工作台',
         'common.refresh': '刷新', 'common.cancel': '取消', 'common.copy': '复制', 'common.copied': '已复制', 'common.retry': '重试',
         'common.close': '关闭', 'common.loading': '加载中…', 'common.details': '详情', 'common.hide': '收起',
         'common.recommended': '推荐', 'common.optional': '可选', 'common.working': '进行中…', 'common.done': '完成', 'common.doing': '进行中', 'common.wait': '等待',
@@ -155,7 +155,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI 审片', 'tour.f6.d': '多模态 AI 看海报 + 分镜 + GIF 关键帧 + 验收数据，给出评分、结论、带画面证据的问题与优先级建议。', 'tour.f6.h': '视频窗口 → AI 审片',
         'tour.sc1': '全屏 / 还原右侧栏', 'tour.sc2': '左右分屏', 'tour.sc3': '展开 / 收起右侧栏', 'tour.sc4': '退出选区 / 关闭弹层', 'tour.sc5': '选区里发送给 AI',
         'tour.note': '提示：横屏游戏建议按 ⌥⌘↩ 全屏右侧栏，预览会大很多；所有运行时数据都写在工程 .xiaobao/ 与 videos/，不会污染源码。',
-        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v2.3.0 · 实时工作台',
+        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v2.3.1 · 实时工作台',
       },
       en: {
         'tab.preview': 'Game Preview', 'tab.guide': 'AI Director',
@@ -165,7 +165,7 @@ window.__ModuleLoader__.load({
         'header.autoOpened': 'Game Studio opened',
         'app.previewTitle': 'Game Preview', 'app.previewSub': 'Xiaobao Game Engine · Live Studio',
         'app.guideTitle': 'AI Director', 'app.guideSub': 'Xiaobao Game Engine · Multi-agent review',
-        'app.version': 'v2.3.0 · Live Studio',
+        'app.version': 'v2.3.1 · Live Studio',
         'common.refresh': 'Refresh', 'common.cancel': 'Cancel', 'common.copy': 'Copy', 'common.copied': 'Copied', 'common.retry': 'Retry',
         'common.close': 'Close', 'common.loading': 'Loading…', 'common.details': 'Details', 'common.hide': 'Collapse',
         'common.recommended': 'Recommended', 'common.optional': 'optional', 'common.working': 'Working…', 'common.done': 'Done', 'common.doing': 'Now', 'common.wait': 'Wait',
@@ -266,7 +266,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI review', 'tour.f6.d': 'Multimodal AI inspects poster + storyboard + GIF keyframes + check data for a score, verdict and evidence-backed issues.', 'tour.f6.h': 'Video window → AI review',
         'tour.sc1': 'Fullscreen / restore right sidebar', 'tour.sc2': 'Split panes', 'tour.sc3': 'Toggle right sidebar', 'tour.sc4': 'Exit select / close overlay', 'tour.sc5': 'Send selection to AI',
         'tour.note': 'Tip: press ⌥⌘↩ to fullscreen the right sidebar for landscape games. Runtime data lives in .xiaobao/ and videos/ without touching source.',
-        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v2.3.0 · Live Studio',
+        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v2.3.1 · Live Studio',
       },
     };
     function tx(t, key, vars) {
@@ -1332,7 +1332,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
 
     /* 样式挂载：每个面板各注入一份（React 19 支持 style 标签；dangerouslySetInnerHTML 避免大段转义开销） */
     function StyleTag() {
-      return h('style', { 'data-xb-ui': '2.3.0', dangerouslySetInnerHTML: { __html: CSS } });
+      return h('style', { 'data-xb-ui': '2.3.1', dangerouslySetInnerHTML: { __html: CSS } });
     }
 
     /* ============================== 通用工具 ============================== */
@@ -3471,6 +3471,166 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
       );
     }
 
+
+    /* ============================== 插件详情 · 3D 演示 ============================== */
+    const INTRO3D_CSS = `
+.xb3di { margin: 36px 0 10px; font-family: inherit; color: var(--dsw-alias-label-primary, #e9edf8); }
+.xb3di-kicker { font-size: 9.5px; letter-spacing: 2.8px; color: var(--dsw-alias-state-warn-primary, #c99a57); font-weight: 650; }
+.xb3di-h2 { margin: 6px 0 4px; font-size: 26px; line-height: 1.25; font-weight: 650; letter-spacing: .3px; }
+.xb3di-sub { margin: 0 0 16px; font-size: 13px; line-height: 1.75; color: var(--dsw-alias-label-secondary, #9aa0b5); max-width: 780px; }
+.xb3di-frame { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--dsw-alias-border-l2, rgba(140,160,200,.25)); background: #04060f; box-shadow: 0 24px 60px -28px rgba(0,0,0,.65), 0 2px 10px rgba(0,0,0,.25); }
+.xb3di-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #04060f; }
+.xb3di-empty { aspect-ratio: 16 / 9; display: grid; place-items: center; color: #9fb0d8; font-size: 13px; background: radial-gradient(ellipse at 50% 40%, #151d46, #04060f 70%); }
+.xb3di-hint { margin: 9px 2px 0; font-size: 11px; line-height: 1.6; color: var(--dsw-alias-label-tertiary, #7e869c); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.xb3di-hint b { color: var(--dsw-alias-label-secondary, #a9afc4); font-weight: 550; }
+.xb3di-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #66d9a3; box-shadow: 0 0 0 2px rgba(102,217,163,.18); margin-right: 5px; vertical-align: 1px; }
+.xb3di-flow { margin-top: 34px; }
+.xb3di-flowhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.xb3di-h3 { margin: 5px 0 0; font-size: 20px; font-weight: 620; line-height: 1.3; letter-spacing: .2px; }
+.xb3di-flowside { font-size: 10.5px; color: var(--dsw-alias-label-tertiary, #7e869c); letter-spacing: .4px; white-space: nowrap; padding-bottom: 2px; }
+.xb3di-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.xb3di-card { border: 1px solid var(--dsw-alias-border-l2, rgba(140,160,200,.2)); border-radius: 13px; overflow: hidden; background: var(--dsw-alias-bg-layer-3, rgba(255,255,255,.03)); }
+.xb3di-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #060914; }
+.xb3di-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.65,.2,1); }
+.xb3di-card:hover .xb3di-thumb img { transform: scale(1.05); }
+.xb3di-thumb:after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); pointer-events: none; }
+.xb3di-no { position: absolute; left: 8px; top: 8px; font-family: var(--dsw-font-mono, "SF Mono", Menlo, monospace); font-size: 8px; letter-spacing: 1px; color: #ffe3b6; background: rgba(4,7,16,.62); border: 1px solid rgba(255,207,138,.32); border-radius: 5px; padding: 2px 5px; line-height: 1.2; }
+.xb3di-tag { position: absolute; right: 9px; top: 8px; font-family: var(--dsw-font-mono, "SF Mono", Menlo, monospace); font-size: 7.5px; letter-spacing: 1.6px; color: #e8eeff; text-shadow: 0 1px 6px rgba(0,0,0,.85); opacity: .85; }
+.xb3di-body { padding: 10px 12px 12px; }
+.xb3di-card h4 { margin: 0 0 5px; font-size: 13.5px; font-weight: 620; letter-spacing: .2px; line-height: 1.35; }
+.xb3di-card p { margin: 0; font-size: 11.5px; line-height: 1.68; color: var(--dsw-alias-label-secondary, #9aa0b5); }
+.xb3di-gates { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; gap: 17px; overflow: hidden;
+  background: radial-gradient(ellipse at 46% 42%, #2a2148 0%, #101329 48%, #05070f 100%); }
+.xb3di-gates:before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(190,210,255,.32) .6px, transparent .9px); background-size: 17px 17px; opacity: .32; }
+.xb3di-gates .dial { position: relative; width: 96px; height: 96px; flex: 0 0 96px; }
+.xb3di-gates .dial svg { width: 100%; height: 100%; display: block; }
+.xb3di-gates .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: var(--dsw-font-mono, "SF Mono", Menlo, monospace); }
+.xb3di-gates .num b { font-size: 25px; line-height: 1; color: #ffe9c2; font-weight: 500; letter-spacing: -1px; text-shadow: 0 0 18px rgba(255,200,120,.5); }
+.xb3di-gates .num i { font-style: normal; font-size: 6.5px; letter-spacing: 1.7px; color: #d6b17a; }
+.xb3di-gates .g-txt { position: relative; display: flex; flex-direction: column; gap: 3px; }
+.xb3di-gates .g-txt .a { font-family: var(--dsw-font-mono, "SF Mono", Menlo, monospace); font-size: 8.5px; letter-spacing: 2.4px; color: #ffd9a2; }
+.xb3di-gates .g-txt .b { font-size: 15px; font-weight: 600; letter-spacing: .5px; color: #f7eedf; }
+.xb3di-gates .g-txt .c { font-size: 8.5px; letter-spacing: .4px; color: #9ba7c6; margin-top: 2px; }
+.xb3di-foot { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--dsw-alias-border-l2, rgba(140,160,200,.2)); background: var(--dsw-alias-bg-layer-3, rgba(255,255,255,.03)); font-size: 11px; line-height: 1.75; color: var(--dsw-alias-label-tertiary, #7e869c); }
+.xb3di-foot b { color: var(--dsw-alias-label-secondary, #a9afc4); font-weight: 550; }
+.xb3di-badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(255,200,120,.42); background: rgba(255,183,96,.1); color: #dda963; font-size: 10.5px; letter-spacing: .3px; cursor: pointer; white-space: nowrap; }
+.xb3di-badge:hover { background: rgba(255,183,96,.18); color: #f4c583; }
+@media (max-width: 860px) {
+  .xb3di-h2 { font-size: 22px; } .xb3di-h3 { font-size: 18px; }
+  .xb3di-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xb3di-flowside { display: none; }
+}
+@media (max-width: 520px) { .xb3di-grid { grid-template-columns: 1fr; } .xb3di-h2 { font-size: 20px; } }
+`;
+    const INTRO3D_STEPS = {
+      zh: [
+        ['01', 'CONCEPT', '概念 · 写下一个世界', '把一句话写成世界：永夜回响、沉眠星门、一位无名剑者。', 'step-01-concept.webp'],
+        ['02', 'BLOCKOUT', '白模 · 先定尺度与动线', '14m 星环、11 段栈道、6 座孤塔；先定机位、尺度与动线，其余后置。', 'step-02-blockout.webp'],
+        ['03', 'WIREFRAME', '线框 · 资产逐件建模', '环石、符文、碎岛、披风与长剑：逐件建出，再核对拓扑与比例。', 'step-03-wireframe.webp'],
+        ['04', 'LIGHTING', '灯光 · 让世界有情绪', '冷月 × 暖金 × 星门紫：PBR 材质、体积雾、Bloom 与 ACES 调色。', 'step-04-lighting.webp'],
+        ['05', 'FINAL', '成片 · 镜头、HUD 与粒子', '镜头呼吸、鼠标视差、HUD、粒子与水面反射：一帧帧做到可截图。', 'step-05-final.webp'],
+      ],
+      en: [
+        ['01', 'CONCEPT', 'Write the world', 'Turn one line into a world: Evernight Echo, a sleeping gate, a nameless blade.', 'step-01-concept.webp'],
+        ['02', 'BLOCKOUT', 'Block the scale & route', 'A 14 m ring, 11 causeway slabs, 6 lone towers: lock camera, scale and route first.', 'step-02-blockout.webp'],
+        ['03', 'WIREFRAME', 'Model the assets', 'Ring stones, runes, shards, cloak and blade — modelled piece by piece, topology checked.', 'step-03-wireframe.webp'],
+        ['04', 'LIGHTING', 'Give the world a mood', 'Cold moon × warm gold × gate violet: PBR materials, volumetric haze, bloom and an ACES grade.', 'step-04-lighting.webp'],
+        ['05', 'FINAL', 'Camera, HUD, particles', 'Camera breathing, mouse parallax, HUD, particles and water reflections — screenshot-ready.', 'step-05-final-en.webp'],
+      ],
+    };
+    function Intro3DGateDial() {
+      const ticks = [];
+      for (let i = 0; i < 24; i++) {
+        const long = i % 4 === 0;
+        ticks.push(h('line', { key: i, x1: 60 + Math.cos((i / 24) * Math.PI * 2) * 44, y1: 60 + Math.sin((i / 24) * Math.PI * 2) * 44, x2: 60 + Math.cos((i / 24) * Math.PI * 2) * (long ? 53 : 49), y2: 60 + Math.sin((i / 24) * Math.PI * 2) * (long ? 53 : 49), stroke: long ? '#ffd59b' : 'rgba(255,205,140,.42)', strokeWidth: long ? 1.6 : 1, strokeLinecap: 'round' }));
+      }
+      return h('svg', { viewBox: '0 0 120 120', 'aria-hidden': true },
+        h('circle', { cx: 60, cy: 60, r: 42, fill: 'none', stroke: 'rgba(255,208,140,.26)', strokeWidth: 1 }),
+        h('circle', { cx: 60, cy: 60, r: 37, fill: 'rgba(255,202,120,.04)', stroke: 'rgba(150,190,255,.22)', strokeWidth: 1, strokeDasharray: '1.5 4.2' }),
+        ticks,
+        h('circle', { cx: 60, cy: 60, r: 30, fill: 'rgba(8,10,24,.75)', stroke: 'rgba(255,207,138,.5)', strokeWidth: 1.2 })
+      );
+    }
+    function Intro3DSection(props) {
+      const { subject } = props || {};
+      const isUs = !!(subject && subject.kind === 'bundle' && subject.pkg && subject.pkg.name === 'dsh-xiaobao-game-engine');
+      const [base, setBase] = React.useState(null);
+      React.useEffect(() => {
+        if (!isUs) return undefined;
+        let alive = true;
+        discoverBase().then((b) => { if (alive) setBase(b); });
+        return () => { alive = false; };
+      }, [isUs]);
+      if (!isUs) return null;
+      const lang = (typeof document !== 'undefined' && String(document.documentElement.lang || '').toLowerCase().startsWith('en')) ? 'en' : 'zh';
+      const en = lang === 'en';
+      const steps = INTRO3D_STEPS[lang];
+      return h('section', { className: 'xb3di', 'aria-label': en ? 'Starfall Gate 3D real-time showcase' : '星陨之门 3D 实机演示' },
+        h('style', { dangerouslySetInnerHTML: { __html: INTRO3D_CSS } }),
+        h('div', { className: 'xb3di-kicker' }, 'INTERACTIVE · 3D SHOWCASE'),
+        h('h2', { className: 'xb3di-h2' }, en ? 'How is a 3D game actually made?' : '一部 3D 游戏，是怎么做出来的？'),
+        h('p', { className: 'xb3di-sub' }, en
+          ? 'Not a video — a WebGL scene rendered live right here. Switch between Blockout → Wireframe → Lighting → Final, then scroll on for the whole 3D production pipeline.'
+          : '不是录屏，是此刻正在渲染的 WebGL 场景。切换「白模 → 线框 → 灯光 → 成片」四道制作阶段，往下看一整部 3D 游戏的制作全流程。'),
+        base
+          ? h('div', { className: 'xb3di-frame' }, h('iframe', { src: base + '/intro3d/?lang=' + lang, title: en ? 'Starfall Gate — 3D real-time demo' : '星陨之门 · STARFALL GATE — 3D 实时演示', allow: 'fullscreen', loading: 'eager' }))
+          : h('div', { className: 'xb3di-frame xb3di-empty' }, h('div', null, h('span', { className: 'xb3di-dot' }), en ? 'Connecting to the 3D renderer…' : '正在连接 3D 实时渲染…')),
+        h('div', { className: 'xb3di-hint' },
+          h('span', null, h('b', null, en ? 'Real-time' : '实时渲染'), en ? ' · WebGL 2 / PBR / Bloom / zero pre-rendered assets' : ' · WebGL 2 / PBR / Bloom / 0 张预渲染素材'),
+          h('span', null, '·'),
+          h('span', null, en ? 'Move the mouse for camera parallax · switch passes from the Making-of panel' : '移动鼠标看镜头视差 · 右侧「制作阶段」可切白模 / 线框 / 灯光 / 成片')
+        ),
+        h('div', { className: 'xb3di-flow' },
+          h('div', { className: 'xb3di-flowhead' },
+            h('div', null,
+              h('div', { className: 'xb3di-kicker' }, 'MAKING OF · SIX STEPS'),
+              h('h3', { className: 'xb3di-h3' }, en ? 'One sentence. A whole playable world.' : '从一句话，到一个可玩的世界')
+            ),
+            h('div', { className: 'xb3di-flowside' }, en ? 'One scene · six passes · all code-generated' : '同一个场景 · 六道工序 · 全部由代码生成')
+          ),
+          h('div', { className: 'xb3di-grid' },
+            steps.map((st) => h('article', { key: st[0], className: 'xb3di-card' },
+              h('div', { className: 'xb3di-thumb' },
+                base ? h('img', { src: base + '/intro3d/stills/' + st[4], alt: st[2], loading: 'lazy' }) : null,
+                h('span', { className: 'xb3di-no' }, st[0]),
+                h('span', { className: 'xb3di-tag' }, st[1])
+              ),
+              h('div', { className: 'xb3di-body' }, h('h4', null, st[2]), h('p', null, st[3]))
+            )),
+            h('article', { key: '06', className: 'xb3di-card' },
+              h('div', { className: 'xb3di-gates' },
+                h('div', { className: 'dial' }, h(Intro3DGateDial), h('div', { className: 'num' }, h('b', null, '24'), h('i', null, 'GATES'))),
+                h('div', { className: 'g-txt' },
+                  h('span', { className: 'a' }, 'DELIVERY'),
+                  h('span', { className: 'b' }, en ? 'Ship with proof' : '交付 · 有据可依'),
+                  h('span', { className: 'c' }, en ? '9 auto checks · 24 gates · audit' : '9 项自动验收 · 24 道门禁 · 独立审计')
+                )
+              ),
+              h('div', { className: 'xb3di-body' },
+                h('h4', null, en ? '06 · Deliver — automated QA + 24 gates' : '06 · 交付 · 自动验收 + 24 道门禁'),
+                h('p', null, en ? '9 automated checks, 24 delivery gates and an independent audit — rollback-ready and iterable.' : '9 项自动验收、24 道交付门禁、独立审计；可回滚、可迭代。')
+              )
+            )
+          )
+        ),
+        h('div', { className: 'xb3di-foot' }, en
+          ? h('span', null, h('b', null, 'Note. '), 'The 3D scene above is an intro concept showcase (100% code-generated). Xiaobao Game Engine currently ships HTML5 single-file and Cocos Creator 3.8 games. The 「Game」 button opens Starry Studio: live preview, selection → AI edit, 5-role AI Director, video review and 24 gates.')
+          : h('span', null, h('b', null, '说明 · '), '上述 3D 场景为本介绍页的概念演示（100% 代码生成）；小宝游戏引擎当前产出 HTML5 单文件与 Cocos Creator 3.8 游戏。顶栏「游戏」打开星夜工作台 —— 实时预览 · 选区 AI 直接改 · 5 角色 AI 开发引导 · 视频审片 · 24 道门禁都在那。')
+        )
+      );
+    }
+    function Intro3DBadge(props) {
+      const { subject } = props || {};
+      const isUs = !!(subject && subject.kind === 'bundle' && subject.pkg && subject.pkg.name === 'dsh-xiaobao-game-engine');
+      if (!isUs) return null;
+      const en = (typeof document !== 'undefined' && String(document.documentElement.lang || '').toLowerCase().startsWith('en'));
+      return h('button', {
+        type: 'button', className: 'xb3di-badge',
+        title: en ? 'Jump to the 3D showcase' : '跳到 3D 实机演示',
+        onClick: () => { try { const el = document.querySelector('.xb3di'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} },
+      }, '▶ ' + (en ? '3D showcase' : '3D 实机演示'));
+    }
+
     /* ============================== 插件入口 ============================== */
     return {
       inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'sessions', 'conversation', 'remote'],
@@ -3521,6 +3681,12 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
             name: 'conversation.session.header.utilities', id: 'xb-game-workbench', order: -4, locale: NS,
             inject: (sessionId) => ({ sessionId, ctx, openWorkbench: (o) => openWorkbench(sessionId, o) }),
           }, HeaderGameButton));
+          ctx.slots.inject('plugins.detail.section', () => ctx.slots.register({
+            name: 'plugins.detail.section', id: 'xb-game-intro3d', order: 80, locale: NS,
+          }, Intro3DSection));
+          ctx.slots.inject('plugins.detail.badge', () => ctx.slots.register({
+            name: 'plugins.detail.badge', id: 'xb-game-intro3d-badge', order: 20, locale: NS,
+          }, Intro3DBadge));
         } catch (e) { try { console.warn('[xb-studio] slot registration failed', e); } catch (e2) {} }
       },
     };
