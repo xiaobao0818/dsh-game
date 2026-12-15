@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "Xiaobao Game Engine v2.3 “Starry Studio”: turn a sentence or design docs into a complete playable game (single-file HTML5 or Cocos Creator 3.8 project) with an AI game-studio doc pack and 24 delivery gates. v2.3 is a full art & UX redesign of the whole plugin — a starry-ink design system and new brand icon, live preview (hover/click/drag a region → screenshot + hit context → send to AI or let AI quick-edit source with auto checks/rollback), a 5-role + producer AI Director (options with evidence, steps, role findings and review history), 8-second demo video (MP4/GIF/storyboard) with multimodal AI review (score/issues/suggestions), and a Feature Map that makes all six capabilities and shortcuts clear at a glance. Responsive from narrow split panes to fullscreen.",
-    "detail": "docs/PREVIEW.md"
+    "description": "One sentence or a docs pack → a complete playable game (single-file HTML5 or Cocos Creator 3.8 project) with an AI studio doc pack and 24 delivery gates. Top-bar “Game” opens Starry Studio: live preview, selection → AI direct edit (auto-verified, auto-rollback), a 5-role + producer AI Director, demo video and AI review. 11 model tools + /xb-game; AI reviews use your configured model, previews run on a local loopback service, and edits stay in the chosen project.",
+    "detail": "docs/DETAIL.en.md"
   }
 }

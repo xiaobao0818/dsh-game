@@ -33,3 +33,6 @@ samples/*/videos/
 examples/*/.xiaobao/
 examples/*/videos/
 playground/
+
+# 海报生成中间产物（docs/poster/generate.mjs --keep 才会出现）
+docs/poster/build/

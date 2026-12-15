@@ -6,6 +6,15 @@
 > 环境：macOS arm64 · DSH Desktop（Electron）· 1920×1080 · Chrome 158 · Cocos Creator 3.8.8 · `deepseek-account/deepseek-flash · max`
 > 设计规范：[docs/UI-GUIDE.md](docs/UI-GUIDE.md) · 操作手册：[docs/PREVIEW.md](docs/PREVIEW.md) · 证据：[evidence/v2.3/](evidence/v2.3/README.md)
 
+### 追加（同日 · v2.3.0）：插件介绍页「一图看懂」代码生成主视觉
+
+| 用户要求 | 交付 | 验证 |
+|---|---|---|
+| 插件介绍不要大量文字，直接用代码生成酷炫顶级的渲染图 / 示意图功能讲解图 | ① `meta.detail` 从整本 `docs/PREVIEW.md` 改为 **只有一行图片** 的 `docs/DETAIL.zh.md` / `DETAIL.en.md`；`meta.description` 压到 3 行内。② **代码生成主视觉** `docs/preview.{zh,en}.webp`（640×300 设计稿 / 1280×600 2×，~96KB）：星夜实景渲染（一句话气泡 → 合成棋盘实时预览 → 选区准星 → AI 开发引导浮卡 → 演示视频审片）+ 底部 6 格功能图例（一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 门禁）。③ 生成器 `docs/poster/generate.mjs`：HTML/CSS/内联 SVG + 中英短文案 + Chrome headless + cwebp；3× 大图供 README。 | ✅ DSH 插件页深/浅主题实拍 `evidence/v2.3/plugin-intro/plugin-detail-{dark,light}.jpg`（+ before）；旧长文消失、无诊断、一屏看完；WebP 96KB；中英版本与 alt 齐全；`package.json.files` 已含 docs |
+| 火力全开 | 主视觉包含 1 个代码绘制游戏棋盘（5×3、3 级单位、合成弧光）、5 角色头像、3 条方案、选区准星与标签、胶片带、金/紫/蓝极光、星点/星芒、透视网格、玻璃卡片、3 枚状态药丸；同一张图讲完 6 大能力 + 顶栏入口 | ✅ 生成器可一条命令复现：`node docs/poster/generate.mjs --large`；`docs/poster/README.md` 有内容地图/设计说明 |
+
+
+
 | 用户要求 | 交付 | 真机验证 |
 |---|---|---|
 | 「对整个功能 UI 界面进行完整升级优化，美术界面清晰明确、美观、好看」 | 全新「星夜工作台 Starry Studio」设计系统：自建 token（深空靛蓝 / 星云光晕 / 玻璃卡片 / 暖金点缀；深+浅色）；重写 3,400 行 CSS+JSX；BrandMark 与新 `icon.svg`；统一卡片/按钮/标签/弹层/空态/加载/错误态；预览壳页盖层同步 | ✅ 16 张真机截图 `evidence/v2.3/screenshots/01..16`；宽屏 830+830 与分屏 ~448 逐屏核对无错位 |

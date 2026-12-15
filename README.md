@@ -2,9 +2,16 @@
 
 > **一句话或一份资料 → 一款完整可玩、可在 Cocos Creator 3.8 里编辑、可构建、可验收、可增量更新的游戏。**
 > 两种运行时：HTML5 单文件（双击即玩）与 **原生 Cocos Creator 3.8 工程**（场景 / Prefab / 组件 / 序列化属性）。
-> 自带验收：Node 逐关规则仿真 → Cocos CLI 构建 → 无头浏览器运行时逐关仿真 + 玩家流程 + 截图 + 20 道交付门禁。
+> 自带验收：Node 逐关规则仿真 → Cocos CLI 构建 → 无头浏览器运行时逐关仿真 + 玩家流程 + 截图 + 24 道交付门禁。
 
 这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 **11 个模型工具**、`/xb-game` 命令、一个随包 skill，以及 **v2.3「星夜工作台」右侧栏实时游戏工作台**（`client.js`）。
+
+## 插件介绍：一图看懂（代码生成的主视觉）
+
+![一图看懂：小宝游戏引擎 DSH 插件介绍主视觉](docs/poster/preview.zh.large.webp)
+
+> DSH 插件页「小宝游戏引擎 → 介绍」现在展示的就是这张 **640×300 主视觉**（2× 输出 WebP）+ 3 行精简描述，不再铺整本操作手册。
+> 画面由 [`docs/poster/generate.mjs`](docs/poster/generate.mjs) 用代码生成（HTML/CSS/SVG → Chrome headless → WebP；中英双语两版）：一句话/资料 → 实时预览 → 选区 AI 直接改 → 5 角色 AI 引导 → 演示视频 AI 审片 → 24 门禁。设计说明/重生成命令见 [`docs/poster/README.md`](docs/poster/README.md)；详情文档 [`docs/DETAIL.zh.md`](docs/DETAIL.zh.md) / [`docs/DETAIL.en.md`](docs/DETAIL.en.md)；完整手册仍在 [`docs/PREVIEW.md`](docs/PREVIEW.md)。
 
 - **资料工作流**：导入资料 → 结构化规格（`game-spec.json`）→ 原生 Cocos 生成 → 构建/游玩验收 → 用改过的规格增量更新。
 - **原生 Cocos**：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、Unit/Enemy/Pickup/PopText 四个 Prefab（节点池复用）、可在 Inspector 改的序列化字段（颜色、timeScale、Prefab 引用）、资源 PNG/WAV + 稳定 uuid。
@@ -41,7 +48,7 @@
 | [合成塔防·山门阵](samples/tower-merge/) | `samples/tower-merge/sources/`（简介/规则/关卡 CSV/参考图/DOCX/XLSX/PDF/JSON） | 合成塔防 | 横屏 1280×720 | 8 | 合成后范围按等级 ×1.12 累乘；上下左右相邻 +8%，最多 3 层；源单位被合成/出售时增益回收；等级上限 6 | Node 8/8、运行时 8/8、摆烂 0/8、玩家流程 8/8、交付门禁仅 G20 人工 |
 | [深海钩爪·打捞队](samples/hook-salvage/) | `samples/hook-salvage/sources/`（含扫描件 PDF） | 钩爪打捞 | 竖屏 720×1280 | 6 | 重量越重回收越慢；下滑加速消耗 1 点体力、上限 3、每 5 秒回 1；限时达标 | Node 6/6、运行时 6/6、摆烂 0/6、玩家流程 8/8 |
 
-每款工程内都有：`design/`（资料索引/规格/追溯）、`assets/`（场景/Prefab/脚本/资源）、`build/web-mobile/`（可打开产物）、`shots/`（本次截图）、`production/`（文档包 + 20 道门禁）、`delivery/`（每次运行的日志/报告/清单/归档）。
+每款工程内都有：`design/`（资料索引/规格/追溯）、`assets/`（场景/Prefab/脚本/资源）、`build/web-mobile/`（可打开产物）、`shots/`（本次截图）、`production/`（文档包 + 24 道门禁）、`delivery/`（每次运行的日志/报告/清单/归档）。
 
 ## 快速开始
 
@@ -121,7 +128,7 @@ design/traceability.json       需求 → 实现文件 → 测试 → 本次运�
 assets/                        原生 Cocos：场景 / Prefab / 脚本 / 资源
 build/web-mobile/index.html    Web Mobile 产物（可双击/静态服务打开）
 shots/                         本次运行截图（标题/战斗/暂停/结算）
-production/GATES.md            20 道门禁（通过/有保留/不通过/未评估/人工 + 证据来源）
+production/GATES.md            24 道门禁（通过/有保留/不通过/未评估/人工 + 证据来源）
 delivery/runs/<runId>/         本次运行的日志、报告、暂存产物、预览
 delivery/latest-run.json       最近一次运行
 delivery/archive/<runId>/      被替换的旧产物（回退用）

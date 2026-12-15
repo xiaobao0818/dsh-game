@@ -1,0 +1,1 @@
+![Starry Studio key visual: one sentence or a docs pack becomes a complete game — live preview, selection AI direct edit, a 5-role AI Director, demo video AI review, and 24 delivery gates](preview.en.webp)

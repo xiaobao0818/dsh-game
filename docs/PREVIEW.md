@@ -2,6 +2,8 @@
 
 > 小宝游戏引擎的**实时游戏工作台**：在 DSH 右侧栏里直接看到当前游戏、点选/框选画面让 AI 修改、让 5 个智能体评审并给出 3–5 个可执行下一步方案、录制演示视频并让多模态 AI 审片。
 >
+> **插件详情页（介绍）**：现在只展示一张**代码生成的功能讲解主视觉**（`docs/DETAIL.zh.md` / `DETAIL.en.md` → `docs/preview.zh.webp` / `preview.en.webp`，由 `docs/poster/generate.mjs` 生成 + 3 行描述），不再把本手册整篇塞进插件页。本文件继续作为完整操作手册 / API 参考。
+>
 > **v2.3 界面全面升级**：整套 UI 换为「星夜工作台 Starry Studio」设计系统（深/浅主题、容器查询响应式、功能地图、自绘工程/录制菜单、选区卡片、视频审片、角色意见、历史评审、结果浮卡等）。设计规范、组件清单与验收见 **[docs/UI-GUIDE.md](UI-GUIDE.md)**；v2.3 截图见 **[evidence/v2.3/](../evidence/v2.3/README.md)**。下面的操作与 API 说明仍适用。
 >
 > 入口：对话顶栏右侧的 **🎮 游戏** 按钮；或直接让 Agent 调用 `game_preview` / `game_director` / `game_video` / `game_ai_edit`。

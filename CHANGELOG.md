@@ -1,5 +1,19 @@
 # 更新日志
 
+## v2.3.0 · 追加：DSH 插件介绍页「一图看懂」代码生成主视觉
+
+> 同日追加（版本号仍为 v2.3.0；界面/功能不变，只改插件介绍页与美术资产）。用户原话：「我想要给小宝引擎 DeepSeek 插件里面的介绍，你直接用代码生成非常酷炫顶级的渲染图和示意图功能讲解图，在小宝引擎插件 DSH 里插件里面不要有大量的文字，直接用代码生成的酷炫图片来讲解，做出介绍。火力全开。」
+
+### 插件详情页：从「整本手册」变成「一张图」
+- **`locale` 的 `meta.detail` 改指向 `docs/DETAIL.zh.md` / `DETAIL.en.md`**（此前指向 `docs/PREVIEW.md`，插件页会展开整本操作手册 → 大量文字）。两个 DETAIL 文档严格 **只有一行图片**（DSH 插件详情规范：one feature image per bundle），带完整中文/英文 alt；`meta.description` 压缩为 3 行内（能力 + 顶栏「游戏」入口 + AI 模型/本机回环/只改所选工程等边界）。
+- **主视觉 `docs/preview.zh.webp` / `preview.en.webp`**：640×300 设计稿（2× 输出 1280×600，~96KB），**全部由代码生成**：[`docs/poster/generate.mjs`](docs/poster/generate.mjs) = HTML/CSS + 内联 SVG 棋盘/单位/星点 + 中英短文案表 → Chrome headless 截图 → cwebp。无外部图片/字体/设计稿。
+  - 画面 =「渲染」+「示意图」：顶栏 BrandMark + 一句话 tagline + `自动验收 9/9 / DSH PLUGIN / v2.3` 药丸；左「一句话 / 一份资料」玻璃气泡（MD·CSV·XLSX·PDF·IMG）→ 中央「实时预览」合成棋盘（5×3 格、青/紫/金单位、合成弧光、开始游戏/选关/齿轮、**选区准星 + `选区 → AI 直接改`**）；右 **AI 开发引导**浮卡（5 角色头像 `关/数/玩/美/QA` + 制作人、3 条带排名/★首选的方案）；左下 **演示视频 · AI 审片 38** 胶片带；底部 6 格功能图例：一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 道门禁。
+  - 3× 大图（1920×900）用于 README：`docs/poster/preview.{zh,en}.large.webp`；生成/设计说明见 [`docs/poster/README.md`](docs/poster/README.md)；旧 `docs/preview.svg` 不再使用，删除。
+- **真机验收**：`set_plugin` 重载后 DSH 插件页（深色 + 浅色主题）显示 3 行描述 + 主视觉，旧长文消失、无元数据诊断/回退；图片按页面宽度约 900px 清晰显示、一屏看完无内层滚动；`evidence/v2.3/plugin-intro/` 留前后 + 深/浅实拍。WebP 98/95KB（预算 ≤1MiB / 5MiB 上限）。
+- 文档：README 顶部加「插件介绍：一图看懂」+ 大图；`docs/UI-GUIDE.md` §10 新增主视觉说明与文件地图；`docs/PREVIEW.md` 顶部注明插件页只显示一图、本文件仍是完整手册；`CHANGELOG` / `DELIVERY-REPORT` / `evidence/v2.3/README.md` 同步；`.gitignore` 忽略 `docs/poster/build/`。
+
+---
+
 ## v2.3.0 · 「星夜工作台」全界面升级（艺术 / 交互 / 可读性）
 
 > 用户原话：「对整个功能 UI 界面进行完整升级优化——美术界面清晰明确，美观，一定要好看。任何不好看或者错位都不想。做到你能做到最高质量美术。非常好看，用户一眼看懂本引擎插件所有功能界面。火力全开，不限预算」。

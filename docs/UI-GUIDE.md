@@ -201,6 +201,9 @@
 | `engine/studio/video.mjs` | 视频审片：2800 token + 截断后的「精炼 JSON」重试；`listVideos` 合并完整 `review.json` 给前端 |
 | `engine/studio/shell.mjs` | 预览壳页加载/错误盖层升级（BrandMark + 双环 + 渐变进度条） |
 | `icon.svg` | 插件图标（与 BrandMark 同构） |
+| `docs/DETAIL.zh.md` / `docs/DETAIL.en.md` | DSH 插件详情页的「介绍」：**只有一行主视觉图片**（中文 / 英文各一份，alt 完整描述）；`locale` 的 `meta.detail` 指向它们 |
+| `docs/preview.zh.webp` / `preview.en.webp` | 代码生成的 640×300 功能讲解主视觉（2× 1280×600）；3× 大图在 `docs/poster/` |
+| `docs/poster/generate.mjs` | 主视觉生成器（HTML/CSS/SVG + Chrome headless + cwebp，中英双语）；设计与重生成说明见 `docs/poster/README.md` |
 | `docs/PREVIEW.md` | 工作台完整操作手册 / API / 安全 / 验证 |
 | `evidence/v2.3/` | 本轮 16 张截图、演示视频与审片 JSON、快改结果 JSON |
 
@@ -212,3 +215,18 @@
 3. 面板使用 `container-type: inline-size`，不要在 `.xb-root` 内部再用 `position: fixed` 的弹层；弹层用根级 absolute 或舞台级 absolute。
 4. 新加中英键务必两边都加；`DICT` 键集合可直接用脚本比对（本轮 317 个键，zh/en 完全一致）。
 5. 历史评审/新评审的「已更新」判定看 `review.id === latestIdRef.current` 且 `createdAt` 更大——回看历史不应点亮它。
+
+
+---
+
+## 10. 插件详情页「介绍」主视觉（一图看懂）
+
+DSH 的插件详情页（插件 → 小宝游戏引擎）里，**介绍不再是一篇长文**：`meta.description` 压到 3 行内，`meta.detail` 指向只有一行图片的 [`DETAIL.zh.md`](../docs/DETAIL.zh.md) / [`DETAIL.en.md`](../docs/DETAIL.en.md)，图片是 **640×300 的功能讲解主视觉**（2× = 1280×600 WebP，中英两版）。
+
+- **渲染/示意图内容**：顶栏 BrandMark + 一句话 tagline；左「一句话 / 一份资料」玻璃气泡（MD·CSV·XLSX·PDF·IMG chips）→ 中央「实时预览」合成棋盘（5×3 格、青/紫/金三级单位、合成弧光、开始游戏/选关/齿轮按钮、选区准星 + `选区 → AI 直接改` 标签）；右「AI 开发引导」浮卡（5 角色头像 + 制作人、3 条带排名/首选的方案）；左下「演示视频 · AI 审片 38」胶片带；底部 6 格功能图例：一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 道门禁。
+- **为什么不放长图/多图**：DSH 插件详情规范是「one feature image per bundle」，且 `.document` 有 `max-height: min(560px, 60vh)` 滚动区；实测插件页图片显示约 900px 宽，1280×600（2×）清晰且一屏看完，不出现内层滚动。完整手册仍在 `docs/PREVIEW.md`（不在插件详情页出现）。
+- **代码生成**：`docs/poster/generate.mjs`（无外部图片/字体/设计稿；`COPY` 中英文案表 + `boardSvg()` + `starsSvg()` + 一份 CSS + Chrome headless 2×/3× 截图 + cwebp）。重生成：`node docs/poster/generate.mjs [--large]`。
+- **验证**：DSH 插件页实拍深/浅主题（`evidence/v2.3/plugin-intro/plugin-detail-dark.jpg` / `plugin-detail-light.jpg`）；旧长文（`docs/PREVIEW.md` 作为 detail）已消失；无元数据诊断；`meta.description` 3 行；中英 DETAIL 各 1 行图片；包内 `docs` 包含这些文件。
+- **图片规范**：WebP 支持由 DSH `detailImage()` 确认（PNG/JPEG/GIF/WebP/AVIF/SVG）；大小 98KB / 95KB（预算 ≤1 MiB，远低 5 MiB 上限）；alt 为完整能力描述；不依赖页面主题（深色画面配圆角，在深/浅页面都清晰）。
+
+设计说明、完整内容地图与重新生成流程见 [`docs/poster/README.md`](../docs/poster/README.md)。

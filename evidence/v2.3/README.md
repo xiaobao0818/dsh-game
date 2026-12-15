@@ -28,6 +28,22 @@
 | 17 | `screenshots/17-empty-guide-state.jpg` | 无评审空态：轨道星芒插画 + 5 角色胶囊 + 说明 + 「让导师团开始分析」CTA（清理 `.xiaobao` 后实拍） |
 | 18 | `screenshots/18-restored-sample-final-state.jpg` | 样例 `git restore` 后、宿主自动重评（新 1 条）的干净状态：原始标题页 + 新评审 1，历史评审 1 条 |
 
+## 插件介绍页「一图看懂」代码生成主视觉（同日追加）
+
+`plugin-intro/`：DSH 插件详情页（插件 → 小宝游戏引擎 → 介绍）从整本 `docs/PREVIEW.md` 长文，改为 **3 行描述 + 一张代码生成的 640×300 主视觉**（`docs/preview.zh.webp` / `preview.en.webp`，2× = 1280×600）。生成器：[`docs/poster/generate.mjs`](../../docs/poster/generate.mjs)；说明：[`docs/poster/README.md`](../../docs/poster/README.md)。
+
+| 文件 | 内容 |
+|---|---|
+| `plugin-intro/plugin-detail-before.jpg` | 改造前：插件详情页铺开整本 `docs/PREVIEW.md`（大量文字、需要滚动） |
+| `plugin-intro/plugin-detail-dark.jpg` | 改造后（深色主题）：3 行精简描述 + 主视觉整屏展示；旧长文消失、无诊断 |
+| `plugin-intro/plugin-detail-light.jpg` | 改造后（浅色主题）：深色主视觉卡片在浅色页面上依然清晰、与页面无冲突 |
+| `plugin-intro/plugin-detail-en.jpg` | 改造后（English UI + 英文主视觉）：Description、DETAIL.en.md、preview.en.webp 全链路生效，无中文残留/回退 |
+| `../docs/poster/preview.zh.large.webp` / `.en.large.webp` | 1920×900 3× 大图（README / 文档用） |
+| `../docs/preview.zh.webp` / `.en.webp` | 插件详情实际加载的 2× 主视觉（~96 KB，预算 ≤1 MiB） |
+| `../docs/DETAIL.zh.md` / `.en.md` | 详情文档（严格只有一行图片 + 完整 alt） |
+
+> 设计：渲染图 = 星夜工作台实景（一句话气泡 → 合成棋盘「实时预览」→ 选区准星 → AI 开发引导浮卡 → 演示视频/审片）；示意图 = 底部 6 格功能图例（一句话生成 / 实时预览选区 / AI 直接改 / AI 开发引导 / 视频审片 / 24 道门禁）。全部由 HTML/CSS/内联 SVG 代码生成，无外部素材。
+
 ## 真机验证记录（v2.3）
 
 - **AI 直接改（真实执行）**：选中标题页「设置」按钮（309×76，节点 `Canvas/GameRoot/UIRoot/TitleScreen/Btn_设置`）→ 快捷 chip「更醒目」→「AI 直接改」→ 37s 通过：
@@ -55,8 +71,9 @@ evidence/v2.3/
 │  ├─ review.json          多模态 AI 审片完整结果（38 分 / 建议返工）
 │  └─ meta.json
 ├─ quick-edit/
-   ├─ quick-edit-result.json        快改记录（edits / backupDir / check）
-   └─ director-review-after-quick-edit.json  快改后自动触发的第 5 次评审
+│  ├─ quick-edit-result.json        快改记录（edits / backupDir / check）
+│  └─ director-review-after-quick-edit.json  快改后自动触发的第 5 次评审
+└─ plugin-intro/          插件详情页「一图看懂」主视觉：before / dark / light 实拍
 ```
 
 ## 复现
