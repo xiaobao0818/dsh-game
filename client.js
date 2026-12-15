@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     const NS = 'xbGame';
-    const VERSION = '2.4.0';
+    const VERSION = '2.5.0';
     const TAB_ID_PREVIEW = 'dsh-xiaobao-game-engine/preview';
     const TAB_ID_GUIDE = 'dsh-xiaobao-game-engine/guide';
     const KIND_PREVIEW = 'xb-game-preview';
@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
         'header.autoOpened': '已打开游戏工作台',
         'app.previewTitle': '游戏预览', 'app.previewSub': '小宝游戏引擎 · 实时工作台',
         'app.guideTitle': 'AI 开发引导', 'app.guideSub': '小宝游戏引擎 · 多智能体评审',
-        'app.version': 'v2.4.0 · 实时工作台',
+        'app.version': 'v2.5.0 · 实时工作台',
         'common.refresh': '刷新', 'common.cancel': '取消', 'common.copy': '复制', 'common.copied': '已复制', 'common.retry': '重试',
         'common.close': '关闭', 'common.loading': '加载中…', 'common.details': '详情', 'common.hide': '收起',
         'common.recommended': '推荐', 'common.optional': '可选', 'common.working': '进行中…', 'common.done': '完成', 'common.doing': '进行中', 'common.wait': '等待',
@@ -134,6 +134,10 @@ window.__ModuleLoader__.load({
         'guide.trigger.manual': '手动分析', 'guide.trigger.first': '首次打开工程', 'guide.trigger.changed': '工程更新', 'guide.trigger.autoBuild': '验收 / 构建更新', 'guide.trigger.autoSource': '源码变更', 'guide.trigger.tool': '工具完成', 'guide.trigger.quick': 'AI 直接修改完成', 'guide.trigger.video': '录完演示视频',
         'guide.strengths': '做得好的地方', 'guide.problems': '值得优先解决的问题', 'guide.options': '下一步方案', 'guide.optionsDesc': '选一个直接让 AI 执行，或放入输入框自己调整；每个方案都带依据、步骤与验收要求。',
         'guide.roleOpinions': '5 位角色意见', 'guide.roleOpinionsHint': '展开看每个角色发现的细节与提案', 'guide.disagreements': '角色分歧与取舍', 'guide.nextQuestion': '需要你拍板', 'guide.llmOff': 'AI 暂不可用，当前为规则引擎方案（仍依据真实验收数据排序）。',
+        'guide.v25.journey': '7 步开发路线', 'guide.v25.progress': '{done}/{total} 步已完成', 'guide.v25.stepDone': '完成', 'guide.v25.stepNow': '进行中', 'guide.v25.stepTodo': '待做',
+        'guide.v25.youAreHere': '你现在在这里', 'guide.v25.checkup': '全流程体检', 'guide.v25.checkupHint': '6 个问题，用大白话看整体状态', 'guide.v25.status.good': '挺好', 'guide.v25.status.ok': '还行', 'guide.v25.status.todo': '要补', 'guide.v25.status.unknown': '没验',
+        'guide.v25.next': '现在最值得做的一件事', 'guide.v25.why': '为什么先做它', 'guide.v25.doneWhen': '做完怎么算成了', 'guide.v25.copyPrompt': '复制这段话给 AI', 'guide.v25.useFocus': '聚焦这件事再分析', 'guide.v25.copiedPrompt': '已复制，可以粘贴给 AI', 'guide.v25.whatGet': '做完能得到',
+        'guide.v25.terms': '术语翻译成人话', 'guide.v25.termsHint': '看不懂的术语，点开看一句解释',
         'guide.apply': '采用并执行', 'guide.applying': '发送中…', 'guide.applied': '已发送给 AI，正在执行', 'guide.appliedQueued': '已发送（排队中，AI 完成当前任务后执行）',
         'guide.draft': '放入输入框', 'guide.copyPlan': '复制方案', 'guide.sendFail': '发送失败', 'guide.copiedPlan': '方案已复制', 'guide.draftDone': '方案已放入输入框',
         'guide.effort': '工作量', 'guide.impact': '影响', 'guide.risk': '风险', 'guide.files': '可能涉及', 'guide.why': '为什么现在做', 'guide.evidence': '依据', 'guide.plan': '执行步骤',
@@ -155,7 +159,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI 审片', 'tour.f6.d': '多模态 AI 看海报 + 分镜 + GIF 关键帧 + 验收数据，给出评分、结论、带画面证据的问题与优先级建议。', 'tour.f6.h': '视频窗口 → AI 审片',
         'tour.sc1': '全屏 / 还原右侧栏', 'tour.sc2': '左右分屏', 'tour.sc3': '展开 / 收起右侧栏', 'tour.sc4': '退出选区 / 关闭弹层', 'tour.sc5': '选区里发送给 AI',
         'tour.note': '提示：横屏游戏建议按 ⌥⌘↩ 全屏右侧栏，预览会大很多；所有运行时数据都写在工程 .xiaobao/ 与 videos/，不会污染源码。',
-        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v2.4.0 · 实时工作台 · 三引擎',
+        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v2.5.0 · 实时工作台 · WebGL 3D · AI 引导 2.0',
       },
       en: {
         'tab.preview': 'Game Preview', 'tab.guide': 'AI Director',
@@ -165,7 +169,7 @@ window.__ModuleLoader__.load({
         'header.autoOpened': 'Game Studio opened',
         'app.previewTitle': 'Game Preview', 'app.previewSub': 'Xiaobao Game Engine · Live Studio',
         'app.guideTitle': 'AI Director', 'app.guideSub': 'Xiaobao Game Engine · Multi-agent review',
-        'app.version': 'v2.4.0 · Live Studio',
+        'app.version': 'v2.5.0 · Live Studio',
         'common.refresh': 'Refresh', 'common.cancel': 'Cancel', 'common.copy': 'Copy', 'common.copied': 'Copied', 'common.retry': 'Retry',
         'common.close': 'Close', 'common.loading': 'Loading…', 'common.details': 'Details', 'common.hide': 'Collapse',
         'common.recommended': 'Recommended', 'common.optional': 'optional', 'common.working': 'Working…', 'common.done': 'Done', 'common.doing': 'Now', 'common.wait': 'Wait',
@@ -245,6 +249,10 @@ window.__ModuleLoader__.load({
         'guide.trigger.manual': 'Manual', 'guide.trigger.first': 'First open', 'guide.trigger.changed': 'Project updated', 'guide.trigger.autoBuild': 'Check/build updated', 'guide.trigger.autoSource': 'Source changed', 'guide.trigger.tool': 'Tool finished', 'guide.trigger.quick': 'AI quick edit finished', 'guide.trigger.video': 'Video recorded',
         'guide.strengths': 'What works', 'guide.problems': 'Worth fixing first', 'guide.options': 'Next-step options', 'guide.optionsDesc': 'Pick one to hand to AI, or put it in the composer to adjust. Each option carries evidence, steps and acceptance criteria.',
         'guide.roleOpinions': 'Role opinions', 'guide.roleOpinionsHint': 'Expand to see each role’s findings and proposals', 'guide.disagreements': 'Disagreements & trade-offs', 'guide.nextQuestion': 'Decision needed', 'guide.llmOff': 'AI unavailable; showing rule-engine options grounded in real check data.',
+        'guide.v25.journey': 'Your 7-step journey', 'guide.v25.progress': '{done}/{total} steps done', 'guide.v25.stepDone': 'Done', 'guide.v25.stepNow': 'Now', 'guide.v25.stepTodo': 'To do',
+        'guide.v25.youAreHere': 'You are here', 'guide.v25.checkup': 'Whole-game check-up', 'guide.v25.checkupHint': 'Six plain-language questions about the whole game', 'guide.v25.status.good': 'Good', 'guide.v25.status.ok': 'OK', 'guide.v25.status.todo': 'To fix', 'guide.v25.status.unknown': 'Not checked',
+        'guide.v25.next': 'Do this one thing next', 'guide.v25.why': 'Why this first', 'guide.v25.doneWhen': "You're done when", 'guide.v25.copyPrompt': 'Copy this prompt for AI', 'guide.v25.useFocus': 'Focus a review on this', 'guide.v25.copiedPrompt': 'Copied — paste it to AI', 'guide.v25.whatGet': 'What you get',
+        'guide.v25.terms': 'Jargon, translated', 'guide.v25.termsHint': 'Open if a term feels unclear',
         'guide.apply': 'Apply & run', 'guide.applying': 'Sending…', 'guide.applied': 'Sent to AI; running', 'guide.appliedQueued': 'Sent (queued; runs after current task)',
         'guide.draft': 'Put in composer', 'guide.copyPlan': 'Copy plan', 'guide.sendFail': 'Send failed', 'guide.copiedPlan': 'Plan copied', 'guide.draftDone': 'Plan added to composer',
         'guide.effort': 'Effort', 'guide.impact': 'Impact', 'guide.risk': 'Risk', 'guide.files': 'Likely files', 'guide.why': 'Why now', 'guide.evidence': 'Evidence', 'guide.plan': 'Steps',
@@ -266,7 +274,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI review', 'tour.f6.d': 'Multimodal AI inspects poster + storyboard + GIF keyframes + check data for a score, verdict and evidence-backed issues.', 'tour.f6.h': 'Video window → AI review',
         'tour.sc1': 'Fullscreen / restore right sidebar', 'tour.sc2': 'Split panes', 'tour.sc3': 'Toggle right sidebar', 'tour.sc4': 'Exit select / close overlay', 'tour.sc5': 'Send selection to AI',
         'tour.note': 'Tip: press ⌥⌘↩ to fullscreen the right sidebar for landscape games. Runtime data lives in .xiaobao/ and videos/ without touching source.',
-        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v2.4.0 · Live Studio · 3 engines',
+        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v2.5.0 · Live Studio · WebGL 3D · AI Guide 2.0',
       },
     };
     function tx(t, key, vars) {
@@ -1300,6 +1308,72 @@ body:not([data-ds-dark-theme]) .xb-root .xb-tools .xb-btn.opt .cnt{color:inherit
 
 .xb-toast.top{bottom:auto;top:10px}
 
+
+/* ===== v2.5 开发向导：7 步路线 / 体检 / 下一步 ===== */
+.xb-v25{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;border:1px solid rgba(139,123,255,.3);background:linear-gradient(180deg,rgba(124,108,255,.11),rgba(124,108,255,.035) 42%,var(--xb-surface));}
+.xb-v25-head{display:flex;flex-direction:column;gap:6px}
+.xb-v25-hl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xb-v25-eye{display:flex;align-items:center;gap:6px;font-size:11.2px;font-weight:760;color:#cfc7ff;letter-spacing:.02em}
+.xb-v25-prog{font-size:10.6px;color:var(--xb-text-3);font-weight:650}
+.xb-v25-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.xb-v25-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c6cff,#3dd6ff)}
+.xb-v25-steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.xb-v25-steps::-webkit-scrollbar{display:none}
+.xb-v25-step{flex:1 0 76px;min-width:72px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:7px 7px 6px;border-radius:11px;background:var(--xb-surface);border:1px solid var(--xb-line);opacity:.82}
+.xb-v25-step .num{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.4px;font-weight:800;background:rgba(255,255,255,.07);color:var(--xb-text-3)}
+.xb-v25-step .nm{font-size:10.2px;font-weight:700;color:var(--xb-text-2);line-height:1.35;min-height:27px}
+.xb-v25-step .stl{font-size:9.2px;font-weight:750;letter-spacing:.03em;color:var(--xb-text-4)}
+.xb-v25-step.done{border-color:rgba(61,220,151,.24);background:rgba(61,220,151,.06);opacity:.95}
+.xb-v25-step.done .num{background:rgba(61,220,151,.2);color:#8ff0c4}
+.xb-v25-step.done .stl{color:#8ff0c4}
+.xb-v25-step.now{border-color:rgba(124,108,255,.62);background:rgba(124,108,255,.15);opacity:1;box-shadow:0 0 0 1px rgba(124,108,255,.25)}
+.xb-v25-step.now .num{background:var(--xb-grad);color:#fff}
+.xb-v25-step.now .nm{color:var(--xb-text)}
+.xb-v25-step.now .stl{color:#cfc7ff}
+.xb-v25-now{display:flex;flex-direction:column;gap:4px;padding:9px 10px;border-radius:12px;background:rgba(6,8,18,.34);border:1px solid var(--xb-line)}
+.xb-v25-now .badge{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:9.8px;font-weight:760;color:#cfc7ff;letter-spacing:.04em}
+.xb-v25-now .ttl{font-size:15.2px;font-weight:790;color:var(--xb-text);line-height:1.35;letter-spacing:-.01em}
+.xb-v25-now .dsc{font-size:11.8px;line-height:1.62;color:var(--xb-text-2)}
+.xb-v25-now .ev{display:flex;align-items:center;gap:4px;font-size:10.4px;color:var(--xb-text-3);margin-top:1px}
+.xb-v25-sec{display:flex;align-items:center;gap:6px;font-size:11.6px;font-weight:760;color:var(--xb-text);margin-top:2px}
+.xb-v25-sec .ic{display:flex;color:#a99cff}
+.xb-v25-sec .hint{font-size:10.2px;font-weight:500;color:var(--xb-text-3);margin-left:2px}
+.xb-v25-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.xb-v25-score{padding:8px 9px;border-radius:11px;background:var(--xb-surface);border:1px solid var(--xb-line);display:flex;flex-direction:column;gap:3px}
+.xb-v25-score .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.xb-v25-score .lb{font-size:11.4px;font-weight:760;color:var(--xb-text)}
+.xb-v25-score .pill{font-size:9.4px;font-weight:760;padding:1px 6px;border-radius:99px;white-space:nowrap}
+.xb-v25-score .pill.good{background:rgba(61,220,151,.15);color:#8ff0c4}
+.xb-v25-score .pill.ok{background:rgba(255,184,77,.15);color:#ffd18c}
+.xb-v25-score .pill.todo{background:rgba(255,123,147,.15);color:#ffb3c0}
+.xb-v25-score .pill.unknown{background:rgba(255,255,255,.08);color:var(--xb-text-3)}
+.xb-v25-score .pl{font-size:10.6px;line-height:1.55;color:var(--xb-text-2)}
+.xb-v25-score .ev{font-size:9.4px;line-height:1.4;color:var(--xb-text-4)}
+.xb-v25-next{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border-radius:13px;background:linear-gradient(135deg,rgba(124,108,255,.17),rgba(61,214,255,.06));border:1px solid rgba(124,108,255,.4)}
+.xb-v25-next .hd{display:flex;align-items:center;gap:6px;font-size:10.6px;font-weight:780;color:#cfc7ff;letter-spacing:.02em}
+.xb-v25-next .hd .sp{display:flex}
+.xb-v25-next .hd .time{margin-left:auto;display:flex;align-items:center;gap:3px;font-weight:600;color:var(--xb-text-3);font-size:9.8px;letter-spacing:0}
+.xb-v25-next .ttl{font-size:16px;font-weight:800;color:var(--xb-text);line-height:1.35}
+.xb-v25-next .pl{font-size:11.8px;line-height:1.62;color:var(--xb-text-2)}
+.xb-v25-next .why{font-size:10.8px;line-height:1.55;color:var(--xb-text-3)}
+.xb-v25-next .steps{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.xb-v25-next .steps li{display:flex;gap:6px;align-items:flex-start;font-size:11.2px;line-height:1.55;color:var(--xb-text-2)}
+.xb-v25-next .steps li .n{flex:none;width:17px;height:17px;border-radius:6px;background:rgba(124,108,255,.25);color:#d9d3ff;font-size:9.6px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.xb-v25-next .done{display:flex;align-items:flex-start;gap:5px;font-size:10.8px;line-height:1.55;color:#a5efcd}
+.xb-v25-next .acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.xb-v25-terms{border-top:1px dashed var(--xb-line);padding-top:7px;margin-top:2px}
+.xb-v25-terms summary{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:10.8px;font-weight:700;color:var(--xb-text-2);list-style:none}
+.xb-v25-terms summary::-webkit-details-marker{display:none}
+.xb-v25-terms summary .hint{font-size:9.8px;font-weight:500;color:var(--xb-text-4);margin-left:2px}
+.xb-v25-terms .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}
+.xb-v25-terms .t{display:flex;flex-direction:column;gap:1px;font-size:10px;line-height:1.5;color:var(--xb-text-3);background:var(--xb-surface);border:1px solid var(--xb-line);border-radius:9px;padding:5px 7px}
+.xb-v25-terms .t b{color:var(--xb-text-2);font-size:10.4px}
+.xb-opt-get{display:flex;gap:5px;align-items:flex-start;font-size:11.4px;line-height:1.55;color:var(--xb-text-2);margin-top:5px}
+.xb-opt-get .ic{display:flex;color:#8ff0c4;margin-top:1px}
+.xb-opt-done{display:flex;gap:5px;align-items:flex-start;font-size:11px;line-height:1.55;color:#a5efcd}
+.xb-opt-done .ic{display:flex;margin-top:1px}
+@media (max-width:620px){.xb-v25-scores{grid-template-columns:1fr}.xb-v25-terms .grid{grid-template-columns:1fr}}
+
 /* 浅色主题对比度修正 */
 body:not([data-ds-dark-theme]) .xb-root .xb-hero .eyebrow{color:#5a49d8}
 body:not([data-ds-dark-theme]) .xb-root .xb-hero .eyebrow .spark{color:#5a49d8}
@@ -1329,11 +1403,17 @@ body:not([data-ds-dark-theme]) .xb-root .xb-strs .s .ic{color:#0b7d52}
 body:not([data-ds-dark-theme]) .xb-root .xb-tour-hero .sub{color:#5a49d8}
 body:not([data-ds-dark-theme]) .xb-root .xb-tour-sec{color:#667085}
 body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
+body:not([data-ds-dark-theme]) .xb-root .xb-v25-eye,body:not([data-ds-dark-theme]) .xb-root .xb-v25-now .badge,body:not([data-ds-dark-theme]) .xb-root .xb-v25-step.now .stl,body:not([data-ds-dark-theme]) .xb-root .xb-v25-next .hd{color:#5a49d8}
+body:not([data-ds-dark-theme]) .xb-root .xb-v25-now{background:rgba(255,255,255,.55)}
+body:not([data-ds-dark-theme]) .xb-root .xb-v25-next .done,body:not([data-ds-dark-theme]) .xb-root .xb-opt-get .ic,body:not([data-ds-dark-theme]) .xb-root .xb-opt-done{color:#0b7d52}
+body:not([data-ds-dark-theme]) .xb-root .xb-v25-score .pill.good{color:#0b7d52}
+body:not([data-ds-dark-theme]) .xb-root .xb-v25-score .pill.ok{color:#8a5300}
+body:not([data-ds-dark-theme]) .xb-root .xb-v25-score .pill.todo{color:#b3243f}
 `;
 
     /* 样式挂载：每个面板各注入一份（React 19 支持 style 标签；dangerouslySetInnerHTML 避免大段转义开销） */
     function StyleTag() {
-      return h('style', { 'data-xb-ui': '2.4.0', dangerouslySetInnerHTML: { __html: CSS } });
+      return h('style', { 'data-xb-ui': '2.5.0', dangerouslySetInnerHTML: { __html: CSS } });
     }
 
     /* ============================== 通用工具 ============================== */
@@ -3301,6 +3381,66 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
                 reviews.length > 1 ? h('span', { className: 'mi' }, h(Icon, { name: 'history', size: 11 }), tx(t, 'guide.reviewCount', { n: reviews.length })) : null,
               ),
             ),
+            /* ===== v2.5 开发向导：我在哪 → 全流程体检 → 现在只做这一件事 ===== */
+            review.guide ? (() => {
+              const gd = review.guide;
+              const gst = gd.stage || {};
+              const sc = (k) => 'xb-v25-score ' + (k || 'unknown');
+              const stepCls = (st2) => (st2.current ? ' now' : (st2.status === 'done' ? ' done' : (st2.status === 'doing' ? ' doing' : ' todo')));
+              return h('div', { className: 'xb-v25' },
+                h('div', { className: 'xb-v25-head' },
+                  h('div', { className: 'xb-v25-hl' },
+                    h('span', { className: 'xb-v25-eye' }, h(Icon, { name: 'book', size: 12 }), tx(t, 'guide.v25.journey')),
+                    h('span', { className: 'xb-v25-prog' }, tx(t, 'guide.v25.progress', { done: gd.progress.done, total: gd.progress.total })),
+                  ),
+                  h('div', { className: 'xb-v25-bar' }, h('i', { style: { width: Math.max(4, gd.progress.percent || 0) + '%' } })),
+                ),
+                h('div', { className: 'xb-v25-steps' },
+                  (gd.stages || []).map((s) => h('div', { key: s.id, className: 'xb-v25-step' + stepCls(s), title: s.plain },
+                    h('span', { className: 'num' }, s.status === 'done' ? h(Icon, { name: 'check', size: 11 }) : String(s.index)),
+                    h('span', { className: 'nm' }, s.name),
+                    h('span', { className: 'stl' }, s.current ? tx(t, 'guide.v25.stepNow') : (s.status === 'done' ? tx(t, 'guide.v25.stepDone') : tx(t, 'guide.v25.stepTodo'))),
+                  )),
+                ),
+                h('div', { className: 'xb-v25-now' },
+                  h('span', { className: 'badge' }, h(Icon, { name: 'target', size: 12 }), tx(t, 'guide.v25.youAreHere')),
+                  h('div', { className: 'ttl' }, gst.headline || ''),
+                  h('div', { className: 'dsc' }, gst.detail || ''),
+                  gst.evidence ? h('div', { className: 'ev' }, h(Icon, { name: 'search', size: 10 }), gst.evidence) : null,
+                ),
+                h('div', { className: 'xb-v25-sec' }, h('span', { className: 'ic' }, h(Icon, { name: 'shield', size: 13 })), tx(t, 'guide.v25.checkup'), h('span', { className: 'hint' }, tx(t, 'guide.v25.checkupHint'))),
+                h('div', { className: 'xb-v25-scores' },
+                  (gd.scores || []).map((s) => h('div', { key: s.key, className: sc(s.status) },
+                    h('div', { className: 'top' },
+                      h('span', { className: 'lb' }, s.label),
+                      h('span', { className: 'pill ' + (s.status || 'unknown') }, tx(t, 'guide.v25.status.' + (s.status || 'unknown'))),
+                    ),
+                    h('div', { className: 'pl' }, s.plain),
+                    s.evidence ? h('div', { className: 'ev' }, s.evidence) : null,
+                  )),
+                ),
+                h('div', { className: 'xb-v25-next' },
+                  h('div', { className: 'hd' },
+                    h('span', { className: 'sp' }, h(Icon, { name: 'sparkles', size: 13 })),
+                    tx(t, 'guide.v25.next'),
+                    gd.nextStep.time ? h('span', { className: 'time' }, h(Icon, { name: 'clock', size: 10 }), gd.nextStep.time) : null,
+                  ),
+                  h('div', { className: 'ttl' }, gd.nextStep.title),
+                  h('div', { className: 'pl' }, gd.nextStep.plain),
+                  gd.nextStep.why ? h('div', { className: 'why' }, h('b', null, tx(t, 'guide.v25.why') + '：'), gd.nextStep.why) : null,
+                  gd.nextStep.steps && gd.nextStep.steps.length ? h('ol', { className: 'steps' }, gd.nextStep.steps.map((x, i) => h('li', { key: i }, h('span', { className: 'n' }, i + 1), h('span', null, x)))) : null,
+                  gd.nextStep.doneWhen ? h('div', { className: 'done' }, h(Icon, { name: 'checkCircle', size: 12 }), h('span', null, h('b', null, tx(t, 'guide.v25.doneWhen') + '：'), gd.nextStep.doneWhen)) : null,
+                  h('div', { className: 'acts' },
+                    h('button', { type: 'button', className: 'xb-btn sm primary', onClick: async () => { const ok = await copyText(gd.nextStep.prompt || gd.nextStep.title); showToast(tx(t, 'guide.v25.copiedPrompt'), ok ? 'ok' : 'warn'); } }, h(Icon, { name: 'copy', size: 12 }), tx(t, 'guide.v25.copyPrompt')),
+                    h('button', { type: 'button', className: 'xb-btn sm', onClick: () => { setFocus(gd.nextStep.title); try { focusRef.current && focusRef.current.focus(); } catch (e) {} } }, h(Icon, { name: 'search', size: 11 }), tx(t, 'guide.v25.useFocus')),
+                  ),
+                ),
+                gd.terms && gd.terms.length ? h('details', { className: 'xb-v25-terms' },
+                  h('summary', null, h(Icon, { name: 'helpCircle', size: 12 }), tx(t, 'guide.v25.terms'), h('span', { className: 'hint' }, tx(t, 'guide.v25.termsHint'))),
+                  h('div', { className: 'grid' }, gd.terms.map((x, i) => h('div', { key: i, className: 't' }, h('b', null, x.term), h('span', null, x.plain)))),
+                ) : null,
+              );
+            })() : null,
             /* 亮点 */
             Array.isArray(review.strengths) && review.strengths.length ? h(React.Fragment, null,
               h('div', { className: 'xb-sec green' }, h('span', { className: 'si' }, h(Icon, { name: 'checkCircle', size: 13 })), h('span', { className: 'st' }, tx(t, 'guide.strengths')), h('span', { className: 'sn' }, review.strengths.length), h('span', { className: 'line' })),
@@ -3350,16 +3490,18 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
                   h('span', { className: 'xb-rank' }, String(o.rank || i + 1)),
                   h('div', { className: 'xb-opt-title' },
                     h('div', { className: 't' }, o.title, o.recommended ? h('span', { className: 'xb-rec-star' }, h(Icon, { name: 'star', size: 10 }), tx(t, 'guide.recommended')) : null),
-                    o.oneLiner ? h('div', { className: 'ol' }, o.oneLiner) : null,
+                    (o.plain || o.oneLiner) ? h('div', { className: 'ol' }, o.plain || o.oneLiner) : null,
                   ),
                 ),
                 h('div', { className: 'xb-opt-tags' },
                   o.category ? h('span', { className: 'xb-tag ' + catToneKey }, o.category) : null,
                   h('span', { className: 'xb-tag gray', title: tx(t, 'guide.effort') }, tx(t, 'guide.effort') + ' ' + effortTxt),
+                  o.time ? h('span', { className: 'xb-tag gray', title: tx(t, 'guide.effort') }, h(Icon, { name: 'clock', size: 9 }), o.time) : null,
                   h('span', { className: 'xb-tag ' + (o.impact === 'high' ? 'amber' : 'gray'), title: tx(t, 'guide.impact') }, impactTxt),
                   o.files && o.files.length ? h('span', { className: 'xb-tag gray', title: (o.files || []).map((f) => shortFile(f, review.projectDir)).join('\n') }, h(Icon, { name: 'code', size: 9 }), o.files.length + ' 个文件') : null,
                 ),
                 o.whyNow ? h('div', { className: 'xb-opt-why' }, h('b', null, tx(t, 'guide.why') + '：'), o.whyNow) : null,
+                o.whatYouGet ? h('div', { className: 'xb-opt-get' }, h('span', { className: 'ic' }, h(Icon, { name: 'checkCircle', size: 11 })), h('span', null, h('b', null, tx(t, 'guide.v25.whatGet') + '：'), o.whatYouGet)) : null,
                 expanded ? h('div', { className: 'xb-opt-detail' },
                   o.evidence && o.evidence.length ? h('div', null,
                     h('div', { className: 'dl' }, h('span', { className: 'ic' }, h(Icon, { name: 'search', size: 11 })), tx(t, 'guide.evidence')),
@@ -3373,6 +3515,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
                     h('div', { className: 'dl' }, h('span', { className: 'ic' }, h(Icon, { name: 'code', size: 11 })), tx(t, 'guide.files')),
                     h('div', { className: 'xb-filechips' }, o.files.map((f, k) => h('span', { key: k, className: 'xb-filechip', title: f }, shortFile(f, review.projectDir)))),
                   ) : null,
+                  o.doneWhen ? h('div', { className: 'xb-opt-done' }, h('span', { className: 'ic' }, h(Icon, { name: 'checkCircle', size: 12 })), h('span', null, h('b', null, tx(t, 'guide.v25.doneWhen') + '：'), o.doneWhen)) : null,
                   o.risk ? h('div', { className: 'xb-opt-risk' }, h('span', { className: 'ic' }, h(Icon, { name: 'alert', size: 12 })), h('span', null, h('b', null, tx(t, 'guide.risk') + '：'), o.risk)) : null,
                 ) : null,
                 sent ? h('div', { className: 'xb-sentbar' },

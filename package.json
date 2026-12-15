@@ -1,9 +1,9 @@
 {
   "name": "dsh-xiaobao-game-engine",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "private": true,
   "type": "module",
-  "description": "v2.4.0：新增 Godot 4.8 / GDScript 原生运行时（merge / hook）——同一份 content.json → project.godot + GDScript 规则/视图 + headless 逐关 bot 仿真 + Godot 真机标题/战斗截图 + Web 导出（thread_support=false）+ 星夜工作台 iframe 实测可玩。三引擎可选：HTML5 / JavaScript（默认 · 首推首版原型与实时预览）、Cocos Creator 3.8 原生工程、Godot 4.8。game_plan 返回 engineOptions 推荐与 engineGenreSupport；含 11 个模型工具、/xb-game、星夜工作台（选区 AI 直接改、5 角色 AI 引导、AI 审片）、24 门禁；保留 v2.3 实时 3D 概念演示《星陨之门》。",
+  "description": "v2.5.0：WebGL 3D 直接开发 + AI 引导 2.0。新增 3 个真 3D 基因（runner3d 星轨跑酷 / ring3d 星环飞行 / stack3d 3D 叠叠高）与 2D 弹球打砖块 brick，共 10 个玩法基因（7 个 2D + 3 个 3D）；零依赖 WebGL2 渲染器（实时阴影、雾、粒子、多题材 3D 场景）；新增 4 套题材（水墨山河 / 樱夜和风 / 蒸汽朋克 / 极光雪原，共 14 套）；AI 引导 2.0：7 步开发路线定位、全流程大白话体检、现在最值得做的一件事、术语人话解释，规则引擎也能给完整引导；保留三引擎（HTML5 / Cocos 3.8 / Godot 4.8）与 24 门禁；含 11 个工具、/xb-game 与星夜工作台。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

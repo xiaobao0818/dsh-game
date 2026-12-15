@@ -1,0 +1,459 @@
+{
+  "ok": false,
+  "engine": "html",
+  "runId": "20261215-190859-79731-c57622",
+  "runDir": "delivery/runs/20261215-190859-79731-c57622",
+  "kind": "forge",
+  "startedAt": "2026-12-15T11:08:59.930Z",
+  "delivery": {
+    "status": "fail",
+    "missing": [],
+    "failures": [
+      {
+        "name": "sim",
+        "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+      }
+    ]
+  },
+  "runtime": null,
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner",
+  "title": "星轨快跑",
+  "genre": "runner3d",
+  "genreName": "3D 星轨跑酷",
+  "theme": "cyber",
+  "themeName": "赛博朋克",
+  "levels": 10,
+  "orientation": "landscape",
+  "seed": 2662150058,
+  "plan": {
+    "theme": "cyber",
+    "themeReason": "cyber(4) / steampunk(2)",
+    "genre": "runner3d",
+    "genreReason": "跑酷,跑酷游戏,3D跑酷",
+    "title": "星轨快跑",
+    "levels": 10,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "3d",
+    "renderer": "webgl",
+    "htmlOnly": true,
+    "scope": "minimal"
+  },
+  "files": 23,
+  "singleFile": "delivery/runs/20261215-190859-79731-c57622/staging/dist/星轨快跑.html",
+  "checks": {
+    "ok": false,
+    "delivery": {
+      "status": "fail",
+      "missing": [],
+      "failures": [
+        {
+          "name": "sim",
+          "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+        }
+      ]
+    },
+    "runId": "20261215-190859-79731-c57622",
+    "startedAt": "2026-12-15T11:08:59.972Z",
+    "endedAt": "2026-12-15T11:09:04.187Z",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "fail",
+        "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ],
+    "failures": [
+      {
+        "name": "sim",
+        "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+      }
+    ],
+    "warnings": [],
+    "stats": {
+      "sim": {
+        "wins": 8,
+        "total": 10,
+        "seeds": 1,
+        "minSec": 19.9,
+        "maxSec": 36.9,
+        "idleWins": 0,
+        "idleTotal": 10,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 19.9,
+            "score": 1360
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 23.9,
+            "score": 1560
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 27.4,
+            "score": 1818
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 27.2,
+            "score": 1739
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 30,
+            "score": 2269
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 32.8,
+            "score": 2629
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "lost",
+            "seconds": 23.1,
+            "score": 1823
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 34.8,
+            "score": 3194
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 36.9,
+            "score": 3768
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "lost",
+            "seconds": 25.2,
+            "score": 2619
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "lost"
+          },
+          {
+            "id": 2,
+            "status": "lost"
+          },
+          {
+            "id": 3,
+            "status": "lost"
+          },
+          {
+            "id": 4,
+            "status": "lost"
+          },
+          {
+            "id": 5,
+            "status": "lost"
+          },
+          {
+            "id": 6,
+            "status": "lost"
+          },
+          {
+            "id": 7,
+            "status": "lost"
+          },
+          {
+            "id": 8,
+            "status": "lost"
+          },
+          {
+            "id": 9,
+            "status": "lost"
+          },
+          {
+            "id": 10,
+            "status": "lost"
+          }
+        ]
+      },
+      "singlefile": {
+        "file": "delivery/runs/20261215-190859-79731-c57622/staging/dist/星轨快跑.html",
+        "bytes": 144291,
+        "kb": 140.9,
+        "external": 0,
+        "modules": 10,
+        "sha256": "2e22cf3ec7644684fd50fb5ee105c465890dfd04dbe4541336399295598c888e"
+      },
+      "browser": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": false,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    },
+    "browser": {
+      "status": "pass",
+      "attempted": true,
+      "diag": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 1280,
+        "H": 720,
+        "portrait": false,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "buttons": [
+          {
+            "w": 56,
+            "h": 56,
+            "disabled": false
+          }
+        ],
+        "minButtonH": 56,
+        "rule": {
+          "distance": 35,
+          "goal": 390,
+          "speed": 14.2,
+          "lane": 1,
+          "hp": 3,
+          "coins": 7,
+          "hits": 0,
+          "obstacles": 26,
+          "t": 2.5,
+          "status": "playing"
+        },
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    }
+  },
+  "singleFileKB": 140.9,
+  "missingArtifacts": [],
+  "production": {
+    "dir": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner/production",
+    "files": 21,
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "warn"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "pass"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "pass"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "pass"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "fail"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "pass"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "pass"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual"
+      },
+      {
+        "id": "G21",
+        "name": "视觉清单/可读性",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G22",
+        "name": "策略退化反例",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G23",
+        "name": "真人盲测",
+        "status": "manual"
+      },
+      {
+        "id": "G24",
+        "name": "独立审计",
+        "status": "unevaluated"
+      }
+    ]
+  },
+  "contract": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner/AGENT-CONTRACT.md",
+  "manifest": {
+    "file": "delivery/generation-manifest.json"
+  },
+  "replaced": [],
+  "run": {
+    "id": "20261215-190859-79731-c57622",
+    "dir": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner",
+    "root": "delivery/runs/20261215-190859-79731-c57622",
+    "status": "fail",
+    "startedAt": "2026-12-15T11:08:59.930Z",
+    "endedAt": "2026-12-15T11:09:04.198Z"
+  }
+}

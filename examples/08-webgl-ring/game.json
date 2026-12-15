@@ -1,0 +1,52 @@
+{
+  "generator": "dsh-game-studio",
+  "version": 1,
+  "slug": "ring3d-1di2dng",
+  "title": "极光穿环",
+  "subtitle": "极光雪原 · 极光使者的冒险",
+  "tagline": "驾驶星梭穿过一个个悬浮光环：拖动或方向键操控，穿过环心得分，避开环外，在时限内完成目标。",
+  "genre": "ring3d",
+  "theme": "aurora",
+  "themeName": "极光雪原",
+  "orientation": "landscape",
+  "levels": 10,
+  "seed": 2993186716,
+  "brief": "做一个3D穿环飞行游戏，10关横屏，极光雪原",
+  "plan": {
+    "theme": "aurora",
+    "themeReason": "aurora(5)",
+    "genre": "ring3d",
+    "genreReason": "穿环,飞行,穿环飞行",
+    "title": "极光穿环",
+    "levels": 10,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "3d",
+    "renderer": "webgl",
+    "htmlOnly": true,
+    "scope": "minimal"
+  },
+  "createdAt": "2026-12-15T11:09:04.249Z"
+}

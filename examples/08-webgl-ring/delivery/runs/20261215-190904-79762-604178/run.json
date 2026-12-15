@@ -1,0 +1,71 @@
+{
+  "runId": "20261215-190904-79762-604178",
+  "command": "forge",
+  "engine": "html",
+  "argv": [
+    "forge",
+    "--brief",
+    "做一个3D穿环飞行游戏，10关横屏，极光雪原",
+    "--dir",
+    "examples/08-webgl-ring",
+    "--genre",
+    "ring3d",
+    "--theme",
+    "aurora",
+    "--levels",
+    "10",
+    "--orientation",
+    "landscape",
+    "--title",
+    "极光穿环",
+    "--check"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring",
+  "startedAt": "2026-12-15T11:09:04.241Z",
+  "endedAt": "2026-12-15T11:09:08.288Z",
+  "status": "pass",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/极光穿环.html",
+      "type": "file"
+    }
+  ],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "html",
+    "title": "极光穿环",
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "singleFile": "dist/极光穿环.html",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ]
+  },
+  "failures": []
+}

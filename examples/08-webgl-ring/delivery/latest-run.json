@@ -1,0 +1,48 @@
+{
+  "runId": "20261215-191352-80431-12b2f8",
+  "command": "check",
+  "engine": "html",
+  "argv": [],
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring",
+  "startedAt": "2026-12-15T11:13:52.559Z",
+  "endedAt": "2026-12-15T11:13:56.679Z",
+  "status": "pass",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/极光穿环.html",
+      "type": "file"
+    },
+    {
+      "path": "check-report.json",
+      "type": "file"
+    }
+  ],
+  "replaced": [
+    {
+      "path": "dist/极光穿环.html",
+      "archivedAt": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/delivery/archive/20261215-191352-80431-12b2f8/dist/极光穿环.html",
+      "archivedTo": "delivery/archive/20261215-191352-80431-12b2f8/dist/极光穿环.html"
+    },
+    {
+      "path": "check-report.json",
+      "archivedAt": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/delivery/archive/20261215-191352-80431-12b2f8/check-report.json",
+      "archivedTo": "delivery/archive/20261215-191352-80431-12b2f8/check-report.json"
+    }
+  ],
+  "report": {
+    "ok": true,
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    }
+  },
+  "acceptance": [
+    "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/production/GATES.md",
+    "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/production/studio.json",
+    "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/production/ACCEPTANCE.md"
+  ]
+}

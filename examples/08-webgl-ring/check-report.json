@@ -1,0 +1,427 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261215-191352-80431-12b2f8",
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring",
+  "startedAt": "2026-12-15T11:13:52.591Z",
+  "endedAt": "2026-12-15T11:13:56.672Z",
+  "checks": [
+    {
+      "name": "data",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "levels": 10,
+        "chapters": 3,
+        "defs": 3,
+        "orientation": "landscape",
+        "design": [
+          1280,
+          720
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "sim",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "wins": 10,
+        "total": 10,
+        "seeds": 1,
+        "minSec": 9.4,
+        "maxSec": 16.3,
+        "idleWins": 0,
+        "idleTotal": 10,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.4,
+            "score": 1554
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 10.2,
+            "score": 1745
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 11.4,
+            "score": 1944
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 12.8,
+            "score": 2141
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 13.1,
+            "score": 2345
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 13,
+            "score": 2346
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 14.6,
+            "score": 2543
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 15.1,
+            "score": 2746
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 16.1,
+            "score": 2945
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "won",
+            "seconds": 16.3,
+            "score": 2944
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "lost"
+          },
+          {
+            "id": 2,
+            "status": "lost"
+          },
+          {
+            "id": 3,
+            "status": "lost"
+          },
+          {
+            "id": 4,
+            "status": "lost"
+          },
+          {
+            "id": 5,
+            "status": "lost"
+          },
+          {
+            "id": 6,
+            "status": "lost"
+          },
+          {
+            "id": 7,
+            "status": "lost"
+          },
+          {
+            "id": 8,
+            "status": "lost"
+          },
+          {
+            "id": 9,
+            "status": "lost"
+          },
+          {
+            "id": 10,
+            "status": "lost"
+          }
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "singlefile",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "file": "delivery/runs/20261215-191352-80431-12b2f8/staging/dist/极光穿环.html",
+        "bytes": 136692,
+        "kb": 133.5,
+        "external": 0,
+        "modules": 10,
+        "sha256": "21e22f548afd4034350fc07cc044a9c159f67f53836e1d80476de776b510b2a2"
+      },
+      "msg": null
+    },
+    {
+      "name": "browser",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": false,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      },
+      "msg": null
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 10,
+      "total": 10,
+      "seeds": 1,
+      "minSec": 9.4,
+      "maxSec": 16.3,
+      "idleWins": 0,
+      "idleTotal": 10,
+      "levels": [
+        {
+          "id": 1,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.4,
+          "score": 1554
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "status": "won",
+          "seconds": 10.2,
+          "score": 1745
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "status": "won",
+          "seconds": 11.4,
+          "score": 1944
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "status": "won",
+          "seconds": 12.8,
+          "score": 2141
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "status": "won",
+          "seconds": 13.1,
+          "score": 2345
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "status": "won",
+          "seconds": 13,
+          "score": 2346
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "status": "won",
+          "seconds": 14.6,
+          "score": 2543
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "status": "won",
+          "seconds": 15.1,
+          "score": 2746
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "status": "won",
+          "seconds": 16.1,
+          "score": 2945
+        },
+        {
+          "id": 10,
+          "seed": 0,
+          "status": "won",
+          "seconds": 16.3,
+          "score": 2944
+        }
+      ],
+      "idle": [
+        {
+          "id": 1,
+          "status": "lost"
+        },
+        {
+          "id": 2,
+          "status": "lost"
+        },
+        {
+          "id": 3,
+          "status": "lost"
+        },
+        {
+          "id": 4,
+          "status": "lost"
+        },
+        {
+          "id": 5,
+          "status": "lost"
+        },
+        {
+          "id": 6,
+          "status": "lost"
+        },
+        {
+          "id": 7,
+          "status": "lost"
+        },
+        {
+          "id": 8,
+          "status": "lost"
+        },
+        {
+          "id": 9,
+          "status": "lost"
+        },
+        {
+          "id": 10,
+          "status": "lost"
+        }
+      ]
+    },
+    "singlefile": {
+      "file": "delivery/runs/20261215-191352-80431-12b2f8/staging/dist/极光穿环.html",
+      "bytes": 136692,
+      "kb": 133.5,
+      "external": 0,
+      "modules": 10,
+      "sha256": "21e22f548afd4034350fc07cc044a9c159f67f53836e1d80476de776b510b2a2"
+    },
+    "browser": {
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "minButtonH": 56,
+      "portrait": false,
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "attempted": true,
+    "diag": {
+      "ok": true,
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "W": 1280,
+      "H": 720,
+      "portrait": false,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "buttons": [
+        {
+          "w": 56,
+          "h": 56,
+          "disabled": false
+        }
+      ],
+      "minButtonH": 56,
+      "rule": {
+        "s": 36,
+        "passed": 0,
+        "need": 8,
+        "total": 10,
+        "missed": 2,
+        "combo": 0,
+        "timeLeft": 14.5,
+        "x": 0,
+        "y": 2.4,
+        "next": 2,
+        "status": "playing"
+      },
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    },
+    "shots": {
+      "play.png": {
+        "file": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/delivery/runs/20261215-191352-80431-12b2f8/shots/play.png",
+        "bytes": 290347
+      }
+    }
+  },
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "reportPath": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/delivery/runs/20261215-191352-80431-12b2f8/check-report.json",
+  "exitCode": 0,
+  "evidence": {
+    "runId": "20261215-191352-80431-12b2f8",
+    "runDir": "delivery/runs/20261215-191352-80431-12b2f8",
+    "publishedAt": "2026-12-15T11:13:56.675Z"
+  }
+}

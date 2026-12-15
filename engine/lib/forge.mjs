@@ -51,6 +51,12 @@ export function planGame(brief, opts = {}) {
   plan.reason.engine = plan.engine;
   plan.reason.engineOptions = ENGINE_OPTIONS.map((e) => ({ id: e.id, name: e.name, recommended: !!e.recommended, bestFor: e.bestFor }));
   plan.reason.recommendedEngine = 'html';
+  plan.dimension = plan.meta.dimension || '2d';
+  plan.renderer = plan.meta.renderer || 'canvas2d';
+  plan.reason.dimension = plan.dimension;
+  plan.reason.renderer = plan.renderer;
+  if (plan.meta.htmlOnly) plan.reason.htmlOnly = true;
+  if (plan.meta.htmlOnly && plan.engine !== 'html') plan.reason.htmlOnlyNote = `「${plan.meta.name}」是 v2.5 的${plan.dimension === '3d' ? ' WebGL 3D ' : '新 2D '}基因，目前只支持 HTML5 直接开发（推荐 · engine=html）；Cocos / Godot 的适配在路线图中。`;
   if (plan.runtime) plan.reason.runtime = plan.runtime;
   plan.reason.scope = plan.scope;
   if (plan.engine === 'godot' && !GODOT_SUPPORTED_GENRES.includes(plan.genre)) {
@@ -170,6 +176,12 @@ export async function forge(opts) {
     }
 
     const native = (plan.engine === 'cocos' && plan.runtime === 'cocos-native') || plan.engine === 'godot';
+    if (plan.meta && plan.meta.htmlOnly && plan.engine !== 'html') {
+      const err = { code: 'E_ENGINE_GENRE', message: `「${plan.meta.name}」是 v2.5 的${plan.dimension === '3d' ? ' WebGL 3D ' : '新 2D '}基因，目前只支持 HTML5 直接开发（推荐 · engine=html）。Cocos / Godot 的原生适配还在路线图中：请改用 engine=html；如果你要的是原生工程，请选 merge / hook 基因（Godot 4.8 / Cocos 3.8 支持）。` };
+      run.finish('fail', { error: err });
+      receipt.ok = false; receipt.error = err; receipt.delivery = deliveryOf('fail', [err]);
+      return { ...receipt, ...err, delivery: receipt.delivery };
+    }
     if (plan.engine === 'godot' && !GODOT_SUPPORTED_GENRES.includes(plan.genre)) {
       const err = { code: 'E_ENGINE_GENRE', message: `Godot 4.8 原生运行时当前支持 ${GODOT_SUPPORTED_GENRES.join(' / ')}（实际基因：${plan.genre}）。请选择 engine=html 先做 JS 原型（推荐），或 engine=cocos；Godot 支持正在扩展。` };
       run.finish('fail', { error: err });
@@ -732,7 +744,8 @@ export async function validateSpecFile(file) {
 export function listGenres() {
   return Object.values(GENRE_META).map((g) => ({
     id: g.id, name: g.name, orientation: g.orientation, defaultLevels: g.defaultLevels,
-    summary: g.summary, keywords: g.tags, native: g.native !== false,
+    summary: g.summary, keywords: g.tags, dimension: g.dimension || '2d', renderer: g.renderer || 'canvas2d',
+    htmlOnly: !!g.htmlOnly, native: g.htmlOnly ? false : g.native !== false,
   }));
 }
 

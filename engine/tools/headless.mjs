@@ -71,7 +71,7 @@ const ACTUAL_PORT = srv.address().port;
 const userData = fs.mkdtempSync('/tmp/gs-chrome-');
 const proc = spawn(CHROME, [
   '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${userData}`,
-  `--window-size=${W},${H}`, '--hide-scrollbars', '--disable-gpu', '--no-first-run',
+  `--window-size=${W},${H}`, '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--enable-unsafe-swiftshader',
   '--no-default-browser-check', '--mute-audio', '--autoplay-policy=no-user-gesture-required',
   'about:blank',
 ], { stdio: 'ignore' });

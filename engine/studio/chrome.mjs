@@ -32,6 +32,7 @@ export class HeadlessChrome {
       '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${this.userData}`,
       `--window-size=${this.width},${this.height}`, '--hide-scrollbars', '--mute-audio',
       '--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required',
+      '--enable-unsafe-swiftshader',
       '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
       ...this.extraArgs, 'about:blank',
     ], { stdio: 'ignore' });

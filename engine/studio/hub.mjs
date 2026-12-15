@@ -30,7 +30,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE_DIR = path.resolve(HERE, '..');
 const REPO_DIR = path.resolve(ENGINE_DIR, '..');
 const CLI = path.join(ENGINE_DIR, 'forge.mjs');
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.map': 'application/json', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
@@ -788,8 +788,9 @@ export function createHub(ctx, { engineDir = ENGINE_DIR } = {}) {
     return {
       id: review.id, projectTitle: review.projectTitle, createdAt: review.createdAt, trigger: review.trigger, source: review.source, model: review.model, ms: review.ms,
       headline: review.headline, assessment: review.assessment, strengths: review.strengths, problems: review.problems,
-      options: (review.options || []).map((o) => ({ id: o.id, rank: o.rank, category: o.category, title: o.title, oneLiner: o.oneLiner, whyNow: o.whyNow, evidence: o.evidence, plan: o.plan, effort: o.effort, impact: o.impact, risk: o.risk, files: o.files, prompt: o.prompt, recommended: o.recommended })),
+      options: (review.options || []).map((o) => ({ id: o.id, rank: o.rank, category: o.category, title: o.title, oneLiner: o.oneLiner, plain: o.plain, whatYouGet: o.whatYouGet, time: o.time, doneWhen: o.doneWhen, whyNow: o.whyNow, evidence: o.evidence, plan: o.plan, effort: o.effort, impact: o.impact, risk: o.risk, files: o.files, prompt: o.prompt, recommended: o.recommended })),
       disagreements: review.disagreements, nextQuestion: review.nextQuestion, roleSummaries: review.roleSummaries, roles: review.roles, factsDigest: review.factsDigest,
+      guide: review.guide || null,
     };
   }
   function noteToolComplete({ agent, dir, tool }) {

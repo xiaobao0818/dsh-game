@@ -370,7 +370,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_director',
-      description: '多智能体开发引导（AI Director）：5 个独立角色（关卡与玩法/系统与数值/玩家体验/美术与 UI/QA 与风险）并行评审当前游戏，再由制作人综合出 3–5 个排序后的下一步方案（每个方案含依据、步骤、工作量/影响/风险，以及可直接发给实现 Agent 的 prompt）。结果显示在右侧「开发引导」面板。action=review 立即重新评审（可传 focus 聚焦，如“关卡节奏”）；action=latest 读取最近评审。每次 game_check / game_build / game_forge / game_ai_edit 完成后也会自动触发评审。',
+      description: '多智能体开发引导（AI Director · v2.5 向导 2.0）：5 个独立角色（关卡与玩法/系统与数值/玩家体验/美术与 UI/QA 与风险）并行评审，再由制作人综合出 3–5 个排序后的下一步方案（含依据、步骤、工作量/影响/风险、可直接发给实现 Agent 的 prompt，以及大白话讲解 / 做完能得到什么 / 大概耗时 / 做完怎么检查）。结果还包含 review.guide：7 步开发路线「你现在在哪」、6 维全流程体检、现在最值得做的一件事、术语人话解释——规则引擎降级也能给出完整引导。结果在右侧「AI 引导」面板展示。action=review 立即评审（可传 focus 如“关卡节奏”“新手引导”）；action=latest 读取最近评审（含 guide）。每次 game_check / game_build / game_forge / game_ai_edit 完成后也会自动触发评审。',
       parameters: {
         type: 'object',
         properties: {

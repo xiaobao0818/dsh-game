@@ -1,0 +1,419 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261215-190908-79787-023767",
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack",
+  "startedAt": "2026-12-15T11:09:08.364Z",
+  "endedAt": "2026-12-15T11:09:12.319Z",
+  "checks": [
+    {
+      "name": "data",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "levels": 10,
+        "chapters": 3,
+        "defs": 4,
+        "orientation": "landscape",
+        "design": [
+          1280,
+          720
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "sim",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "wins": 10,
+        "total": 10,
+        "seeds": 1,
+        "minSec": 8.7,
+        "maxSec": 9.6,
+        "idleWins": 0,
+        "idleTotal": 10,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8.7,
+            "score": 1480
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8.9,
+            "score": 1700
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.2,
+            "score": 1920
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.5,
+            "score": 2140
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.6,
+            "score": 2360
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9,
+            "score": 2360
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.2,
+            "score": 2580
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.3,
+            "score": 2800
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.6,
+            "score": 3020
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.5,
+            "score": 3240
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "playing"
+          },
+          {
+            "id": 2,
+            "status": "playing"
+          },
+          {
+            "id": 3,
+            "status": "playing"
+          },
+          {
+            "id": 4,
+            "status": "playing"
+          },
+          {
+            "id": 5,
+            "status": "playing"
+          },
+          {
+            "id": 6,
+            "status": "playing"
+          },
+          {
+            "id": 7,
+            "status": "playing"
+          },
+          {
+            "id": 8,
+            "status": "playing"
+          },
+          {
+            "id": 9,
+            "status": "playing"
+          },
+          {
+            "id": 10,
+            "status": "playing"
+          }
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "singlefile",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "file": "delivery/runs/20261215-190908-79787-023767/staging/dist/樱夜叠高.html",
+        "bytes": 133954,
+        "kb": 130.8,
+        "external": 0,
+        "modules": 10,
+        "sha256": "bf03c482eb05635ead26f44c6fdd87d4ae8a3fe889f4a94c6e65fa8e7a6a2079"
+      },
+      "msg": null
+    },
+    {
+      "name": "browser",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": false,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      },
+      "msg": null
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 10,
+      "total": 10,
+      "seeds": 1,
+      "minSec": 8.7,
+      "maxSec": 9.6,
+      "idleWins": 0,
+      "idleTotal": 10,
+      "levels": [
+        {
+          "id": 1,
+          "seed": 0,
+          "status": "won",
+          "seconds": 8.7,
+          "score": 1480
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "status": "won",
+          "seconds": 8.9,
+          "score": 1700
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.2,
+          "score": 1920
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.5,
+          "score": 2140
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.6,
+          "score": 2360
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9,
+          "score": 2360
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.2,
+          "score": 2580
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.3,
+          "score": 2800
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.6,
+          "score": 3020
+        },
+        {
+          "id": 10,
+          "seed": 0,
+          "status": "won",
+          "seconds": 9.5,
+          "score": 3240
+        }
+      ],
+      "idle": [
+        {
+          "id": 1,
+          "status": "playing"
+        },
+        {
+          "id": 2,
+          "status": "playing"
+        },
+        {
+          "id": 3,
+          "status": "playing"
+        },
+        {
+          "id": 4,
+          "status": "playing"
+        },
+        {
+          "id": 5,
+          "status": "playing"
+        },
+        {
+          "id": 6,
+          "status": "playing"
+        },
+        {
+          "id": 7,
+          "status": "playing"
+        },
+        {
+          "id": 8,
+          "status": "playing"
+        },
+        {
+          "id": 9,
+          "status": "playing"
+        },
+        {
+          "id": 10,
+          "status": "playing"
+        }
+      ]
+    },
+    "singlefile": {
+      "file": "delivery/runs/20261215-190908-79787-023767/staging/dist/樱夜叠高.html",
+      "bytes": 133954,
+      "kb": 130.8,
+      "external": 0,
+      "modules": 10,
+      "sha256": "bf03c482eb05635ead26f44c6fdd87d4ae8a3fe889f4a94c6e65fa8e7a6a2079"
+    },
+    "browser": {
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "minButtonH": 56,
+      "portrait": false,
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "attempted": true,
+    "diag": {
+      "ok": true,
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "W": 1280,
+      "H": 720,
+      "portrait": false,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "buttons": [
+        {
+          "w": 56,
+          "h": 56,
+          "disabled": false
+        }
+      ],
+      "minButtonH": 56,
+      "rule": {
+        "placed": 0,
+        "target": 9,
+        "perfect": 0,
+        "combo": 0,
+        "topWidth": 2.45,
+        "movingX": -1.71,
+        "topX": 0,
+        "status": "playing"
+      },
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    },
+    "shots": {
+      "play.png": {
+        "file": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack/delivery/runs/20261215-190908-79787-023767/shots/play.png",
+        "bytes": 272853
+      }
+    }
+  },
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "reportPath": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack/delivery/runs/20261215-190908-79787-023767/check-report.json",
+  "exitCode": 0
+}

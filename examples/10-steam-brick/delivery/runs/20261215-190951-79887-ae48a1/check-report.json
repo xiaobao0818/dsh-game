@@ -1,0 +1,531 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261215-190951-79887-ae48a1",
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick",
+  "startedAt": "2026-12-15T11:09:51.520Z",
+  "endedAt": "2026-12-15T11:09:55.559Z",
+  "checks": [
+    {
+      "name": "data",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "levels": 15,
+        "chapters": 3,
+        "defs": 6,
+        "orientation": "portrait",
+        "design": [
+          720,
+          1280
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "sim",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "wins": 15,
+        "total": 15,
+        "seeds": 1,
+        "minSec": 76.2,
+        "maxSec": 222.5,
+        "idleWins": 0,
+        "idleTotal": 15,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 97.5,
+            "score": 615
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 83.1,
+            "score": 615
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 76.2,
+            "score": 615
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 123.6,
+            "score": 615
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 88.9,
+            "score": 762
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 103.6,
+            "score": 762
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 127.7,
+            "score": 804
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 151.8,
+            "score": 909
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 104,
+            "score": 909
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "won",
+            "seconds": 152.2,
+            "score": 909
+          },
+          {
+            "id": 11,
+            "seed": 0,
+            "status": "won",
+            "seconds": 171.8,
+            "score": 1014
+          },
+          {
+            "id": 12,
+            "seed": 0,
+            "status": "won",
+            "seconds": 138.4,
+            "score": 1014
+          },
+          {
+            "id": 13,
+            "seed": 0,
+            "status": "won",
+            "seconds": 164.3,
+            "score": 1056
+          },
+          {
+            "id": 14,
+            "seed": 0,
+            "status": "won",
+            "seconds": 222.5,
+            "score": 1056
+          },
+          {
+            "id": 15,
+            "seed": 0,
+            "status": "won",
+            "seconds": 113.5,
+            "score": 1161
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "playing"
+          },
+          {
+            "id": 2,
+            "status": "playing"
+          },
+          {
+            "id": 3,
+            "status": "playing"
+          },
+          {
+            "id": 4,
+            "status": "playing"
+          },
+          {
+            "id": 5,
+            "status": "playing"
+          },
+          {
+            "id": 6,
+            "status": "playing"
+          },
+          {
+            "id": 7,
+            "status": "playing"
+          },
+          {
+            "id": 8,
+            "status": "playing"
+          },
+          {
+            "id": 9,
+            "status": "playing"
+          },
+          {
+            "id": 10,
+            "status": "playing"
+          },
+          {
+            "id": 11,
+            "status": "playing"
+          },
+          {
+            "id": 12,
+            "status": "playing"
+          },
+          {
+            "id": 13,
+            "status": "playing"
+          },
+          {
+            "id": 14,
+            "status": "playing"
+          },
+          {
+            "id": 15,
+            "status": "playing"
+          }
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "singlefile",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "file": "delivery/runs/20261215-190951-79887-ae48a1/staging/dist/齿轮砖阵.html",
+        "bytes": 138155,
+        "kb": 134.9,
+        "external": 0,
+        "modules": 10,
+        "sha256": "d0c17841351054b6de911389b424ea2940c610d65d6f3942857f0a6aeac75676"
+      },
+      "msg": null
+    },
+    {
+      "name": "browser",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": true,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      },
+      "msg": null
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 15,
+      "total": 15,
+      "seeds": 1,
+      "minSec": 76.2,
+      "maxSec": 222.5,
+      "idleWins": 0,
+      "idleTotal": 15,
+      "levels": [
+        {
+          "id": 1,
+          "seed": 0,
+          "status": "won",
+          "seconds": 97.5,
+          "score": 615
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "status": "won",
+          "seconds": 83.1,
+          "score": 615
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "status": "won",
+          "seconds": 76.2,
+          "score": 615
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "status": "won",
+          "seconds": 123.6,
+          "score": 615
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "status": "won",
+          "seconds": 88.9,
+          "score": 762
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "status": "won",
+          "seconds": 103.6,
+          "score": 762
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "status": "won",
+          "seconds": 127.7,
+          "score": 804
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "status": "won",
+          "seconds": 151.8,
+          "score": 909
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "status": "won",
+          "seconds": 104,
+          "score": 909
+        },
+        {
+          "id": 10,
+          "seed": 0,
+          "status": "won",
+          "seconds": 152.2,
+          "score": 909
+        },
+        {
+          "id": 11,
+          "seed": 0,
+          "status": "won",
+          "seconds": 171.8,
+          "score": 1014
+        },
+        {
+          "id": 12,
+          "seed": 0,
+          "status": "won",
+          "seconds": 138.4,
+          "score": 1014
+        },
+        {
+          "id": 13,
+          "seed": 0,
+          "status": "won",
+          "seconds": 164.3,
+          "score": 1056
+        },
+        {
+          "id": 14,
+          "seed": 0,
+          "status": "won",
+          "seconds": 222.5,
+          "score": 1056
+        },
+        {
+          "id": 15,
+          "seed": 0,
+          "status": "won",
+          "seconds": 113.5,
+          "score": 1161
+        }
+      ],
+      "idle": [
+        {
+          "id": 1,
+          "status": "playing"
+        },
+        {
+          "id": 2,
+          "status": "playing"
+        },
+        {
+          "id": 3,
+          "status": "playing"
+        },
+        {
+          "id": 4,
+          "status": "playing"
+        },
+        {
+          "id": 5,
+          "status": "playing"
+        },
+        {
+          "id": 6,
+          "status": "playing"
+        },
+        {
+          "id": 7,
+          "status": "playing"
+        },
+        {
+          "id": 8,
+          "status": "playing"
+        },
+        {
+          "id": 9,
+          "status": "playing"
+        },
+        {
+          "id": 10,
+          "status": "playing"
+        },
+        {
+          "id": 11,
+          "status": "playing"
+        },
+        {
+          "id": 12,
+          "status": "playing"
+        },
+        {
+          "id": 13,
+          "status": "playing"
+        },
+        {
+          "id": 14,
+          "status": "playing"
+        },
+        {
+          "id": 15,
+          "status": "playing"
+        }
+      ]
+    },
+    "singlefile": {
+      "file": "delivery/runs/20261215-190951-79887-ae48a1/staging/dist/齿轮砖阵.html",
+      "bytes": 138155,
+      "kb": 134.9,
+      "external": 0,
+      "modules": 10,
+      "sha256": "d0c17841351054b6de911389b424ea2940c610d65d6f3942857f0a6aeac75676"
+    },
+    "browser": {
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 2
+      },
+      "minButtonH": 56,
+      "portrait": true,
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "attempted": true,
+    "diag": {
+      "ok": true,
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "W": 720,
+      "H": 1280,
+      "portrait": true,
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 2
+      },
+      "buttons": [
+        {
+          "w": 56,
+          "h": 56,
+          "disabled": false
+        }
+      ],
+      "minButtonH": 56,
+      "rule": {
+        "cleared": 0,
+        "total": 21,
+        "lives": 3,
+        "ballX": null,
+        "ballY": null,
+        "ballVX": 0,
+        "ballVY": 0,
+        "paddleX": 360,
+        "waiting": true,
+        "status": "playing"
+      },
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    },
+    "shots": {
+      "play.png": {
+        "file": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick/delivery/runs/20261215-190951-79887-ae48a1/shots/play.png",
+        "bytes": 334702
+      }
+    }
+  },
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "reportPath": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick/delivery/runs/20261215-190951-79887-ae48a1/check-report.json",
+  "exitCode": 0
+}

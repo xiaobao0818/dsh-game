@@ -1,0 +1,52 @@
+{
+  "generator": "dsh-game-studio",
+  "version": 1,
+  "slug": "runner3d-180z44q",
+  "title": "星轨快跑",
+  "subtitle": "赛博朋克 · 无人机的冒险",
+  "tagline": "三条星轨高速冲刺：左右变道、跳过路障、躲开晶柱、沿路吃金币，能量耗尽前冲过终点。",
+  "genre": "runner3d",
+  "theme": "cyber",
+  "themeName": "赛博朋克",
+  "orientation": "landscape",
+  "levels": 10,
+  "seed": 2662150058,
+  "brief": "做一个3D跑酷游戏，10关横屏，赛博朋克",
+  "plan": {
+    "theme": "cyber",
+    "themeReason": "cyber(4) / steampunk(2)",
+    "genre": "runner3d",
+    "genreReason": "跑酷,跑酷游戏,3D跑酷",
+    "title": "星轨快跑",
+    "levels": 10,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "3d",
+    "renderer": "webgl",
+    "htmlOnly": true,
+    "scope": "minimal"
+  },
+  "createdAt": "2026-12-15T11:08:59.944Z"
+}

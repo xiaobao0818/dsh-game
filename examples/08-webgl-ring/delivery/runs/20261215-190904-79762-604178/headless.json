@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring",
+  "page": "delivery/runs/20261215-190904-79762-604178/staging/dist/极光穿环.html",
+  "errors": [],
+  "warnings": [],
+  "diag": {
+    "ok": true,
+    "scene": "play",
+    "level": 3,
+    "status": "playing",
+    "fps": 60,
+    "W": 1280,
+    "H": 720,
+    "portrait": false,
+    "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+    },
+    "buttons": [
+      {
+        "w": 56,
+        "h": 56,
+        "disabled": false
+      }
+    ],
+    "minButtonH": 56,
+    "rule": {
+      "s": 36,
+      "passed": 2,
+      "need": 8,
+      "total": 10,
+      "missed": 0,
+      "combo": 2,
+      "timeLeft": 14.5,
+      "x": 0,
+      "y": 2.4,
+      "next": 2,
+      "status": "playing"
+    },
+    "save": {
+      "unlocked": 1,
+      "stars": 0,
+      "totalClears": 0,
+      "settings": {
+        "music": true,
+        "sfx": true,
+        "haptic": true,
+        "lowfx": false
+      }
+    }
+  },
+  "steps": [],
+  "shots": {
+    "play.png": {
+      "file": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/delivery/runs/20261215-190904-79762-604178/shots/play.png",
+      "bytes": 308584
+    }
+  },
+  "durationMs": 3911
+}

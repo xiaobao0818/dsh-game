@@ -54,7 +54,7 @@ export function writeProject({ dir, content, plan, ruleId }) {
   const title = content.title;
   const slug = content.slug || plan.genre + '-' + plan.seed.toString(36);
   // 1) 引擎基座
-  const baseFiles = ['js/core.js', 'js/platform.js', 'js/render.js', 'js/art.js', 'js/app.js'];
+  const baseFiles = ['js/core.js', 'js/platform.js', 'js/render.js', 'js/art.js', 'js/app.js', 'js/gl3d.js', 'js/glapp.js'];
   for (const f of baseFiles) writeIfChanged(path.join(dir, f), read('base/' + f));
   let main = read('base/js/main.js');
   main = main.replace(/__GENRE__/g, ruleId);

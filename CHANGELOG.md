@@ -1,5 +1,41 @@
 # 更新日志
 
+## v2.5.0 · WebGL 3D 直接开发 + AI 引导 2.0
+
+> 用户原话（要点）：「继续全面增强 WebGL、原生直接开发能力，不管 2D 还是 3D，发挥模型能力、不限预算做到最强支持；用户可能用我们的引擎做各种类型/风格/题材的游戏。全面优化 AI 引导：用户不熟悉游戏全流程，不知道下一步做什么；要给出更好、更明确、更通俗的建议，提供功能、设计、游戏各方面的支持，让用户对现在状态做全面评审。本次是 2.5 新版本。」
+
+### 一句话
+**「用代码直接写 3D 游戏」跑通全链路**（GL3D 渲染器 → GLApp 壳层 → 3 个真 3D 基因 → bot/截图/自检/门禁/工作台），同时把 AI 引导变成**新手向导 2.0**：**7 步路线定位 + 6 维全流程体检 + 现在最值得做的一件事 + 术语人话**，规则引擎降级也给完整引导。新增 2D 打砖块与 4 套题材；10 个基因、14 套题材；三引擎与 24 门禁保持。
+
+### WebGL 3D 直接开发
+- **新增 `engine/base/js/gl3d.js`（~540 行）**：零依赖 WebGL2 渲染器——透视相机；平行光 + 环境光 + 指数雾；1024² 阴影贴图 + 4-tap PCF + 半影；渐变天空 + 太阳辉光；加色点粒子；`MeshBuilder` 程序化几何（box / cylinder / cone / sphere / torus / octa / quad / tri，顶点色 rgb + emissive）；`M4` 矩阵；`gl.frame(opts, cb)` 双 pass（同一回调先写阴影、再主渲染）；自动按距离衰减的 `gl.point` 光晕/星尘/拖尾。
+- **新增 `engine/base/js/glapp.js`**：`GLApp extends App`。独立 WebGL 画布渲染 3D → `drawImage` 到主画布 → 叠 2D 标题 / HUD / 暂停 / 结算；`drawBg` no-op 让结算后 3D 画面保留；标题/HUD 新 2D 设计（`WEBGL 3D · 实时渲染` 标签、开始/关卡/玩法/设置按钮）。3D 内部分辨率自适应（正常 0.82×，`navigator.webdriver` 无头 0.5×）。`main.js` 按 `CONTENT.dimension==='3d' || renderer==='webgl'` 选 GLApp 并传 `title3D`；`writeProject` 自动拷贝 `gl3d.js/glapp.js`；`App.uiInventory` 增加 `render/dimension`。
+- **新增 3 个 3D 基因**（内容生成器 + 纯逻辑规则 + 3D 场景 + bot + HUD + 标题 3D）：
+  - `runner3d` **3D 星轨跑酷**（横屏 10 关）：三车道、矮路障可跳 / 星柱只能躲、能量 3–4、金币、终点距离 250→720m、速度 12.6→20；确定性轨道、碰撞按穿越帧判定、粒子/震动/拖尾；bot 安全车道规划 + 窗口跳跃，10/10 通关；3D 场景含路肩灯带/路缘小灯/拱门/灯柱/远山/终点光环/实时阴影。
+  - `ring3d` **3D 星环飞行**（横屏 10 关）：拖动/方向键操控星梭；穿环心 + 连击、miss 计数；时限内穿够 need（6→13）个环；torus 星环（成功/失败变色）+ 行星/星原/浮空水晶；bot 逐环对心，10/10 通关 miss 0。
+  - `stack3d` **3D 叠叠高**（横屏 10 关）：方块摆动，对齐放下；完美（<0.22）不缩边连击，偏移缩边，太偏掉落；目标 7→15 层、速度 1.22→2.4；8 色方块 + 镜头随塔高拉远 + 完美光环/粒子；bot 中心窗口落块，10/10 通关。
+- **新增 2D 基因 `brick` 弹球打砖块**（竖屏 15 关）：3→7 行砖、第 5 关起 2 血金砖；球速 385→540；挡板落点角度反弹 + 强制最小横向分量（防垂直死球）+ 7 秒无碰砖改角（防卡死）；轨迹/粒子/震动/连击；bot 偏侧接球主动打斜线，15/15 通关（最长 222.5s）。修复：球半径常量改名 `BALL_R`，避免遮蔽 render 命名空间 `R`。
+- **新增 4 套题材**（`themes.mjs` → 14 套）：`ink` 水墨山河 / `sakura` 樱夜和风 / `steampunk` 蒸汽朋克 / `aurora` 极光雪原（完整 palette/music/vocab/keywords）。
+- **自检/引擎集成**：`headless.mjs` 仅加 `--enable-unsafe-swiftshader`（**不要**强制 `--use-angle=swiftshader`：会把 2D 画布拖到 ~12fps；仅 enable 时 2D 60fps、3D 60fps）；`chrome.mjs` 同样只加该开关。`GENRE_META` 加 `runner3d/ring3d/stack3d/brick`（`dimension/renderer/htmlOnly`）；`listGenres` 输出 `dimension/renderer/htmlOnly/native`；`planGame` 给 `dimension/renderer/htmlOnly`；CLI `plan` 摘要加 `dimension/renderer/htmlOnly`；`forge` 对 `htmlOnly` 基因用非 html 引擎返回 `E_ENGINE_GENRE`（说明 3D 仅 HTML5，Cocos/Godot 原生 3D 在路线图）；`docs`。
+- **关键修复**：`GL3D.frame` 清屏前 `depthMask` 曾为 false → 深度缓冲永远不清、镜头一动画面被旧深度挡住（只剩自发光）；改为清屏时 `depthMask(true)` 后天空 `false`，3D 全场景正常（这是 3D 截图从「只剩发光点」变完整的关键）。另：`--use-angle=swiftshader` 与 `--enable-unsafe-swiftshader` 的性能差异、点精灵 `uScale` 过大导致光斑吞屏等均已修。
+- **样例**：`examples/07-webgl-runner`《星轨快跑》（赛博朋克）、`examples/08-webgl-ring`《极光穿环》（极光雪原）、`examples/09-webgl-stack`《樱夜叠高》（樱夜和风）、`examples/10-steam-brick`《齿轮砖阵》（蒸汽朋克）；`game_check` data/sim/singlefile/browser 全 pass；bot 10/10、10/10、10/10、15/15、摆烂 0、60fps。文档 [`docs/WEBGL-3D.md`](docs/WEBGL-3D.md)；实拍 [`evidence/v2.5/`](evidence/v2.5/README.md)。
+
+### AI 引导 2.0（新手向导）
+- **新增 `engine/studio/guide.mjs`**：确定性的 `buildGuide({project,facts,focus,review})` → `review.guide`：`stage`（第几步 / 名字 / 一句话 / 细节 / 证据）、`stages[7]`（想清楚 → 第一版 → 关卡 → 画面 → 新手引导 → 试玩 → 发布；done/doing/todo + 当前）、`progress`、`scores[6]`（能顺利玩完吗 / 内容够玩吗 / 会报错卡住吗 / 新玩家看得懂吗 / 第一眼好不好看 / 离发布还差多少；good/ok/todo/unknown + plain + evidence）、`nextStep`（title/plain/why/steps/doneWhen/time/prompt）、`terms`（7 条术语人话词典）、`summary`、`facts`。`focus` 含美术/新手/数值/发布时优先对应下一步；默认优先级：无自检 → 修 fail → 机器人通关 → 新手说明 → 补关卡 → 看画面 → 发布清单 → 真人试玩 → 记忆点。
+- **`director.mjs`**：`runDirector` 先算 `preGuide` 并注入 role/producer prompt（`guideLine`：当前步骤/6 维/nextStep），要求 assessment 第一句与 guide 步数一致；实测 `examples/07-webgl-runner` 多智能体评审首句「我现在在第 4 步…」与 guide 一致（`evidence/v2.5/guide/review-runner-multiagent.json`）。`normalizeReview` 为 option 新增 `plain/whatYouGet/time/doneWhen`（缺省自动补：按 effort 推时长、默认 doneWhen、plain fallback）；`review.guide=buildGuide(...)`；导出 `heuristicReview` 全量重写为新人语气（3–5 个通俗方案：先修没通过项 / 最拖关卡调顺 / 三句话教新手 / 录 8 秒演示 / 再加 4 关 / 打磨第一眼…），并修正旧版误读 `report.stats`（实际 collectFacts 把 sim/visual 放顶层）导致的问题；角色/制作人 prompt 追加「说人话」规则，制作人必须第一句答「我现在在第几步、整体怎么样」，schema 新增 4 字段；`PLAIN_RULE`。
+- **`hub.mjs`**：`reviewSummary` 透传 `guide` + 新 option 字段（`game_director action=latest` 可拿）；`/api/review` 本就读完整 review；`VERSION 2.5.0`；`index.js` 的 `game_director` 描述更新为「向导 2.0」。
+- **`client.js`**：AI 引导面板在 Hero 之后新增 **v2.5 向导块**：7 步横向 stepper（当前高亮/完成勾/进度条）、「你现在在这里」卡、6 格全流程体检（好/还行/要补/没验 状态色 + 大白话 + 依据）、「现在最值得做的一件事」卡（标题/plain/why/steps/doneWhen/time + 复制给 AI + 聚焦重评）、折叠术语词典；方案卡显示 `plain` 大白话正文、`time` 标签、`whatYouGet`（做完能得到）、`doneWhen`；新增中英 DICT `guide.v25.*` 约 50 条与深/浅主题 CSS；`VERSION 2.5.0`、`app.version`/`tour.version`/`data-xb-ui` 文案。
+- **文档**：新增 [`docs/AI-GUIDE-2.md`](docs/AI-GUIDE-2.md)（面板、模型、阈值、验收命令、边界）；`README` v2.5 两节 + 4 张实拍；`docs/WEBGL-3D.md`；`docs/ENGINE-CHOICE`、`AI-GAME-ROADMAP`、`docs/UI-GUIDE`、skill、locale 中英 `meta.description` 同步。
+- **版本**：`package.json` / `client.js` / `hub.mjs` → `2.5.0`；描述改为 v2.5。
+
+### 已知边界
+- 3D 基因仅 `engine=html`（WebGL2）；Cocos/Godot 原生 3D 未实现（`E_ENGINE_GENRE` 明示）；3D 无外部模型/贴图/PBR/骨骼/后处理 Bloom（发光靠自发光+加色粒子）；仅一盏平行光阴影；3D 默认横屏；真机 iOS/Android 未实测。
+- `game_check` HTML 只截开始时一张图；动起来的手感看 `game_video` / `evidence/v2.5/shots/*-play.png`（自动演示）。
+- 规划/引导是新手向，不替代人工试玩；`guide` 阈值（8 关、help 完整性等）是启发式；历史评审无 `guide` 字段时界面兼容显示旧结构，重评即得。
+- SwiftShader 仅适用于无头验证；真实浏览器会用硬件 WebGL。无头 3D 60fps 是 0.5× 内部分辨率下测得。
+
+---
+
 ## v2.4.0 · 三引擎时代：Godot 4.8 / GDScript 原生运行时（merge / hook）
 
 > 用户原话：「全面增强本插件引擎对 Godot 的支持。尽量做到最好，不限预算，火力全开。在游戏开发的时候，我们会让用户自己选择使用什么方式进行开发。是直接开发 JS 版本，还是 Cocos 版本，还是 GoDot 版本？……充分思考现在你的大模型能力对于游戏开发，我们此刻的状态还有哪些能够用到的能力和支持？打开想象力。」

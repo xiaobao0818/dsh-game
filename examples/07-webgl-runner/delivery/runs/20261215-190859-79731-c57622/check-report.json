@@ -1,0 +1,316 @@
+{
+  "ok": false,
+  "engine": "html",
+  "runId": "20261215-190859-79731-c57622",
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner",
+  "startedAt": "2026-12-15T11:08:59.972Z",
+  "endedAt": "2026-12-15T11:09:04.187Z",
+  "checks": [
+    {
+      "name": "data",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "levels": 10,
+        "chapters": 3,
+        "defs": 6,
+        "orientation": "landscape",
+        "design": [
+          1280,
+          720
+        ]
+      },
+      "msg": null
+    },
+    {
+      "name": "sim",
+      "status": "fail",
+      "ok": false,
+      "info": {
+        "wins": 8,
+        "total": 10,
+        "levels": [
+          7,
+          10
+        ]
+      },
+      "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+    },
+    {
+      "name": "singlefile",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "file": "delivery/runs/20261215-190859-79731-c57622/staging/dist/星轨快跑.html",
+        "bytes": 144291,
+        "kb": 140.9,
+        "external": 0,
+        "modules": 10,
+        "sha256": "2e22cf3ec7644684fd50fb5ee105c465890dfd04dbe4541336399295598c888e"
+      },
+      "msg": null
+    },
+    {
+      "name": "browser",
+      "status": "pass",
+      "ok": true,
+      "info": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": false,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      },
+      "msg": null
+    }
+  ],
+  "failures": [
+    {
+      "name": "sim",
+      "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+    }
+  ],
+  "warnings": [],
+  "stats": {
+    "sim": {
+      "wins": 8,
+      "total": 10,
+      "seeds": 1,
+      "minSec": 19.9,
+      "maxSec": 36.9,
+      "idleWins": 0,
+      "idleTotal": 10,
+      "levels": [
+        {
+          "id": 1,
+          "seed": 0,
+          "status": "won",
+          "seconds": 19.9,
+          "score": 1360
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "status": "won",
+          "seconds": 23.9,
+          "score": 1560
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "status": "won",
+          "seconds": 27.4,
+          "score": 1818
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "status": "won",
+          "seconds": 27.2,
+          "score": 1739
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "status": "won",
+          "seconds": 30,
+          "score": 2269
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "status": "won",
+          "seconds": 32.8,
+          "score": 2629
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "status": "lost",
+          "seconds": 23.1,
+          "score": 1823
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "status": "won",
+          "seconds": 34.8,
+          "score": 3194
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "status": "won",
+          "seconds": 36.9,
+          "score": 3768
+        },
+        {
+          "id": 10,
+          "seed": 0,
+          "status": "lost",
+          "seconds": 25.2,
+          "score": 2619
+        }
+      ],
+      "idle": [
+        {
+          "id": 1,
+          "status": "lost"
+        },
+        {
+          "id": 2,
+          "status": "lost"
+        },
+        {
+          "id": 3,
+          "status": "lost"
+        },
+        {
+          "id": 4,
+          "status": "lost"
+        },
+        {
+          "id": 5,
+          "status": "lost"
+        },
+        {
+          "id": 6,
+          "status": "lost"
+        },
+        {
+          "id": 7,
+          "status": "lost"
+        },
+        {
+          "id": 8,
+          "status": "lost"
+        },
+        {
+          "id": 9,
+          "status": "lost"
+        },
+        {
+          "id": 10,
+          "status": "lost"
+        }
+      ]
+    },
+    "singlefile": {
+      "file": "delivery/runs/20261215-190859-79731-c57622/staging/dist/星轨快跑.html",
+      "bytes": 144291,
+      "kb": 140.9,
+      "external": 0,
+      "modules": 10,
+      "sha256": "2e22cf3ec7644684fd50fb5ee105c465890dfd04dbe4541336399295598c888e"
+    },
+    "browser": {
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "minButtonH": 56,
+      "portrait": false,
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "attempted": true,
+    "diag": {
+      "ok": true,
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "W": 1280,
+      "H": 720,
+      "portrait": false,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "buttons": [
+        {
+          "w": 56,
+          "h": 56,
+          "disabled": false
+        }
+      ],
+      "minButtonH": 56,
+      "rule": {
+        "distance": 35,
+        "goal": 390,
+        "speed": 14.2,
+        "lane": 1,
+        "hp": 3,
+        "coins": 7,
+        "hits": 0,
+        "obstacles": 26,
+        "t": 2.5,
+        "status": "playing"
+      },
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    },
+    "shots": {
+      "play.png": {
+        "file": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner/delivery/runs/20261215-190859-79731-c57622/shots/play.png",
+        "bytes": 287591
+      }
+    }
+  },
+  "delivery": {
+    "status": "fail",
+    "missing": [],
+    "failures": [
+      {
+        "name": "sim",
+        "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+      }
+    ]
+  },
+  "reportPath": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner/delivery/runs/20261215-190859-79731-c57622/check-report.json",
+  "exitCode": 1
+}

@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "generator": "dsh-game-studio",
+  "generatorVersion": "2.0.0",
+  "templateVersion": "native-cocos-3.8.8-v2",
+  "runId": "20261215-190908-79787-023767",
+  "createdAt": "2026-12-15T11:09:12.331Z",
+  "specHash": null,
+  "specRef": null,
+  "spec": null,
+  "files": {
+    ".dsh-run.lock": {
+      "sha256": "7fa6966e648c5d2d8f9ca867d094aad94c97cf5aaf3f21df00a3ccd4e40179d9",
+      "bytes": 134,
+      "kind": "other"
+    },
+    "AGENT-CONTRACT.md": {
+      "sha256": "9cca7ca310277de3fb52efb4c4122a9ec31dcd8aea3e636c49bab439a7173ab0",
+      "bytes": 4230,
+      "kind": "other"
+    },
+    "README.md": {
+      "sha256": "cc44a6e6ab7b128fc891e629d68941e0058cf96b1bbd8650a7671fb8b8034735",
+      "bytes": 2035,
+      "kind": "generated-doc"
+    },
+    "check-report.json": {
+      "sha256": "247aa8363cd35d66a5b052472357953e5fcf230ca364fc79f1bd990d55cc2664",
+      "bytes": 8608,
+      "kind": "other"
+    },
+    "css/style.css": {
+      "sha256": "2567ad7f9e3356b6262695f026da036525a62327e046570a9d799ea59b6feb06",
+      "bytes": 1860,
+      "kind": "other"
+    },
+    "dist/樱夜叠高.html": {
+      "sha256": "bf03c482eb05635ead26f44c6fdd87d4ae8a3fe889f4a94c6e65fa8e7a6a2079",
+      "bytes": 133954,
+      "kind": "other"
+    },
+    "docs/DESIGN.md": {
+      "sha256": "f320d1c0d0adb30ded10a75b4f59f8226da30dfae95f335b806944332e7ae160",
+      "bytes": 1030,
+      "kind": "generated-doc"
+    },
+    "docs/TESTING.md": {
+      "sha256": "af3040dfa60b19c5de7ec13712f0b22d7e9fcb7687a6c5ab2f41f0400f358df3",
+      "bytes": 817,
+      "kind": "generated-doc"
+    },
+    "game.json": {
+      "sha256": "2fdfac9ec0ad9cc5906c0e8aa6d47fd44a549a7cab6a16897750c5361b26adce",
+      "bytes": 1588,
+      "kind": "generated-meta"
+    },
+    "index.html": {
+      "sha256": "d9b3dd5af95d9349222b0a5a92009077772fa9c8bf67f9e9f89866e85fa30ea5",
+      "bytes": 879,
+      "kind": "other"
+    },
+    "js/app.js": {
+      "sha256": "5577d22fe0b8a4715aeffb37b308377942f3f5b516d82030233d95530b78e21c",
+      "bytes": 28820,
+      "kind": "other"
+    },
+    "js/art.js": {
+      "sha256": "a0cdad6ec6d2be4a7bd37baf0ad7794fed54f70c6f1a83d09f228f7cb55cf5fb",
+      "bytes": 15010,
+      "kind": "other"
+    },
+    "js/content.js": {
+      "sha256": "ffb99b65f8383aa8f0c9777b43c08bd8fb3b0c21f2b50aa0dde2cb516cc57eae",
+      "bytes": 6587,
+      "kind": "other"
+    },
+    "js/core.js": {
+      "sha256": "ea263b8a50f1a80a8ea3cd01c2949a25ebb48a7e107965766278a524cddf1cfa",
+      "bytes": 5356,
+      "kind": "other"
+    },
+    "js/gl3d.js": {
+      "sha256": "c399d819069a0a87ed2c11c8c7616cb7d31443763cdf9bb1f9dc0c04023d0307",
+      "bytes": 26334,
+      "kind": "other"
+    },
+    "js/glapp.js": {
+      "sha256": "63645f915b0e58f957cb0864a447cb267c711feaa5a48e4e5fbf527c183d5227",
+      "bytes": 7962,
+      "kind": "other"
+    },
+    "js/main.js": {
+      "sha256": "d36ddec0b788e16f96b0df6e5bbc381d05eab20a478aa4daecca0a6eb5a7dd87",
+      "bytes": 1628,
+      "kind": "other"
+    },
+    "js/platform.js": {
+      "sha256": "91e358cac55345672353780a8d08233059a7329c9853cfb3bfc6a595886dfc49",
+      "bytes": 15395,
+      "kind": "other"
+    },
+    "js/render.js": {
+      "sha256": "d7ecd21a8fd07f775b9d8726a8054ab28231059933f2072031d443b76466cf15",
+      "bytes": 8230,
+      "kind": "other"
+    },
+    "js/rules/stack3d.js": {
+      "sha256": "cdf0574a7489d53a17b9382661fec67ab24c65ababe14670efc6f0d20b662495",
+      "bytes": 15194,
+      "kind": "other"
+    },
+    "package.json": {
+      "sha256": "03f37cad6ce8c6f9f581f3f3c4149472f40e79e9db35828f48f34b2a1aa0f937",
+      "bytes": 311,
+      "kind": "generated-config"
+    },
+    "production/00-一页纸.md": {
+      "sha256": "4939e3dd59388ba5adf257783dc07206ef2472095891aa70476e13acffe2f849",
+      "bytes": 1554,
+      "kind": "managed-production"
+    },
+    "production/01-概念文档.md": {
+      "sha256": "105e0f33dcd829395e892ec589752ad84f166ba6385df324818ccefb9269150a",
+      "bytes": 3415,
+      "kind": "managed-production"
+    },
+    "production/02-游戏支柱.md": {
+      "sha256": "8bc4e148af94cc727a13cba6772688cc87a3b5923620eef575fcfdd8c5b60c65",
+      "bytes": 3072,
+      "kind": "managed-production"
+    },
+    "production/03-系统GDD.md": {
+      "sha256": "e3c7cc30d7d6f2489bb00eebabde78f37e705337d5672ad7909f8e3d0340f6a7",
+      "bytes": 2508,
+      "kind": "managed-production"
+    },
+    "production/04-关卡与难度.md": {
+      "sha256": "ee281c7cbb2a36d105e710420714704fa81bd2f08a3bbffe6ae4b4656b1d98e8",
+      "bytes": 1511,
+      "kind": "managed-production"
+    },
+    "production/05-经济模型.md": {
+      "sha256": "e129b0fccdfcce2466111b989e79529e0e8458ac727004c860a15bef15ac8c51",
+      "bytes": 739,
+      "kind": "managed-production"
+    },
+    "production/06-UX与HUD.md": {
+      "sha256": "cb94eaaeee798c85f2ab73e63e7113143d79d0a7edbd92046e59b4a2601489db",
+      "bytes": 1957,
+      "kind": "managed-production"
+    },
+    "production/07-美术圣经.md": {
+      "sha256": "a7d0becce293fedbfe69a1f4ab033a95e60e8604fa830651409e03027b44a0c3",
+      "bytes": 2249,
+      "kind": "managed-production"
+    },
+    "production/08-音频圣经.md": {
+      "sha256": "37cf341e37b95f9e080ec735073844a4807d73bbaea59de9836d831410c235e3",
+      "bytes": 1236,
+      "kind": "managed-production"
+    },
+    "production/09-无障碍.md": {
+      "sha256": "a59266dfb48ec2082847b371704a2d810f7b7215c5161cd5a3f93c0856013169",
+      "bytes": 1746,
+      "kind": "managed-production"
+    },
+    "production/10-测试计划.md": {
+      "sha256": "8ce9a43143fe7eb271db370723f0a842716f63cd7b2c828d4774b98bfc1d5a83",
+      "bytes": 1654,
+      "kind": "managed-production"
+    },
+    "production/11-发布清单.md": {
+      "sha256": "9bf0b46676fd3fdca1f5b2f46830bf4226cdf3c7d00877c0e6504c56369de0d7",
+      "bytes": 1511,
+      "kind": "managed-production"
+    },
+    "production/12-风险登记.md": {
+      "sha256": "b3e49a82ec5e69571aae9ba7a568b9c313d8933849ab79e732c82456b7e595ae",
+      "bytes": 750,
+      "kind": "managed-production"
+    },
+    "production/13-本地化.md": {
+      "sha256": "c6fbb6f041d6288c3a427b3593ddc899ebfff9851199deca32b5103e1f37235d",
+      "bytes": 866,
+      "kind": "managed-production"
+    },
+    "production/14-玩家旅程.md": {
+      "sha256": "d766be6165b5296a8e8a1e9ac191267ff5bcfea6dd0ca556d95ceb64669ff7c7",
+      "bytes": 1040,
+      "kind": "managed-production"
+    },
+    "production/15-复盘模板.md": {
+      "sha256": "7e72e7ccf8c0c2ab7cbec8a2fec0fb561ee4e20a2b85f4b458b1f05b4c20f691",
+      "bytes": 620,
+      "kind": "managed-production"
+    },
+    "production/16-团队角色与门禁.md": {
+      "sha256": "5c87fbafc3f9c83cb228216a27ce0d5f28b93ef0a6db07318dd9af51d0c8bd0e",
+      "bytes": 2142,
+      "kind": "managed-production"
+    },
+    "production/ACCEPTANCE.md": {
+      "sha256": "5bc4760feb826e0042d5c116048da80c6080e3e4011d3e3fb45f8a72b66b5a1d",
+      "bytes": 3285,
+      "kind": "managed-production"
+    },
+    "production/GATES.md": {
+      "sha256": "48baa7608ab24d841808fe61983c49d423904c070f5e239d219cb31e55ef48ce",
+      "bytes": 4124,
+      "kind": "managed-production"
+    },
+    "production/README.md": {
+      "sha256": "5f999b20df5fbce4e7efae0416c0f8c6564cf8d1b5fe2ada4fdac340a468068b",
+      "bytes": 1901,
+      "kind": "managed-production"
+    },
+    "production/studio.json": {
+      "sha256": "0514c9c7572029032ac3401bdad7a8737b0b6fbced8bfe79d56bfbe2f74bed71",
+      "bytes": 10126,
+      "kind": "managed-production"
+    },
+    "tools/build-single.mjs": {
+      "sha256": "039de804d7c45f77c5148a5d01c4028f9f9e1e1a8886a85a75e3e41fe2d15553",
+      "bytes": 8569,
+      "kind": "generated-tool"
+    },
+    "tools/check.mjs": {
+      "sha256": "ba4f7a105ffa65dc0eb0f790ce67244f98405965893203e4e27f029256555d42",
+      "bytes": 15592,
+      "kind": "generated-tool"
+    },
+    "tools/headless.mjs": {
+      "sha256": "512a4aa0dc0fa535aeb02b2e625fb5fd7d2a95f8fe6b4630eb8386695476c0b4",
+      "bytes": 12222,
+      "kind": "generated-tool"
+    },
+    "tools/serve.mjs": {
+      "sha256": "b3924e9f5c3e70b3332e0d1fe12acac6722fb8ca09b6be5eec70bf9b459e9361",
+      "bytes": 2382,
+      "kind": "generated-tool"
+    },
+    "tools/sim.mjs": {
+      "sha256": "76d6daaeaa629d6f415daa44d756a5d65af4056489f9356c350d5638f90577db",
+      "bytes": 2973,
+      "kind": "generated-tool"
+    }
+  },
+  "assets": [],
+  "managedFields": [],
+  "contentSnapshot": null
+}

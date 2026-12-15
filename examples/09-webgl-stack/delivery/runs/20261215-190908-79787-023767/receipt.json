@@ -1,0 +1,480 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261215-190908-79787-023767",
+  "runDir": "delivery/runs/20261215-190908-79787-023767",
+  "kind": "forge",
+  "startedAt": "2026-12-15T11:09:08.328Z",
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "runtime": null,
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack",
+  "title": "樱夜叠高",
+  "genre": "stack3d",
+  "genreName": "3D 叠叠高",
+  "theme": "sakura",
+  "themeName": "樱夜和风",
+  "levels": 10,
+  "orientation": "landscape",
+  "seed": 2246992552,
+  "plan": {
+    "theme": "sakura",
+    "themeReason": "sakura(3) / city(1)",
+    "genre": "stack3d",
+    "genreReason": "叠高,堆塔",
+    "title": "樱夜叠高",
+    "levels": 10,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "3d",
+    "renderer": "webgl",
+    "htmlOnly": true,
+    "scope": "minimal"
+  },
+  "files": 23,
+  "singleFile": "dist/樱夜叠高.html",
+  "checks": {
+    "ok": true,
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "runId": "20261215-190908-79787-023767",
+    "startedAt": "2026-12-15T11:09:08.364Z",
+    "endedAt": "2026-12-15T11:09:12.319Z",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ],
+    "failures": [],
+    "warnings": [],
+    "stats": {
+      "sim": {
+        "wins": 10,
+        "total": 10,
+        "seeds": 1,
+        "minSec": 8.7,
+        "maxSec": 9.6,
+        "idleWins": 0,
+        "idleTotal": 10,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8.7,
+            "score": 1480
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 8.9,
+            "score": 1700
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.2,
+            "score": 1920
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.5,
+            "score": 2140
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.6,
+            "score": 2360
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9,
+            "score": 2360
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.2,
+            "score": 2580
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.3,
+            "score": 2800
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.6,
+            "score": 3020
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.5,
+            "score": 3240
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "playing"
+          },
+          {
+            "id": 2,
+            "status": "playing"
+          },
+          {
+            "id": 3,
+            "status": "playing"
+          },
+          {
+            "id": 4,
+            "status": "playing"
+          },
+          {
+            "id": 5,
+            "status": "playing"
+          },
+          {
+            "id": 6,
+            "status": "playing"
+          },
+          {
+            "id": 7,
+            "status": "playing"
+          },
+          {
+            "id": 8,
+            "status": "playing"
+          },
+          {
+            "id": 9,
+            "status": "playing"
+          },
+          {
+            "id": 10,
+            "status": "playing"
+          }
+        ]
+      },
+      "singlefile": {
+        "file": "delivery/runs/20261215-190908-79787-023767/staging/dist/樱夜叠高.html",
+        "bytes": 133954,
+        "kb": 130.8,
+        "external": 0,
+        "modules": 10,
+        "sha256": "bf03c482eb05635ead26f44c6fdd87d4ae8a3fe889f4a94c6e65fa8e7a6a2079"
+      },
+      "browser": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": false,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    },
+    "browser": {
+      "status": "pass",
+      "attempted": true,
+      "diag": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 1280,
+        "H": 720,
+        "portrait": false,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "buttons": [
+          {
+            "w": 56,
+            "h": 56,
+            "disabled": false
+          }
+        ],
+        "minButtonH": 56,
+        "rule": {
+          "placed": 0,
+          "target": 9,
+          "perfect": 0,
+          "combo": 0,
+          "topWidth": 2.45,
+          "movingX": -1.71,
+          "topX": 0,
+          "status": "playing"
+        },
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    }
+  },
+  "stats": {
+    "singlefile": {
+      "file": "delivery/runs/20261215-190908-79787-023767/staging/dist/樱夜叠高.html",
+      "bytes": 133954,
+      "kb": 130.8,
+      "external": 0,
+      "modules": 10,
+      "sha256": "bf03c482eb05635ead26f44c6fdd87d4ae8a3fe889f4a94c6e65fa8e7a6a2079"
+    },
+    "sim": {
+      "wins": 10,
+      "total": 10
+    },
+    "browser": {
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "dpr": 2
+      },
+      "minButtonH": 56,
+      "portrait": false,
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    }
+  },
+  "singleFileKB": 130.8,
+  "missingArtifacts": [],
+  "production": {
+    "dir": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack/production",
+    "files": 21,
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "warn"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "pass"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "pass"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "pass"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "pass"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "pass"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "pass"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual"
+      },
+      {
+        "id": "G21",
+        "name": "视觉清单/可读性",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G22",
+        "name": "策略退化反例",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G23",
+        "name": "真人盲测",
+        "status": "manual"
+      },
+      {
+        "id": "G24",
+        "name": "独立审计",
+        "status": "unevaluated"
+      }
+    ]
+  },
+  "contract": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack/AGENT-CONTRACT.md",
+  "manifest": {
+    "file": "delivery/generation-manifest.json"
+  },
+  "replaced": [],
+  "run": {
+    "id": "20261215-190908-79787-023767",
+    "dir": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack",
+    "root": "delivery/runs/20261215-190908-79787-023767",
+    "status": "pass",
+    "startedAt": "2026-12-15T11:09:08.328Z",
+    "endedAt": "2026-12-15T11:09:12.331Z"
+  }
+}

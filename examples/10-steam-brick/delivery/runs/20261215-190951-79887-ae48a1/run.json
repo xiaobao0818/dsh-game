@@ -1,0 +1,71 @@
+{
+  "runId": "20261215-190951-79887-ae48a1",
+  "command": "forge",
+  "engine": "html",
+  "argv": [
+    "forge",
+    "--brief",
+    "做一个打砖块游戏，竖屏15关，蒸汽朋克",
+    "--dir",
+    "examples/10-steam-brick",
+    "--genre",
+    "brick",
+    "--theme",
+    "steampunk",
+    "--levels",
+    "15",
+    "--orientation",
+    "portrait",
+    "--title",
+    "齿轮砖阵",
+    "--check"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick",
+  "startedAt": "2026-12-15T11:09:51.480Z",
+  "endedAt": "2026-12-15T11:09:55.571Z",
+  "status": "pass",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/齿轮砖阵.html",
+      "type": "file"
+    }
+  ],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "html",
+    "title": "齿轮砖阵",
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "singleFile": "dist/齿轮砖阵.html",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ]
+  },
+  "failures": []
+}

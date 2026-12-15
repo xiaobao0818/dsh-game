@@ -1,0 +1,200 @@
+{
+  "version": 2,
+  "generatedAt": "2026-12-15T11:16:25.448Z",
+  "stage": {
+    "id": "feel",
+    "index": 4,
+    "total": 7,
+    "name": "打磨手感和画面",
+    "plain": "第一眼好不好看、按钮好不好点、操作反馈爽不爽、手机小屏会不会挤。",
+    "detail": "有截图了，但还没跑视觉体检或还没过关；建议先打开预览，自己看一眼第一关。",
+    "evidence": "已有截图，还没做视觉体检",
+    "completed": false,
+    "headline": "你正在第 4 步：打磨手感和画面"
+  },
+  "stages": [
+    {
+      "id": "idea",
+      "index": 1,
+      "name": "想清楚要做什么",
+      "plain": "用一句话说清：什么玩法、给谁玩、在手机还是电脑上玩。",
+      "status": "done",
+      "current": false,
+      "detail": "已经定下「星轨快跑」：runner3d 玩法，10 关。",
+      "evidence": "runner3d · 10 关"
+    },
+    {
+      "id": "prototype",
+      "index": 2,
+      "name": "做出能玩的第一版",
+      "plain": "能开始、能玩一关、能结算输赢——先让核心玩法跑起来。",
+      "status": "done",
+      "current": false,
+      "detail": "机器人能从第 1 关一路玩到结算（10/10 关）；基础循环跑通了。",
+      "evidence": "机器人 10/10 关通关"
+    },
+    {
+      "id": "content",
+      "index": 3,
+      "name": "做够可玩的关卡",
+      "plain": "关卡数量、章节、难度一起慢慢加上去，让人有得玩、有得追。",
+      "status": "done",
+      "current": false,
+      "detail": "已经有 10 关、3 个章节，够玩一阵子。",
+      "evidence": "10 关 · 3 章"
+    },
+    {
+      "id": "feel",
+      "index": 4,
+      "name": "打磨手感和画面",
+      "plain": "第一眼好不好看、按钮好不好点、操作反馈爽不爽、手机小屏会不会挤。",
+      "status": "doing",
+      "current": true,
+      "detail": "有截图了，但还没跑视觉体检或还没过关；建议先打开预览，自己看一眼第一关。",
+      "evidence": "已有截图，还没做视觉体检"
+    },
+    {
+      "id": "onboard",
+      "index": 5,
+      "name": "让新玩家一学就会",
+      "plain": "第一次打开的人，30 秒内知道该点哪里、要做什么、怎么算赢。",
+      "status": "done",
+      "current": false,
+      "detail": "玩法说明写清了目标、4 条操作和技巧，新玩家能照着上手。",
+      "evidence": "目标 + 操作 + 技巧都写了"
+    },
+    {
+      "id": "test",
+      "index": 6,
+      "name": "试玩、找问题、修问题",
+      "plain": "让机器人和真人都玩一遍，把卡住、报错、太简单/太难的地方修掉。",
+      "status": "done",
+      "current": false,
+      "detail": "最近一次自检全部通过（自检 4 通过）。",
+      "evidence": "自检 4 通过"
+    },
+    {
+      "id": "release",
+      "index": 7,
+      "name": "整理上线、准备发布",
+      "plain": "把说明、清单、打包产物、截图视频整理好，确认可以发出去。",
+      "status": "doing",
+      "current": false,
+      "detail": "发布清单主体通过，还有 4 项待确认（人工/待评估），发之前过一遍。",
+      "evidence": "验收门禁 18 项通过 / 4 项待确认"
+    }
+  ],
+  "progress": {
+    "done": 5,
+    "total": 7,
+    "percent": 71
+  },
+  "scores": [
+    {
+      "key": "playable",
+      "label": "能顺利玩完吗",
+      "icon": "gamepad",
+      "status": "good",
+      "plain": "能。机器人 10/10 关全部通关，核心玩法是通的。",
+      "evidence": "机器人 10/10 关通关"
+    },
+    {
+      "key": "content",
+      "label": "内容够玩吗",
+      "icon": "layers",
+      "status": "good",
+      "plain": "有 10 关、3 章，数量够撑起第一轮体验。",
+      "evidence": "10 关 · 3 章"
+    },
+    {
+      "key": "stable",
+      "label": "会不会报错卡住",
+      "icon": "shield",
+      "status": "good",
+      "plain": "最近一次自检没有失败项，能正常开始、切换和结算。",
+      "evidence": "自检 4 通过 · 交付状态：完整通过"
+    },
+    {
+      "key": "onboard",
+      "label": "新玩家看得懂吗",
+      "icon": "helpCircle",
+      "status": "good",
+      "plain": "玩法说明（目标 / 操作 / 技巧）已经齐了，第一次玩的人能照着上手。",
+      "evidence": "目标 + 操作 + 技巧都写了"
+    },
+    {
+      "key": "look",
+      "label": "第一眼好不好看",
+      "icon": "palette",
+      "status": "ok",
+      "plain": "已经有截图，但还没通过视觉体检；打开预览亲自看一眼最靠谱。",
+      "evidence": "已有截图，还没做视觉体检"
+    },
+    {
+      "key": "release",
+      "label": "离能发出去还差多少",
+      "icon": "rocket",
+      "status": "ok",
+      "plain": "主体可以交付了；门禁还有 4 项需要人工确认或补验。",
+      "evidence": "验收门禁 18 项通过 / 4 项待确认"
+    }
+  ],
+  "nextStep": {
+    "id": "look",
+    "icon": "palette",
+    "title": "打开预览，亲自看一眼第一关",
+    "plain": "自检数据过了，但「好不好看」还得用眼睛判断。看看标题页和第一关：字体、按钮、数字清不清楚？有没有重叠或被切掉？",
+    "why": "检查清单只能发现一部分画面问题；第一眼决定玩家愿不愿意继续。",
+    "steps": [
+      "打开右侧预览 / 截图看标题页与第一关",
+      "检查：标题、主按钮、HUD 数字是否一眼看清、不重叠",
+      "只改最扎眼的 1 处，重跑自检并对比截图"
+    ],
+    "doneWhen": "标题、主按钮、关键数字在手机小屏上也清楚；视觉清单没有失败项。",
+    "time": "15–30 分钟",
+    "prompt": "请帮我优化《星轨快跑》（工程：/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner）：做一轮首屏与 HUD 观感检查。\n看标题页与第一关截图，找出 1–3 个最扎眼的问题并修最严重的一处，保证对比度与触控尺寸；重跑 check。\n做完请跑 game_build + game_check（不要跳过浏览器与审计），并用 3 句话汇报：改了什么、验证结果、我还需要确认什么。"
+  },
+  "terms": [
+    {
+      "term": "基因",
+      "plain": "游戏玩法的「模板」，比如跑酷、塔防、打砖块；选一个基因，引擎就会生成对应玩法。"
+    },
+    {
+      "term": "机器人通关",
+      "plain": "引擎里的 AI 自动把每一关玩一遍。它能通关，说明关卡至少不是死局。"
+    },
+    {
+      "term": "自检",
+      "plain": "自动做的体检：数据对不对、机器人能不能通关、画面报不报错、单文件能不能打开。"
+    },
+    {
+      "term": "验收门禁",
+      "plain": "发布前必须过的检查清单。全绿 = 可以发布；黄灯 = 注意；灰灯 = 还没验。"
+    },
+    {
+      "term": "多智能体评审",
+      "plain": "让 5 个不同视角的 AI 分别当关卡策划、数值、玩家、美术、QA，各说各的判断，再由主理人总结。"
+    },
+    {
+      "term": "选区修改",
+      "plain": "在预览画面上框一块区域，直接告诉 AI「把这里改一下」。"
+    },
+    {
+      "term": "WebGL 3D",
+      "plain": "浏览器里直接跑真 3D 画面的技术，不用装插件；本引擎的 3D 跑酷、穿环、叠叠高都是这么做的。"
+    }
+  ],
+  "summary": "《星轨快跑》能玩、机器人全通关；正处在「打磨手感和画面」。现在最值得做：打开预览，亲自看一眼第一关。",
+  "facts": {
+    "wins": 10,
+    "total": 10,
+    "levelCount": 10,
+    "chapters": 3,
+    "helpGood": true,
+    "visualOk": false,
+    "deliveryPass": true,
+    "gatePending": 4,
+    "gateFails": 0
+  },
+  "focus": ""
+}

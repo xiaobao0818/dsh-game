@@ -97,3 +97,10 @@ node engine/forge.mjs forge --brief "做一个合成塔防，横屏 8 关" --dir
 ## 5. 一句话建议（可直接回给用户）
 
 > **先用 JS 做。** 它最快、AI 闭环最全、能先验证好不好玩；玩法成立后，要 Cocos 生态就走 `engine=cocos`，要轻量开源原生管线就走 `engine=godot`。三档共用同一份内容，随时可以加做另一档。
+
+
+## v2.5 补充：3D 基因只走 HTML5（WebGL2）
+
+- `runner3d` / `ring3d` / `stack3d` 是 **HTML5 直写 WebGL2** 的 3D 基因（`dimension: "3d"`, `renderer: "webgl"`, `htmlOnly: true`）：默认/首推仍 `engine=html`，在浏览器里真 3D 实时渲染，工作台预览/选区/视频/自检全支持。
+- **Cocos / Godot 目前没有 3D 运行时**：`game_forge --engine godot|cocos` + 3D 基因会返回 `E_ENGINE_GENRE` 并提示改用 `engine=html`。Godot 4.8 / Cocos 3.8 原生（2D）支持基因仍是 **merge / hook**；其余 2D 基因请先用 HTML（`cocos-bridge` 仍按原样支持 HTML 2D 基因）。
+- 选型速记：**要真 3D → HTML5**；要 Godot/Cocos 原生 → 用 merge/hook（2D）；要最快看效果/迭代 → HTML5（2D 或 3D）。新题材（水墨/樱夜/蒸汽/极光）对三引擎通用。

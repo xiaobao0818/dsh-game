@@ -1,0 +1,537 @@
+{
+  "ok": true,
+  "engine": "html",
+  "runId": "20261215-190951-79887-ae48a1",
+  "runDir": "delivery/runs/20261215-190951-79887-ae48a1",
+  "kind": "forge",
+  "startedAt": "2026-12-15T11:09:51.480Z",
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "runtime": null,
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick",
+  "title": "齿轮砖阵",
+  "genre": "brick",
+  "genreName": "弹球打砖块",
+  "theme": "steampunk",
+  "themeName": "蒸汽朋克",
+  "levels": 15,
+  "orientation": "portrait",
+  "seed": 3929165684,
+  "plan": {
+    "theme": "steampunk",
+    "themeReason": "steampunk(4) / cyber(2)",
+    "genre": "brick",
+    "genreReason": "打砖块,打砖,砖块",
+    "title": "齿轮砖阵",
+    "levels": 15,
+    "orientation": "portrait",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "2d",
+    "renderer": "canvas2d",
+    "htmlOnly": true,
+    "scope": "standard"
+  },
+  "files": 23,
+  "singleFile": "dist/齿轮砖阵.html",
+  "checks": {
+    "ok": true,
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "runId": "20261215-190951-79887-ae48a1",
+    "startedAt": "2026-12-15T11:09:51.520Z",
+    "endedAt": "2026-12-15T11:09:55.559Z",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ],
+    "failures": [],
+    "warnings": [],
+    "stats": {
+      "sim": {
+        "wins": 15,
+        "total": 15,
+        "seeds": 1,
+        "minSec": 76.2,
+        "maxSec": 222.5,
+        "idleWins": 0,
+        "idleTotal": 15,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 97.5,
+            "score": 615
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 83.1,
+            "score": 615
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 76.2,
+            "score": 615
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 123.6,
+            "score": 615
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 88.9,
+            "score": 762
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 103.6,
+            "score": 762
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 127.7,
+            "score": 804
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 151.8,
+            "score": 909
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 104,
+            "score": 909
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "won",
+            "seconds": 152.2,
+            "score": 909
+          },
+          {
+            "id": 11,
+            "seed": 0,
+            "status": "won",
+            "seconds": 171.8,
+            "score": 1014
+          },
+          {
+            "id": 12,
+            "seed": 0,
+            "status": "won",
+            "seconds": 138.4,
+            "score": 1014
+          },
+          {
+            "id": 13,
+            "seed": 0,
+            "status": "won",
+            "seconds": 164.3,
+            "score": 1056
+          },
+          {
+            "id": 14,
+            "seed": 0,
+            "status": "won",
+            "seconds": 222.5,
+            "score": 1056
+          },
+          {
+            "id": 15,
+            "seed": 0,
+            "status": "won",
+            "seconds": 113.5,
+            "score": 1161
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "playing"
+          },
+          {
+            "id": 2,
+            "status": "playing"
+          },
+          {
+            "id": 3,
+            "status": "playing"
+          },
+          {
+            "id": 4,
+            "status": "playing"
+          },
+          {
+            "id": 5,
+            "status": "playing"
+          },
+          {
+            "id": 6,
+            "status": "playing"
+          },
+          {
+            "id": 7,
+            "status": "playing"
+          },
+          {
+            "id": 8,
+            "status": "playing"
+          },
+          {
+            "id": 9,
+            "status": "playing"
+          },
+          {
+            "id": 10,
+            "status": "playing"
+          },
+          {
+            "id": 11,
+            "status": "playing"
+          },
+          {
+            "id": 12,
+            "status": "playing"
+          },
+          {
+            "id": 13,
+            "status": "playing"
+          },
+          {
+            "id": 14,
+            "status": "playing"
+          },
+          {
+            "id": 15,
+            "status": "playing"
+          }
+        ]
+      },
+      "singlefile": {
+        "file": "delivery/runs/20261215-190951-79887-ae48a1/staging/dist/齿轮砖阵.html",
+        "bytes": 138155,
+        "kb": 134.9,
+        "external": 0,
+        "modules": 10,
+        "sha256": "d0c17841351054b6de911389b424ea2940c610d65d6f3942857f0a6aeac75676"
+      },
+      "browser": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": true,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    },
+    "browser": {
+      "status": "pass",
+      "attempted": true,
+      "diag": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 720,
+        "H": 1280,
+        "portrait": true,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        },
+        "buttons": [
+          {
+            "w": 56,
+            "h": 56,
+            "disabled": false
+          }
+        ],
+        "minButtonH": 56,
+        "rule": {
+          "cleared": 0,
+          "total": 21,
+          "lives": 3,
+          "ballX": null,
+          "ballY": null,
+          "ballVX": 0,
+          "ballVY": 0,
+          "paddleX": 360,
+          "waiting": true,
+          "status": "playing"
+        },
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    }
+  },
+  "stats": {
+    "singlefile": {
+      "file": "delivery/runs/20261215-190951-79887-ae48a1/staging/dist/齿轮砖阵.html",
+      "bytes": 138155,
+      "kb": 134.9,
+      "external": 0,
+      "modules": 10,
+      "sha256": "d0c17841351054b6de911389b424ea2940c610d65d6f3942857f0a6aeac75676"
+    },
+    "sim": {
+      "wins": 15,
+      "total": 15
+    },
+    "browser": {
+      "scene": "play",
+      "level": 3,
+      "status": "playing",
+      "fps": 60,
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 2
+      },
+      "minButtonH": 56,
+      "portrait": true,
+      "save": {
+        "unlocked": 1,
+        "stars": 0,
+        "totalClears": 0,
+        "settings": {
+          "music": true,
+          "sfx": true,
+          "haptic": true,
+          "lowfx": false
+        }
+      }
+    }
+  },
+  "singleFileKB": 134.9,
+  "missingArtifacts": [],
+  "production": {
+    "dir": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick/production",
+    "files": 21,
+    "gates": [
+      {
+        "id": "G01",
+        "name": "一页纸完整性",
+        "status": "pass"
+      },
+      {
+        "id": "G02",
+        "name": "支柱压力测试",
+        "status": "pass"
+      },
+      {
+        "id": "G03",
+        "name": "系统拆解",
+        "status": "pass"
+      },
+      {
+        "id": "G04",
+        "name": "关卡覆盖",
+        "status": "pass"
+      },
+      {
+        "id": "G05",
+        "name": "难度曲线",
+        "status": "pass"
+      },
+      {
+        "id": "G06",
+        "name": "教学关",
+        "status": "pass"
+      },
+      {
+        "id": "G07",
+        "name": "经济水龙头/水池",
+        "status": "warn"
+      },
+      {
+        "id": "G08",
+        "name": "数值离群",
+        "status": "pass"
+      },
+      {
+        "id": "G09",
+        "name": "存档版本/迁移",
+        "status": "pass"
+      },
+      {
+        "id": "G10",
+        "name": "确定性",
+        "status": "pass"
+      },
+      {
+        "id": "G11",
+        "name": "输入可达性",
+        "status": "pass"
+      },
+      {
+        "id": "G12",
+        "name": "对比度",
+        "status": "warn"
+      },
+      {
+        "id": "G13",
+        "name": "减少动态效果",
+        "status": "pass"
+      },
+      {
+        "id": "G14",
+        "name": "本地化就绪",
+        "status": "pass"
+      },
+      {
+        "id": "G15",
+        "name": "无占位内容",
+        "status": "pass"
+      },
+      {
+        "id": "G16",
+        "name": "构建与单文件",
+        "status": "pass"
+      },
+      {
+        "id": "G17",
+        "name": "机器人全通关",
+        "status": "pass"
+      },
+      {
+        "id": "G18",
+        "name": "摆烂反例",
+        "status": "pass"
+      },
+      {
+        "id": "G19",
+        "name": "浏览器冒烟/截图",
+        "status": "pass"
+      },
+      {
+        "id": "G20",
+        "name": "发布清单/法务",
+        "status": "manual"
+      },
+      {
+        "id": "G21",
+        "name": "视觉清单/可读性",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G22",
+        "name": "策略退化反例",
+        "status": "unevaluated"
+      },
+      {
+        "id": "G23",
+        "name": "真人盲测",
+        "status": "manual"
+      },
+      {
+        "id": "G24",
+        "name": "独立审计",
+        "status": "unevaluated"
+      }
+    ]
+  },
+  "contract": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick/AGENT-CONTRACT.md",
+  "manifest": {
+    "file": "delivery/generation-manifest.json"
+  },
+  "replaced": [],
+  "run": {
+    "id": "20261215-190951-79887-ae48a1",
+    "dir": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick",
+    "root": "delivery/runs/20261215-190951-79887-ae48a1",
+    "status": "pass",
+    "startedAt": "2026-12-15T11:09:51.480Z",
+    "endedAt": "2026-12-15T11:09:55.571Z"
+  }
+}

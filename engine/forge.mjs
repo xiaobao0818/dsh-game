@@ -46,7 +46,7 @@ try {
     if (has('full')) print({ ok: true, plan });
     else print({ ok: true, plan: {
       brief: plan.brief, seed: plan.seed, title: plan.title, subtitle: plan.subtitle, tagline: plan.tagline,
-      genre: plan.genre, genreName: plan.meta.name, theme: plan.theme.id, themeName: plan.theme.name,
+      genre: plan.genre, genreName: plan.meta.name, dimension: plan.meta.dimension || '2d', renderer: plan.meta.renderer || 'canvas2d', htmlOnly: !!plan.meta.htmlOnly, theme: plan.theme.id, themeName: plan.theme.name,
       levels: plan.levelCount, orientation: plan.orientation, orientationReason: plan.orientationReason,
       engine: plan.engine, runtime: plan.runtime, scope: plan.scope, reason: plan.reason,
       engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html',

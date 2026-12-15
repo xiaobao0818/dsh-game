@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { studioChat, studioJson, resolveRoute, llmAvailable, saveImageAttachment, routeLabel, clip } from './llm.mjs';
 import { collectFacts, pickScreenshots } from './projects.mjs';
+import { buildGuide } from './guide.mjs';
 
 const ROLE_DEFS = [
   {
@@ -60,15 +61,17 @@ const PRODUCER_SYSTEM = [
   '你是这款游戏的主理人 / 制作人（15 年独立游戏经验，偏好小步快跑、可验证、先做最影响体验的事）。',
   '下面给你：项目事实 JSON + 5 位角色（关卡、系统、玩家、美术、QA）的独立评审 JSON。请做完整思考并综合取舍：',
   '1) 合并共识、去掉重复与空话，指出角色之间的分歧与你的取舍；',
-  '2) 给出「接下来最值得做的 3–5 个方案」，按优先级排序，明确推荐 1 个（recommended=true）；',
+  '2) 给出「接下来最值得做的 3–5 个方案」，按优先级排序，明确推荐 1 个（recommended=true）。读者可能是第一次做游戏的人：标题、一句话、步骤都要用大白话，别用「验收门禁 / 退化解 / ROI / 闭环」等黑话（必须用就括号解释）；先讲清「做完这个，玩家/我会看到什么变化」；',
   '3) 方案必须具体可执行：至少覆盖「关卡/玩法内容」「体验/视觉/引导」「风险/质量/技术」三类中的不同方向（可合并，但不要 5 个都是美术）；',
   '4) 每个方案的 prompt 字段写成可以直接发给实现 Agent 的完整中文指令（包含：工程路径/目标/具体步骤/涉及文件或关卡/验收标准：game_build + game_check 通过且不跳过浏览器与审计），不要写“你来决定”之类的空话；',
   '5) 证据必须来自事实（数字、关卡号、门禁 ID、审计项），不要编造；数据不足时在方案里先补数据/先验证。',
+  '6) 每个方案还要写：plain（一句大白话说明，≤60 字）、whatYouGet（做完玩家/你能得到什么，≤40 字）、time（大概要多久，如「15–30 分钟」）、doneWhen（做完怎么检查，一句可验证的大白话）；',
   '只输出一个 JSON 对象（不要 Markdown 代码块、不要解释）；文字精炼、确保 JSON 完整闭合。结构：',
-  '{"headline":"一句现状判断（≤30字）","assessment":"完整思考（3–5 句：现在在哪、最关键的问题/机会、为什么这样排序）","strengths":["..."],"problems":[{"problem":"...","evidence":"...","severity":"high|medium|low"}],"options":[{"category":"关卡|玩法|系统|美术|交互|引导|技术|质量|发布","title":"≤20字","oneLiner":"≤40字","whyNow":"为什么是现在（1–2句）","evidence":["引用事实"],"plan":["步骤1","步骤2"],"effort":"S|M|L","impact":"high|medium|low","risk":"主要风险","files":["可能涉及的路径或目录"],"prompt":"可直接发给实现 Agent 的完整指令","recommended":true}],"disagreements":[{"topic":"分歧点","views":[{"role":"角色名","stance":"立场"}],"takeaway":"制作人的取舍建议"}],"nextQuestion":"需要人拍板的一个问题","roleSummaries":[{"role":"角色名","verdict":"该角色的一句话判断"}]}',
+  '{"headline":"一句现状判断（≤30字）","assessment":"完整思考（3–5 句大白话：第一句必须回答「我现在在第几步、整体怎么样」，再讲最关键的问题/机会、为什么这样排序；不要用黑话）","strengths":["..."],"problems":[{"problem":"...","evidence":"...","severity":"high|medium|low"}],"options":[{"category":"关卡|玩法|系统|美术|交互|引导|技术|质量|发布","title":"≤20字","oneLiner":"≤40字，大白话","plain":"大白话一句话（≤60字，具体会改变什么）","whyNow":"为什么是现在（1–2句大白话）","evidence":["引用事实"],"plan":["步骤1（大白话，具体到点哪里/改什么）","步骤2"],"whatYouGet":"做完能得到什么（≤40字，大白话）","time":"大概多久，如 15–30 分钟","doneWhen":"做完怎么检查（一句可验证的大白话）","effort":"S|M|L","impact":"high|medium|low","risk":"主要风险（大白话）","files":["可能涉及的路径或目录"],"prompt":"可直接发给实现 Agent 的完整指令","recommended":true}],"disagreements":[{"topic":"分歧点","views":[{"role":"角色名","stance":"立场"}],"takeaway":"制作人的取舍建议"}],"nextQuestion":"需要人拍板的一个问题","roleSummaries":[{"role":"角色名","verdict":"该角色的一句话判断"}]}',
 ].join('\n');
 
 const REVIEW_SCHEMA_HINT = '注意：如果项目事实里没有关卡时长等数据，先基于可见数据判断，并建议先跑验收/仿真补齐；不要编造数字。';
+const PLAIN_RULE = '\n\n【说人话】读者可能是第一次做游戏的人：用大白话、短句，别用「验收门禁 / 退化解 / ROI / 闭环 / 漏斗 / 留存钩子」这类黑话；如果非用不可，请在括号里用一句话解释。';
 
 export function recentReviewBrief(project) {
   try {
@@ -115,6 +118,10 @@ function normalizeReview(raw, { project, id, trigger, focus, model, source, role
     category: normCategory(o.category),
     title: sanitizeString(o.title || o.name || '方案 ' + (i + 1), 40) || '方案 ' + (i + 1),
     oneLiner: sanitizeString(o.oneLiner || o.summary || o.why || '', 90),
+    plain: sanitizeString(o.plain || o.oneLiner || o.summary || '', 130),
+    whatYouGet: sanitizeString(o.whatYouGet || o.benefit || o.expected || '', 100),
+    time: sanitizeString(o.time || '', 28),
+    doneWhen: sanitizeString(o.doneWhen || '', 180),
     whyNow: sanitizeString(o.whyNow || o.why || '', 320),
     evidence: sanitizeArray(o.evidence, 6, (x) => sanitizeString(x, 160)).filter(Boolean),
     plan: sanitizeArray(o.plan || o.steps, 6, (x) => sanitizeString(x, 220)).filter(Boolean),
@@ -125,6 +132,12 @@ function normalizeReview(raw, { project, id, trigger, focus, model, source, role
     prompt: sanitizeString(o.prompt || '', 2600),
     recommended: !!o.recommended,
   })).filter((o) => o.title);
+  for (const o of options) {
+    if (!o.plain) o.plain = o.oneLiner || o.whyNow || o.title;
+    if (!o.whatYouGet) o.whatYouGet = o.impact === 'high' ? '让游戏明显更好玩、更完整' : '让体验更顺一点';
+    if (!o.time) o.time = o.effort === 'S' ? '10–20 分钟' : o.effort === 'M' ? '30–60 分钟' : '1–3 小时';
+    if (!o.doneWhen) o.doneWhen = '重跑 game_check 通过，并在预览里亲眼确认效果。';
+  }
   if (options.length) {
     let rec = options.find((o) => o.recommended);
     if (!rec) { options[0].recommended = true; rec = options[0]; }
@@ -139,7 +152,7 @@ function normalizeReview(raw, { project, id, trigger, focus, model, source, role
   }));
   let roleSummaries = (Array.isArray(r.roleSummaries) ? r.roleSummaries : []).map((x) => ({ role: sanitizeString(x.role, 40), verdict: sanitizeString(x.verdict, 240) })).filter((x) => x.role || x.verdict);
   if (!roleSummaries.length) roleSummaries = roles.map((rr) => ({ role: rr.name, verdict: rr.verdict, ok: rr.ok }));
-  return {
+  const review = {
     id, projectId: project.id, projectTitle: project.title || project.name, projectDir: project.dir, engine: project.engine, genre: project.genre,
     createdAt: new Date().toISOString(), trigger: trigger || 'manual', focus: focus || '', source: source || 'heuristic', model: model || null,
     headline: sanitizeString(r.headline || '暂无结论', 60),
@@ -162,6 +175,8 @@ function normalizeReview(raw, { project, id, trigger, focus, model, source, role
       spec: facts && facts.spec ? { gameId: facts.spec.gameId, requirements: facts.spec.requirements.length, rules: facts.spec.rulesCount } : null,
     },
   };
+  try { review.guide = buildGuide({ project, facts, focus, review }); } catch (e) { review.guide = null; }
+  return review;
 }
 
 function outputToRoleResult(def, out) {
@@ -181,83 +196,93 @@ function outputToRoleResult(def, out) {
 function sevRank(s) { return s === 'high' ? 0 : s === 'medium' ? 1 : 2; }
 function heuristicReview({ project, facts, id, trigger, focus }) {
   const r = facts.report || {};
-  const s = r.stats || {};
+  const sim = r.sim || {};
+  const visual = r.visual || null;
+  const bot = r.botBatch || null;
+  const audit = r.audit || null;
+  const checks = r.checks || [];
+  const delivery = r.delivery || {};
+  const ls = facts.levelStats || null;
+  const title = (facts.content && facts.content.title) || project.title || '这个游戏';
   const problems = [];
   const strengths = [];
-  if (r.ok === false || (r.delivery && r.delivery.status === 'fail')) problems.push({ problem: '最近一次自检未通过', evidence: (r.failures || []).slice(0, 2).map((f) => f.name + ':' + f.msg).join('；') || 'check fail', severity: 'high' });
-  if (r.delivery && r.delivery.status === 'incomplete') problems.push({ problem: '验收未完成：' + ((r.delivery.missing || []).join('、') || '有未评估项'), evidence: 'delivery=' + r.delivery.status, severity: 'high' });
-  const checks = r.checks || [];
-  for (const c of checks) if (c.status === 'fail') problems.push({ problem: `检查项 ${c.name} 未通过`, evidence: c.name + ':fail', severity: 'high' });
-  const vis = s.visual;
-  if (vis && vis.issues && vis.issues.length) for (const it of vis.issues.slice(0, 4)) problems.push({ problem: `视觉/可读性：${it.detail || it.type}`, evidence: (it.path || '') + ' · ' + (it.type || ''), severity: it.severity === 'fail' ? 'high' : 'medium' });
-  const bot = s.botBatch;
-  if (bot && bot.anomalies) for (const a of bot.anomalies) if (a.severity === 'fail' || a.severity === 'warn') problems.push({ problem: `策略/难度：${a.detail}`, evidence: 'bot-batch: ' + a.type, severity: a.severity === 'fail' ? 'high' : 'medium' });
-  const audit = s.audit;
-  if (audit && audit.status === 'fail') problems.push({ problem: '独立审计发现问题', evidence: (audit.checks || []).filter((c) => c.status === 'fail').map((c) => c.id).join(',') || 'audit fail', severity: 'high' });
-  if (audit && audit.status === 'incomplete') problems.push({ problem: '独立审计有未评估项（常见原因：缺规格 / 缺证据）', evidence: (audit.checks || []).filter((c) => c.status === 'unevaluated').map((c) => c.id).join(',') || 'audit incomplete', severity: 'medium' });
-  if (!facts.spec) problems.push({ problem: '没有 design/game-spec.json：无法做规格↔内容对账与需求追溯', evidence: 'audit A0-spec unevaluated', severity: 'medium' });
-  if (!r || !r.runId) problems.push({ problem: '没有最近一次验收报告（check 报告）', evidence: '缺少 check 证据', severity: 'medium' });
-  const ls = facts.levelStats;
+  if (r.ok === false || delivery.status === 'fail') problems.push({ problem: '最近一次自检没通过', evidence: (r.failures || []).slice(0, 2).map((f) => (f.name || '') + (f.msg ? '：' + f.msg : '')).join('；') || 'check fail', severity: 'high' });
+  if (delivery.status === 'incomplete') problems.push({ problem: '自检还有没跑完的项：' + ((delivery.missing || []).join('、') || '有未评估项'), evidence: '交付状态未完成', severity: 'high' });
+  for (const c of checks) if (c.status === 'fail') problems.push({ problem: '检查项没通过：' + c.name, evidence: c.msg || c.name, severity: 'high' });
+  if (visual && visual.issues && visual.issues.length) for (const it of visual.issues.slice(0, 3)) problems.push({ problem: '画面上可能有问题：' + (it.detail || it.type), evidence: (it.path || '') + ' · ' + (it.type || ''), severity: it.severity === 'fail' ? 'high' : 'medium' });
+  if (bot && bot.anomalies) for (const a of bot.anomalies) if (a.severity === 'fail' || a.severity === 'warn') problems.push({ problem: '难度/策略提醒：' + a.detail, evidence: 'bot-batch: ' + a.type, severity: a.severity === 'fail' ? 'high' : 'medium' });
+  if (audit && audit.status === 'fail') problems.push({ problem: '独立检查发现了问题', evidence: (audit.checks || []).filter((c) => c.status === 'fail').map((c) => c.id).join(',') || 'audit fail', severity: 'high' });
+  if (!r || !r.runId) problems.push({ problem: '还没有最近一次自检报告', evidence: '没有机器人/浏览器验收数据', severity: 'medium' });
+  if (sim && sim.wins != null && sim.total > 0 && sim.wins < sim.total) problems.push({ problem: `机器人有 ${sim.total - sim.wins} 关过不了（${sim.wins}/${sim.total}）`, evidence: '机器人逐关仿真', severity: 'high' });
+  if (sim && sim.idleWins > 0) problems.push({ problem: '什么都不做居然也能过关（难度可能太松）', evidence: `不操作也能过 ${sim.idleWins}/${sim.idleTotal || sim.total} 关`, severity: 'high' });
   if (ls) {
-    if (ls.avgSeconds != null && ls.avgSeconds < 20) problems.push({ problem: `单关平均仅 ${ls.avgSeconds}s，节奏偏短、策略空间容易不足`, evidence: `levelStats avg=${ls.avgSeconds}s（${ls.count} 关）`, severity: 'medium' });
-    if (ls.avgSeconds != null && ls.avgSeconds > 150) problems.push({ problem: `单关平均 ${ls.avgSeconds}s，偏长、可能劝退`, evidence: `levelStats avg=${ls.avgSeconds}s`, severity: 'medium' });
-    if (ls.maxSeconds != null && ls.minSeconds != null && ls.maxSeconds > Math.max(30, ls.minSeconds * 4)) problems.push({ problem: `关卡时长差异大（最短 ${ls.minSeconds}s / 最长 ${ls.maxSeconds}s）`, evidence: 'levelStats min/max', severity: 'medium' });
+    if (ls.avgSeconds != null && ls.avgSeconds < 20) problems.push({ problem: `每关平均只有 ${ls.avgSeconds} 秒，玩起来可能太短`, evidence: `关卡平均时长 ${ls.avgSeconds}s`, severity: 'medium' });
+    if (ls.avgSeconds != null && ls.avgSeconds > 150) problems.push({ problem: `每关平均 ${ls.avgSeconds} 秒，玩起来可能有点拖`, evidence: `关卡平均时长 ${ls.avgSeconds}s`, severity: 'medium' });
+    if (ls.maxSeconds != null && ls.minSeconds != null && ls.maxSeconds > Math.max(30, ls.minSeconds * 4)) problems.push({ problem: `关卡长短差得有点多（最短 ${ls.minSeconds}s / 最长 ${ls.maxSeconds}s）`, evidence: '关卡时长', severity: 'medium' });
   }
-  if (s.sim && s.sim.idleWins > 0) problems.push({ problem: '不操作也能通关（摆烂反例失败）', evidence: `idleWins=${s.sim.idleWins}/${s.sim.idleTotal || s.sim.total}`, severity: 'high' });
-  // strengths
-  if (r.ok && r.delivery && r.delivery.status === 'pass') strengths.push('本次自检通过且交付完整');
-  if (s.sim && s.sim.wins != null && s.sim.wins === s.sim.total) strengths.push(`机器人 ${s.sim.wins}/${s.sim.total} 关全通关`);
-  if (bot && bot.ok) strengths.push(`机器人通关率 ${Math.round((bot.summary.botWinRate || 0) * 100)}%，摆烂 ${Math.round((bot.summary.idleWinRate || 0) * 100)}%`);
-  if (vis && vis.ok) strengths.push('视觉清单无越界/裁切/低对比问题');
-  if (audit && audit.status === 'pass') strengths.push('独立审计通过（规格对账/构建哈希/证据诚实）');
-  if (!strengths.length) strengths.push('工程可构建、可运行（以现有证据为准）');
+  if (r.ok && delivery.status === 'pass') strengths.push('最近一次自检全部通过，交付完整');
+  if (sim.wins != null && sim.total > 0 && sim.wins === sim.total) strengths.push(`机器人 ${sim.wins}/${sim.total} 关全部通关`);
+  if (bot && bot.ok) strengths.push(`多策略机器人通关率 ${Math.round((bot.summary && bot.summary.botWinRate || 0) * 100)}%，摆烂 ${Math.round((bot.summary && bot.summary.idleWinRate || 0) * 100)}%`);
+  if (visual && visual.ok) strengths.push('视觉体检没有发现越界/裁切/低对比问题');
+  if (audit && audit.status === 'pass') strengths.push('独立检查通过');
+  if (!strengths.length) strengths.push('工程能构建、能运行（以现有证据为准）');
 
   const sortedProblems = problems.sort((a, b) => sevRank(a.severity) - sevRank(b.severity));
   const options = [];
-  const addOpt = (category, title, oneLiner, whyNow, evidence, plan, effort, impact, risk, files, prompt) => {
-    options.push({ category, title, oneLiner, whyNow, evidence, plan, effort, impact, risk, files, prompt, recommended: false });
-  };
+  const addOpt = (o) => options.push({
+    category: o.category || '玩法', title: o.title, oneLiner: o.oneLiner || '', plain: o.plain || o.oneLiner || '',
+    whyNow: o.whyNow || '', evidence: o.evidence || [], plan: o.plan || [], effort: o.effort || 'M', impact: o.impact || 'medium',
+    risk: o.risk || '', files: o.files || [], prompt: o.prompt || '', recommended: false,
+    whatYouGet: o.whatYouGet || '', time: o.time || '', doneWhen: o.doneWhen || '',
+  });
   const highProblems = sortedProblems.filter((p) => p.severity === 'high');
+  const needCheck = !r || !r.runId;
   if (highProblems.length) {
-    addOpt('质量', '先修验收红灯：' + highProblems[0].problem.slice(0, 16), '把未通过/未完成项清零，恢复可发布状态', '验收红线未过时，继续加内容会放大风险。', highProblems.slice(0, 3).map((p) => p.problem + '（' + p.evidence + '）'), ['按证据定位失败检查项', '修复后跑 game_check（含浏览器+审计）', '确认门禁全绿并记录 runId'], 'S', 'high', '修复可能牵动其他检查，需回归', ['production/GATES.md', 'check 报告'], `请先修复当前工程验收红灯：${highProblems.map((p) => p.problem).join('；')}。定位证据后修复，运行 game_build 与 game_check（不跳过浏览器和审计），确认门禁通过；最后汇报改了什么与验证结果。`);
+    const pr = highProblems[0];
+    addOpt({ category: '质量', title: '先把自检里没通过的那项修好', oneLiner: '把红字修掉，先让游戏能稳定地跑起来', plain: `自检发现「${pr.problem}」。先修好它，再考虑加内容或做新功能。`, whyNow: '自动检查已经把问题指出来了，先修它最省时间；带着红字继续加东西，问题只会越滚越大。', evidence: highProblems.slice(0, 3).map((p) => p.problem + '（' + p.evidence + '）'), plan: ['看懂失败的那一项：是哪条规则或哪个界面出错', '只做最小修复，先别动其他地方', '重新跑一次自检，看这一项是不是变绿了'], effort: 'S', impact: 'high', risk: '修的时候可能牵动别的检查，改完要整体回归一次', files: ['check 报告', 'production/GATES.md'], whatYouGet: '一张干净的验收报告，后面每一步都踩得稳', time: '10–30 分钟', doneWhen: '最近一次自检没有失败项；机器人和浏览器检查都通过', prompt: `请先修复《${title}》自检里没通过的那项：${pr.problem}（${pr.evidence}）。先定位原因、做最小修复，再跑 game_build + game_check（不要跳过浏览器和审计），确认通过后告诉我改了什么。` });
+  }
+  if (needCheck) {
+    addOpt({ category: '质量', title: '先跑一次完整自检，拿到第一份体检报告', oneLiner: '让机器人把每关玩一遍，先看看哪一关会卡住', plain: '两分钟就能跑完：机器人逐关试玩、画面检查、单文件检查都会出结果。先有报告，后面所有建议才靠得住。', whyNow: `《${title}》还没有最近一次验收数据；再凭感觉猜问题容易走弯路。`, evidence: ['没有最近一次自检报告'], plan: ['点「重新构建并验收」，或调用 game_check', '看「机器人通关」和「没通过项」两行', '把失败项告诉 AI，马上开始修'], effort: 'S', impact: 'high', risk: '首次自检可能暴露一些之前没注意的问题，这是好事', files: ['check 报告'], whatYouGet: '一份真实体检报告：哪关卡住、哪项没过，一目了然', time: '2–5 分钟', doneWhen: '自检跑完并生成报告，没有未评估的必验项', prompt: `请先给《${title}》跑一次完整自检：game_build + game_check（含浏览器与审计），然后把「机器人逐关结果」和「没通过/没验的项」用 3 句大白话告诉我。` });
   }
   if (ls && ls.slowest && ls.slowest.length) {
     const slow = ls.slowest[0]; const fast = (ls.fastest || [])[0];
-    const lvName = facts.content && facts.content.levelNames ? (facts.content.levelNames.find((x) => x.startsWith('#' + slow.id + ' ')) || '').replace(/^#\d+\s*/, '') : '';
-    addOpt('关卡', `关卡节奏优化：第 ${slow.id} 关${lvName ? '「' + lvName + '」' : ''}`, '压缩最拖沓关卡，让曲线更平滑', `第 ${slow.id} 关机器人耗时 ${slow.seconds}s，是当前最慢关卡${fast ? `；最快第 ${fast.id} 关仅 ${fast.seconds}s` : ''}。`, [`第 ${slow.id} 关耗时 ${slow.seconds}s（最长）`, fast ? `第 ${fast.id} 关耗时 ${fast.seconds}s（最短）` : `平均 ${ls.avgSeconds}s`], ['对比相邻关卡的目标/波次/敌人配置', '调整该关波次数量/血量/目标或时限，使时长靠近平均且保持挑战', '跑机器人批量（bot-batch）确认通关率不下降，再跑 game_check'], 'M', 'high', '调简单可能失去挑战，需用 bot 批量验证不退化', ['design/game-spec.json 或 关卡.csv', 'content/rules'], `请优化第 ${slow.id} 关的节奏（当前机器人耗时 ${slow.seconds}s，平均 ${ls.avgSeconds}s）。先看 design/game-spec.json 与关卡数据，调整该关波次/目标/时限使时长接近平均水平；通过 game_spec update 生效，跑 bot 批量与 game_check 验证不退化，汇报改动与数据。`);
+    addOpt({ category: '关卡', title: `把最拖的第 ${slow.id} 关调顺一点`, oneLiner: '那一关玩得最久，缩短一点节奏会更舒服', plain: `机器人玩第 ${slow.id} 关用了 ${slow.seconds} 秒，是现在最久的一关${fast ? `；最快的一关只要 ${fast.seconds} 秒` : ''}。只调这一关，别全动。`, whyNow: '一关太拖或者忽长忽短，玩家会在这里放下手机；先把最明显的那个起伏抹平。', evidence: [`第 ${slow.id} 关：${slow.seconds} 秒（最长）`, fast ? `第 ${fast.id} 关：${fast.seconds} 秒（最短）` : `平均 ${ls.avgSeconds} 秒`], plan: ['对照相邻关卡，看这一关多了哪些波次/障碍/目标', '只改这一关：减少一点波次或目标、或把时限调宽', '重跑自检：机器人还能全通，时长靠近平均'], effort: 'M', impact: 'high', risk: '调简单可能失去挑战；要确认机器人仍全通关、摆烂不过', files: ['关卡数据 / content'], whatYouGet: '每关都差不多 30–60 秒的舒服节奏，不容易在中途放弃', time: '20–40 分钟', doneWhen: '第 ' + slow.id + ' 关的机器人耗时靠近平均，且仍然通关', prompt: `请只调整《${title}》第 ${slow.id} 关的节奏（当前机器人用时 ${slow.seconds}s，平均 ${ls.avgSeconds}s）。看关卡数据，减一点波次或目标、或把时限调宽，再跑 game_check 确认机器人仍全通关。` });
   }
-  if (!facts.spec) {
-    addOpt('质量', '补齐规格与证据链', '让需求可追溯、审计能全绿', '缺 game-spec 时无法对账需求与内容，后续每次改动都缺少可验证依据。', ['audit A0-spec unevaluated', '无 design/game-spec.json'], ['从现有内容/资料整理出 design/game-spec.json（或导入资料后 build）', '用 game_spec update 合并并保留手改', '重跑 game_check 与 audit，确认 G24 与追溯通过'], 'M', 'medium', '规格整理需要人工确认阈值/待定项', ['design/game-spec.json', 'sources/'], '请为当前工程补齐 design/game-spec.json 与追溯：梳理现有内容/资料到规格（requirements、规则、关卡表），运行 game_spec validate/update 与 game_check，确认 audit 通过。');
+  if (sim.wins != null && sim.total > 0 && sim.wins < sim.total) {
+    addOpt({ category: '玩法', title: '让机器人能通关剩下的关卡', oneLiner: '先确认每一关都有能走通的路', plain: `机器人现在只过了 ${sim.wins}/${sim.total} 关。通常不是机器人笨，而是目标太紧、时限太短或某个判定卡住了。`, whyNow: '机器人过不了，真人很可能也会遇到死局；先保证每一关都有一条走得通的路。', evidence: [`机器人 ${sim.wins}/${sim.total} 关通关`], plan: ['看自检里没通过的关卡号', '把那一关的目标/时限/障碍调松一点，或修判定', '重跑自检：机器人全通关、不操作仍过不了'], effort: 'M', impact: 'high', risk: '调太松可能变成「不玩也能过」；要用摆烂检查兜底', files: ['关卡数据 / content'], whatYouGet: '所有关卡都能通关，玩家不会被莫名其妙卡死', time: '15–40 分钟', doneWhen: `机器人 ${sim.total}/${sim.total} 关全部通关`, prompt: `请修好《${title}》里机器人过不了的关卡（当前 ${sim.wins}/${sim.total}）：查看失败关卡，调整目标/时限/障碍或判定，重跑自检直到机器人全通关且摆烂不过。` });
   }
-  if (s.visual && s.visual.stats && (s.visual.stats.nodes != null)) {
-    addOpt('美术', 'HUD 与首屏观感打磨', '提升第一眼质感与信息层级', '视觉是玩家第一判断；当前视觉清单无阻断，但仍可打磨字体层级、留白、按钮主次与题材一致性。', [`视觉清单：节点 ${s.visual.stats.nodes} / 文字 ${s.visual.stats.labels} / 最小可点 ${s.visual.stats.minButtonH || '?'}px`], ['对照最新截图，列出 3 个最影响观感的点（标题/主按钮/HUD）', '统一字号层级、主次颜色、留白与圆角；保持对比度 ≥4.5:1', '重跑 game_check，确认 G21 与截图更新'], 'M', 'medium', '过度装饰会伤可读性，需保持对比与触控尺寸', ['views/ 或 app.js/render.js', 'art.js', 'content.ts/js 配色'], '请打磨当前工程的 HUD 与首屏观感：看 shots/ 最新截图，统一标题/主按钮/HUD 的字号层级、主次与留白，保持对比度 ≥4.5:1 与触控 ≥44px；跑 game_check 验证 G21 通过并更新截图，汇报改了哪些界面元素。');
+  const needHelp = !(facts.content && facts.content.help && facts.content.help.goal && (facts.content.help.controls || []).length >= 2);
+  if (needHelp) {
+    addOpt({ category: '引导', title: '用三句话告诉新玩家怎么玩', oneLiner: '目标一句、操作两三条、技巧一句，第一次玩也不懵', plain: '在玩法页和第一关补一段很短的说明：① 赢/输的条件；② 怎么操作；③ 一个小技巧。用短句，不要长文。', whyNow: '第一次打开的人最怕「不知道该点哪」；补三句话，比再加十个功能更能留住人。', evidence: ['玩法说明不完整'], plan: ['写一句目标（赢会怎样、输会怎样）', '写 2–3 条操作（点哪里 / 按什么）', '写 1 条技巧；放到玩法页与第一关的提示里'], effort: 'S', impact: 'medium', risk: '提示太多会打扰老玩家；第一关只留 1 句', files: ['content 的 help', '第一关提示'], whatYouGet: '新玩家 30 秒内知道怎么开始，不用瞎点', time: '10–20 分钟', doneWhen: '玩法页能看到目标、至少 2 条操作和 1 条技巧', prompt: `请为《${title}》补一段大白话的玩法说明（目标 1 句、操作 2–3 条、技巧 1 条），放进 content.help 与玩法页，并在第一关给一句短提示；然后跑 game_check。` });
   }
   if (!(facts.videos && facts.videos.length)) {
-    addOpt('发布', '录一段 8 秒演示视频并做 AI 审片', '用真实录屏检验画面与节奏，也是发布/分享素材', '目前还没有 gameplay 视频；录屏能暴露静态截图看不到的动效、节奏与手感问题。', ['videos/ 为空'], ['用 game_video 录制 8 秒自动演示（选典型关卡）', '看 AI 审片意见，挑 2–3 个高优先问题修正', '把 MP4/GIF 放进交付物并在 README/商店页使用'], 'S', 'medium', '录屏会暴露问题，需预留修复时间', ['videos/'], '请为当前工程录制一段 8 秒自动演示视频（game_video record），并做一次 AI 审片（game_video action=review）；根据审片里 P0/P1 问题修正后重录，汇报视频与审片结论。');
+    addOpt({ category: '发布', title: '录 8 秒自动演示，看看真正的手感', oneLiner: '用录屏检查动效和节奏，也顺便得到分享素材', plain: '静态截图看不到「动起来顺不顺」。录一段 8 秒的自动演示，看完你会更容易发现哪里卡、哪里爽。', whyNow: '目前还没有游戏视频；很多手感问题只有在动起来时才看得出来。', evidence: ['还没有演示视频'], plan: ['用 game_video 录 8 秒自动演示（挑最典型的一关）', '看一遍，记下 2–3 个最不自然的地方', '修最影响体验的一处；视频可以在发布时直接用'], effort: 'S', impact: 'medium', risk: '录屏会把问题暴露出来，需要留一点修复时间', files: ['videos/'], whatYouGet: '一段能直接给朋友看的 8 秒演示，还能顺手发现手感问题', time: '10–20 分钟', doneWhen: '有一段可播放的 8 秒演示视频，并且看过一遍', prompt: `请用 game_video 给《${title}》录一段 8 秒自动演示（选典型关卡），看一遍并说说最不自然的 1–2 处，然后修最明显的那一处。` });
   }
-  addOpt('玩法', '新增关卡包（+5 关）', '用已有机制扩展内容量', '核心循环已验证时，扩关卡是最直接的留存提升；先做小批量再验证曲线。', [`当前 ${project.levels || '?'} 关`, ls ? `机器人平均 ${ls.avgSeconds}s/关` : '尚无逐关时长'], ['在关卡表追加 5 关（id 连续），逐步引入 1 个新组合/约束', '目标/波次/奖励随关卡平缓上升，避免相邻难度跳变 >25%', '跑机器人逐关仿真与 bot 批量，确认全通关且摆烂 0'], 'M', 'high', '新关可能破坏曲线或引入退化策略', ['design/game-spec.json / 关卡.csv'], '请为当前工程新增 5 关（在关卡表中保持 id 连续与难度平滑），引入新的组合或约束；通过 game_spec update 生效，跑逐关仿真与 bot 批量，确保机器人全通关、摆烂不通关、无严重退化策略，再跑 game_check。');
-  addOpt('引导', '新手引导与首局体验优化', '降低前 60 秒流失', '休闲游戏首位体验决定留存；用无文字或极简提示让玩家在第一关学会核心操作。', ['首关与帮助文案（事实中 help）', ls ? `首关机器人 ${ls.fastest && ls.fastest[0] ? ls.fastest[0].seconds + 's' : ls.minSeconds + 's'}` : '无逐关数据'], ['检查标题页/第一关是否在 60 秒内让玩家做出第一个正确操作', '把提示放到操作发生处（HUD/高亮/手势），避免大段说明', '找 1 位没玩过的人试玩验证；更新 playtest 记录'], 'S', 'medium', '提示过多会打扰老玩家', ['index.html/app.js/render.js 或 GameApp.ts'], '请优化新手引导与首局体验：检查标题页与第一关，确保玩家 60 秒内理解核心操作；把提示放到操作附近（高亮/简短文案/手势），避免大段说明；改完跑 game_check 并截图对比。');
-  // 选 3–5 个：去重（同 category 优先保留第一个）
-  const picked = [];
-  const seenCat = new Set();
-  const ordered = highProblems.length ? options : [...options].sort((a, b) => (a.category === '关卡' ? -1 : 0) - (b.category === '关卡' ? -1 : 0));
-  for (const o of ordered) {
+  if (ls && ls.avgSeconds != null && ls.avgSeconds < 25) {
+    addOpt({ category: '关卡', title: '再加 4 关，把流程做长一点', oneLiner: '现有玩法挺好，但还没玩够就结束了', plain: `现在平均每关只有 ${ls.avgSeconds} 秒。再加 4 关左右、按难度分一下章节，会让人有「越玩越强」的感觉。`, whyNow: '内容量少，玩家还没喜欢上就玩完了；加关卡是最直接的内容扩充。', evidence: [`当前 ${project.levels || '?'} 关 / 平均 ${ls.avgSeconds}s`], plan: ['规划 4 个新关卡，难度平缓上升', '每 2–4 关尝试一个新组合或新障碍', '跑自检，确认机器人全部通关、摆烂不过'], effort: 'M', impact: 'high', risk: '新关可能破坏节奏或引入死局，要逐关验证', files: ['关卡数据 / content'], whatYouGet: '多出 4 关可玩的内容，流程更完整', time: '20–40 分钟', doneWhen: '新增 4 关，机器人全部通关，平均时长不下降太多', prompt: `请为《${title}》再加 4 关（id 连续、难度平缓上升），并跑自检确认机器人全通关、摆烂不过。` });
+  }
+  if (sim.wins === sim.total && sim.total > 0) {
+    addOpt({ category: '美术', title: '打磨第一眼：标题、主按钮和 HUD 更清楚', oneLiner: '让标题页 3 秒内显得更像一款完整的游戏', plain: '挑最扎眼的 1–2 处改：标题够不够大、主按钮是否一眼能找到、数字/文字在小屏上是否清楚。只改最明显的一处，改完对比截图。', whyNow: '玩法已经能跑通，玩家第一眼看到的就是标题页和 HUD；清晰、有主次很加分。', evidence: [visual && visual.ok ? '视觉体检通过' : '还没有通过视觉体检', facts.shots && facts.shots.length ? '已有截图' : '还没有截图'], plan: ['看最新截图，列出 3 个最影响观感的点', '只改最扎眼的 1 处（字号层级 / 主次 / 留白）', '重新截图对比，并重跑自检'], effort: 'M', impact: 'medium', risk: '装饰过头会影响可读性；保持对比与触控尺寸', files: ['视图 / 样式代码'], whatYouGet: '第一眼更专业、更像完整作品，截图也更拿得出手', time: '20–40 分钟', doneWhen: '标题、主按钮、关键数字一眼能看清；新截图明显更顺眼', prompt: `请为《${title}》做一轮首屏与 HUD 观感打磨：看最新截图，统一标题/主按钮/数字的字号层级，只改最扎眼的 1–2 处，保证对比度与触控尺寸，重跑 game_check 并对比截图。` });
+  }
+  const picked = []; const seenCat = new Set();
+  for (const o of options) {
     if (picked.length >= 5) break;
     if (picked.length >= 3 && seenCat.has(o.category)) continue;
     seenCat.add(o.category); picked.push(o);
   }
   const finalOpts = picked.slice(0, 5).map((o, i) => ({ ...o, id: 'opt-' + (i + 1), rank: i + 1, recommended: i === 0 }));
-  const headline = highProblems.length ? `先清掉 ${highProblems.length} 个高优问题，再谈扩展` : (ls && ls.avgSeconds != null && ls.avgSeconds < 20 ? '能跑通但节奏偏短，优先优化关卡与观感' : '基础已通，下一步做体验与内容深度');
-  const assessment = `当前${r.ok && r.delivery && r.delivery.status === 'pass' ? '自检通过' : '验收状态见下'}${ls ? `，机器人单关平均 ${ls.avgSeconds}s` : ''}。${sortedProblems.length ? '主要有：' + sortedProblems.slice(0, 3).map((p) => p.problem).join('；') + '。' : '未见明显阻断问题。'}建议按排序先做「${finalOpts[0] ? finalOpts[0].title : '体验优化'}」，因为它直接决定下一步验证是否可信；其余方案可并行准备。`;
+  const g = buildGuide({ project, facts, focus });
+  const headline = g.nextStep ? g.nextStep.title.slice(0, 28) : (highProblems.length ? '先清掉卡住的问题，再谈扩展' : '基础已通，下一步做体验与内容深度');
+  const assessment = `${g.summary} ${sortedProblems.length ? '可能卡住的地方：' + sortedProblems.slice(0, 3).map((p) => p.problem).join('；') + '。' : '目前没有发现硬伤。'}下面的方案按「最值得先做」排好序了，照着第 1 个开始就行。`;
   return normalizeReview({
     headline,
     assessment,
     strengths: strengths.slice(0, 5),
-    problems: sortedProblems.slice(0, 7),
+    problems: sortedProblems.slice(0, 6),
     options: finalOpts,
     disagreements: [],
-    nextQuestion: '你更想优先「扩展内容（关卡/玩法）」还是「打磨体验与观感」？',
-    roleSummaries: ROLE_DEFS.map((d) => ({ role: d.name, verdict: '规则引擎基于验收数据生成（AI 暂不可用）' })),
+    nextQuestion: '你更想先「让游戏更稳、更好玩」，还是「多做一些关卡内容」？',
+    roleSummaries: ROLE_DEFS.map((d) => ({ role: d.name, verdict: '规则引擎根据真实验收数据生成（AI 暂时不可用）' })),
   }, { project, id, trigger, focus, model: null, source: 'heuristic-fallback', roleResults: [], facts });
 }
 
@@ -278,6 +303,10 @@ export async function runDirector(ctx, { project, agent = null, route = null, fo
   const canLlm = !!(chosenRoute && llmAvailable(ctx));
   const brief = compactFacts(facts, previous);
   const focusLine = focus ? `\n\n【本次评审重点】${focus}` : '';
+  // 先用确定性模型算好「你现在在哪一步 / 下一步」→ 注入 prompt，避免模型自己乱猜步数
+  let preGuide = null;
+  try { preGuide = buildGuide({ project, facts, focus }); } catch (e) { preGuide = null; }
+  const guideLine = preGuide ? `\n\n【系统依据真实事实算好的「现在在这里」，请与它保持一致（不要自行改步数）】\n${JSON.stringify({ stage: preGuide.stage.headline, stageDetail: preGuide.stage.detail, progress: preGuide.progress, scores: preGuide.scores.map((x) => ({ label: x.label, status: x.status, plain: x.plain })), nextStep: preGuide.nextStep.title, nextStepPlain: preGuide.nextStep.plain })}` : '';
   let roleResults = [];
   let rawProducer = null;
   let source = 'heuristic-fallback';
@@ -297,10 +326,11 @@ export async function runDirector(ctx, { project, agent = null, route = null, fo
       const userText = [
         `项目事实（JSON，均来自工程真实数据）：\n${clip(factsText, 16000)}`,
         REVIEW_SCHEMA_HINT,
+        guideLine,
         focusLine,
         wantImages.length ? `附上 ${wantImages.length} 张最新游戏截图，请结合画面评审。` : '',
       ].filter(Boolean).join('\n\n');
-      let out = await studioJson(ctx, { route: chosenRoute, system: def.system, userText, images: wantImages, maxTokens: 2300, effortMode: 'fast', signal }, { retry: true });
+      let out = await studioJson(ctx, { route: chosenRoute, system: def.system + PLAIN_RULE, userText, images: wantImages, maxTokens: 2300, effortMode: 'fast', signal }, { retry: true });
       if (!out.ok && wantImages.length) {
         // 图片可能导致失败：退回纯文本再试一次
         const textOnly = await studioJson(ctx, { route: chosenRoute, system: def.system, userText: userText + '\n（图片未能随消息发送，请基于文字与数据评审）', maxTokens: 2300, effortMode: 'fast', signal }, { retry: true });
@@ -318,8 +348,9 @@ export async function runDirector(ctx, { project, agent = null, route = null, fo
       const producerUser = [
         `项目事实（JSON）：\n${clip(JSON.stringify(brief), 15000)}`,
         `\n5 位角色的独立评审（JSON 数组）：\n${JSON.stringify(roleBlock)}`,
+        guideLine,
         focusLine,
-        '\n请按你的角色（主理人/制作人）输出最终 JSON：不要重复角色原话，合并共识、点出分歧，给出 3–5 个排序后的可执行方案并推荐 1 个。每个方案必须带可直接发给实现 Agent 的 prompt。',
+        '\n请按你的角色（主理人/制作人）输出最终 JSON：不要重复角色原话，合并共识、点出分歧，给出 3–5 个排序后的可执行方案并推荐 1 个。每个方案必须带可直接发给实现 Agent 的 prompt。assessment 第一句必须与上面「现在在这里」的步数/阶段一致；每个方案必须有 plain / whatYouGet / time / doneWhen，用大白话。',
       ].join('\n\n');
       const pout = await studioJson(ctx, { route: chosenRoute, system: PRODUCER_SYSTEM, userText: producerUser, maxTokens: 4400, effortMode: 'fast', signal }, { retry: true });
       if (pout.ok && pout.json) {

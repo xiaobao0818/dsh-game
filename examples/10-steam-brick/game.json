@@ -1,0 +1,52 @@
+{
+  "generator": "dsh-game-studio",
+  "version": 1,
+  "slug": "brick-1szbnn8",
+  "title": "齿轮砖阵",
+  "subtitle": "蒸汽朋克 · 发明家的冒险",
+  "tagline": "滑动挡板把弹球打回去，清空满屏彩砖：角度、落点与反弹都要算准，别让球掉出底部。",
+  "genre": "brick",
+  "theme": "steampunk",
+  "themeName": "蒸汽朋克",
+  "orientation": "portrait",
+  "levels": 15,
+  "seed": 3929165684,
+  "brief": "做一个打砖块游戏，竖屏15关，蒸汽朋克",
+  "plan": {
+    "theme": "steampunk",
+    "themeReason": "steampunk(4) / cyber(2)",
+    "genre": "brick",
+    "genreReason": "打砖块,打砖,砖块",
+    "title": "齿轮砖阵",
+    "levels": 15,
+    "orientation": "portrait",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "2d",
+    "renderer": "canvas2d",
+    "htmlOnly": true,
+    "scope": "standard"
+  },
+  "createdAt": "2026-12-15T11:09:51.488Z"
+}

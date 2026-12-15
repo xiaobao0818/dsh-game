@@ -244,7 +244,7 @@ export class App {
       let ruleInfo = null;
       try { if (this.rule && typeof this.rule.debug === 'function') { const d = this.rule.debug() || {}; ruleInfo = {}; for (const k of Object.keys(d)) if (typeof d[k] !== 'object') ruleInfo[k] = d[k]; } } catch (e) { /* ignore */ }
       return {
-        engine: 'html', scene: this.scene, levelId: this.levelId, levelName: (lv && lv.name) || '', status: (this.rule && this.rule.status) || null,
+        engine: 'html', render: this.renderMode || 'canvas2d', dimension: this.content.dimension || '2d', scene: this.scene, levelId: this.levelId, levelName: (lv && lv.name) || '', status: (this.rule && this.rule.status) || null,
         paused: !!this.paused, auto: !!this.autoPlay, W: this.W, H: this.H, rule: ruleInfo,
         buttons: this.buttons.map((b, i) => ({ label: b.label || '', id: b.id || '', path: b.id || b.label || ('button[' + i + ']'), button: true, disabled: !!b.disabled, rect: map(b.r) })),
       };

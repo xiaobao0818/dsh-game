@@ -1,11 +1,17 @@
 /* 入口：创建 App；HTML 下自动绑定启动遮罩，Cocos/其它宿主通过 bootGame 复用 */
 import { App } from './app.js';
+import { GLApp } from './glapp.js';
 import { CONTENT } from './content.js';
-import { createRule } from './rules/__GENRE__.js';
+import * as RULE from './rules/__GENRE__.js';
+
+const createRule = RULE.createRule;
 
 /** 创建一个游戏实例（宿主无关）。canvas 可为真实 canvas 或 Cocos 宿主的固定视口代理 */
 export function bootGame(canvas, opts = {}) {
-  const app = new App(canvas, CONTENT, createRule, opts);
+  const is3d = CONTENT.dimension === '3d' || CONTENT.renderer === 'webgl';
+  const app = is3d
+    ? new GLApp(canvas, CONTENT, createRule, { ...opts, title3D: RULE.title3D || null })
+    : new App(canvas, CONTENT, createRule, opts);
   app.mount();
   return app;
 }

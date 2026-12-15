@@ -158,3 +158,10 @@ brief / 资料 / 规格
 ---
 
 **一句话总结**：我们现在的状态，不是"少一个模型"，而是"少几条把模型的感官和手脚接进游戏工程闭环的路"。三引擎 + 实时预览 + 选区改 + 评审 + 审片已经把地基打好；下一步最值钱的是让 AI **真的试玩、真的做实验、真的记住教训**——把"生成一次"变成"越做越好"。
+
+
+## v2.5 已落地：AI 引导 2.0（新手向导）
+
+- `engine/studio/guide.mjs`（确定性）→ `review.guide`：7 步路线定位、6 维全流程体检、nextStep、术语人话词典；**规则引擎降级也有完整引导**。
+- `director.mjs`/`client.js`：方案卡 `plain / whatYouGet / time / doneWhen`；引导面板新增 stepper / 当前位置 / 体检九宫格 / 下一步 hero / 术语折叠；5 角色 + 制作人 prompt 全面「说人话」。详见 [`AI-GUIDE-2.md`](AI-GUIDE-2.md)。
+- 另落地：WebGL 3D 直接开发（`gl3d.js` + `GLApp` + runner3d / ring3d / stack3d）、2D brick、4 套新题材；为「AI 试玩员 / 美术导演 / 工作室记忆」等后续战线增加了更真实的 3D 视觉与多题材素材。详见 [`WEBGL-3D.md`](WEBGL-3D.md)、[`../evidence/v2.5/README.md`](../evidence/v2.5/README.md)。

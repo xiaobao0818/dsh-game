@@ -1,0 +1,76 @@
+{
+  "runId": "20261215-190859-79731-c57622",
+  "command": "forge",
+  "engine": "html",
+  "argv": [
+    "forge",
+    "--brief",
+    "做一个3D跑酷游戏，10关横屏，赛博朋克",
+    "--dir",
+    "examples/07-webgl-runner",
+    "--genre",
+    "runner3d",
+    "--theme",
+    "cyber",
+    "--levels",
+    "10",
+    "--orientation",
+    "landscape",
+    "--title",
+    "星轨快跑",
+    "--check"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/07-webgl-runner",
+  "startedAt": "2026-12-15T11:08:59.930Z",
+  "endedAt": "2026-12-15T11:09:04.198Z",
+  "status": "fail",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [],
+  "replaced": [],
+  "receipt": {
+    "ok": false,
+    "engine": "html",
+    "title": "星轨快跑",
+    "delivery": {
+      "status": "fail",
+      "missing": [],
+      "failures": [
+        {
+          "name": "sim",
+          "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+        }
+      ]
+    },
+    "singleFile": "delivery/runs/20261215-190859-79731-c57622/staging/dist/星轨快跑.html",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "fail",
+        "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ]
+  },
+  "failures": [
+    {
+      "name": "sim",
+      "msg": "机器人通关 8/10（失败关卡：种子#0 第 7 关机器人未通关（lost，23.1s）；种子#0 第 10 关机器人未通关（lost，25.2s））"
+    }
+  ]
+}

@@ -271,3 +271,8 @@ v2.3.1 起，DSH 插件页（插件 → 小宝游戏引擎）的介绍不是长�
 - 详见 [`docs/3D-SHOWCASE.md`](../docs/3D-SHOWCASE.md)；工程构建/截帧见 [`engine/studio/intro3d/README.md`](../engine/studio/intro3d/README.md)。
 
 > 旧 v2.3.0 的 2D「一图看懂」主视觉已归档移除（`docs/poster/` 删除）；历史记录见 `CHANGELOG.md`。
+
+
+## v2.5 · AI 引导 2.0 界面（星夜工作台）
+
+在既有「AI 引导」Hero 下新增一块 **`xb-v25` 向导卡**：7 步 stepper（完成勾 / 当前高亮 / 进度条）→「你现在在这里」→ 6 格全流程体检（好 / 还行 / 要补 / 没验 + 大白话）→「现在最值得做的一件事」hero（为什么先做它 / 3 步怎么做 / 做完怎么算成了 / 大概多久 / 复制给 AI / 聚焦重评）→ 可折叠「术语翻译成人话」。配色沿用星夜工作台：靛紫渐变边、圆角 18、surface 底、状态绿/琥珀/玫红；深/浅主题均有对比度覆盖；窄屏体检与术语网格改单列。方案卡新增 `plain` 正文与 `time` / `whatYouGet` / `doneWhen` 行。组件与 CSS 见 `client.js` 的 `xb-v25*` / `xb-opt-get` / `xb-opt-done`。

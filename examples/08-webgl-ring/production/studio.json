@@ -1,0 +1,528 @@
+{
+  "generatedAt": "2026-12-15T11:13:56.678Z",
+  "engine": "html",
+  "runtime": null,
+  "runId": "20261215-191352-80431-12b2f8",
+  "runDir": "delivery/runs/20261215-191352-80431-12b2f8",
+  "fingerprint": "531e89b4afe704a9",
+  "gates": [
+    {
+      "id": "G01",
+      "name": "一页纸完整性",
+      "status": "pass",
+      "evidence": "标题/副标题/卖点/目标/操作齐备；关卡 10、章节 3",
+      "owner": "创意总监",
+      "source": "generated"
+    },
+    {
+      "id": "G02",
+      "name": "支柱压力测试",
+      "status": "pass",
+      "evidence": "3 条支柱 + 张力 + 反支柱已生成（见 02-游戏支柱）",
+      "owner": "创意总监",
+      "source": "generated"
+    },
+    {
+      "id": "G03",
+      "name": "系统拆解",
+      "status": "pass",
+      "evidence": "系统：passFactor / comboBonus / startCombo",
+      "owner": "游戏设计师",
+      "source": "generated"
+    },
+    {
+      "id": "G04",
+      "name": "关卡覆盖",
+      "status": "pass",
+      "evidence": "id 连续=true，章节覆盖=true",
+      "owner": "关卡设计师",
+      "source": "derived"
+    },
+    {
+      "id": "G05",
+      "name": "难度曲线",
+      "status": "pass",
+      "evidence": "最大相邻跳变 0%（>25% 告警）",
+      "owner": "系统设计师",
+      "source": "estimated"
+    },
+    {
+      "id": "G06",
+      "name": "教学关",
+      "status": "pass",
+      "evidence": "第 1 关承担教学（无文字弹窗，必须用才能过）",
+      "owner": "关卡设计师",
+      "source": "estimated"
+    },
+    {
+      "id": "G07",
+      "name": "经济水龙头/水池",
+      "status": "warn",
+      "evidence": "：undefined",
+      "owner": "经济设计师",
+      "source": "generated"
+    },
+    {
+      "id": "G08",
+      "name": "数值离群",
+      "status": "pass",
+      "evidence": "所有定义表数值均为有限正数，无 NaN/Infinity",
+      "owner": "经济设计师",
+      "source": "derived"
+    },
+    {
+      "id": "G09",
+      "name": "存档版本/迁移",
+      "status": "pass",
+      "evidence": "save.v=1，存档走 deepMerge 迁移",
+      "owner": "程序",
+      "source": "generated"
+    },
+    {
+      "id": "G10",
+      "name": "确定性",
+      "status": "pass",
+      "evidence": "内容指纹 531e89b4afe704a9（同种子可复现）",
+      "owner": "程序",
+      "source": "derived"
+    },
+    {
+      "id": "G11",
+      "name": "输入可达性",
+      "status": "pass",
+      "evidence": "实测最小触控目标 56px（≥44）；视口 844×390；暂停/重开/返回/设置可点",
+      "owner": "UX",
+      "source": "measured"
+    },
+    {
+      "id": "G12",
+      "name": "对比度",
+      "status": "pass",
+      "evidence": "正文/强调/危险/成功/次要文字均 ≥4.5:1",
+      "owner": "无障碍",
+      "source": "derived"
+    },
+    {
+      "id": "G13",
+      "name": "减少动态效果",
+      "status": "pass",
+      "evidence": "设置项 lowfx 可关闭震动/闪屏（P0 光敏安全）",
+      "owner": "无障碍",
+      "source": "generated"
+    },
+    {
+      "id": "G14",
+      "name": "本地化就绪",
+      "status": "pass",
+      "evidence": "玩家可见字符串约 24 条 / 中文 269 字；建议抽 i18n 表",
+      "owner": "本地化",
+      "source": "generated"
+    },
+    {
+      "id": "G15",
+      "name": "无占位内容",
+      "status": "pass",
+      "evidence": "未发现 TODO/占位/待定",
+      "owner": "QA",
+      "source": "derived"
+    },
+    {
+      "id": "G16",
+      "name": "构建与单文件",
+      "status": "pass",
+      "evidence": "本次单文件 133.5 KB / 外部引用 0 / 模块 10",
+      "owner": "主程序",
+      "source": "measured"
+    },
+    {
+      "id": "G17",
+      "name": "机器人全通关",
+      "status": "pass",
+      "evidence": "逐关机器人 10/10 通关（种子 1 个，10 条逐关记录）",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G18",
+      "name": "摆烂反例",
+      "status": "pass",
+      "evidence": "不操作通关 0/10",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G19",
+      "name": "浏览器冒烟/截图",
+      "status": "pass",
+      "evidence": "本次运行：scene=play fps=60 视口 844×390；截图 shots/play.png",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G20",
+      "name": "发布清单/法务",
+      "status": "manual",
+      "evidence": "见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级",
+      "owner": "制作人",
+      "source": "manual"
+    },
+    {
+      "id": "G21",
+      "name": "视觉清单/可读性",
+      "status": "unevaluated",
+      "evidence": "需要一次带视觉采集的浏览器运行（原生工程 check 默认采集）",
+      "owner": "UX",
+      "source": "measured"
+    },
+    {
+      "id": "G22",
+      "name": "策略退化反例",
+      "status": "unevaluated",
+      "evidence": "需要一次 Bot 批量运行（原生工程 check 默认跑 4 seed × 多策略）",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G23",
+      "name": "真人盲测",
+      "status": "manual",
+      "evidence": "用 playtest/ 盲测包找不了解规则的玩家试玩并填 feedback.csv；机器人只保证能通关/摆烂不通关",
+      "owner": "制作人",
+      "source": "manual"
+    },
+    {
+      "id": "G24",
+      "name": "独立审计",
+      "status": "unevaluated",
+      "evidence": "需要独立审计（check 内部预审或 audit 工具）",
+      "owner": "QA",
+      "source": "measured"
+    }
+  ],
+  "gateSummary": {
+    "pass": 18,
+    "warn": 1,
+    "manual": 2,
+    "unevaluated": 3
+  },
+  "delivery": {
+    "status": "pass",
+    "missing": [],
+    "failures": []
+  },
+  "evidence": {
+    "runId": "20261215-191352-80431-12b2f8",
+    "startedAt": "2026-12-15T11:13:52.591Z",
+    "endedAt": "2026-12-15T11:13:56.672Z",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ],
+    "stats": {
+      "sim": {
+        "wins": 10,
+        "total": 10,
+        "seeds": 1,
+        "minSec": 9.4,
+        "maxSec": 16.3,
+        "idleWins": 0,
+        "idleTotal": 10,
+        "levels": [
+          {
+            "id": 1,
+            "seed": 0,
+            "status": "won",
+            "seconds": 9.4,
+            "score": 1554
+          },
+          {
+            "id": 2,
+            "seed": 0,
+            "status": "won",
+            "seconds": 10.2,
+            "score": 1745
+          },
+          {
+            "id": 3,
+            "seed": 0,
+            "status": "won",
+            "seconds": 11.4,
+            "score": 1944
+          },
+          {
+            "id": 4,
+            "seed": 0,
+            "status": "won",
+            "seconds": 12.8,
+            "score": 2141
+          },
+          {
+            "id": 5,
+            "seed": 0,
+            "status": "won",
+            "seconds": 13.1,
+            "score": 2345
+          },
+          {
+            "id": 6,
+            "seed": 0,
+            "status": "won",
+            "seconds": 13,
+            "score": 2346
+          },
+          {
+            "id": 7,
+            "seed": 0,
+            "status": "won",
+            "seconds": 14.6,
+            "score": 2543
+          },
+          {
+            "id": 8,
+            "seed": 0,
+            "status": "won",
+            "seconds": 15.1,
+            "score": 2746
+          },
+          {
+            "id": 9,
+            "seed": 0,
+            "status": "won",
+            "seconds": 16.1,
+            "score": 2945
+          },
+          {
+            "id": 10,
+            "seed": 0,
+            "status": "won",
+            "seconds": 16.3,
+            "score": 2944
+          }
+        ],
+        "idle": [
+          {
+            "id": 1,
+            "status": "lost"
+          },
+          {
+            "id": 2,
+            "status": "lost"
+          },
+          {
+            "id": 3,
+            "status": "lost"
+          },
+          {
+            "id": 4,
+            "status": "lost"
+          },
+          {
+            "id": 5,
+            "status": "lost"
+          },
+          {
+            "id": 6,
+            "status": "lost"
+          },
+          {
+            "id": 7,
+            "status": "lost"
+          },
+          {
+            "id": 8,
+            "status": "lost"
+          },
+          {
+            "id": 9,
+            "status": "lost"
+          },
+          {
+            "id": 10,
+            "status": "lost"
+          }
+        ]
+      },
+      "singlefile": {
+        "file": "delivery/runs/20261215-191352-80431-12b2f8/staging/dist/极光穿环.html",
+        "bytes": 136692,
+        "kb": 133.5,
+        "external": 0,
+        "modules": 10,
+        "sha256": "21e22f548afd4034350fc07cc044a9c159f67f53836e1d80476de776b510b2a2"
+      },
+      "browser": {
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "minButtonH": 56,
+        "portrait": false,
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      }
+    },
+    "browser": {
+      "status": "pass",
+      "attempted": true,
+      "diag": {
+        "ok": true,
+        "scene": "play",
+        "level": 3,
+        "status": "playing",
+        "fps": 60,
+        "W": 1280,
+        "H": 720,
+        "portrait": false,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        },
+        "buttons": [
+          {
+            "w": 56,
+            "h": 56,
+            "disabled": false
+          }
+        ],
+        "minButtonH": 56,
+        "rule": {
+          "s": 36,
+          "passed": 0,
+          "need": 8,
+          "total": 10,
+          "missed": 2,
+          "combo": 0,
+          "timeLeft": 14.5,
+          "x": 0,
+          "y": 2.4,
+          "next": 2,
+          "status": "playing"
+        },
+        "save": {
+          "unlocked": 1,
+          "stars": 0,
+          "totalClears": 0,
+          "settings": {
+            "music": true,
+            "sfx": true,
+            "haptic": true,
+            "lowfx": false
+          }
+        }
+      },
+      "shots": {
+        "play.png": {
+          "file": "/Volumes/张小宝/202612/dsh-game/examples/08-webgl-ring/delivery/runs/20261215-191352-80431-12b2f8/shots/play.png",
+          "bytes": 290347
+        }
+      }
+    }
+  },
+  "managed": {
+    "00-一页纸.md": {
+      "sha256": "ebc3fdca5877fbbb888129debcccd2e5ecd329b48187cda878719ce76f257221",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "01-概念文档.md": {
+      "sha256": "11f9520b94ce3a66dbdcf87d2e1b02cee5f1dd0767c6425109bc04486a3ac155",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "02-游戏支柱.md": {
+      "sha256": "db26e1a8d04ec7d6c2c323ead81cae6d9477b2825d660835634c095b86c59051",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "03-系统GDD.md": {
+      "sha256": "8646ceb110692b16a701f227ddec25c81f408d18c98db290efd3ff0495d815b7",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "04-关卡与难度.md": {
+      "sha256": "8c283d6db6f5894691f2b6cc60c7a8a1f9b9898b987b94279dc6ccbd8b227d54",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "05-经济模型.md": {
+      "sha256": "cd876a939ed021d3d1fc6187ddf283b3b7feb5e3dbaaccfcf8c45b310514c2dc",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "06-UX与HUD.md": {
+      "sha256": "b6a4cfd2d89de821b311c160cb07633c089ea413259ac6b8c21a3f14ee346c9b",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "07-美术圣经.md": {
+      "sha256": "6a01d6c1bf2e6f995f1bc6f21bc5d53ded09fa380a378940ff513c807fda4c69",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "08-音频圣经.md": {
+      "sha256": "0dc28069983f63e2c8680fda1f2aa5cc5165fa3d57f4abecc8e1ce0f31ff7b43",
+      "generatedAt": "2026-12-15T11:09:08.283Z"
+    },
+    "09-无障碍.md": {
+      "sha256": "73443ca8e7bce114ffa1de49927f0ec13715b25173862db39ce7f3314f33ada8",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "10-测试计划.md": {
+      "sha256": "3564f1d0c2db515c6808830bc7298445e6fecff56f0d8018ded3fe12bf8b89ea",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "11-发布清单.md": {
+      "sha256": "655cab8b80d94520cf240c1a6abf595ce976248cea51e919c6eb8f3572a7612d",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "12-风险登记.md": {
+      "sha256": "576e754fe764fe9522775172241e9ff4a70df4f4f350e2dc0320966dc481d88c",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "13-本地化.md": {
+      "sha256": "1ec441347d35eb782ace6308a6645fdc28077062f5c21f2228d8323f139f1522",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "14-玩家旅程.md": {
+      "sha256": "8df790c3ef07ea2094a16c600e96d37a90545cd2e2af5386c838fa8922b14388",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "15-复盘模板.md": {
+      "sha256": "d5c8c4c554019df8ae3491f2bc58a07d603afd30aecce0f537224fff4d8a8186",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "16-团队角色与门禁.md": {
+      "sha256": "28c67c31b552369ab45fe90fca5c120dc296d55b2bf4964b289cbf2b917d2fce",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    },
+    "README.md": {
+      "sha256": "71481fdc02b762f57ce2c503474764fe8ceb11468bdcfd53e851b6ab0833af20",
+      "generatedAt": "2026-12-15T11:09:08.284Z"
+    }
+  }
+}

@@ -1,0 +1,2875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#04101c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>极光穿环</title>
+<link rel="icon" href="data:,">
+<style>
+/* 基础重置 + 全屏画布 + 启动遮罩（所有游戏共用） */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; background: #0a1e2c;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none; touch-action: none;
+}
+#app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+canvas#game { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+#boot {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 50% 20%, #0f3a4a 0%, #061326 70%);
+  z-index: 20; transition: opacity .35s ease; cursor: pointer;
+}
+#boot.hide { opacity: 0; pointer-events: none; }
+.boot-mask { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 4px); }
+.boot-card { position: relative; text-align: center; padding: 28px 34px; }
+.boot-title {
+  font-size: clamp(28px, 6vw, 54px); font-weight: 900; letter-spacing: .12em;
+  color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.25), 0 0 28px rgba(92,255,214,0.55);
+}
+.boot-sub { margin-top: 10px; font-size: clamp(12px, 1.6vw, 16px); letter-spacing: .3em; color: rgba(255,255,255,.72); }
+.boot-hint {
+  margin-top: 34px; font-size: clamp(13px, 1.6vw, 16px); color: #fff; opacity: .9;
+  padding: 10px 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+  display: inline-block; animation: bootPulse 1.6s ease-in-out infinite;
+}
+@keyframes bootPulse { 0%,100% { opacity: .55; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="极光穿环"></canvas>
+</div>
+<div id="boot">
+  <div class="boot-mask"></div>
+  <div class="boot-card">
+    <div class="boot-title">极光穿环</div>
+    <div class="boot-sub">极光雪原 · 极光使者的冒险</div>
+    <div class="boot-hint" id="boot-hint">轻触屏幕开始</div>
+  </div>
+</div>
+<noscript>需要开启 JavaScript 才能游玩。</noscript>
+<script>
+/* 极光穿环 · 单文件构建（离线可玩） */
+(function(){
+"use strict";
+const __m = Object.create(null);
+__m["js/core.js"] = (function(){
+/* =========================================================================
+ * core.js —— 纯逻辑层（无 DOM，可在 Node 里跑无头仿真）
+ * 数学工具 / 可复现随机 / 版本化存档
+ * ========================================================================= */
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const invLerp = (a, b, v) => (b === a ? 0 : (v - a) / (b - a));
+const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+const smoothstep = (t) => t * t * (3 - 2 * t);
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+const TAU = Math.PI * 2;
+const dist2 = (ax, ay, bx, by) => { const dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; };
+const dist = (ax, ay, bx, by) => Math.sqrt(dist2(ax, ay, bx, by));
+const pointInRect = (x, y, r) => x >= r.x && y >= r.y && x <= r.x + r.w && y <= r.y + r.h;
+const rectsOverlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+const fmt = (n) => {
+  n = Math.floor(n);
+  if (n >= 1e8) return (n / 1e8).toFixed(2).replace(/\.?0+$/, '') + '亿';
+  if (n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, '') + '万';
+  return String(n);
+};
+const fmtTime = (s) => {
+  s = Math.max(0, Math.floor(s));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+};
+const pick = (rng, arr) => arr[Math.min(arr.length - 1, (rng() * arr.length) | 0)];
+const shuffle = (rng, arr) => {
+  for (let i = arr.length - 1; i > 0; i--) { const j = (rng() * (i + 1)) | 0; const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+};
+
+/* ---------- 可复现随机数（mulberry32） ---------- */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+class RNG {
+  constructor(seed) { this.seed = typeof seed === 'string' ? hashString(seed) : (seed >>> 0); this.f = mulberry32(this.seed); }
+  next() { return this.f(); }
+  range(a, b) { return a + (b - a) * this.f(); }
+  int(a, b) { return Math.floor(a + (b - a + 1) * this.f()); }
+  pick(arr) { return pick(this.f, arr); }
+  shuffle(arr) { return shuffle(this.f, arr); }
+  chance(p) { return this.f() < p; }
+}
+
+/* ---------- 版本化存档（localStorage 可缺省） ---------- */
+const LS = (() => { try { return typeof window === 'undefined' ? null : (window.localStorage || null); } catch (e) { return null; } })();
+
+function makeSave(slug, customDefault = {}) {
+  const KEY = 'gs_' + slug + '_v1';
+  const DEFAULT = {
+    v: 1,
+    unlocked: 1,
+    stars: {},
+    best: {},
+    coins: 0,
+    totalClears: 0,
+    totalKills: 0,
+    playSec: 0,
+    firstRun: true,
+    settings: { music: true, sfx: true, haptic: true, lowfx: false },
+    flags: {},
+    ...customDefault,
+  };
+  const deepMerge = (base, patch) => {
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return patch === undefined ? base : patch;
+    const out = Array.isArray(base) ? base.slice() : { ...base };
+    for (const k of Object.keys(patch)) {
+      const b = base ? base[k] : undefined;
+      const p = patch[k];
+      out[k] = (p && typeof p === 'object' && !Array.isArray(p) && b && typeof b === 'object' && !Array.isArray(b)) ? deepMerge(b, p) : p;
+    }
+    return out;
+  };
+  class Save {
+    constructor() { this.data = this.load(); }
+    load() {
+      try {
+        const raw = LS && LS.getItem(KEY);
+        return raw ? deepMerge(JSON.parse(JSON.stringify(DEFAULT)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT));
+      } catch (e) { return JSON.parse(JSON.stringify(DEFAULT)); }
+    }
+    flush() { try { LS && LS.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* 配额不足时静默 */ } }
+    reset() { this.data = JSON.parse(JSON.stringify(DEFAULT)); this.flush(); }
+    get settings() { return this.data.settings; }
+    setSetting(k, v) { this.data.settings[k] = v; this.flush(); }
+    starOf(id) { return this.data.stars[id] || 0; }
+    isUnlocked(id) { return id <= this.data.unlocked; }
+    complete(id, stars, score) {
+      const d = this.data;
+      d.stars[id] = Math.max(d.stars[id] || 0, stars);
+      if (!d.best[id] || score > d.best[id]) d.best[id] = score;
+      if (id + 1 > d.unlocked) d.unlocked = id + 1;
+      d.totalClears++;
+      this.flush();
+    }
+    totalStars() { return Object.keys(this.data.stars).reduce((s, k) => s + this.data.stars[k], 0); }
+    addCoins(n) { this.data.coins = Math.max(0, (this.data.coins || 0) + n); this.flush(); }
+    flag(k, v) { this.data.flags[k] = v; this.flush(); }
+  }
+  return new Save();
+}
+
+/* ---------- 无头仿真使用的空服务 ---------- */
+const silentAudio = { sfx() {}, setMuted() {}, music() {}, ok: false };
+const silentFx = { burst() {}, text() {}, shake() {}, flash() {}, ring() {}, beam() {}, ok: false };
+
+return { clamp, lerp, invLerp, damp, smoothstep, easeOutCubic, easeOutBack, TAU, dist2, dist, pointInRect, rectsOverlap, fmt, fmtTime, pick, shuffle, mulberry32, hashString, RNG, makeSave, silentAudio, silentFx };
+})();
+__m["js/platform.js"] = (function(){
+/* =========================================================================
+ * platform.js —— 浏览器平台层：自适应布局 / WebAudio 合成音乐音效 /
+ *                 粒子与屏震 / 指针输入
+ * ========================================================================= */
+const { clamp, RNG } = __m["js/core.js"];
+
+
+/* ------------------------------ 布局 ------------------------------ */
+class Layout {
+  constructor(canvas, W, H) {
+    this.canvas = canvas;
+    this.W = W; this.H = H;
+    this.scale = 1; this.ox = 0; this.oy = 0;
+    this.resize();
+  }
+  resize() {
+    // 固定视口模式（Cocos 宿主）：设计分辨率由引擎缩放，这里不再做 DOM 适配
+    if (this.canvas && this.canvas.__gsFixed) {
+      this.scale = 1; this.ox = 0; this.oy = 0; this.dpr = 1;
+      this.canvas.width = this.W; this.canvas.height = this.H;
+      if (this.canvas.style) {
+        this.canvas.style.width = this.W + 'px';
+        this.canvas.style.height = this.H + 'px';
+        this.canvas.style.marginLeft = '0px';
+        this.canvas.style.marginTop = '0px';
+      }
+      return;
+    }
+    // 限制总像素（约 240 万），保证竖屏高分设备也能 60fps
+    const baseDpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.max(1, Math.min(baseDpr, Math.sqrt(2400000 / (this.W * this.H))));
+    const vw = window.innerWidth, vh = window.innerHeight;
+    this.scale = Math.min(vw / this.W, vh / this.H);
+    const cw = Math.round(this.W * this.scale), ch = Math.round(this.H * this.scale);
+    this.ox = Math.round((vw - cw) / 2); this.oy = Math.round((vh - ch) / 2);
+    const c = this.canvas;
+    c.width = Math.round(this.W * dpr); c.height = Math.round(this.H * dpr);
+    c.style.width = cw + 'px'; c.style.height = ch + 'px';
+    // #app 已是 flex 居中：不要再加 margin，否则窗口比例与设计比例不同时画布会被二次偏移
+    c.style.marginLeft = '0px'; c.style.marginTop = '0px';
+    this.dpr = dpr;
+  }
+  applyTransform(ctx) { ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); }
+  toDesign(clientX, clientY) {
+    const r = this.canvas.getBoundingClientRect();
+    return { x: ((clientX - r.left) / r.width) * this.W, y: ((clientY - r.top) / r.height) * this.H };
+  }
+}
+
+/* ------------------------------ 音频 ------------------------------ */
+const NOTE = (semi) => 440 * Math.pow(2, semi / 12); // semi 相对 A4
+
+class Sound {
+  constructor(theme) {
+    this.theme = theme || {};
+    this.ctx = null; this.master = null; this.musicGain = null; this.sfxGain = null;
+    this.muted = { music: false, sfx: false };
+    this.started = false; this.timer = null; this.step = 0; this.nextTime = 0; this.rng = new RNG(7);
+    this.mood = this.theme.music || { root: -9, scale: [0, 2, 4, 7, 9], tempo: 76 };
+  }
+  ensure() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.85; this.master.connect(this.ctx.destination);
+      this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.26; this.musicGain.connect(this.master);
+      this.sfxGain = this.ctx.createGain(); this.sfxGain.gain.value = 0.7; this.sfxGain.connect(this.master);
+      this.startMusic();
+      return true;
+    } catch (e) { this.ctx = null; return false; }
+  }
+  setMuted(kind, v) {
+    this.muted[kind] = v;
+    if (!this.ctx) return;
+    const g = kind === 'music' ? this.musicGain : this.sfxGain;
+    g.gain.setTargetAtTime(v ? 0 : (kind === 'music' ? 0.26 : 0.7), this.ctx.currentTime, 0.08);
+  }
+  /* 单音：type/freq/dur/gain/slide/attack */
+  tone({ type = 'sine', freq = 440, dur = 0.15, gain = 0.25, slide = 0, attack = 0.005, dest = null, when = 0 }) {
+    if (!this.ctx || this.muted.sfx) return;
+    const t0 = this.ctx.currentTime + when;
+    const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq * slide), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(dest || this.sfxGain); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  noise({ dur = 0.18, gain = 0.2, freq = 1200, q = 1, type = 'lowpass', when = 0 }) {
+    if (!this.ctx || this.muted.sfx) return;
+    const t0 = this.ctx.currentTime + when;
+    const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const f = this.ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = this.ctx.createGain(); g.gain.value = gain;
+    src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start(t0);
+  }
+  sfx(name) {
+    if (!this.ctx) return;
+    switch (name) {
+      case 'click': this.tone({ type: 'triangle', freq: 660, dur: 0.06, gain: 0.16, slide: 1.2 }); break;
+      case 'coin': this.tone({ type: 'square', freq: 880, dur: 0.07, gain: 0.1 }); this.tone({ type: 'square', freq: 1320, dur: 0.1, gain: 0.07, when: 0.05 }); break;
+      case 'hit': this.noise({ dur: 0.08, gain: 0.12, freq: 900, type: 'bandpass', q: 1.4 }); break;
+      case 'punch': this.tone({ type: 'sine', freq: 160, dur: 0.12, gain: 0.3, slide: 0.5 }); break;
+      case 'arrow': this.tone({ type: 'sawtooth', freq: 900, dur: 0.08, gain: 0.05, slide: 0.4 }); break;
+      case 'explode': this.noise({ dur: 0.35, gain: 0.32, freq: 320, type: 'lowpass' }); this.tone({ type: 'sine', freq: 90, dur: 0.3, gain: 0.28, slide: 0.4 }); break;
+      case 'build': this.tone({ type: 'triangle', freq: 330, dur: 0.12, gain: 0.18 }); this.tone({ type: 'triangle', freq: 494, dur: 0.16, gain: 0.15, when: 0.07 }); break;
+      case 'upgrade': [523, 659, 784, 1046].forEach((f, i) => this.tone({ type: 'triangle', freq: f, dur: 0.14, gain: 0.12, when: i * 0.06 })); break;
+      case 'spell': this.tone({ type: 'sine', freq: 300, dur: 0.4, gain: 0.2, slide: 2.4 }); this.noise({ dur: 0.3, gain: 0.1, freq: 2000, type: 'highpass' }); break;
+      case 'freeze': this.tone({ type: 'sine', freq: 1400, dur: 0.3, gain: 0.1, slide: 0.6 }); break;
+      case 'merge': this.tone({ type: 'triangle', freq: 440, dur: 0.1, gain: 0.16, slide: 1.6 }); break;
+      case 'win': [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone({ type: 'triangle', freq: f, dur: 0.22, gain: 0.14, when: i * 0.1 })); break;
+      case 'lose': [392, 330, 262, 196].forEach((f, i) => this.tone({ type: 'sawtooth', freq: f, dur: 0.26, gain: 0.09, when: i * 0.13 })); break;
+      case 'warn': this.tone({ type: 'square', freq: 220, dur: 0.18, gain: 0.1, slide: 0.8 }); break;
+      case 'pickup': this.tone({ type: 'sine', freq: 1046, dur: 0.06, gain: 0.1 }); this.tone({ type: 'sine', freq: 1568, dur: 0.08, gain: 0.07, when: 0.03 }); break;
+      default: this.tone({ type: 'sine', freq: 520, dur: 0.06, gain: 0.1 });
+    }
+  }
+  /* 极简程序化配乐：和弦 pad + 五声音阶琶音，按 mood 换调式 */
+  startMusic() {
+    if (!this.ctx || this.timer) return;
+    const m = this.mood;
+    const beat = 60 / (m.tempo || 76);
+    this.nextTime = this.ctx.currentTime + 0.1; this.step = 0;
+    const tick = () => {
+      if (!this.ctx) return;
+      while (this.nextTime < this.ctx.currentTime + 0.6) {
+        if (!this.muted.music) this.playStep(this.step, this.nextTime - this.ctx.currentTime, beat, m);
+        this.nextTime += beat; this.step++;
+      }
+      this.timer = setTimeout(tick, 180);
+    };
+    tick();
+  }
+  playStep(step, when, beat, m) {
+    const scale = m.scale || [0, 2, 4, 7, 9];
+    const root = m.root ?? -9;
+    const bar = Math.floor(step / 8) % 4;
+    const chords = [[0, 4, 7], [-3, 2, 5], [-5, 0, 4], [-1, 2, 7]];
+    const ch = chords[bar];
+    if (step % 8 === 0) {
+      for (const s of ch) this.pad(NOTE(root + s - 12), beat * 4, 0.05, when);
+    }
+    if (step % 2 === 0) {
+      const deg = scale[Math.floor(this.rng.next() * scale.length)];
+      this.arp(NOTE(root + deg + 12), beat * 0.9, 0.035, when);
+    }
+    if (step % 8 === 4) this.arp(NOTE(root + ch[2]), beat * 1.4, 0.03, when);
+  }
+  pad(freq, dur, gain, when) {
+    if (!this.ctx) return;
+    const t0 = this.ctx.currentTime + when;
+    for (let i = 0; i < 2; i++) {
+      const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+      o.type = i ? 'sine' : 'triangle'; o.frequency.value = freq * (i ? 1.005 : 1);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gain, t0 + dur * 0.3);
+      g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(this.musicGain); o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+  }
+  arp(freq, dur, gain, when) {
+    if (!this.ctx) return;
+    const t0 = this.ctx.currentTime + when;
+    const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(this.musicGain); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+}
+
+/* ------------------------------ 粒子 / 表演 ------------------------------ */
+class Fx {
+  constructor() { this.parts = []; this.texts = []; this.rings = []; this.shakeAmt = 0; this.flashAmt = 0; this.quality = 1; this.lowfx = false; this.rng = new RNG(99); }
+  setLowFx(v) { this.lowfx = !!v; this.quality = this.lowfx ? 0.45 : 1; if (this.lowfx) { this.shakeAmt = 0; this.flashAmt = 0; } }
+  burst(x, y, n = 8, opts = {}) {
+    const color = opts.color || '#fff';
+    const speed = opts.speed || 180;
+    const count = Math.round(n * this.quality);
+    for (let i = 0; i < count; i++) {
+      const a = opts.angle != null ? opts.angle + (this.rng.next() - 0.5) * (opts.spread || 1.6) : this.rng.next() * Math.PI * 2;
+      const v = speed * (0.4 + this.rng.next() * 0.9);
+      this.parts.push({
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (opts.up || 0),
+        life: 0, max: (opts.life || 0.5) * (0.6 + this.rng.next() * 0.7),
+        size: (opts.size || 3) * (0.6 + this.rng.next() * 0.8),
+        color, grav: opts.grav != null ? opts.grav : 420, shape: opts.shape || 'dot', drag: opts.drag || 0.99,
+      });
+    }
+  }
+  text(x, y, str, color = '#fff', size = 22, opts = {}) {
+    this.texts.push({ x, y, str: String(str), color, size, life: 0, max: opts.max || 0.9, vy: opts.vy != null ? opts.vy : -60, vx: opts.vx || 0 });
+    if (this.texts.length > 40) this.texts.shift();
+  }
+  ring(x, y, color = '#fff', r = 10, opts = {}) { this.rings.push({ x, y, color, r, r0: r, life: 0, max: opts.max || 0.45, grow: opts.grow || 120 }); }
+  beam() { /* 预留给技能连接线 */ }
+  shake(n) { if (this.lowfx) return; this.shakeAmt = Math.min(26, this.shakeAmt + n); }
+  flash(a) { if (this.lowfx) return; this.flashAmt = Math.max(this.flashAmt, a); }
+  update(dt) {
+    for (let i = this.parts.length - 1; i >= 0; i--) {
+      const p = this.parts[i]; p.life += dt;
+      if (p.life >= p.max) { this.parts.splice(i, 1); continue; }
+      p.vx *= p.drag; p.vy = p.vy * p.drag + p.grav * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+    }
+    for (let i = this.texts.length - 1; i >= 0; i--) {
+      const t = this.texts[i]; t.life += dt;
+      if (t.life >= t.max) { this.texts.splice(i, 1); continue; }
+      t.x += t.vx * dt; t.y += t.vy * dt; t.vy += 130 * dt;
+    }
+    for (let i = this.rings.length - 1; i >= 0; i--) {
+      const r = this.rings[i]; r.life += dt;
+      if (r.life >= r.max) { this.rings.splice(i, 1); continue; }
+      r.r += r.grow * dt;
+    }
+    this.shakeAmt *= Math.exp(-7 * dt); if (this.shakeAmt < 0.2) this.shakeAmt = 0;
+    this.flashAmt *= Math.exp(-6 * dt); if (this.flashAmt < 0.01) this.flashAmt = 0;
+  }
+  draw(ctx) {
+    for (const p of this.parts) {
+      const k = 1 - p.life / p.max;
+      ctx.globalAlpha = Math.max(0, k);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'spark') {
+        ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size * 2.2);
+      } else if (p.shape === 'ring') {
+        ctx.strokeStyle = p.color; ctx.lineWidth = Math.max(1, p.size * 0.5);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1.4 - k), 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.4 + k * 0.8), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (const r of this.rings) {
+      const k = 1 - r.life / r.max;
+      ctx.globalAlpha = Math.max(0, k) * 0.8; ctx.strokeStyle = r.color; ctx.lineWidth = 3 * k + 1;
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    for (const t of this.texts) {
+      const k = t.life / t.max;
+      ctx.globalAlpha = Math.max(0, 1 - k * k);
+      ctx.font = `900 ${t.size}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.55)';
+      ctx.strokeText(t.str, t.x, t.y); ctx.fillStyle = t.color; ctx.fillText(t.str, t.x, t.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+  flashDraw(ctx, W, H) {
+    if (this.lowfx) return;
+    if (this.flashAmt > 0.01) { ctx.fillStyle = `rgba(255,255,255,${this.flashAmt * 0.5})`; ctx.fillRect(0, 0, W, H); }
+  }
+}
+
+/* ------------------------------ 输入 ------------------------------ */
+class Input {
+  constructor(canvas, layout, handlers) {
+    this.canvas = canvas; this.layout = layout; this.h = handlers;
+    this.active = new Map();
+    this.last = { x: 0, y: 0 };
+    const down = (e) => {
+      const p = this.pt(e); this.active.set(e.pointerId ?? 0, p); this.last = p;
+      this.h.onDown?.(p.x, p.y, e);
+      if (e.pointerId != null && canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+      e.preventDefault();
+    };
+    const move = (e) => {
+      const p = this.pt(e); this.last = p;
+      this.h.onMove?.(p.x, p.y, e);
+      e.preventDefault();
+    };
+    const up = (e) => {
+      const p = this.pt(e); this.h.onUp?.(p.x, p.y, e);
+      this.active.delete(e.pointerId ?? 0);
+      e.preventDefault();
+    };
+    if (canvas.__gsFixed) return; // Cocos 等固定视口宿主自行转发输入
+    canvas.addEventListener('pointerdown', down, { passive: false });
+    canvas.addEventListener('pointermove', move, { passive: false });
+    canvas.addEventListener('pointerup', up, { passive: false });
+    canvas.addEventListener('pointercancel', up, { passive: false });
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('keydown', (e) => {
+      if (this.h.onKey) this.h.onKey(e.key, e);
+    });
+    window.addEventListener('resize', () => layout.resize());
+  }
+  pt(e) {
+    const t = e.touches ? e.touches[0] : e;
+    return this.layout.toDesign(t.clientX, t.clientY);
+  }
+}
+
+return { Layout, Sound, Fx, Input };
+})();
+__m["js/render.js"] = (function(){
+/* =========================================================================
+ * render.js —— 通用 Canvas2D 绘制工具：圆角面板 / 文字 / 按钮 / 进度条 /
+ *               星星 / 渐变背景 / 图标
+ * ========================================================================= */
+const { clamp, easeOutCubic } = __m["js/core.js"];
+
+
+function roundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function rect(ctx, x, y, w, h, fill) {
+  ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
+}
+function panel(ctx, x, y, w, h, o = {}) {
+  const r = o.r == null ? 18 : o.r;
+  ctx.save();
+  if (o.shadow !== false) {
+    ctx.shadowColor = o.shadowColor || 'rgba(0,0,0,.35)';
+    ctx.shadowBlur = o.shadowBlur == null ? 18 : o.shadowBlur;
+    ctx.shadowOffsetY = o.shadowOffsetY == null ? 6 : o.shadowOffsetY;
+  }
+  roundRect(ctx, x, y, w, h, r);
+  ctx.fillStyle = o.fill || 'rgba(16,20,36,.86)';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  if (o.stroke) { ctx.lineWidth = o.lineWidth || 2; ctx.strokeStyle = o.stroke; ctx.stroke(); }
+  ctx.restore();
+}
+function text(ctx, str, x, y, o = {}) {
+  ctx.save();
+  const size = o.size || 20;
+  const weight = o.weight || 800;
+  ctx.font = `${weight} ${size}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+  ctx.textAlign = o.align || 'left';
+  ctx.textBaseline = o.baseline || 'middle';
+  if (o.stroke) {
+    ctx.lineWidth = o.strokeWidth || Math.max(3, size * 0.16);
+    ctx.strokeStyle = o.stroke;
+    ctx.lineJoin = 'round';
+    ctx.strokeText(str, x, y);
+  }
+  if (o.shadow) { ctx.shadowColor = o.shadow; ctx.shadowBlur = o.shadowBlur || 8; ctx.shadowOffsetY = o.shadowY || 2; }
+  ctx.fillStyle = o.color || '#fff';
+  ctx.fillText(str, x, y);
+  ctx.restore();
+}
+function measure(ctx, str, size, weight = 800) {
+  ctx.font = `${weight} ${size}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+  return ctx.measureText(str).width;
+}
+function button(ctx, r, label, o = {}) {
+  const pressed = o.pressed ? 2 : 0;
+  const y = r.y + pressed;
+  ctx.save();
+  if (o.shadow !== false) {
+    ctx.shadowColor = 'rgba(0,0,0,.30)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = o.pressed ? 2 : 6;
+  }
+  roundRect(ctx, r.x, y, r.w, r.h, o.r == null ? 16 : o.r);
+  const g = ctx.createLinearGradient(0, y, 0, y + r.h);
+  if (o.disabled) { g.addColorStop(0, 'rgba(90,96,120,.55)'); g.addColorStop(1, 'rgba(60,66,90,.55)'); }
+  else {
+    g.addColorStop(0, o.fill1 || '#ffd76a'); g.addColorStop(1, o.fill2 || '#f2a33c');
+  }
+  ctx.fillStyle = g; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  if (o.stroke !== false) {
+    roundRect(ctx, r.x, y, r.w, r.h, o.r == null ? 16 : o.r);
+    ctx.lineWidth = o.lineWidth || 2;
+    ctx.strokeStyle = o.disabled ? 'rgba(255,255,255,.14)' : (o.stroke || 'rgba(255,255,255,.55)');
+    ctx.stroke();
+  }
+  // 高光
+  if (!o.disabled && o.gloss !== false) {
+    roundRect(ctx, r.x + 6, y + 4, r.w - 12, r.h * 0.38, 10);
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fill();
+  }
+  const size = o.size || Math.min(26, r.h * 0.42);
+  text(ctx, label, r.x + r.w / 2, y + r.h / 2 + 1, {
+    size, color: o.disabled ? 'rgba(255,255,255,.45)' : (o.color || '#3a2408'),
+    align: 'center', weight: 900, shadow: o.textShadow === false ? null : null,
+  });
+  ctx.restore();
+}
+function bar(ctx, x, y, w, h, k, o = {}) {
+  k = clamp(k, 0, 1);
+  roundRect(ctx, x, y, w, h, h / 2); ctx.fillStyle = o.bg || 'rgba(0,0,0,.45)'; ctx.fill();
+  if (k > 0) {
+    roundRect(ctx, x, y, Math.max(h, w * k), h, h / 2);
+    const g = ctx.createLinearGradient(x, 0, x + w, 0);
+    g.addColorStop(0, o.c1 || '#ff6b57'); g.addColorStop(1, o.c2 || '#ffd76a');
+    ctx.fillStyle = o.color || g; ctx.fill();
+  }
+  if (o.stroke) { roundRect(ctx, x, y, w, h, h / 2); ctx.lineWidth = 1.5; ctx.strokeStyle = o.stroke; ctx.stroke(); }
+}
+function star(ctx, x, y, r, filled, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5;
+    const rr = i % 2 === 0 ? r : r * 0.45;
+    ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  ctx.closePath();
+  if (filled) {
+    const g = ctx.createLinearGradient(0, -r, 0, r);
+    g.addColorStop(0, o.c1 || '#ffe58a'); g.addColorStop(1, o.c2 || '#ffb52e');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = Math.max(1.5, r * 0.12); ctx.strokeStyle = o.stroke || 'rgba(120,70,0,.55)'; ctx.stroke();
+  } else {
+    ctx.fillStyle = o.empty || 'rgba(255,255,255,.13)'; ctx.fill();
+    ctx.lineWidth = Math.max(1, r * 0.1); ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.stroke();
+  }
+  ctx.restore();
+}
+function gradient(ctx, W, H, colors, vertical = true) {
+  const g = ctx.createLinearGradient(0, 0, vertical ? 0 : W, vertical ? H : 0);
+  colors.forEach((c, i) => g.addColorStop(i / Math.max(1, colors.length - 1), c));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function vignette(ctx, W, H, strength = 0.35) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,0,0,${strength})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function icon(ctx, kind, x, y, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = color || '#fff'; ctx.fillStyle = color || '#fff';
+  ctx.lineWidth = Math.max(2, s * 0.12); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const h = s / 2;
+  if (kind === 'play') { ctx.beginPath(); ctx.moveTo(-h * 0.55, -h); ctx.lineTo(h * 0.9, 0); ctx.lineTo(-h * 0.55, h); ctx.closePath(); ctx.fill(); }
+  else if (kind === 'pause') { ctx.fillRect(-h * 0.62, -h, h * 0.42, h * 2); ctx.fillRect(h * 0.2, -h, h * 0.42, h * 2); }
+  else if (kind === 'back') { ctx.beginPath(); ctx.moveTo(h * 0.35, -h); ctx.lineTo(-h * 0.55, 0); ctx.lineTo(h * 0.35, h); ctx.stroke(); }
+  else if (kind === 'restart') { ctx.beginPath(); ctx.arc(0, 0, h * 0.72, -Math.PI * 0.35, Math.PI * 1.45); ctx.stroke(); ctx.beginPath(); ctx.moveTo(h * 0.68, -h * 0.55); ctx.lineTo(h * 0.92, h * 0.05); ctx.lineTo(h * 0.28, -h * 0.06); ctx.fill(); }
+  else if (kind === 'gear') {
+    ctx.beginPath(); ctx.arc(0, 0, h * 0.34, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(a) * h * 0.52, Math.sin(a) * h * 0.52); ctx.lineTo(Math.cos(a) * h * 0.92, Math.sin(a) * h * 0.92); ctx.stroke(); }
+  }
+  else if (kind === 'sound') { ctx.beginPath(); ctx.moveTo(-h, -h * 0.35); ctx.lineTo(-h * 0.45, -h * 0.35); ctx.lineTo(h * 0.1, -h * 0.8); ctx.lineTo(h * 0.1, h * 0.8); ctx.lineTo(-h * 0.45, h * 0.35); ctx.lineTo(-h, h * 0.35); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.arc(h * 0.18, 0, h * 0.55, -0.9, 0.9); ctx.stroke(); }
+  else if (kind === 'mute') { ctx.beginPath(); ctx.moveTo(-h, -h * 0.3); ctx.lineTo(-h * 0.3, -h * 0.3); ctx.lineTo(h * 0.3, -h * 0.8); ctx.lineTo(h * 0.3, h * 0.8); ctx.lineTo(-h * 0.3, h * 0.3); ctx.lineTo(-h, h * 0.3); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(h * 0.55, -h * 0.4); ctx.lineTo(h * 1.0, h * 0.4); ctx.moveTo(h * 1.0, -h * 0.4); ctx.lineTo(h * 0.55, h * 0.4); ctx.stroke(); }
+  else if (kind === 'lock') { ctx.fillRect(-h * 0.6, -h * 0.05, h * 1.2, h * 0.85); ctx.beginPath(); ctx.arc(0, -h * 0.05, h * 0.4, Math.PI, 0); ctx.stroke(); }
+  else if (kind === 'home') { ctx.beginPath(); ctx.moveTo(-h, 0); ctx.lineTo(0, -h); ctx.lineTo(h, 0); ctx.stroke(); ctx.fillRect(-h * 0.55, 0, h * 1.1, h * 0.75); }
+  else if (kind === 'star') { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; const rr = i % 2 ? h * 0.45 : h; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+function entering(t, dur = 0.35) { return easeOutCubic(clamp(t / dur, 0, 1)); }
+
+return { roundRect, rect, panel, text, measure, button, bar, star, gradient, vignette, icon, entering };
+})();
+__m["js/art.js"] = (function(){
+/* =========================================================================
+ * art.js —— 程序化美术：所有画面零外部素材，按主题调色板实时绘制
+ *   sky / 场景 / 角色 / 建筑 / 投射物 / 拾取物
+ * ========================================================================= */
+const { clamp, TAU, hashString, mulberry32 } = __m["js/core.js"];
+
+const { roundRect, bar } = __m["js/render.js"];
+
+
+const DEF = {
+  sky: ['#101427', '#2b1d3a'], ground: '#3a2d3f', groundDark: '#241a2b',
+  accent: '#ffcf5c', accent2: '#ff7a59', hero: '#8fd3ff', hero2: '#3f7ea8',
+  enemy: '#c85a6a', enemy2: '#7a2f42', gold: '#ffd76a', text: '#ffffff',
+  danger: '#ff5d5d', ok: '#62d68f', ui: 'rgba(16,20,36,.86)', ui2: 'rgba(255,255,255,.12)', ink: '#101427',
+};
+
+function pal(theme) {
+  const p = { ...DEF, ...(theme.palette || {}) };
+  if (!Array.isArray(p.sky)) p.sky = DEF.sky;
+  return p;
+}
+
+function makeArt(theme) {
+  const C = pal(theme);
+  const mood = theme.mood || 'night';
+  const seed = hashString(theme.id || 'theme');
+  const rnd = mulberry32(seed);
+
+  function sky(ctx, W, H, t) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, C.sky[0]); g.addColorStop(0.65, C.sky[1]); g.addColorStop(1, C.groundDark);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (mood === 'space') {
+      for (let i = 0; i < 90; i++) {
+        const x = rnd() * W, y = rnd() * H * 0.8, s = rnd() * 2 + 0.4;
+        ctx.globalAlpha = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.2 + i));
+        ctx.fillStyle = '#fff'; ctx.fillRect(x, y, s, s);
+      }
+      ctx.globalAlpha = 1;
+      const gg = ctx.createRadialGradient(W * 0.78, H * 0.22, 4, W * 0.78, H * 0.22, H * 0.34);
+      gg.addColorStop(0, 'rgba(140,190,255,.55)'); gg.addColorStop(1, 'rgba(140,190,255,0)');
+      ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H);
+    } else if (mood === 'night' || mood === 'dusk') {
+      for (let i = 0; i < 46; i++) {
+        const x = rnd() * W, y = rnd() * H * 0.55, s = rnd() * 1.8 + 0.4;
+        ctx.globalAlpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.8 + i * 1.7));
+        ctx.fillStyle = '#fff8e0'; ctx.fillRect(x, y, s, s);
+      }
+      ctx.globalAlpha = 1;
+      const mx = W * 0.8, my = H * 0.18, mr = Math.min(W, H) * 0.075;
+      const mg = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 2.6);
+      mg.addColorStop(0, 'rgba(255,245,210,.35)'); mg.addColorStop(1, 'rgba(255,245,210,0)');
+      ctx.fillStyle = mg; ctx.fillRect(mx - mr * 3, my - mr * 3, mr * 6, mr * 6);
+      ctx.fillStyle = '#fff2c4'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, TAU); ctx.fill();
+      ctx.fillStyle = C.sky[1]; ctx.beginPath(); ctx.arc(mx - mr * 0.42, my - mr * 0.3, mr * 0.92, 0, TAU); ctx.fill();
+    } else if (mood === 'underwater') {
+      for (let i = 0; i < 26; i++) {
+        const x = rnd() * W, y = H - ((t * (18 + rnd() * 30) + rnd() * H) % H);
+        ctx.globalAlpha = 0.18 + rnd() * 0.2; ctx.fillStyle = '#dffcff';
+        ctx.beginPath(); ctx.arc(x, y, 2 + rnd() * 5, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < 5; i++) {
+        ctx.globalAlpha = 0.06; ctx.fillStyle = '#bff3ff';
+        ctx.beginPath(); ctx.moveTo(rnd() * W, 0); ctx.lineTo(W * 0.3 + i * 80, H); ctx.lineTo(W * 0.3 + i * 80 + 80, H); ctx.closePath(); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    return g;
+  }
+
+  function farLayers(ctx, W, H, t, groundY) {
+    const p1 = groundY - H * 0.16;
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    ctx.beginPath(); ctx.moveTo(0, groundY);
+    let x = 0;
+    while (x < W) { const w = 120 + rnd() * 200, h = 20 + rnd() * 70; ctx.lineTo(x, p1 - h * 0.3); ctx.lineTo(x + w * 0.5, p1 - h); ctx.lineTo(x + w, p1 - h * 0.2); x += w; }
+    ctx.lineTo(W, groundY); ctx.closePath(); ctx.fill();
+    // 中景建筑/树剪影
+    const base = groundY - 4;
+    x = -40;
+    while (x < W + 60) {
+      const w = 46 + rnd() * 70, h = 50 + rnd() * 120;
+      ctx.fillStyle = 'rgba(0,0,0,.28)';
+      if (mood === 'underwater') {
+        ctx.beginPath(); ctx.ellipse(x + w / 2, base, w * 0.3, h * 0.5, 0, Math.PI, 0); ctx.fill();
+      } else if (mood === 'forest') {
+        ctx.beginPath(); ctx.moveTo(x + w / 2, base - h); ctx.lineTo(x + w, base); ctx.lineTo(x, base); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.fillRect(x, base - h, w, h);
+        if (rnd() < 0.6) { ctx.fillStyle = 'rgba(255,220,140,.35)'; for (let k = 0; k < 4; k++) ctx.fillRect(x + 8 + rnd() * (w - 20), base - h + 10 + rnd() * (h - 24), 5, 7); }
+      }
+      x += w + 12;
+    }
+    // 地平线
+    const gg = ctx.createLinearGradient(0, groundY, 0, H);
+    gg.addColorStop(0, C.ground); gg.addColorStop(1, C.groundDark);
+    ctx.fillStyle = gg; ctx.fillRect(0, groundY, W, H - groundY);
+    ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(0, groundY, W, 3);
+  }
+
+  /* 静态背景离屏缓存：标题/结算场景每帧重绘天空+远景是主要开销 */
+  let bgCache = null, bgKey = '';
+  function scene(ctx, W, H, t, o = {}) {
+    const groundY = o.groundY == null ? H * 0.72 : o.groundY;
+    const key = W + 'x' + H + '@' + Math.round(groundY);
+    if (key !== bgKey) {
+      bgCache = null; bgKey = key;
+      const doc = ctx.canvas && ctx.canvas.ownerDocument;
+      if (doc && doc.createElement) {
+        const dpr = Math.min(2, (ctx.getTransform && ctx.getTransform().a) || 1);
+        const c = doc.createElement('canvas');
+        c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+        const g = c.getContext('2d');
+        if (g) {
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sky(g, W, H, 0);
+          farLayers(g, W, H, 0, groundY);
+          bgCache = c;
+        }
+      }
+    }
+    if (bgCache) { ctx.drawImage(bgCache, 0, 0, W, H); return groundY; }
+    sky(ctx, W, H, t);
+    farLayers(ctx, W, H, t, groundY);
+    return groundY;
+  }
+
+  /* 角色：身体 + 头 + 眼睛 + 武器/配件。kind: hero|enemy|boss，role: melee|ranged|mage|heal|tank */
+  function char(ctx, x, y, s, o = {}) {
+    const kind = o.kind || 'hero';
+    const facing = o.facing == null ? 1 : o.facing;
+    const role = o.role || 'melee';
+    const tier = o.tier || 1;
+    const t = o.t || 0;
+    const flash = o.flash ? 1 : 0;
+    // 受击白闪：直接换配色（原来的 source-atop 叠加会在不透明背景上糊出一个白方块）
+    const body = flash ? '#f2f4ff' : kind === 'enemy' ? C.enemy : kind === 'boss' ? C.enemy2 : C.hero;
+    const body2 = flash ? '#ffffff' : kind === 'enemy' ? C.enemy2 : kind === 'boss' ? C.danger : C.hero2;
+    const hash = hashString((o.name || '') + tier);
+    ctx.save(); ctx.translate(x, y);
+    const breathe = Math.sin(t * 6 + hash) * 0.02;
+    ctx.scale(s * facing, s * (1 + breathe));
+    // 影子
+    ctx.save(); ctx.scale(1 / Math.max(0.2, facing), 1); ctx.globalAlpha = 0.28; ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(0, 2, 13, 4.5, 0, 0, TAU); ctx.fill(); ctx.restore();
+    // 腿（走路摆）
+    const walk = o.moving ? Math.sin(t * 9 + hash) * 3 : 0;
+    ctx.fillStyle = body2;
+    ctx.fillRect(-6, -8 + walk * 0.3, 4.5, 9 + walk * 0.4);
+    ctx.fillRect(2, -8 - walk * 0.3, 4.5, 9 - walk * 0.4);
+    // 身体
+    const bh = 18 + tier * 1.6;
+    roundRect(ctx, -9, -8 - bh, 18, bh, 7); ctx.fillStyle = body; ctx.fill();
+    // 披风/护甲
+    ctx.fillStyle = body2;
+    roundRect(ctx, -11, -8 - bh + 4, 22, 5, 2); ctx.fill();
+    if (kind !== 'enemy') { ctx.fillStyle = C.accent; ctx.fillRect(-3, -8 - bh + 4, 6, 3); }
+    // 头
+    const hy = -8 - bh - 8;
+    ctx.beginPath(); ctx.arc(0, hy, 9.5, 0, TAU); ctx.fillStyle = kind === 'enemy' ? body2 : '#f6d3aa'; ctx.fill();
+    if (kind === 'enemy') { ctx.strokeStyle = C.enemy2; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, hy, 9.5, 0, TAU); ctx.stroke(); }
+    // 眼睛
+    ctx.fillStyle = kind === 'enemy' ? '#2a0d14' : '#222';
+    ctx.beginPath(); ctx.arc(3.4, hy - 1, 1.5, 0, TAU); ctx.fill();
+    if (kind === 'boss') {
+      ctx.fillStyle = C.gold;
+      ctx.beginPath(); ctx.moveTo(-9, hy - 9); ctx.lineTo(-5, hy - 15); ctx.lineTo(-1, hy - 10); ctx.lineTo(3, hy - 16); ctx.lineTo(7, hy - 9); ctx.closePath(); ctx.fill();
+    } else if (hash % 3 === 0) {
+      ctx.fillStyle = kind === 'enemy' ? C.enemy : C.accent2;
+      roundRect(ctx, -10, hy - 10, 20, 4, 2); ctx.fill();
+    } else if (hash % 3 === 1) {
+      ctx.fillStyle = kind === 'enemy' ? C.enemy2 : C.accent;
+      ctx.beginPath(); ctx.arc(0, hy - 10, 5, Math.PI, 0); ctx.fill();
+    }
+    // 武器
+    ctx.strokeStyle = kind === 'enemy' ? C.enemy2 : C.accent2; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    if (role === 'ranged') {
+      ctx.beginPath(); ctx.arc(10, -8 - bh * 0.55, 7, -1.2, 1.2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(13.5, -8 - bh * 0.55 - 7.6); ctx.lineTo(13.5, -8 - bh * 0.55 + 7.6); ctx.stroke();
+    } else if (role === 'mage') {
+      ctx.beginPath(); ctx.moveTo(10, -8 - bh * 0.2); ctx.lineTo(14, -8 - bh - 14); ctx.stroke();
+      ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(14, -8 - bh - 16, 3.4, 0, TAU); ctx.fill();
+    } else if (role === 'heal') {
+      ctx.beginPath(); ctx.moveTo(9, -8 - bh * 0.6); ctx.lineTo(17, -8 - bh * 0.6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(13, -8 - bh * 0.6 - 4); ctx.lineTo(13, -8 - bh * 0.6 + 4); ctx.stroke();
+    } else if (role === 'tank') {
+      ctx.fillStyle = C.ui2; roundRect(ctx, 6, -8 - bh * 0.85, 9, bh * 0.8, 4); ctx.fill();
+      ctx.strokeStyle = C.accent; ctx.strokeRect(6, -8 - bh * 0.85, 9, bh * 0.8);
+    } else {
+      ctx.beginPath(); ctx.moveTo(10, -8 - bh * 0.45); ctx.lineTo(19, -8 - bh * 0.95); ctx.stroke();
+    }
+    ctx.restore();
+    if (o.hp != null && o.hp < 1) {
+      const w = Math.max(18, s * 22);
+      ctx.save(); ctx.translate(x - w / 2, y - s * 46); bar(ctx, 0, 0, w, 4, o.hp, { c1: C.danger, c2: C.ok }); ctx.restore();
+    }
+  }
+
+  function building(ctx, x, y, w, h, o = {}) {
+    const lvl = o.level || 1;
+    const t = o.t || 0;
+    const kind = o.kind || 0;
+    ctx.save(); ctx.translate(x, y);
+    ctx.globalAlpha = 0.3; ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(0, 0, w * 0.5, 6, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    // 基座
+    ctx.fillStyle = C.groundDark; roundRect(ctx, -w / 2, -8, w, 8, 3); ctx.fill();
+    // 主体
+    const g = ctx.createLinearGradient(0, -h, 0, 0);
+    g.addColorStop(0, C.ui2); g.addColorStop(1, C.groundDark);
+    roundRect(ctx, -w * 0.42, -h, w * 0.84, h, 6); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = o.selected ? C.accent : 'rgba(255,255,255,.18)'; roundRect(ctx, -w * 0.42, -h, w * 0.84, h, 6); ctx.stroke();
+    if (kind === 0) { // 兵营
+      ctx.fillStyle = C.accent2; ctx.beginPath(); ctx.moveTo(-w * 0.42, -h); ctx.lineTo(0, -h - 14); ctx.lineTo(w * 0.42, -h); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = C.ink; roundRect(ctx, -w * 0.14, -h * 0.55, w * 0.28, h * 0.55, 3); ctx.fill();
+    } else if (kind === 1) { // 箭塔
+      roundRect(ctx, -w * 0.2, -h - 26, w * 0.4, 26, 3); ctx.fillStyle = C.accent2; ctx.fill();
+      ctx.fillStyle = C.ink; for (let i = 0; i < 3; i++) { ctx.fillRect(-w * 0.2 + i * w * 0.15, -h - 26, w * 0.07, 8); }
+    } else if (kind === 2) { // 法阵
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, -h - 8, 8 + Math.sin(t * 3) * 1.5, 0, TAU); ctx.stroke();
+      ctx.fillStyle = C.accent; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(0, -h - 8, 3, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    } else { // 墙
+      ctx.fillStyle = C.groundDark; for (let i = 0; i < 3; i++) ctx.fillRect(-w * 0.45, -h + i * (h / 3), w * 0.9, h / 6);
+    }
+    // 等级角标
+    if (lvl > 1) {
+      ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(w * 0.36, -h + 4, 9, 0, TAU); ctx.fill();
+      ctx.fillStyle = C.ink; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(lvl), w * 0.36, -h + 4);
+    }
+    ctx.restore();
+    if (o.hp != null && o.hp < 1) { ctx.save(); ctx.translate(x - w * 0.42, y - h - 10); bar(ctx, 0, 0, w * 0.84, 4, o.hp); ctx.restore(); }
+    if (o.cd != null) { ctx.save(); ctx.translate(x - w * 0.42, y - 6); bar(ctx, 0, 0, w * 0.84, 3, 1 - o.cd, { c1: C.accent, c2: C.gold }); ctx.restore(); }
+  }
+
+  function projectile(ctx, x, y, o = {}) {
+    const kind = o.kind || 'arrow';
+    ctx.save(); ctx.translate(x, y);
+    if (kind === 'arrow') {
+      const a = o.angle || 0; ctx.rotate(a);
+      ctx.strokeStyle = o.color || C.accent; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(8, 0); ctx.stroke();
+      ctx.fillStyle = o.color || C.accent; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(5, -4); ctx.lineTo(5, 4); ctx.closePath(); ctx.fill();
+    } else if (kind === 'orb') {
+      const r = o.r || 6;
+      const g = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 2);
+      g.addColorStop(0, '#fff'); g.addColorStop(0.4, o.color || C.accent); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2, 0, TAU); ctx.fill();
+    } else if (kind === 'shock') {
+      ctx.strokeStyle = o.color || C.hero; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, o.r || 10, 0, TAU); ctx.stroke();
+    } else {
+      ctx.fillStyle = o.color || C.gold;
+      ctx.beginPath(); ctx.arc(0, 0, o.r || 4, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function pickup(ctx, x, y, o = {}) {
+    const t = o.t || 0, r = o.r || 9;
+    ctx.save(); ctx.translate(x, y + Math.sin(t * 3) * 3);
+    ctx.globalAlpha = 0.9;
+    const g = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 2);
+    g.addColorStop(0, o.color || C.gold); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = o.color || C.gold;
+    if (o.shape === 'gem') { ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * 0.8, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.8, 0); ctx.closePath(); ctx.fill(); }
+    else if (o.shape === 'star') { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; const rr = i % 2 ? r * 0.5 : r; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); }
+    ctx.restore();
+  }
+
+  function flag(ctx, x, y, color, t) {
+    ctx.save(); ctx.translate(x, y);
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -54); ctx.stroke();
+    ctx.fillStyle = color || C.accent;
+    ctx.beginPath(); ctx.moveTo(0, -54);
+    for (let i = 0; i <= 8; i++) ctx.lineTo(i * 4.4, -54 + Math.sin(t * 5 + i * 0.7) * 2.4 + i * 0.4);
+    for (let i = 8; i >= 0; i--) ctx.lineTo(i * 4.4, -54 + Math.sin(t * 5 + i * 0.7) * 2.4 + 14 - i * 0.4);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  return { C, mood, sky, scene, char, building, projectile, pickup, flag };
+}
+
+return { makeArt };
+})();
+__m["js/app.js"] = (function(){
+/* =========================================================================
+ * app.js —— 游戏外壳：画布/自适应/固定步长主循环/场景栈（标题-选关-战斗-结算-
+ *           设置-说明）/存档/音频解锁/暂停/调试 API
+ * 规则层（js/rules/*.js）只负责玩法；这里负责所有通用壳层。
+ * ========================================================================= */
+const { clamp, makeSave, RNG, fmt, fmtTime } = __m["js/core.js"];
+
+const { Layout, Sound, Fx, Input } = __m["js/platform.js"];
+
+const { makeArt } = __m["js/art.js"];
+
+const R = __m["js/render.js"];
+
+
+const STEP = 1 / 60;
+
+class App {
+  constructor(canvas, content, createRule, opts = {}) {
+    this.canvas = canvas;
+    this.content = content;
+    this.createRule = createRule;
+    this.cfg = content.config || {};
+    this.portrait = (content.orientation || 'landscape') === 'portrait';
+    this.W = this.portrait ? 720 : 1280;
+    this.H = this.portrait ? 1280 : 720;
+    this.layout = new Layout(canvas, this.W, this.H);
+    this.art = makeArt(content.theme || {});
+    this.audio = new Sound(content.theme || {});
+    this.fx = new Fx();
+    this.save = makeSave(content.slug || 'game', content.saveDefaults || {});
+    this.fx.setLowFx(this.save.settings.lowfx); // P0 无障碍：减少动态效果
+    this.ctx = canvas.getContext('2d');
+    this.scene = 'title';
+    this.sceneT = 0;
+    this.acc = 0; this.last = 0; this.fps = 60; this.frames = 0; this.fpsT = 0;
+    this.buttons = [];
+    this.toasts = [];
+    this.levelId = 0; this.rule = null; this.pendingResult = null; this.finishing = 0;
+    this.paused = false;
+    this.autoPlay = false;
+    this.started = false;
+    this.externalLoop = !!opts.externalLoop;
+    this.fixedViewport = !!opts.fixedViewport;
+    this.demoT = 0;
+    this.tipsSeen = this.save.data.tipsSeen || {};
+    this.inputBound = false;
+    this.loop = this.loop.bind(this);
+    this.input = null;
+  }
+  mount() {
+    this.layout.resize();
+    if (!this.fixedViewport) this.layout.applyTransform(this.ctx);
+    this.input = new Input(this.canvas, this.layout, {
+      onDown: (x, y) => this.onDown(x, y),
+      onMove: (x, y) => { if (this.scene === 'play' && this.rule && !this.paused) this.rule.pointer('move', x, y); },
+      onUp: (x, y) => { if (this.scene === 'play' && this.rule && !this.paused) this.rule.pointer('up', x, y); },
+      onKey: (k) => this.onKey(k),
+    });
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', () => { if (document.hidden && this.scene === 'play') this.setPaused(true); });
+    }
+    if (!this.externalLoop) requestAnimationFrame(this.loop);
+  }
+  begin() {
+    if (this.started) return;
+    this.started = true;
+    if (!this.audio.ensure()) { /* 无音频环境也继续 */ }
+    for (const k of ['music', 'sfx']) this.audio.setMuted(k, !this.save.settings[k]);
+    if (this.save.data.firstRun) { this.save.data.firstRun = false; this.save.flush(); }
+  }
+  /* ---------------------------- 主循环 ---------------------------- */
+  loop(ts) {
+    if (!this.last) this.last = ts;
+    let dt = (ts - this.last) / 1000; this.last = ts;
+    if (dt > 0.25) dt = 0.25;
+    this.frame(dt);
+    if (!this.externalLoop) requestAnimationFrame(this.loop);
+  }
+  /** 外部驱动（Cocos 宿主）：由引擎的 update(dt) 调用，不自行 requestAnimationFrame */
+  tickExternal(dt) {
+    const d = Math.min(dt || 0.016, 0.25);
+    this.frame(d);
+  }
+  frame(dt) {
+    this.frames++; this.fpsT += dt;
+    if (this.fpsT >= 0.5) { this.fps = this.frames / this.fpsT; this.frames = 0; this.fpsT = 0; }
+    this.sceneT += dt; this.demoT += dt;
+    if (this.scene === 'play' && !this.paused) {
+      this.acc += dt;
+      let guard = 0;
+      while (this.acc >= STEP && guard < 4) { this.step(STEP); this.acc -= STEP; guard++; }
+      if (guard >= 4) this.acc = 0;
+    } else {
+      this.acc = 0;
+    }
+    this.fx.update(dt);
+    this.updateToasts(dt);
+    if (this.scene === 'play' && this.rule && !this.paused) {
+      if (this.rule.status !== 'playing' && this.finishing === 0) {
+        this.finishing = 0.0001;
+        this.audio.sfx(this.rule.status === 'won' ? 'win' : 'lose');
+      }
+      if (this.finishing > 0) {
+        this.finishing += dt;
+        if (this.finishing > 1.25) this.finishLevel();
+      }
+    }
+    this.render(dt);
+  }
+  step(dt) {
+    if (!this.rule) return;
+    // 自动演示：由实时预览壳页/录制打开；直接驱动规则层机器人（不影响玩家正常操作）
+    if (this.autoPlay && this.scene === 'play' && !this.paused && typeof this.rule.bot === 'function') this.rule.bot(dt);
+    this.rule.update(dt);
+  }
+  /* 实时预览/录制用：打开或关闭机器人自动演示（不修改存档与关卡数据） */
+  setAuto(v) {
+    this.autoPlay = !!v;
+    if (!this.autoPlay) return;
+    try { this.begin(); } catch (e) { /* ignore */ }
+    if (this.scene !== 'play') { try { this.startLevel(this.save && this.save.data && this.save.data.unlocked ? this.save.data.unlocked : 1); } catch (e) { /* ignore */ } }
+  }
+  /* 测试用：用机器人策略快进 n 秒（不渲染），返回当前状态 */
+  fastForward(seconds) {
+    if (this.scene !== 'play' || !this.rule) return 'no-play';
+    const steps = Math.round((seconds || 60) * 60);
+    for (let i = 0; i < steps && this.rule.status === 'playing'; i++) {
+      if (this.rule.bot) this.rule.bot(1 / 60);
+      this.step(1 / 60);
+    }
+    return this.rule.status;
+  }
+  /* ---------------------------- 场景 ---------------------------- */
+  go(scene) {
+    this.scene = scene; this.sceneT = 0; this.buttons = [];
+    if (scene !== 'play') { this.paused = false; }
+    if (scene === 'title') this.audio.musicGain && this.audio.musicGain.gain.setTargetAtTime(0.26, this.audio.ctx.currentTime, 0.2);
+  }
+  startLevel(id) {
+    const levels = this.content.levels || [];
+    const lv = levels.find((l) => l.id === id) || levels[0];
+    if (!lv) return false;
+    this.levelId = lv.id;
+    this.finishing = 0; this.pendingResult = null; this.paused = false;
+    const self = this;
+    const svc = {
+      app: this, content: this.content, level: lv, levelId: lv.id,
+      W: this.W, H: this.H, portrait: this.portrait,
+      rng: new RNG(this.content.slug + ':' + lv.id + ':' + (this.cfg.seed || 0)),
+      save: this.save, audio: this.audio, fx: this.fx, art: this.art,
+      finish: (payload) => { if (!self.pendingResult) self.pendingResult = payload || {}; },
+      toast: (msg) => self.toast(msg),
+      replay: () => self.startLevel(self.levelId),
+      next: () => self.nextLevel(),
+    };
+    this.rule = this.createRule(svc);
+    this.rule.init();
+    this.scene = 'play'; this.sceneT = 0; this.buttons = [];
+    this.audio.ensure();
+    return true;
+  }
+  finishLevel() {
+    const win = this.rule && this.rule.status === 'won';
+    const payload = this.pendingResult || (this.rule && this.rule.result && this.rule.result()) || {};
+    const stars = win ? clamp(Math.round(payload.stars == null ? 1 : payload.stars), 1, 3) : 0;
+    if (win) {
+      this.save.complete(this.levelId, stars, payload.score || 0);
+      if (payload.coins) this.save.addCoins(payload.coins);
+      this.save.data.playSec = (this.save.data.playSec || 0) + Math.round(this.sceneT);
+      this.save.flush();
+    }
+    this.result = { win, stars, payload };
+    this.scene = 'result'; this.sceneT = 0; this.buttons = [];
+  }
+  nextLevel() {
+    const levels = this.content.levels || [];
+    const i = levels.findIndex((l) => l.id === this.levelId);
+    if (i >= 0 && i + 1 < levels.length) return this.startLevel(levels[i + 1].id);
+    this.go('levels');
+    return false;
+  }
+  setPaused(v) { this.paused = !!v; this.sceneT = this.sceneT; this.buttons = []; }
+  toast(msg) {
+    if (!msg) return;
+    this.toasts.push({ msg: String(msg), life: 0, max: 2.2 });
+    if (this.toasts.length > 3) this.toasts.shift();
+  }
+  updateToasts(dt) {
+    for (let i = this.toasts.length - 1; i >= 0; i--) { this.toasts[i].life += dt; if (this.toasts[i].life >= this.toasts[i].max) this.toasts.splice(i, 1); }
+  }
+  /* ---------------------------- 输入分发 ---------------------------- */
+  onDown(x, y) {
+    this.begin();
+    for (let i = this.buttons.length - 1; i >= 0; i--) {
+      const b = this.buttons[i];
+      if (b.disabled) continue;
+      if (x >= b.r.x && x <= b.r.x + b.r.w && y >= b.r.y && y <= b.r.y + b.r.h) {
+        this.audio.sfx('click');
+        this.vibrate(8);
+        b.fn();
+        return;
+      }
+    }
+    if (this.scene === 'play' && this.rule && !this.paused) this.rule.pointer('down', x, y);
+  }
+  onKey(k) {
+    if (this.scene === 'play') {
+      if (k === 'Escape' || k === 'p' || k === 'P') { this.setPaused(!this.paused); }
+      if (this.rule && !this.paused) this.rule.pointer('key', 0, 0, k);
+    } else if (k === 'Escape' || k === 'Backspace') {
+      if (this.scene === 'levels' || this.scene === 'settings' || this.scene === 'howto') this.go('title');
+      if (this.scene === 'result') this.go('levels');
+    } else if (k === 'Enter' || k === ' ') {
+      if (this.scene === 'title') this.startLevel(this.save.data.unlocked || 1);
+      if (this.scene === 'result' && this.result) { this.result.win ? this.nextLevel() : this.startLevel(this.levelId); }
+    }
+  }
+  vibrate(ms) { try { if (this.save.settings.haptic && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+  /* ---------------------------- 绘制 ---------------------------- */
+  render(dt) {
+    const ctx = this.ctx, W = this.W, H = this.H;
+    this.layout.applyTransform(ctx);
+    ctx.clearRect(0, 0, W, H);
+    this.buttons = [];
+    if (this.scene === 'title') this.drawTitle(ctx);
+    else if (this.scene === 'levels') this.drawLevels(ctx);
+    else if (this.scene === 'play') this.drawPlay(ctx);
+    else if (this.scene === 'result') this.drawResult(ctx);
+    else if (this.scene === 'settings') this.drawSettings(ctx);
+    else if (this.scene === 'howto') this.drawHowto(ctx);
+    if (this.paused && this.scene === 'play') this.drawPause(ctx);
+    this.drawToasts(ctx);
+    this.fx.flashDraw(ctx, W, H);
+  }
+  mkButton(ctx, r, label, fn, o = {}) {
+    this.buttons.push({ r, fn, disabled: !!o.disabled, label: String(label == null ? '' : label), id: o.id || '' });
+    R.button(ctx, r, label, o);
+  }
+  /* 实时预览/选区命中用：把当前可点按钮的矩形换算成归一化视口坐标（0..1） */
+  uiInventory() {
+    try {
+      if (typeof window === 'undefined' || !this.canvas) return null;
+      const rect = this.canvas.getBoundingClientRect();
+      const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+      const map = (r) => ({ x: (rect.left + (r.x / this.W) * rect.width) / vw, y: (rect.top + (r.y / this.H) * rect.height) / vh, w: (r.w / this.W) * rect.width / vw, h: (r.h / this.H) * rect.height / vh });
+      const lv = this.content && Array.isArray(this.content.levels) ? this.content.levels.find((l) => String(l.id) === String(this.levelId)) : null;
+      let ruleInfo = null;
+      try { if (this.rule && typeof this.rule.debug === 'function') { const d = this.rule.debug() || {}; ruleInfo = {}; for (const k of Object.keys(d)) if (typeof d[k] !== 'object') ruleInfo[k] = d[k]; } } catch (e) { /* ignore */ }
+      return {
+        engine: 'html', render: this.renderMode || 'canvas2d', dimension: this.content.dimension || '2d', scene: this.scene, levelId: this.levelId, levelName: (lv && lv.name) || '', status: (this.rule && this.rule.status) || null,
+        paused: !!this.paused, auto: !!this.autoPlay, W: this.W, H: this.H, rule: ruleInfo,
+        buttons: this.buttons.map((b, i) => ({ label: b.label || '', id: b.id || '', path: b.id || b.label || ('button[' + i + ']'), button: true, disabled: !!b.disabled, rect: map(b.r) })),
+      };
+    } catch (e) { return null; }
+  }
+  drawBg(ctx, groundY) {
+    this.art.scene(ctx, this.W, this.H, this.demoT, { groundY });
+  }
+  drawTitle(ctx) {
+    const W = this.W, H = this.H, t = this.demoT, P = this.portrait;
+    const groundY = P ? H * 0.42 : H * 0.60;
+    this.drawBg(ctx, groundY);
+    const pg = ctx.createLinearGradient(0, 0, 0, H);
+    pg.addColorStop(0, 'rgba(0,0,0,.10)'); pg.addColorStop(1, 'rgba(0,0,0,.55)');
+    ctx.fillStyle = pg; ctx.fillRect(0, 0, W, H);
+    // 角色展示（在标题与按钮之间）
+    const art = this.art, n = 4;
+    for (let i = 0; i < n; i++) {
+      const x = W * (0.5 + (i - (n - 1) / 2) * (P ? 0.19 : 0.15));
+      const y = groundY + (i % 2 ? 0 : 8);
+      art.char(ctx, x, y, (P ? 2.1 : 1.8) + (i === 1 ? 0.25 : 0), {
+        kind: i === 2 ? 'enemy' : 'hero', role: ['melee', 'ranged', 'mage', 'heal'][i],
+        facing: i === 2 ? -1 : 1, t: t + i, name: 'showcase' + i, moving: true,
+      });
+    }
+    const titleSize = Math.min(W * 0.085, 92);
+    ctx.save();
+    ctx.font = `900 ${titleSize}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const y = P ? H * 0.16 : H * 0.21;
+    ctx.lineWidth = titleSize * 0.14; ctx.strokeStyle = 'rgba(8,10,20,.85)'; ctx.lineJoin = 'round';
+    ctx.strokeText(this.content.title, W / 2, y);
+    const tg = ctx.createLinearGradient(0, y - titleSize / 2, 0, y + titleSize / 2);
+    tg.addColorStop(0, '#fff6d8'); tg.addColorStop(0.5, '#ffd76a'); tg.addColorStop(1, '#ff9f43');
+    ctx.fillStyle = tg; ctx.fillText(this.content.title, W / 2, y);
+    ctx.restore();
+    R.text(ctx, this.content.tagline || this.content.subtitle || '', W / 2, y + titleSize * 0.86, {
+      size: Math.min(P ? 20 : 23, W * 0.02), color: 'rgba(255,255,255,.85)', align: 'center', weight: 600,
+    });
+    // 开始按钮
+    const bw = Math.min(W * (P ? 0.62 : 0.34), 460), bh = Math.min(86, H * 0.12);
+    const bx = W / 2 - bw / 2, by = P ? H * 0.50 : H * 0.66;
+    const nextId = Math.min(this.save.data.unlocked || 1, (this.content.levels || []).length || 1);
+    const label = (this.save.data.totalClears || 0) > 0 ? `继续游戏 · 第${nextId}关` : '开始游戏';
+    this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, label, () => this.startLevel(nextId), { size: Math.min(30, bh * 0.38) });
+    // 次级按钮
+    const sw = Math.min(W * (P ? 0.26 : 0.17), 220), sh = Math.min(58, H * 0.085), gap = 16;
+    const y2 = by + bh + (P ? 28 : 18);
+    const labels = [['关卡', () => this.go('levels')], ['玩法', () => this.go('howto')], ['设置', () => this.go('settings')]];
+    const totalW = labels.length * sw + (labels.length - 1) * gap;
+    labels.forEach(([lb, fn], i) => {
+      const x = W / 2 - totalW / 2 + i * (sw + gap);
+      this.mkButton(ctx, { x, y: y2, w: sw, h: sh }, lb, fn, {
+        fill1: 'rgba(255,255,255,.20)', fill2: 'rgba(255,255,255,.10)', color: '#fff', stroke: 'rgba(255,255,255,.35)', size: Math.min(22, sh * 0.4),
+      });
+    });
+    R.text(ctx, '程序化美术 / 合成音频 / 本地存档', W / 2, H - (P ? 40 : 20), { size: 14, color: 'rgba(255,255,255,.45)', align: 'center', weight: 500 });
+  }
+  /* 选关 */
+  drawLevels(ctx) {
+    const W = this.W, H = this.H;
+    R.gradient(ctx, W, H, ['#12162a', '#1d1730', '#0c0e18']);
+    const titleY = this.portrait ? 76 : 64;
+    R.text(ctx, '选择关卡', W / 2, titleY, { size: 38, align: 'center', color: '#fff', stroke: 'rgba(0,0,0,.5)' });
+    this.mkButton(ctx, { x: 22, y: 20, w: 62, h: 62 }, '←', () => this.go('title'), {
+      fill1: 'rgba(255,255,255,.16)', fill2: 'rgba(255,255,255,.08)', color: '#fff', stroke: 'rgba(255,255,255,.25)', size: 26,
+    });
+    const stars = this.save.totalStars(), maxStars = (this.content.levels || []).length * 3;
+    R.text(ctx, `★ ${stars} / ${maxStars}`, W - 26, titleY, { size: 20, align: 'right', color: '#ffd76a' });
+    const levels = this.content.levels || [];
+    const chapters = this.content.chapters || [{ name: '关卡', levels: levels.map((l) => l.id) }];
+    const top = this.portrait ? 120 : 104;
+    const bottomPad = 24;
+    const rowH = Math.min(this.portrait ? 200 : 108, (H - top - bottomPad) / chapters.length);
+    chapters.forEach((ch, ci) => {
+      const y0 = top + ci * rowH;
+      R.text(ctx, `${ci + 1}. ${ch.name}`, 30, y0 + 14, { size: Math.min(20, rowH * 0.22), color: 'rgba(255,255,255,.7)', weight: 700 });
+      const perRow = this.portrait ? 5 : Math.min(10, ch.levels.length);
+      const cellW = Math.min(this.portrait ? 118 : 104, (W - 60) / perRow);
+      const cellH = Math.min(cellW, rowH - 34);
+      ch.levels.forEach((id, i) => {
+        const col = i % perRow, row = Math.floor(i / perRow);
+        const x = 30 + col * ((W - 60) / perRow) + ((W - 60) / perRow - cellW) / 2;
+        const y = y0 + 28 + row * (cellH + 10);
+        this.levelCell(ctx, levels.find((l) => l.id === id) || { id, name: '第' + id + '关' }, x, y, cellW, cellH);
+      });
+      if (this.portrait && ci === 0) { /* 保持布局 */ }
+    });
+  }
+  levelCell(ctx, lv, x, y, w, h) {
+    const unlocked = this.save.isUnlocked(lv.id);
+    const st = this.save.starOf(lv.id);
+    const r = { x, y, w, h };
+    const isBoss = !!lv.boss;
+    R.panel(ctx, x, y, w, h, {
+      r: 14, fill: unlocked ? (isBoss ? 'rgba(120,40,60,.85)' : 'rgba(32,40,64,.9)') : 'rgba(24,26,36,.75)',
+      stroke: st > 0 ? 'rgba(255,215,106,.65)' : 'rgba(255,255,255,.12)', shadowBlur: 10,
+    });
+    if (!unlocked) {
+      R.icon(ctx, 'lock', x + w / 2, y + h * 0.42, Math.min(w, h) * 0.28, 'rgba(255,255,255,.3)');
+      R.text(ctx, '未解锁', x + w / 2, y + h * 0.78, { size: Math.min(13, w * 0.16), color: 'rgba(255,255,255,.35)', align: 'center' });
+    } else {
+      R.text(ctx, String(lv.id), x + w / 2, y + h * 0.38, { size: Math.min(26, w * 0.3), color: '#fff', align: 'center', weight: 900 });
+      R.text(ctx, lv.name || '', x + w / 2, y + h * 0.64, { size: Math.min(11, w * 0.137), color: 'rgba(255,255,255,.62)', align: 'center', weight: 600 });
+      for (let i = 0; i < 3; i++) R.star(ctx, x + w / 2 + (i - 1) * Math.min(17, w * 0.2), y + h * 0.84, Math.min(7, w * 0.09), i < st);
+    }
+    this.buttons.push({ r, fn: () => { if (unlocked) this.startLevel(lv.id); }, label: (lv.name ? lv.name + ' ' : '') + '第' + lv.id + '关', id: 'level-' + lv.id, disabled: !unlocked });
+  }
+  /* 战斗场景 */
+  drawPlay(ctx) {
+    const W = this.W, H = this.H, rule = this.rule;
+    if (!rule) return;
+    rule.drawWorld(ctx, this.demoT);
+    this.fx.draw(ctx);
+    // 关卡横幅
+    const intro = clamp(1 - this.sceneT / 1.6, 0, 1);
+    if (intro > 0) {
+      const lv = this.content.levels.find((l) => l.id === this.levelId) || {};
+      ctx.globalAlpha = Math.min(1, intro * 1.6);
+      R.text(ctx, `第 ${this.levelId} 关`, W / 2, H * 0.16, { size: 22, align: 'center', color: 'rgba(255,255,255,.8)', weight: 700 });
+      R.text(ctx, lv.name || '', W / 2, H * 0.16 + 34, { size: 34, align: 'center', color: '#fff', stroke: 'rgba(0,0,0,.6)' });
+      ctx.globalAlpha = 1;
+    }
+    rule.drawHUD(ctx, this.demoT);
+    // 暂停按钮：始终最后画，保证在各玩法 HUD 之上可点
+    const pr = { x: W - 74, y: 16, w: 56, h: 56 };
+    R.panel(ctx, pr.x, pr.y, pr.w, pr.h, { r: 14, fill: 'rgba(10,14,24,.62)', stroke: 'rgba(255,255,255,.2)' });
+    R.icon(ctx, 'pause', pr.x + pr.w / 2, pr.y + pr.h / 2, 22, '#fff');
+    this.buttons.push({ r: pr, fn: () => this.setPaused(true), label: '暂停', id: 'pause' });
+  }
+  /* 暂停 */
+  drawPause(ctx) {
+    const W = this.W, H = this.H;
+    ctx.fillStyle = 'rgba(6,8,16,.66)'; ctx.fillRect(0, 0, W, H);
+    const pw = Math.min(W * 0.46, 520), ph = Math.min(H * 0.62, 520);
+    const px = W / 2 - pw / 2, py = H / 2 - ph / 2;
+    R.panel(ctx, px, py, pw, ph, { fill: 'rgba(20,24,44,.97)', stroke: 'rgba(255,255,255,.2)', r: 24 });
+    R.text(ctx, '已暂停', W / 2, py + 58, { size: 34, align: 'center', color: '#fff' });
+    const bw = pw * 0.66, bh = 60, bx = W / 2 - bw / 2;
+    let by = py + 116;
+    this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, '继续', () => this.setPaused(false), { size: 26 });
+    by += bh + 14;
+    this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, '重开本关', () => this.startLevel(this.levelId), {
+      fill1: 'rgba(255,255,255,.2)', fill2: 'rgba(255,255,255,.1)', color: '#fff', stroke: 'rgba(255,255,255,.3)', size: 24,
+    });
+    by += bh + 14;
+    this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, '返回选关', () => { this.setPaused(false); this.go('levels'); }, {
+      fill1: 'rgba(255,255,255,.2)', fill2: 'rgba(255,255,255,.1)', color: '#fff', stroke: 'rgba(255,255,255,.3)', size: 24,
+    });
+    by += bh + 26;
+    // 音乐/音效开关
+    const tw = (pw - 60) / 2;
+    this.toggle(ctx, px + 20, by, tw, 50, '音乐', this.save.settings.music, (v) => { this.save.setSetting('music', v); this.audio.setMuted('music', !v); });
+    this.toggle(ctx, px + 40 + tw, by, tw, 50, '音效', this.save.settings.sfx, (v) => { this.save.setSetting('sfx', v); this.audio.setMuted('sfx', !v); });
+  }
+  toggle(ctx, x, y, w, h, label, on, fn) {
+    R.panel(ctx, x, y, w, h, { r: 12, fill: on ? 'rgba(255,215,106,.16)' : 'rgba(255,255,255,.06)', stroke: on ? 'rgba(255,215,106,.6)' : 'rgba(255,255,255,.16)', shadow: false });
+    R.text(ctx, label, x + 14, y + h / 2, { size: 18, color: '#fff', weight: 700 });
+    const kr = { x: x + w - 62, y: y + 9, w: 46, h: h - 18 };
+    R.roundRect(ctx, kr.x, kr.y, kr.w, kr.h, kr.h / 2); ctx.fillStyle = on ? '#ffd76a' : 'rgba(255,255,255,.2)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(kr.x + (on ? kr.w - kr.h / 2 : kr.h / 2), kr.y + kr.h / 2, kr.h / 2 - 3, 0, Math.PI * 2);
+    ctx.fillStyle = on ? '#241a06' : '#888'; ctx.fill();
+    this.buttons.push({ r: { x, y, w, h }, fn: () => fn(!on), label: label + (on ? '（开）' : '（关）'), id: 'toggle-' + label });
+  }
+  /* 结算 */
+  drawResult(ctx) {
+    const W = this.W, H = this.H, res = this.result || { win: false, stars: 0, payload: {} };
+    const t = this.sceneT;
+    this.drawBg(ctx, H * 0.78);
+    ctx.fillStyle = 'rgba(6,8,16,.62)'; ctx.fillRect(0, 0, W, H);
+    const pw = Math.min(W * 0.56, 620), ph = Math.min(H * 0.78, 640);
+    const px = W / 2 - pw / 2, py = H / 2 - ph / 2 + 10;
+    const pop = R.entering(t, 0.4);
+    ctx.save(); ctx.translate(W / 2, py + ph / 2); ctx.scale(0.9 + pop * 0.1, 0.9 + pop * 0.1); ctx.translate(-W / 2, -(py + ph / 2));
+    R.panel(ctx, px, py, pw, ph, { fill: 'rgba(22,26,46,.97)', stroke: res.win ? 'rgba(255,215,106,.5)' : 'rgba(255,93,93,.4)', r: 26, shadowBlur: 32 });
+    R.text(ctx, res.win ? '通关！' : '再战一次', W / 2, py + 62, { size: 42, align: 'center', color: res.win ? '#ffd76a' : '#ff8a8a', stroke: 'rgba(0,0,0,.5)' });
+    R.text(ctx, `第 ${this.levelId} 关`, W / 2, py + 100, { size: 18, align: 'center', color: 'rgba(255,255,255,.55)' });
+    for (let i = 0; i < 3; i++) {
+      const st = res.win && i < res.stars;
+      const delay = 0.35 + i * 0.16;
+      const k = clamp((t - delay) / 0.3, 0, 1);
+      if (k <= 0) continue;
+      ctx.save(); ctx.translate(W / 2 + (i - 1) * 74, py + 170); ctx.scale(0.4 + k * 0.9, 0.4 + k * 0.9); ctx.globalAlpha = k;
+      R.star(ctx, 0, 0, 30, st, { c1: '#fff3b0', c2: '#ffb52e' });
+      ctx.restore();
+    }
+    const p = res.payload || {};
+    const rows = [
+      ['得分', fmt(p.score || 0)],
+      [this.content.resultKillLabel || '击杀', fmt(p.kills || 0)],
+      ['用时', fmtTime(p.time || this.sceneT)],
+    ];
+    rows.forEach(([k1, v], i) => {
+      const y = py + 234 + i * 30;
+      R.text(ctx, k1, px + pw * 0.22, y, { size: 18, color: 'rgba(255,255,255,.55)', weight: 600 });
+      R.text(ctx, v, px + pw * 0.78, y, { size: 20, color: '#fff', align: 'right', weight: 800 });
+    });
+    const bw = pw * 0.68, bh = 62, bx = W / 2 - bw / 2;
+    let by = py + ph - 200;
+    if (res.win) {
+      this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, '下一关', () => this.nextLevel(), { size: 26 });
+      by += bh + 12;
+      this.mkButton(ctx, { x: bx, y: by, w: bw, h: 52 }, '重玩', () => this.startLevel(this.levelId), {
+        fill1: 'rgba(255,255,255,.18)', fill2: 'rgba(255,255,255,.08)', color: '#fff', stroke: 'rgba(255,255,255,.25)', size: 22,
+      });
+      by += 52 + 12;
+    } else {
+      this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh + 8 }, '再来一次', () => this.startLevel(this.levelId), { size: 26 });
+      by += bh + 20;
+    }
+    this.mkButton(ctx, { x: bx, y: by, w: bw, h: 48 }, '返回选关', () => this.go('levels'), {
+      fill1: 'rgba(255,255,255,.06)', fill2: 'rgba(255,255,255,.03)', color: 'rgba(255,255,255,.8)', stroke: 'rgba(255,255,255,.16)', size: 20,
+    });
+    ctx.restore();
+  }
+  /* 设置 */
+  drawSettings(ctx) {
+    const W = this.W, H = this.H;
+    R.gradient(ctx, W, H, ['#12162a', '#1d1730', '#0c0e18']);
+    R.text(ctx, '设置', W / 2, 66, { size: 38, align: 'center', color: '#fff' });
+    this.mkButton(ctx, { x: 22, y: 20, w: 62, h: 62 }, '←', () => this.go('title'), {
+      fill1: 'rgba(255,255,255,.16)', fill2: 'rgba(255,255,255,.08)', color: '#fff', stroke: 'rgba(255,255,255,.25)', size: 26,
+    });
+    const w = Math.min(W * 0.62, 620), x = W / 2 - w / 2;
+    let y = 140;
+    this.toggle(ctx, x, y, w, 62, '音乐', this.save.settings.music, (v) => { this.save.setSetting('music', v); this.audio.setMuted('music', !v); }); y += 74;
+    this.toggle(ctx, x, y, w, 62, '音效', this.save.settings.sfx, (v) => { this.save.setSetting('sfx', v); this.audio.setMuted('sfx', !v); }); y += 74;
+    this.toggle(ctx, x, y, w, 62, '震动反馈', this.save.settings.haptic, (v) => this.save.setSetting('haptic', v)); y += 74;
+    this.toggle(ctx, x, y, w, 62, '低动态效果', this.save.settings.lowfx, (v) => { this.save.setSetting('lowfx', v); this.fx.setLowFx(v); }); y += 90;
+    this.mkButton(ctx, { x, y, w, h: 56 }, '清除存档', () => { if (typeof confirm === 'function' && confirm('确定清空本机进度？')) { this.save.reset(); this.toast('已清除'); } }, {
+      fill1: 'rgba(255,93,93,.35)', fill2: 'rgba(200,40,60,.35)', color: '#fff', stroke: 'rgba(255,120,120,.5)', size: 22,
+    });
+    y += 76;
+    R.text(ctx, '存档只保存在本机浏览器；换设备不会同步。', W / 2, y, { size: 15, align: 'center', color: 'rgba(255,255,255,.45)', weight: 500 });
+    R.text(ctx, '程序化美术 + 程序化音乐音效', W / 2, y + 26, { size: 15, align: 'center', color: 'rgba(255,255,255,.35)', weight: 500 });
+  }
+  /* 说明 */
+  drawHowto(ctx) {
+    const W = this.W, H = this.H;
+    R.gradient(ctx, W, H, ['#12162a', '#1d1730', '#0c0e18']);
+    R.text(ctx, '玩法说明', W / 2, 66, { size: 38, align: 'center', color: '#fff' });
+    this.mkButton(ctx, { x: 22, y: 20, w: 62, h: 62 }, '←', () => this.go('title'), {
+      fill1: 'rgba(255,255,255,.16)', fill2: 'rgba(255,255,255,.08)', color: '#fff', stroke: 'rgba(255,255,255,.25)', size: 26,
+    });
+    const help = this.content.help || {};
+    const w = Math.min(W * 0.74, 820), x = W / 2 - w / 2;
+    R.panel(ctx, x, 116, w, H - 168, { r: 20, fill: 'rgba(255,255,255,.055)', stroke: 'rgba(255,255,255,.12)', shadow: false });
+    let y = 152;
+    R.text(ctx, '目标', x + 28, y, { size: 20, color: '#ffd76a' }); y += 30;
+    for (const line of wrapLines(ctx, help.goal || '', w - 56, 18)) { R.text(ctx, line, x + 28, y, { size: 18, color: '#fff', weight: 600 }); y += 28; }
+    y += 14;
+    R.text(ctx, '操作', x + 28, y, { size: 20, color: '#ffd76a' }); y += 30;
+    for (const line of help.controls || []) { R.text(ctx, '· ' + line, x + 28, y, { size: 17, color: 'rgba(255,255,255,.85)', weight: 600 }); y += 28; }
+    y += 14;
+    R.text(ctx, '小提示', x + 28, y, { size: 20, color: '#ffd76a' }); y += 30;
+    for (const line of help.tips || []) {
+      for (const l2 of wrapLines(ctx, '· ' + line, w - 56, 17)) { R.text(ctx, l2, x + 28, y, { size: 17, color: 'rgba(255,255,255,.7)', weight: 500 }); y += 26; }
+    }
+  }
+  drawToasts(ctx) {
+    const W = this.W;
+    this.toasts.forEach((tt, i) => {
+      const k = tt.life / tt.max;
+      const a = k < 0.15 ? k / 0.15 : k > 0.75 ? (1 - k) / 0.25 : 1;
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      const w = Math.min(W * 0.6, R.measure(ctx, tt.msg, 20, 700) + 56);
+      const y = this.H * 0.2 + i * 52;
+      R.panel(ctx, W / 2 - w / 2, y, w, 44, { r: 22, fill: 'rgba(10,14,24,.86)', stroke: 'rgba(255,215,106,.35)', shadowBlur: 8 });
+      R.text(ctx, tt.msg, W / 2, y + 22, { size: 19, align: 'center', color: '#ffe9b0', weight: 700 });
+      ctx.globalAlpha = 1;
+    });
+  }
+}
+
+function wrapLines(ctx, str, maxW, size) {
+  const out = [];
+  let line = '';
+  for (const ch of String(str)) {
+    const test = line + ch;
+    if (R.measure(ctx, test, size, 600) > maxW && line) { out.push(line); line = ch; }
+    else line = test;
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+return { App };
+})();
+__m["js/gl3d.js"] = (function(){
+/* =========================================================================
+ * gl3d.js —— 零依赖 WebGL2 3D 渲染器（v2.5）
+ *
+ * 目标：为「直接写代码」的 WebGL 3D 游戏提供漂亮、可控、可离线的 3D 画面：
+ *   - 透视相机 / 平行光 + 环境光 + 雾 / 实时阴影贴图（PCF 3×3）
+ *   - 程序化几何：box / cylinder / cone / sphere / torus / octahedron / 平面
+ *   - 顶点色 + 自发光通道 / 渐变天空 + 太阳辉光 / 加色混合点粒子（星尘、光晕、拖尾）
+ *   - 所有顶点一次合并（按材质/对象），draw call 很少
+ *
+ * 约定：右手系；默认「前方 = -Z」。颜色参数可以是 #rgb/#rrggbb/rgb()/rgba() 字符串
+ * 或 [r,g,b]（0..1）。无任何外部依赖，可被 build-single.mjs 内联为单文件。
+ * ========================================================================= */
+
+/* ------------------------------ 颜色 ------------------------------ */
+function parseColor(c, fallback = [1, 1, 1]) {
+  if (Array.isArray(c)) return [+c[0] || 0, +c[1] || 0, +c[2] || 0];
+  if (typeof c !== 'string') return fallback;
+  const s = c.trim();
+  let m = /^#([0-9a-f]{3,8})$/i.exec(s);
+  if (m) {
+    let h = m[1];
+    if (h.length === 3) h = h.split('').map((x) => x + x).join('');
+    if (h.length === 4) h = h.split('').map((x) => x + x).join('');
+    return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+  }
+  m = /^rgba?\(([^)]+)\)$/i.exec(s);
+  if (m) {
+    const p = m[1].split(',').map((x) => parseFloat(x));
+    if (p.length >= 3) return [Math.min(255, p[0]) / 255, Math.min(255, p[1]) / 255, Math.min(255, p[2]) / 255];
+  }
+  return fallback;
+}
+function mixColor(a, b, t) {
+  const A = parseColor(a), B = parseColor(b);
+  return [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t];
+}
+function shade(c, k) { const a = parseColor(c); return [Math.min(1, a[0] * k), Math.min(1, a[1] * k), Math.min(1, a[2] * k)]; }
+function cl(r, g, b) {
+  if (Array.isArray(r)) return r;
+  return [r, g, b];
+}
+function col4(c, emissive = 0) { const a = parseColor(c); return [a[0], a[1], a[2], emissive]; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+function mix3(a, b, t) { const A = parseColor(a), B = parseColor(b); return [lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)]; }
+
+/* ------------------------------ 矩阵/向量 ------------------------------ */
+const M4 = {
+  identity() { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); },
+  mul(a, b) {
+    const o = new Float32Array(16);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      o[i * 4 + j] = a[j] * b[i * 4] + a[4 + j] * b[i * 4 + 1] + a[8 + j] * b[i * 4 + 2] + a[12 + j] * b[i * 4 + 3];
+    }
+    return o;
+  },
+  mulAll(...ms) { let r = ms[0] || M4.identity(); for (let i = 1; i < ms.length; i++) r = M4.mul(r, ms[i]); return r; },
+  perspective(fovDeg, aspect, near, far) {
+    const f = 1 / Math.tan(fovDeg * Math.PI / 360);
+    const nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  },
+  ortho(l, r, b, t, n, f) {
+    return new Float32Array([2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]);
+  },
+  lookAt(eye, target, up = [0, 1, 0]) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * eye[0] + xy * eye[1] + xz * eye[2]), -(yx * eye[0] + yy * eye[1] + yz * eye[2]), -(zx * eye[0] + zy * eye[1] + zz * eye[2]), 1]);
+  },
+  translate(x, y, z) { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]); },
+  scale(x, y, z) { return new Float32Array([x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1]); },
+  rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); },
+  rotX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); },
+  rotZ(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); },
+  xf(x, y, z, ry = 0, sx = 1, sy = 1, sz = 1) { return M4.mulAll(M4.translate(x, y, z), M4.rotY(ry), M4.scale(sx, sy, sz)); },
+};
+
+/* ------------------------------ 几何构造器 ------------------------------ */
+/** 把所有顶点/索引累积到一个 buffer（一个网格 = 一次 draw call）。 */
+class MeshBuilder {
+  constructor() { this.pos = []; this.nrm = []; this.col = []; this.idx = []; this.count = 0; }
+  get empty() { return this.count === 0; }
+  v(x, y, z, nx, ny, nz, c, em = 0) {
+    this.pos.push(x, y, z); this.nrm.push(nx, ny, nz);
+    const cc = Array.isArray(c) ? c : parseColor(c);
+    this.col.push(cc[0], cc[1], cc[2], em);
+    return this.count++;
+  }
+  /** 四点 quad（逆时针）= 两三角。n 可省略（按点计算） */
+  quad(p0, p1, p2, p3, c, em = 0) {
+    let nx = 0, ny = 0, nz = 0;
+    if (!c || true) {
+      const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2];
+      const bx = p3[0] - p0[0], by = p3[1] - p0[1], bz = p3[2] - p0[2];
+      nx = ay * bz - az * by; ny = az * bx - ax * bz; nz = ax * by - ay * bx;
+      const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    }
+    const i = this.count;
+    for (const p of [p0, p1, p2, p3]) this.v(p[0], p[1], p[2], nx, ny, nz, c, em);
+    this.idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
+    return this;
+  }
+  tri(p0, p1, p2, c, em = 0) {
+    let nx = 0, ny = 0, nz = 0;
+    const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2];
+    const bx = p2[0] - p0[0], by = p2[1] - p0[1], bz = p2[2] - p0[2];
+    nx = ay * bz - az * by; ny = az * bx - ax * bz; nz = ax * by - ay * bx;
+    const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    const i = this.count;
+    for (const p of [p0, p1, p2]) this.v(p[0], p[1], p[2], nx, ny, nz, c, em);
+    this.idx.push(i, i + 1, i + 2);
+    return this;
+  }
+  /** 轴对齐盒（中心 + 尺寸），可选绕 Y 旋转 */
+  box(cx, cy, cz, sx, sy, sz, c, o = {}) {
+    const ry = o.ry || 0, cs = Math.cos(ry), sn = Math.sin(ry);
+    const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+    const R = (x, y, z) => [cx + x * cs + z * sn, cy + y, cz - x * sn + z * cs];
+    const top = o.top || c, em = o.em || 0;
+    const f = (a, b, d, e) => this.quad(R(...a), R(...b), R(...d), R(...e), c, em);
+    // +Z 前
+    f([-hx, -hy, hz], [hx, -hy, hz], [hx, hy, hz], [-hx, hy, hz]);
+    // -Z 后
+    f([hx, -hy, -hz], [-hx, -hy, -hz], [-hx, hy, -hz], [hx, hy, -hz]);
+    // +X
+    f([hx, -hy, hz], [hx, -hy, -hz], [hx, hy, -hz], [hx, hy, hz]);
+    // -X
+    f([-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz]);
+    // +Y
+    f([-hx, hy, hz], [hx, hy, hz], [hx, hy, -hz], [-hx, hy, -hz]);
+    // -Y
+    f([-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz]);
+    return this;
+  }
+  /** 圆柱/圆台/圆锥（底部 y 起，向上 h） */
+  cylinder(cx, cy, cz, rb, rt, h, seg, c, o = {}) {
+    const em = o.em || 0, cs = Math.cos(o.ry || 0), sn = Math.sin(o.ry || 0);
+    const P = (x, y, z) => [cx + x * cs + z * sn, cy + y, cz - x * sn + z * cs];
+    for (let i = 0; i < seg; i++) {
+      const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const p0 = P(c0 * rb, 0, s0 * rb), p1 = P(c1 * rb, 0, s1 * rb), p2 = P(c1 * rt, h, s1 * rt), p3 = P(c0 * rt, h, s0 * rt);
+      const nx0 = c0, nz0 = s0, nx1 = c1, nz1 = s1;
+      const i0 = this.count;
+      this.v(p0[0], p0[1], p0[2], nx0, 0.25, nz0, c, em);
+      this.v(p1[0], p1[1], p1[2], nx1, 0.25, nz1, c, em);
+      this.v(p2[0], p2[1], p2[2], nx1, 0.25, nz1, c, em);
+      this.v(p3[0], p3[1], p3[2], nx0, 0.25, nz0, c, em);
+      this.idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+    }
+    if (o.cap !== false && rt > 0) {
+      const i0 = this.count; this.v(cx, cy + h, cz, 0, 1, 0, o.top || c, em);
+      for (let i = 0; i < seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        const p = P(Math.cos(a) * rt, h, Math.sin(a) * rt);
+        this.v(p[0], p[1], p[2], 0, 1, 0, o.top || c, em);
+      }
+      for (let i = 0; i < seg; i++) this.idx.push(i0, i0 + 1 + i, i0 + 1 + ((i + 1) % seg));
+    }
+    return this;
+  }
+  cone(cx, cy, cz, r, h, seg, c, o = {}) { return this.cylinder(cx, cy, cz, r, 0, h, seg, c, o); }
+  /** 低多边形球（可压扁/拉伸） */
+  sphere(cx, cy, cz, r, c, o = {}) {
+    const seg = o.seg || 12, rings = o.rings || 8, sy = o.sy || 1, em = o.em || 0;
+    const i0 = this.count;
+    for (let y = 0; y <= rings; y++) {
+      const v = y / rings, phi = v * Math.PI;
+      for (let x = 0; x <= seg; x++) {
+        const u = x / seg, th = u * Math.PI * 2;
+        const nx = Math.sin(phi) * Math.cos(th), ny = Math.cos(phi), nz = Math.sin(phi) * Math.sin(th);
+        this.v(cx + nx * r, cy + ny * r * sy, cz + nz * r, nx, ny, nz, c, em);
+      }
+    }
+    const row = seg + 1;
+    for (let y = 0; y < rings; y++) for (let x = 0; x < seg; x++) {
+      const a = i0 + y * row + x, b = a + 1, d = a + row, e = d + 1;
+      this.idx.push(a, d, b, b, d, e);
+    }
+    return this;
+  }
+  /** 圆环（默认在 XY 平面，轴 = Z；用于穿环/日食环） */
+  torus(cx, cy, cz, R, r, c, o = {}) {
+    const seg = o.seg || 28, tube = o.tube || 8, em = o.em || 0, rotX = o.rotX || 0, ry = o.ry || 0, sz = o.scaleZ || 1;
+    const cr = Math.cos(rotX), sr = Math.sin(rotX), cyr = Math.cos(ry), syr = Math.sin(ry);
+    const i0 = this.count;
+    const rot = (x, y, z) => {
+      let y2 = y * cr - z * sr, z2 = y * sr + z * cr;
+      return [cx + x * cyr + z2 * syr, cy + y2, cz - x * syr + z2 * cyr];
+    };
+    for (let i = 0; i <= seg; i++) {
+      const u = (i / seg) * Math.PI * 2, cu = Math.cos(u), su = Math.sin(u);
+      for (let j = 0; j <= tube; j++) {
+        const v = (j / tube) * Math.PI * 2, cv = Math.cos(v), sv = Math.sin(v);
+        const px = (R + r * cv) * cu, py = (R + r * cv) * su, pz = r * sv * sz;
+        const p = rot(px, py, pz);
+        this.v(p[0], p[1], p[2], cu * cv, su * cv, sv, c, em);
+      }
+    }
+    const row = tube + 1;
+    for (let i = 0; i < seg; i++) for (let j = 0; j < tube; j++) {
+      const a = i0 + i * row + j, b = i0 + (i + 1) * row + j, d = a + 1, e = b + 1;
+      this.idx.push(a, b, d, b, e, d);
+    }
+    return this;
+  }
+  /** 八面体（水晶/金币/星核） */
+  octa(cx, cy, cz, r, c, o = {}) {
+    const sy = o.sy || 1, em = o.em || 0;
+    const top = [cx, cy + r * sy, cz], bot = [cx, cy - r * sy, cz];
+    const ring = [[cx + r, cy, cz], [cx, cy, cz + r], [cx - r, cy, cz], [cx, cy, cz - r]];
+    for (let i = 0; i < 4; i++) {
+      const a = ring[i], b = ring[(i + 1) % 4];
+      this.tri(a, top, b, c, em);
+      this.tri(b, bot, a, c, em);
+    }
+    return this;
+  }
+}
+
+/* ------------------------------ GL 渲染器 ------------------------------ */
+const VS_MESH = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNrm;
+layout(location=2) in vec4 aCol;
+uniform mat4 uModel, uViewProj, uLightVP;
+out vec3 vN; out vec3 vW; out vec4 vC; out vec4 vS;
+void main() {
+  vec4 w = uModel * vec4(aPos, 1.0);
+  vW = w.xyz; vN = mat3(uModel) * aNrm; vC = aCol;
+  vS = uLightVP * w;
+  gl_Position = uViewProj * w;
+}`;
+const FS_MESH = `#version 300 es
+precision highp float;
+in vec3 vN; in vec3 vW; in vec4 vC; in vec4 vS;
+uniform vec3 uLightDir, uLightColor, uAmbient, uFogColor, uCamPos;
+uniform float uFogDensity, uShadowOn;
+uniform sampler2D uShadowMap;
+out vec4 outColor;
+float shadowF(vec4 p) {
+  if (uShadowOn < 0.5) return 1.0;
+  vec3 q = p.xyz / p.w * 0.5 + 0.5;
+  if (q.z > 1.0 || q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return 1.0;
+  float bias = 0.0028; float s = 0.0; float tx = 0.9/1024.0;
+  s += (q.z - bias > texture(uShadowMap, q.xy + vec2(-tx, -tx)).r) ? 0.0 : 1.0;
+  s += (q.z - bias > texture(uShadowMap, q.xy + vec2(tx, -tx)).r) ? 0.0 : 1.0;
+  s += (q.z - bias > texture(uShadowMap, q.xy + vec2(-tx, tx)).r) ? 0.0 : 1.0;
+  s += (q.z - bias > texture(uShadowMap, q.xy + vec2(tx, tx)).r) ? 0.0 : 1.0;
+  return s / 4.0;
+}
+void main() {
+  vec3 n = normalize(vN);
+  float ndl = max(dot(n, uLightDir), 0.0);
+  float sh = 0.55 + 0.45 * shadowF(vS);
+  vec3 lit = vC.rgb * (uAmbient + uLightColor * ndl * (0.25 + 0.75 * sh));
+  vec3 V = normalize(uCamPos - vW);
+  float rim = pow(1.0 - max(dot(n, V), 0.0), 3.0);
+  lit += vC.rgb * rim * 0.34;
+  lit = mix(lit, vC.rgb, clamp(vC.a, 0.0, 1.0));
+  float d = length(vW - uCamPos);
+  float fog = 1.0 - exp(-uFogDensity * uFogDensity * d * d);
+  vec3 col = mix(lit, uFogColor, clamp(fog, 0.0, 0.88));
+  outColor = vec4(col, 1.0);
+}`;
+const VS_DEPTH = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+uniform mat4 uModel, uLightVP;
+void main() { gl_Position = uLightVP * uModel * vec4(aPos, 1.0); }`;
+const FS_DEPTH = `#version 300 es
+precision highp float;
+void main() {}`;
+const VS_SKY = `#version 300 es
+precision highp float;
+layout(location=0) in vec2 aPos;
+out vec2 vUv;
+void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.999, 1.0); }`;
+const FS_SKY = `#version 300 es
+precision highp float;
+in vec2 vUv;
+uniform vec3 uTop, uBottom, uGlow, uSunColor;
+uniform vec2 uSunPos;
+out vec4 outColor;
+void main() {
+  vec3 col = mix(uBottom, uTop, smoothstep(0.0, 1.0, vUv.y));
+  float d = length((vUv - uSunPos) * vec2(1.0, 1.3));
+  col += uSunColor * pow(max(0.0, 1.0 - d), 7.0) * 0.62;
+  col += uGlow * pow(max(0.0, 1.0 - d * 2.4), 3.0) * 0.24;
+  outColor = vec4(col, 1.0);
+}`;
+const VS_POINT = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec4 aCol;
+layout(location=2) in float aSize;
+uniform mat4 uViewProj;
+uniform float uScale;
+out vec4 vC;
+void main() {
+  vec4 p = uViewProj * vec4(aPos, 1.0);
+  gl_Position = p;
+  gl_PointSize = clamp(aSize * uScale / max(0.6, p.w), 1.0, 120.0);
+  vC = aCol;
+}`;
+const FS_POINT = `#version 300 es
+precision highp float;
+in vec4 vC;
+out vec4 outColor;
+void main() {
+  vec2 q = gl_PointCoord - 0.5;
+  float d = length(q) * 2.0;
+  float a = smoothstep(1.0, 0.0, d);
+  outColor = vec4(vC.rgb * vC.a * a, 1.0);
+}`;
+
+function compile(gl, type, src) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(s);
+    gl.deleteShader(s);
+    throw new Error('GL shader: ' + log);
+  }
+  return s;
+}
+function program(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('GL link: ' + gl.getProgramInfoLog(p));
+  return p;
+}
+
+class GL3D {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.gl = null; this.ok = false; this.error = null;
+    this._meshes = new WeakMap();
+    this._pointBuf = null; this._points = [];
+    this._mode = 'main'; this._unit = M4.identity();
+    this._shadow = null; this._shadowOk = false;
+    try {
+      this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' });
+    } catch (e) { this.error = String(e && e.message || e); }
+    if (!this.gl) { this.error = this.error || 'WebGL2 unavailable'; return; }
+    try { this._init(); this.ok = true; } catch (e) { this.error = String(e && e.message || e); this.ok = false; }
+  }
+
+  _init() {
+    const gl = this.gl;
+    this.pMesh = program(gl, VS_MESH, FS_MESH);
+    this.pDepth = program(gl, VS_DEPTH, FS_DEPTH);
+    this.pSky = program(gl, VS_SKY, FS_SKY);
+    this.pPoint = program(gl, VS_POINT, FS_POINT);
+    this.u = {
+      mesh: this._uniforms(this.pMesh, ['uModel', 'uViewProj', 'uLightVP', 'uLightDir', 'uLightColor', 'uAmbient', 'uFogColor', 'uFogDensity', 'uCamPos', 'uShadowOn', 'uShadowMap']),
+      depth: this._uniforms(this.pDepth, ['uModel', 'uLightVP']),
+      sky: this._uniforms(this.pSky, ['uTop', 'uBottom', 'uGlow', 'uSunColor', 'uSunPos']),
+      point: this._uniforms(this.pPoint, ['uViewProj', 'uScale']),
+    };
+    this._skyVao = gl.createVertexArray();
+    gl.bindVertexArray(this._skyVao);
+    const sb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null);
+    this._pointVao = gl.createVertexArray();
+    this._pointBuf = gl.createBuffer();
+    gl.bindVertexArray(this._pointVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this._pointBuf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 32, 28);
+    gl.bindVertexArray(null);
+    // shadow map (1024² depth texture)
+    this._shadow = { tex: gl.createTexture(), fbo: gl.createFramebuffer() };
+    gl.bindTexture(gl.TEXTURE_2D, this._shadow.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, 1024, 1024, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this._shadow.fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, this._shadow.tex, 0);
+    gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+    this._shadowOk = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  _uniforms(prog, names) {
+    const o = {}; const gl = this.gl;
+    for (const n of names) o[n] = gl.getUniformLocation(prog, n);
+    return o;
+  }
+  resize(w, h) {
+    this.canvas.width = Math.round(w); this.canvas.height = Math.round(h);
+    if (this.gl) this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+  }
+  upload(mb) {
+    if (!this.ok || !mb || mb.count === 0) return null;
+    const gl = this.gl;
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    const data = new Float32Array(mb.count * 10);
+    for (let i = 0; i < mb.count; i++) {
+      const o = i * 10, p = i * 3, c = i * 4;
+      data[o] = mb.pos[p]; data[o + 1] = mb.pos[p + 1]; data[o + 2] = mb.pos[p + 2];
+      data[o + 3] = mb.nrm[p]; data[o + 4] = mb.nrm[p + 1]; data[o + 5] = mb.nrm[p + 2];
+      data[o + 6] = mb.col[c]; data[o + 7] = mb.col[c + 1]; data[o + 8] = mb.col[c + 2]; data[o + 9] = mb.col[c + 3];
+    }
+    const vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24);
+    const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(mb.idx), gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    const mesh = { vao, vbo, ibo, count: mb.idx.length, verts: mb.count };
+    this._meshes.set(mb, mesh);
+    return mesh;
+  }
+  mesh(mb) { return this._meshes.get(mb) || this.upload(mb); }
+
+  /**
+   * 一帧：阴影 pass（可选）→ 天空 → 主几何 → 点粒子。
+   * drawCb 会在两个 pass 中被调用，内部只需照常调用 gl.draw(mesh, model)。
+   * opts: { cam:{eye,target,fov,near,far}, sky:{top,bottom,glow,sunColor,sunPos},
+   *   light:{dir,color,ambient}, fog:{color,density}, shadow:{focus,range}|false }
+   */
+  frame(opts, drawCb) {
+    if (!this.ok) return false;
+    try {
+      this.error = null;
+      const gl = this.gl;
+      const w = this.canvas.width, h = this.canvas.height;
+      const cam = opts.cam || { eye: [0, 3, 8], target: [0, 1, 0], fov: 60, near: 0.1, far: 400 };
+      this.cam = cam;
+      this.view = M4.lookAt(cam.eye, cam.target, cam.up || [0, 1, 0]);
+      this.proj = M4.perspective(cam.fov || 60, w / Math.max(1, h), cam.near || 0.1, cam.far || 400);
+      this.viewProj = M4.mul(this.proj, this.view);
+      const light = opts.light || {};
+      let ld = light.dir || [0.45, 0.85, 0.35];
+      const ll = Math.hypot(ld[0], ld[1], ld[2]) || 1;
+      this.lightDir = [ld[0] / ll, ld[1] / ll, ld[2] / ll];
+      this.lightColor = parseColor(light.color || [1.05, 0.98, 0.9]);
+      this.ambient = parseColor(light.ambient || [0.36, 0.4, 0.5]);
+      this.fogColor = parseColor((opts.fog && opts.fog.color) || '#05070f');
+      this.fogDensity = opts.fog && opts.fog.density != null ? opts.fog.density : 0.009;
+      const sh = opts.shadow === false ? null : (opts.shadow || {});
+      this.shadowOn = !!sh && this._shadowOk;
+      this.lightVP = M4.identity();
+      if (this.shadowOn) {
+        const f = sh.focus || [0, 0, -10], R = sh.range || 24;
+        const ldir = this.lightDir;
+        const eyeL = [f[0] + ldir[0] * R * 1.7, (f[1] || 0) + ldir[1] * R * 1.7, f[2] + ldir[2] * R * 1.7];
+        this.lightVP = M4.mul(M4.ortho(-R, R, -R, R, 1, R * 4.5), M4.lookAt(eyeL, f, [0, 1, 0]));
+        gl.bindFramebuffer(gl.FRAMEBUFFER, this._shadow.fbo);
+        gl.viewport(0, 0, 1024, 1024);
+        gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+        gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(this.pDepth);
+        gl.uniformMatrix4fv(this.u.depth.uLightVP, false, this.lightVP);
+        this._mode = 'shadow';
+        if (drawCb) drawCb(0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+      // main pass
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, w, h);
+      gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+      gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
+      gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.depthMask(false);
+      // sky
+      const sky = opts.sky || {};
+      const cTop = parseColor(sky.top || this.fogColor), cBot = parseColor(sky.bottom || cTop);
+      gl.useProgram(this.pSky);
+      gl.uniform3f(this.u.sky.uTop, cTop[0], cTop[1], cTop[2]);
+      gl.uniform3f(this.u.sky.uBottom, cBot[0], cBot[1], cBot[2]);
+      const glow = parseColor(sky.glow || '#ffffff');
+      gl.uniform3f(this.u.sky.uGlow, glow[0], glow[1], glow[2]);
+      const sc = parseColor(sky.sunColor || '#ffe3a0');
+      gl.uniform3f(this.u.sky.uSunColor, sc[0], sc[1], sc[2]);
+      const sp = sky.sunPos || [0.72, 0.7];
+      gl.uniform2f(this.u.sky.uSunPos, sp[0], sp[1]);
+      gl.bindVertexArray(this._skyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+      // mesh
+      gl.useProgram(this.pMesh);
+      gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+      gl.uniformMatrix4fv(this.u.mesh.uViewProj, false, this.viewProj);
+      gl.uniformMatrix4fv(this.u.mesh.uLightVP, false, this.lightVP);
+      gl.uniform3f(this.u.mesh.uLightDir, this.lightDir[0], this.lightDir[1], this.lightDir[2]);
+      gl.uniform3f(this.u.mesh.uLightColor, this.lightColor[0], this.lightColor[1], this.lightColor[2]);
+      gl.uniform3f(this.u.mesh.uAmbient, this.ambient[0], this.ambient[1], this.ambient[2]);
+      gl.uniform3f(this.u.mesh.uFogColor, this.fogColor[0], this.fogColor[1], this.fogColor[2]);
+      gl.uniform1f(this.u.mesh.uFogDensity, this.fogDensity);
+      gl.uniform3f(this.u.mesh.uCamPos, cam.eye[0], cam.eye[1], cam.eye[2]);
+      gl.uniform1f(this.u.mesh.uShadowOn, this.shadowOn ? 1 : 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this._shadow.tex);
+      gl.uniform1i(this.u.mesh.uShadowMap, 0);
+      this._points.length = 0;
+      this._mode = 'main';
+      if (drawCb) drawCb(1);
+      // points
+      if (this._points.length) {
+        const arr = new Float32Array(this._points);
+        gl.useProgram(this.pPoint);
+        gl.uniformMatrix4fv(this.u.point.uViewProj, false, this.viewProj);
+        gl.uniform1f(this.u.point.uScale, (h / 720) * 7.5);
+        gl.bindVertexArray(this._pointVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this._pointBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+        gl.drawArrays(gl.POINTS, 0, this._points.length / 8);
+        gl.depthMask(true); gl.disable(gl.BLEND);
+        gl.bindVertexArray(null);
+      }
+      return true;
+    } catch (e) {
+      this.error = String(e && e.message || e);
+      try { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, null); } catch (e2) { /* ignore */ }
+      return false;
+    }
+  }
+  draw(mesh, model) {
+    if (!this.ok || !mesh) return;
+    const gl = this.gl;
+    if (this._mode === 'shadow') {
+      gl.uniformMatrix4fv(this.u.depth.uModel, false, model || this._unit);
+    } else {
+      gl.uniformMatrix4fv(this.u.mesh.uModel, false, model || this._unit);
+    }
+    gl.bindVertexArray(mesh.vao);
+    gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0);
+    gl.bindVertexArray(null);
+  }
+  point(x, y, z, color, size = 8, alpha = 1) {
+    if (this._mode !== 'main') return;
+    const c = parseColor(color);
+    this._points.push(x, y, z, c[0], c[1], c[2], alpha, size);
+  }
+}
+
+return { parseColor, mixColor, shade, cl, mix3, M4, MeshBuilder, GL3D };
+})();
+__m["js/glapp.js"] = (function(){
+/* =========================================================================
+ * glapp.js —— WebGL 3D 游戏壳层（v2.5）
+ *
+ * 复用 App 的存档/输入/场景状态/按钮系统；把 3D 画面渲染到独立的 WebGL2 画布，
+ * 再 drawImage 到主 Canvas2D，叠上标题/HUD/暂停/结算等 2D UI。
+ * 规则层提供：
+ *   - draw3D(gl, app)          在战斗中画 3D 世界（内部负责 gl.frame(cam/sky/light/shadow)）
+ *   - drawHUD(ctx, t)          2D HUD（可选，父类 App 用不到）
+ *   - debug() / result() 等与 2D 规则一致
+ * 模块导出 title3D(gl, app, t)：标题页 3D 场景（由 main.js 通过 opts.title3D 传入）
+ * ========================================================================= */
+const { App } = __m["js/app.js"];
+
+const { GL3D } = __m["js/gl3d.js"];
+
+const R = __m["js/render.js"];
+
+
+class GLApp extends App {
+  constructor(canvas, content, createRule, opts = {}) {
+    super(canvas, content, createRule, opts);
+    this.renderMode = 'webgl3d';
+    this.glCanvas = document.createElement('canvas');
+    this.glCanvas.width = this.W;
+    this.glCanvas.height = this.H;
+    this.gl3d = new GL3D(this.glCanvas);
+    // 3D 内部渲染分辨率：默认 0.82 倍（低多边形+抗锯齿，观感足够，SwiftShader 也能跑）；无头自动化用 0.5 倍换取 30fps+。
+    const lowPower = (typeof navigator !== 'undefined' && navigator.webdriver) || (typeof window !== 'undefined' && window.innerWidth * (window.devicePixelRatio || 1) < 900);
+    this.glScale = lowPower ? 0.5 : 0.82;
+    this.gl3d.resize(Math.max(320, Math.round(this.W * this.glScale)), Math.max(180, Math.round(this.H * this.glScale)));
+    this.title3D = (opts && opts.title3D) || null;
+    this._glWarned = false;
+  }
+
+  _blit() {
+    try { this.ctx.drawImage(this.glCanvas, 0, 0, this.W, this.H); } catch (e) { /* ignore */ }
+  }
+  _fallbackBg() {
+    const ctx = this.ctx, W = this.W, H = this.H, pal = (this.content.theme && this.content.theme.palette) || {};
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, (pal.sky && pal.sky[0]) || '#0b1020');
+    g.addColorStop(1, (pal.groundDark) || '#05070f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (!this._glWarned) {
+      this._glWarned = true;
+      R.text(ctx, 'WebGL2 不可用 · 3D 画面无法渲染', W / 2, H / 2, { size: 20, align: 'center', color: 'rgba(255,255,255,.6)' });
+    }
+  }
+
+  /** 画当前 3D 场景到 glCanvas 再 blit 到主 canvas */
+  _glTitle(dt) {
+    if (this.gl3d.ok && this.title3D) {
+      try { this.title3D(this.gl3d, this, this.demoT); } catch (e) { this.gl3d.error = String(e && e.message || e); }
+    }
+    if (this.gl3d.ok && !this.gl3d.error) this._blit(); else this._fallbackBg();
+  }
+  _glPlay() {
+    if (this.gl3d.ok && this.rule && typeof this.rule.draw3D === 'function') {
+      try { this.rule.draw3D(this.gl3d, this); } catch (e) { this.gl3d.error = String(e && e.message || e); }
+    }
+    if (this.gl3d.ok && !this.gl3d.error) this._blit(); else this._fallbackBg();
+  }
+
+  /* 比 App.render 多一层 WebGL：title / play / result 用 3D；菜单沿用 2D 页面 */
+  render(dt) {
+    const ctx = this.ctx, W = this.W, H = this.H;
+    this.layout.applyTransform(ctx);
+    ctx.clearRect(0, 0, W, H);
+    this.buttons = [];
+    if (this.scene === 'title') { this._glTitle(dt); this.drawTitle3D(ctx); }
+    else if (this.scene === 'play') { this._glPlay(); this.drawPlay3D(ctx); if (this.paused) this.drawPause(ctx); }
+    else if (this.scene === 'result') { this._glPlay(); this.drawResult(ctx); }
+    else if (this.scene === 'levels') this.drawLevels(ctx);
+    else if (this.scene === 'settings') this.drawSettings(ctx);
+    else if (this.scene === 'howto') this.drawHowto(ctx);
+    this.drawToasts(ctx);
+    this.fx.flashDraw(ctx, W, H);
+  }
+
+  /* 结算页父类会先画 drawBg（2D 场景）——3D 档不需要（已由 _glPlay 画好） */
+  drawBg() { /* no-op for WebGL */ }
+
+  drawTitle3D(ctx) {
+    const W = this.W, H = this.H, P = this.portrait;
+    // 可读性：顶部与底部各压一层渐变（中间的 3D 主视觉保留）
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(4,6,14,.72)'); g.addColorStop(0.32, 'rgba(4,6,14,.10)'); g.addColorStop(0.68, 'rgba(4,6,14,.18)'); g.addColorStop(1, 'rgba(4,6,14,.84)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const titleSize = Math.min(W * 0.082, 90);
+    const ty = P ? H * 0.135 : H * 0.135;
+    ctx.save();
+    ctx.font = `900 ${titleSize}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = titleSize * 0.13; ctx.strokeStyle = 'rgba(4,6,14,.85)'; ctx.lineJoin = 'round';
+    ctx.strokeText(this.content.title, W / 2, ty);
+    const tg = ctx.createLinearGradient(0, ty - titleSize / 2, 0, ty + titleSize / 2);
+    tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.55, '#ffe9a8'); tg.addColorStop(1, '#ffc35c');
+    ctx.fillStyle = tg; ctx.fillText(this.content.title, W / 2, ty);
+    ctx.restore();
+    R.text(ctx, this.content.tagline || this.content.subtitle || '', W / 2, ty + titleSize * 0.72, {
+      size: Math.min(P ? 19 : 22, W * 0.02), color: 'rgba(255,255,255,.86)', align: 'center', weight: 600, shadow: 'rgba(0,0,0,.7)', shadowBlur: 8,
+    });
+    if (this.content.dimension === '3d') {
+      R.text(ctx, 'WEBGL 3D · 实时渲染', W / 2, ty - titleSize * 0.9, { size: 12, align: 'center', color: 'rgba(160,230,255,.78)', weight: 700 });
+    }
+    const bw = Math.min(W * (P ? 0.62 : 0.30), 420), bh = Math.min(80, H * 0.115);
+    const bx = W / 2 - bw / 2, by = P ? H * 0.54 : H * 0.665;
+    const nextId = Math.min(this.save.data.unlocked || 1, (this.content.levels || []).length || 1);
+    const label = (this.save.data.totalClears || 0) > 0 ? `继续游戏 · 第${nextId}关` : '开始游戏';
+    this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, label, () => this.startLevel(nextId), { size: Math.min(28, bh * 0.38) });
+    const sw = Math.min(W * (P ? 0.26 : 0.15), 190), sh = Math.min(52, H * 0.078), gap = 14;
+    const y2 = by + bh + (P ? 24 : 16);
+    const labels = [['关卡', () => this.go('levels')], ['玩法', () => this.go('howto')], ['设置', () => this.go('settings')]];
+    const totalW = labels.length * sw + (labels.length - 1) * gap;
+    labels.forEach(([lb, fn], i) => {
+      const x = W / 2 - totalW / 2 + i * (sw + gap);
+      this.mkButton(ctx, { x, y: y2, w: sw, h: sh }, lb, fn, {
+        fill1: 'rgba(255,255,255,.20)', fill2: 'rgba(255,255,255,.10)', color: '#fff', stroke: 'rgba(255,255,255,.35)', size: Math.min(20, sh * 0.4),
+      });
+    });
+    R.text(ctx, 'WebGL 2 · 程序化 3D · 本地存档', W / 2, H - (P ? 36 : 16), { size: 12, color: 'rgba(255,255,255,.45)', align: 'center', weight: 500 });
+  }
+
+  drawPlay3D(ctx) {
+    const W = this.W, H = this.H, rule = this.rule;
+    if (!rule) return;
+    const intro = Math.max(0, Math.min(1, 1 - this.sceneT / 1.6));
+    if (intro > 0) {
+      const lv = (this.content.levels || []).find((l) => l.id === this.levelId) || {};
+      ctx.globalAlpha = Math.min(1, intro * 1.6);
+      R.text(ctx, `第 ${this.levelId} 关`, W / 2, H * 0.14, { size: 20, align: 'center', color: 'rgba(255,255,255,.8)', weight: 700, stroke: 'rgba(0,0,0,.55)' });
+      R.text(ctx, lv.name || '', W / 2, H * 0.14 + 32, { size: 32, align: 'center', color: '#fff', stroke: 'rgba(0,0,0,.6)' });
+      ctx.globalAlpha = 1;
+    }
+    if (typeof rule.drawHUD === 'function') rule.drawHUD(ctx, this.demoT);
+    // 暂停按钮（最后画，保证可点）
+    const pr = { x: W - 74, y: 16, w: 56, h: 56 };
+    R.panel(ctx, pr.x, pr.y, pr.w, pr.h, { r: 14, fill: 'rgba(10,14,24,.62)', stroke: 'rgba(255,255,255,.2)' });
+    R.icon(ctx, 'pause', pr.x + pr.w / 2, pr.y + pr.h / 2, 22, '#fff');
+    this.buttons.push({ r: pr, fn: () => this.setPaused(true), label: '暂停', id: 'pause' });
+  }
+}
+
+return { GLApp };
+})();
+__m["js/content.js"] = (function(){
+/* =========================================================================
+ * content.js —— 全部玩法内容数据（由「游戏工坊」生成，可直接手改）
+ * 主题：极光雪原 · 基因：ring3d · 关卡：10
+ * 改完运行：node tools/build-single.mjs && node tools/check.mjs
+ * ========================================================================= */
+
+const CONTENT = {
+  "slug": "ring3d-1di2dng",
+  "genre": "ring3d",
+  "dimension": "3d",
+  "renderer": "webgl",
+  "title": "极光穿环",
+  "subtitle": "极光雪原 · 极光使者的冒险",
+  "tagline": "驾驶星梭穿过一个个悬浮光环：拖动或方向键操控，穿过环心得分，避开环外，在时限内完成目标。",
+  "orientation": "landscape",
+  "config": {
+    "seed": 2993186716,
+    "maxLevel": 10,
+    "orientation": "landscape"
+  },
+  "theme": {
+    "id": "aurora",
+    "name": "极光雪原",
+    "mood": "night",
+    "keywords": [
+      "极光",
+      "雪",
+      "冰原",
+      "北极",
+      "冰川",
+      "雪原",
+      "aurora",
+      "arctic",
+      "ice",
+      "snow",
+      "极夜"
+    ],
+    "palette": {
+      "sky": [
+        "#061326",
+        "#0f3a4a"
+      ],
+      "ground": "#1c3a48",
+      "groundDark": "#0a1e2c",
+      "accent": "#5cffd6",
+      "accent2": "#9d7bff",
+      "hero": "#d9f6ff",
+      "hero2": "#4b8ca8",
+      "enemy": "#6f7bd6",
+      "enemy2": "#2e356e",
+      "gold": "#ffe58a",
+      "danger": "#ff6b8a",
+      "ok": "#7bffb0",
+      "ui": "rgba(6,18,30,.88)",
+      "ui2": "rgba(92,255,214,.16)",
+      "ink": "#04101c",
+      "text": "#ffffff"
+    },
+    "music": {
+      "root": -12,
+      "scale": [
+        0,
+        2,
+        5,
+        7,
+        9
+      ],
+      "tempo": 82
+    },
+    "vocab": {
+      "hero": [
+        "雪狐",
+        "猎手",
+        "雪灵",
+        "旅人",
+        "极光使者",
+        "驯鹿骑士"
+      ],
+      "enemy": [
+        "冰狼",
+        "雪怪",
+        "寒鸦",
+        "冰晶兽",
+        "霜妖",
+        "冰蟒"
+      ],
+      "boss": [
+        "极光巨兽",
+        "永冻王",
+        "冰龙",
+        "霜之女皇"
+      ],
+      "building": [
+        "冰屋",
+        "瞭望塔",
+        "极光台",
+        "驯鹿棚",
+        "温泉",
+        "冰桥"
+      ],
+      "item": [
+        "冰晶",
+        "雪花",
+        "极光石",
+        "毛皮",
+        "冰灯",
+        "琥珀",
+        "鱼干",
+        "雪莲"
+      ],
+      "place": [
+        "极光谷",
+        "雪松林",
+        "冰湖",
+        "永冻峰",
+        "驯鹿坡",
+        "星夜原"
+      ],
+      "power": [
+        "极光斩",
+        "冰封",
+        "极光雨",
+        "霜环",
+        "雪崩",
+        "星辉"
+      ],
+      "currency": "冰晶"
+    }
+  },
+  "chapters": [
+    {
+      "name": "极光谷",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "雪松林",
+      "levels": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "冰湖",
+      "levels": [
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "name": "极光谷 · 星环",
+      "chapter": 1,
+      "boss": false,
+      "need": 6,
+      "ringCount": 8,
+      "spacing": 15.5,
+      "speed": 13.6,
+      "timeLimit": 15,
+      "radius": 1.95,
+      "wobble": 2.1,
+      "seed": 138
+    },
+    {
+      "id": 2,
+      "name": "雪松林 · 极光带",
+      "chapter": 1,
+      "boss": false,
+      "need": 7,
+      "ringCount": 9,
+      "spacing": 15.9,
+      "speed": 14,
+      "timeLimit": 16,
+      "radius": 1.91,
+      "wobble": 2.18,
+      "seed": 269
+    },
+    {
+      "id": 3,
+      "name": "冰湖 · 星尘道",
+      "chapter": 1,
+      "boss": false,
+      "need": 8,
+      "ringCount": 10,
+      "spacing": 16.2,
+      "speed": 14.4,
+      "timeLimit": 17,
+      "radius": 1.87,
+      "wobble": 2.26,
+      "seed": 400
+    },
+    {
+      "id": 4,
+      "name": "永冻峰 · 光环回廊",
+      "chapter": 1,
+      "boss": false,
+      "need": 9,
+      "ringCount": 11,
+      "spacing": 16.6,
+      "speed": 14.9,
+      "timeLimit": 18,
+      "radius": 1.84,
+      "wobble": 2.33,
+      "seed": 531
+    },
+    {
+      "id": 5,
+      "name": "驯鹿坡 · 天穹之门",
+      "chapter": 2,
+      "boss": false,
+      "need": 10,
+      "ringCount": 12,
+      "spacing": 16.9,
+      "speed": 15.3,
+      "timeLimit": 19,
+      "radius": 1.8,
+      "wobble": 2.41,
+      "seed": 662
+    },
+    {
+      "id": 6,
+      "name": "星夜原 · 星环",
+      "chapter": 2,
+      "boss": false,
+      "need": 10,
+      "ringCount": 12,
+      "spacing": 17.3,
+      "speed": 15.7,
+      "timeLimit": 19,
+      "radius": 1.76,
+      "wobble": 2.49,
+      "seed": 793
+    },
+    {
+      "id": 7,
+      "name": "极光谷 · 极光带",
+      "chapter": 2,
+      "boss": false,
+      "need": 11,
+      "ringCount": 13,
+      "spacing": 17.6,
+      "speed": 16.1,
+      "timeLimit": 20,
+      "radius": 1.72,
+      "wobble": 2.57,
+      "seed": 924
+    },
+    {
+      "id": 8,
+      "name": "雪松林 · 星尘道",
+      "chapter": 2,
+      "boss": false,
+      "need": 12,
+      "ringCount": 14,
+      "spacing": 18,
+      "speed": 16.6,
+      "timeLimit": 21,
+      "radius": 1.69,
+      "wobble": 2.64,
+      "seed": 1055
+    },
+    {
+      "id": 9,
+      "name": "冰湖 · 光环回廊",
+      "chapter": 3,
+      "boss": false,
+      "need": 13,
+      "ringCount": 15,
+      "spacing": 18.3,
+      "speed": 17,
+      "timeLimit": 22,
+      "radius": 1.65,
+      "wobble": 2.72,
+      "seed": 1186
+    },
+    {
+      "id": 10,
+      "name": "终章 · 天穹之门",
+      "chapter": 3,
+      "boss": true,
+      "need": 13,
+      "ringCount": 15,
+      "spacing": 18.7,
+      "speed": 17.4,
+      "timeLimit": 22,
+      "radius": 1.61,
+      "wobble": 2.8,
+      "seed": 1317
+    }
+  ],
+  "defs": {
+    "passFactor": 0.8,
+    "comboBonus": 20,
+    "startCombo": 0
+  },
+  "help": {
+    "goal": "驾驶雪狐的星梭，在时限内穿过 13 个星环。擦边或漏掉星环不扣血，但会拖慢进度、少拿分。",
+    "controls": [
+      "鼠标 / 手指在屏幕上拖动：星梭会飞向指尖",
+      "方向键 / WASD：微调位置（自动向前飞行）",
+      "穿过光环中心得分；连续穿环有连击加成",
+      "时间用完前完成目标即可通关；Esc / P 暂停"
+    ],
+    "tips": [
+      "下一枚星环会发光提示方向：提前把星梭挪到环心",
+      "不要只看环——前 2 枚环就能看出节奏",
+      "连击越多分越高，三星需要几乎不落空"
+    ]
+  },
+  "resultKillLabel": "穿环",
+  "saveDefaults": {}
+};
+
+return { CONTENT };
+})();
+__m["js/rules/ring3d.js"] = (function(){
+/* =========================================================================
+ * rules/ring3d.js —— 3D 星环飞行（WebGL 3D 规则 + 3D 场景）
+ * 自动向前飞行；拖动/方向键操控星梭，穿过悬浮光环；时限内达成目标环数。
+ * ========================================================================= */
+const { RNG } = __m["js/core.js"];
+
+const { MeshBuilder, M4, parseColor, mixColor, shade } = __m["js/gl3d.js"];
+
+const R = __m["js/render.js"];
+
+
+const BOUND_X = 3.15, BOUND_Y0 = 0.72, BOUND_Y1 = 4.6;
+
+function palOf(theme) {
+  const p = (theme && theme.palette) || {};
+  const g = (x, d) => parseColor(x || d);
+  const sky0 = (p.sky && p.sky[0]) || '#05081a', sky1 = (p.sky && p.sky[1]) || '#152448';
+  return {
+    skyTop: mixColor(sky0, '#04050d', 0.45), skyBottom: mixColor(sky1, '#0c142a', 0.25),
+    accent: g(p.accent, '#5ce1ff'), accent2: g(p.accent2, '#ff7ad9'), gold: g(p.gold, '#ffe066'),
+    hero: g(p.hero, '#9fe8ff'), hero2: g(p.hero2, '#3f8fb8'), danger: g(p.danger, '#ff5d5d'), ok: g(p.ok, '#5cffb0'),
+    ink: g(p.ink, '#050a1a'), ground: g(p.ground, '#12283a'),
+    planet: mixColor(g(p.accent2, '#ff7ad9'), sky0, 0.52), rock: mixColor(g(p.ground, '#12283a'), '#41518a', 0.35),
+  };
+}
+function skyOf(pal) { return { top: pal.skyTop, bottom: pal.skyBottom, glow: mixColor(pal.accent, pal.skyBottom, 0.5), sunColor: mixColor(pal.gold, '#ffffff', 0.65), sunPos: [0.76, 0.68] }; }
+function lightOf() { return { dir: [0.32, 0.86, 0.4], color: [1.3, 1.2, 1.08], ambient: [0.58, 0.62, 0.78] }; }
+function fogOf(pal) { return { color: mixColor(pal.skyBottom, pal.ink, 0.3), density: 0.0075 }; }
+function hashF(i) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+function css(c) { if (typeof c === 'string') return c; const a = parseColor(c); return `rgb(${Math.round(a[0] * 255)},${Math.round(a[1] * 255)},${Math.round(a[2] * 255)})`; }
+
+/* ---------- 场景几何 ---------- */
+function skyScene(gl, pal) {
+  const mb = new MeshBuilder();
+  // 远处大行星 + 行星环
+  mb.sphere(-17, 11, -78, 11, pal.planet, { seg: 22, rings: 14, sy: 1, em: 0.12 });
+  mb.torus(-17, 11, -78, 15.5, 0.55, mixColor(pal.gold, pal.accent, 0.35), { seg: 40, tube: 6, em: 0.45, rotX: 1.12 });
+  mb.torus(-17, 11, -78, 18.6, 0.22, mixColor(pal.accent, pal.ink, 0.2), { seg: 40, tube: 4, em: 0.35, rotX: 1.12 });
+  // 低位云海 / 星原
+  mb.box(0, -8, -120, 260, 2, 360, mixColor(pal.skyBottom, pal.ink, 0.35), { em: 0.02 });
+  for (let i = 0; i < 34; i++) {
+    const f = hashF(i * 2.37 + 5.1), g = hashF(i * 7.13 + 1.7);
+    const x = (i % 2 ? 1 : -1) * (7 + f * 22), y = -2 + g * 9, z = -(8 + hashF(i * 3.7) * 150);
+    const h = 2 + f * 6;
+    mb.octa(x, y, z, 0.7 + g * 1.5, mixColor(pal.rock, pal.accent, 0.14), { sy: 1.6, em: 0.16 });
+    mb.cone(x + 1.2, y - 1.2, z + 1, 1 + f * 1.3, h, 6, mixColor(pal.rock, '#1b2544', 0.5), { em: 0.04 });
+  }
+  // 起点的引路柱
+  for (const x of [-4.8, 4.8]) {
+    mb.cylinder(x, -2, 6, 0.5, 0.2, 7.2, 8, mixColor(pal.rock, pal.accent, 0.45), { em: 0.15 });
+    mb.octa(x, 5.5, 6, 0.55, pal.accent, { sy: 1.7, em: 0.72 });
+    mb.torus(x, 5.5, 6, 0.95, 0.07, pal.gold, { seg: 22, tube: 5, em: 0.72 });
+  }
+  return gl.upload(mb);
+}
+function ringMesh(gl, core, rim, em) {
+  const mb = new MeshBuilder();
+  mb.torus(0, 0, 0, 1, 0.075, core, { seg: 32, tube: 8, em });
+  mb.torus(0, 0, 0, 1.14, 0.032, rim, { seg: 32, tube: 5, em: Math.min(0.95, em + 0.15) });
+  // 环上的四个方向标（菱形），帮助辨认环心
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; mb.octa(Math.cos(a) * 1.0, Math.sin(a) * 1.0, 0, 0.12, rim, { sy: 1.7, em: 0.8 }); }
+  return gl.upload(mb);
+}
+function shipMesh(gl, pal) {
+  const mb = new MeshBuilder();
+  const b = mixColor(pal.hero, '#cfe9ff', 0.25), d = shade(pal.hero2, 0.95);
+  mb.octa(0, 0, 0, 0.36, b, { sy: 2.1, em: 0.22 });
+  mb.box(0.5, 0, 0, 0.66, 0.06, 0.46, d, { em: 0.12, ry: 0.15 });
+  mb.box(-0.5, 0, 0, 0.66, 0.06, 0.46, d, { em: 0.12, ry: -0.15 });
+  mb.box(0.92, 0, 0.16, 0.2, 0.16, 0.32, pal.accent, { em: 0.6 });
+  mb.box(-0.92, 0, 0.16, 0.2, 0.16, 0.32, pal.accent, { em: 0.6 });
+  mb.sphere(0, 0.2, -0.1, 0.15, pal.accent2, { seg: 8, rings: 5, em: 0.8 });
+  mb.cylinder(0, -0.86, 0, 0.15, 0.2, 0.3, 8, pal.accent2, { em: 0.85 });
+  return gl.upload(mb);
+}
+function sceneMeshes(gl, pal) {
+  return {
+    skyScene: skyScene(gl, pal),
+    ring: ringMesh(gl, pal.accent, mixColor(pal.accent, '#ffffff', 0.25), 0.62),
+    ringPass: ringMesh(gl, pal.ok, '#ffffff', 0.8),
+    ringMiss: ringMesh(gl, pal.danger, pal.accent2, 0.4),
+    ship: shipMesh(gl, pal),
+  };
+}
+
+/* ------------------------------ 标题 3D 场景 ------------------------------ */
+function title3D(gl, app, t) {
+  const pal = palOf(app.content.theme);
+  if (!app._ring3dTitle) app._ring3dTitle = sceneMeshes(gl, pal);
+  const M = app._ring3dTitle;
+  const a = Math.sin(t * 0.16) * 0.5;
+  const eye = [Math.sin(a) * 3.6, 4.25 + Math.sin(t * 0.3) * 0.25, 6.4 + Math.cos(a) * 1.8];
+  gl.frame({
+    cam: { eye, target: [0, 2.55, -16], fov: 58, near: 0.2, far: 260 },
+    sky: skyOf(pal), light: lightOf(), fog: fogOf(pal), shadow: false,
+  }, () => {
+    gl.draw(M.skyScene);
+    const ringPos = [[0.0, 2.66, -12.5, 2.72], [5.6, 4.2, -27, 2.1], [-6.2, 1.3, -41, 1.9]];
+    ringPos.forEach((p, i) => {
+      const [x, y, z, sc] = p;
+      gl.draw(M.ring, M4.mulAll(M4.translate(x, y, z), M4.rotY(Math.sin(t * 0.7 + i) * 0.12), M4.rotX(-0.05), M4.scale(sc, sc, sc)));
+      for (let k = 0; k < 8; k++) { const ang = t * 0.8 + k * Math.PI / 4; gl.point(x + Math.cos(ang) * sc * 1.14, y + Math.sin(ang) * sc * 1.14, z, i % 2 ? pal.gold : pal.accent, 14, 0.42); }
+    });
+    const sx = Math.sin(t * 0.7) * 0.8, sy = 2.38 + Math.sin(t * 1.3) * 0.18;
+    gl.draw(M.ship, M4.mulAll(M4.translate(sx, sy, -6.9), M4.rotZ(Math.cos(t * 0.7) * 0.25), M4.rotX(-Math.PI / 2), M4.scale(0.86, 0.86, 0.86)));
+    for (let i = 0; i < 30; i++) {
+      const f = hashF(i * 1.77 + 0.4), g = hashF(i * 3.93);
+      gl.point((f - 0.5) * 34, 1 + g * 15, -4 - hashF(i * 5.1) * 70, i % 3 ? pal.accent : pal.gold, 5 + f * 5, 0.4);
+    }
+  });
+}
+
+/* ------------------------------ 规则 ------------------------------ */
+function createRule(svc) {
+  const { content, level } = svc;
+  const pal = palOf(content.theme);
+  const NEED = level.need || 6, COUNT = level.ringCount || NEED + 2, SPEED = level.speed || 15;
+  const RADIUS = level.radius || 1.8;
+  const TIME_LIMIT = level.timeLimit || 30;
+
+  function makeRings() {
+    const rng = new RNG('ring3d:' + (content.slug || 'r') + ':' + (level.id || 1) + ':' + (level.seed || 0));
+    const rings = [];
+    let z = 15, x = 0, y = 2.4;
+    const amp = level.wobble || 2.2;
+    for (let i = 0; i < COUNT; i++) {
+      const side = i % 2 ? 1 : -1;
+      // 左右交替 + 上下交替，且必须明显偏离屏幕中央：不操作只停在 (0,2.4) 是穿不过去的
+      let tx = side * (1.9 + rng.next() * 1.0), ty = (i % 2 ? 3.45 : 1.45) + (rng.next() - 0.5) * 0.5;
+      x = Math.max(-2.85, Math.min(2.85, x * 0.18 + tx * 0.82));
+      y = Math.max(1.2, Math.min(4.05, y * 0.18 + ty * 0.82));
+      rings.push({ i, x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), radius: RADIUS * (0.94 + rng.next() * 0.1), state: 'idle', pulse: 0 });
+      z += (level.spacing || 16) * (0.9 + rng.next() * 0.2);
+    }
+    return rings;
+  }
+
+  let glc = null;
+  const rule = {
+    status: 'playing',
+    init() {
+      rule._st = {
+        t: 0, time: 0, s: 0, x: 0, y: 2.4, tx: 0, ty: 2.4, roll: 0,
+        rings: makeRings(), passed: 0, missed: 0, combo: 0, bestCombo: 0, score: 0,
+        status: 'playing', parts: [], trail: [], trailT: 0, flash: 0, finishSent: false, botT: 0,
+        lastX: 0,
+      };
+      rule.status = 'playing'; rule._glReady = false;
+      return rule;
+    },
+    update(dt) {
+      const st = rule._st; if (!st) return;
+      if (st.status !== 'playing') { st.doneT = (st.doneT || 0) + dt; updateParts(st, dt); return; }
+      st.t += dt; st.time += dt;
+      const prevS = st.s;
+      st.s += SPEED * dt;
+      const k = Math.min(1, dt * 5.4);
+      const ox = st.x, oy = st.y;
+      st.x += (st.tx - st.x) * k; st.y += (st.ty - st.y) * k;
+      st.roll = Math.max(-0.55, Math.min(0.55, (st.x - ox) * 2.2));
+      // 尾迹
+      st.trailT += dt;
+      if (st.trailT > 0.028) {
+        st.trailT = 0; st.trail.push({ x: st.x, y: st.y, z: st.s, t: st.time });
+        if (st.trail.length > 28) st.trail.shift();
+      }
+      // 穿越判定
+      for (const r of st.rings) {
+        if (r.state !== 'idle') continue;
+        if (prevS <= r.z && st.s >= r.z) {
+          const d = Math.hypot(st.x - r.x, st.y - r.y);
+          const pass = d <= r.radius * 0.84;
+          r.state = pass ? 'passed' : 'missed'; r.pulse = 1;
+          if (pass) {
+            st.passed += 1; st.combo += 1; st.bestCombo = Math.max(st.bestCombo, st.combo);
+            st.score += 100 + Math.min(100, st.combo * 10); sfx(st, 'coin'); st.flash = 1;
+            addBurst(st, r.x, r.y, r.z, pal.gold, 16);
+            if (st.combo === 4 || st.combo === 8) { try { svc.toast && svc.toast(st.combo + ' 连击！'); } catch (e) {} }
+          } else {
+            st.missed += 1; st.combo = 0; sfx(st, 'hit');
+            addBurst(st, st.x, st.y, r.z, pal.danger, 10);
+          }
+        }
+      }
+      if (st.flash > 0) st.flash = Math.max(0, st.flash - dt * 2.2);
+      for (const r of st.rings) if (r.pulse > 0) r.pulse = Math.max(0, r.pulse - dt * 1.6);
+      updateParts(st, dt);
+      // 结束判定
+      const lastZ = st.rings.length ? st.rings[st.rings.length - 1].z : 10;
+      const allDone = st.rings.every((r) => r.state !== 'idle');
+      if (allDone && st.s > lastZ + 3) { st.status = st.passed >= NEED ? 'won' : 'lost'; finish(st); return; }
+      if (st.time >= TIME_LIMIT) { st.status = st.passed >= NEED ? 'won' : 'lost'; finish(st); return; }
+      if (st.passed >= NEED) {
+        // 已达成目标：仍可继续飞完剩余环拿更高分；飞到末尾自动结束
+        if (st.s > lastZ + 3) { st.status = 'won'; finish(st); return; }
+      }
+      rule.status = st.status;
+    },
+    pointer(kind, x, y, key) {
+      const st = rule._st; if (!st || st.status !== 'playing') return;
+      if (kind === 'down' || kind === 'move') {
+        if (x == null) return;
+        const W = svc.W || 1280, H = svc.H || 720;
+        st.tx = Math.max(-BOUND_X, Math.min(BOUND_X, ((x / W) - 0.5) * 6.4));
+        st.ty = Math.max(BOUND_Y0, Math.min(BOUND_Y1, 1.0 + (1 - y / H) * 3.8));
+      } else if (kind === 'key') {
+        const k = String(key || '').toLowerCase();
+        if (k === 'arrowleft' || k === 'a') st.tx = Math.max(-BOUND_X, st.tx - 0.5);
+        else if (k === 'arrowright' || k === 'd') st.tx = Math.min(BOUND_X, st.tx + 0.5);
+        else if (k === 'arrowup' || k === 'w') st.ty = Math.min(BOUND_Y1, st.ty + 0.45);
+        else if (k === 'arrowdown' || k === 's') st.ty = Math.max(BOUND_Y0, st.ty - 0.45);
+      }
+    },
+    bot(dt) {
+      const st = rule._st; if (!st || st.status !== 'playing') return;
+      st.botT += dt; if (st.botT < 0.035) return; st.botT = 0;
+      let next = null;
+      for (const r of st.rings) if (r.state === 'idle') { next = r; break; }
+      if (!next) { st.tx = 0; st.ty = 2.4; return; }
+      st.tx = next.x; st.ty = next.y;
+    },
+    result() {
+      const st = rule._st || {};
+      const win = st.status === 'won';
+      const stars = !win ? 0 : st.missed === 0 ? 3 : st.missed === 1 ? 2 : 1;
+      const timeLeft = Math.max(0, TIME_LIMIT - (st.time || 0));
+      const score = (st.score || 0) + Math.round(timeLeft * 6) + stars * 120;
+      return { win, stars, score, time: st.time || 0, kills: st.passed || 0, passed: st.passed || 0, missed: st.missed || 0, bestCombo: st.bestCombo || 0 };
+    },
+    debug() {
+      const st = rule._st || {};
+      const next = (st.rings || []).find((r) => r.state === 'idle');
+      return { s: Math.round(st.s || 0), passed: st.passed || 0, need: NEED, total: COUNT, missed: st.missed || 0, combo: st.combo || 0, timeLeft: +(Math.max(0, TIME_LIMIT - (st.time || 0))).toFixed(1), x: +(st.x || 0).toFixed(2), y: +(st.y || 0).toFixed(2), next: next ? next.i : -1, status: st.status };
+    },
+    draw3D(gl, app) {
+      const st = rule._st; if (!st) return;
+      if (!rule._glReady) { rule._gl = sceneMeshes(gl, pal); rule._glReady = true; }
+      const M = rule._gl;
+      const eye = [st.x * 0.36, 2.9 + st.y * 0.2, -st.s + 6.4];
+      const target = [st.x * 0.46, 1.95 + st.y * 0.3, -st.s - 11.5];
+      gl.frame({
+        cam: { eye, target, fov: 66, near: 0.2, far: 260 },
+        sky: skyOf(pal), light: lightOf(), fog: fogOf(pal), shadow: false,
+      }, () => {
+        gl.draw(M.skyScene);
+        // 星环
+        for (const r of st.rings) {
+          if (r.z < st.s - (r.state === 'idle' ? 0.2 : 0.6) || r.z > st.s + 100) continue;
+          const mesh = r.state === 'passed' ? M.ringPass : r.state === 'missed' ? M.ringMiss : M.ring;
+          const pulse = r.pulse ? 1 + r.pulse * 0.08 : 1;
+          const spin = r.state === 'idle' ? Math.sin(st.t * 0.8 + r.i) * 0.1 : 0;
+          gl.draw(mesh, M4.mulAll(M4.translate(r.x, r.y, -r.z), M4.rotY(spin), M4.scale(r.radius * pulse, r.radius * pulse, r.radius * pulse)));
+          if (r.state === 'idle') {
+            const col = r.i === (st.rings.find((x) => x.state === 'idle') || {}).i ? pal.gold : pal.accent;
+            for (let k = 0; k < 8; k++) {
+              const a = st.t * 0.7 + k * Math.PI / 4;
+              gl.point(r.x + Math.cos(a) * r.radius * 1.14, r.y + Math.sin(a) * r.radius * 1.14, -r.z, col, 13, 0.42);
+            }
+            gl.point(r.x, r.y, -r.z, col, 26, 0.2);
+          }
+        }
+        // 星梭
+        gl.draw(M.ship, M4.mulAll(M4.translate(st.x, st.y, -st.s), M4.rotZ(st.roll), M4.rotX(-Math.PI / 2), M4.scale(0.82, 0.82, 0.82)));
+        // 引擎光
+        gl.point(st.x - 0.14, st.y, -st.s + 0.92, pal.accent, 20, 0.8);
+        gl.point(st.x + 0.14, st.y, -st.s + 0.92, pal.accent2, 20, 0.7);
+        // 尾迹
+        for (let i = 0; i < st.trail.length; i++) {
+          const p = st.trail[i], f = i / st.trail.length;
+          gl.point(p.x, p.y, -p.z + 0.9, i % 2 ? pal.accent : pal.accent2, 12 * f + 3, 0.3 * f);
+        }
+        // 星空
+        for (let i = 0; i < 64; i++) {
+          const fx = (hashF(i * 1.71 + 2.1) - 0.5) * 70, fy = 0.5 + hashF(i * 4.3) * 20, fz = -((hashF(i * 6.1) * 120 + 10) % 150);
+          const zz = -st.s + 12 + fz;
+          if (zz < -st.s - 100) continue;
+          gl.point(fx, fy, zz, i % 4 === 0 ? pal.gold : i % 3 === 0 ? pal.accent2 : pal.accent, 4 + hashF(i * 2.9) * 9, 0.38 + hashF(i * 9.1) * 0.4);
+        }
+        // 粒子
+        for (const p of st.parts) gl.point(p.x, p.y, -p.z, p.c, p.size, Math.max(0, p.life / p.max) * 0.9);
+        // 穿环瞬间的屏幕中央闪点
+        if (st.flash > 0) gl.point(st.x, st.y, -st.s - 1.2, pal.gold, 46 * st.flash + 8, 0.5 * st.flash);
+      });
+    },
+    drawHUD(ctx, t) {
+      const st = rule._st; if (!st) return;
+      const W = svc.W || 1280, H = svc.H || 720;
+      const g = ctx.createLinearGradient(0, 0, 0, 100);
+      g.addColorStop(0, 'rgba(4,6,14,.78)'); g.addColorStop(1, 'rgba(4,6,14,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, 112);
+      R.text(ctx, `第 ${level.id} 关 · ${level.name || ''}`, 22, 24, { size: 19, color: '#fff', stroke: 'rgba(0,0,0,.55)' });
+      R.text(ctx, `穿过 ${st.passed} / ${NEED} 个星环`, 22, 53, { size: 15, color: 'rgba(255,255,255,.82)', weight: 700 });
+      const bx = 22, by = 70, bw = Math.min(300, W * 0.3), bh = 8;
+      R.roundRect(ctx, bx, by, bw, bh, 4); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill();
+      R.roundRect(ctx, bx, by, Math.max(4, bw * Math.min(1, st.passed / NEED)), bh, 4); ctx.fillStyle = css(pal.ok); ctx.fill();
+      // 时间
+      const left = Math.max(0, TIME_LIMIT - st.time);
+      R.text(ctx, `${left.toFixed(1)}s`, W - 96, 28, { size: 22, color: left < 6 ? '#ff8a8a' : '#ffe9a8', align: 'right', weight: 800 });
+      R.text(ctx, '剩余时间', W - 96, 58, { size: 12, color: 'rgba(255,255,255,.55)', align: 'right', weight: 600 });
+      if (st.combo >= 2) R.text(ctx, `${st.combo} 连击`, W / 2, 56, { size: 22, color: css(pal.gold), align: 'center', weight: 800, stroke: 'rgba(0,0,0,.5)' });
+      if (st.time < 8) {
+        ctx.globalAlpha = Math.max(0, Math.min(1, (8 - st.time) / 2));
+        R.text(ctx, '拖动 / 方向键操控星梭，穿过发光星环的中心', W / 2, H - 30, { size: 15, color: 'rgba(255,255,255,.78)', align: 'center', weight: 600 });
+        ctx.globalAlpha = 1;
+      }
+    },
+  };
+
+  function sfx(st, name) { try { svc.audio && svc.audio.sfx && svc.audio.sfx(name); } catch (e) {} }
+  function addBurst(st, x, y, z, color, n) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, r = Math.random();
+      st.parts.push({ x: x + Math.cos(a) * r * 1.2, y: y + Math.sin(a) * r * 1.2, z: z + (Math.random() - 0.5) * 0.6, vx: Math.cos(a) * (1 + Math.random() * 2.6), vy: Math.sin(a) * (1 + Math.random() * 2.6), vz: 0, life: 0.4 + Math.random() * 0.3, max: 0.7, c: color, size: 8 + Math.random() * 7 });
+    }
+  }
+  function updateParts(st, dt) {
+    for (let i = st.parts.length - 1; i >= 0; i--) {
+      const p = st.parts[i]; p.life -= dt; if (p.life <= 0) { st.parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vx *= 0.97; p.vy *= 0.97;
+    }
+    if (st.parts.length > 90) st.parts.splice(0, st.parts.length - 90);
+  }
+  function finish(st) { st.finishSent = true; try { svc.finish && svc.finish(rule.result()); } catch (e) {} rule.status = st.status; }
+  return rule;
+}
+
+return { title3D, createRule };
+})();
+__m["js/main.js"] = (function(){
+/* 入口：创建 App；HTML 下自动绑定启动遮罩，Cocos/其它宿主通过 bootGame 复用 */
+const { App } = __m["js/app.js"];
+
+const { GLApp } = __m["js/glapp.js"];
+
+const { CONTENT } = __m["js/content.js"];
+
+const RULE = __m["js/rules/ring3d.js"];
+
+
+const createRule = RULE.createRule;
+
+/** 创建一个游戏实例（宿主无关）。canvas 可为真实 canvas 或 Cocos 宿主的固定视口代理 */
+function bootGame(canvas, opts = {}) {
+  const is3d = CONTENT.dimension === '3d' || CONTENT.renderer === 'webgl';
+  const app = is3d
+    ? new GLApp(canvas, CONTENT, createRule, { ...opts, title3D: RULE.title3D || null })
+    : new App(canvas, CONTENT, createRule, opts);
+  app.mount();
+  return app;
+}
+
+/** HTML/DOM 环境入口：找 #game 画布、显示启动遮罩、暴露 window.__game */
+function bootDom() {
+  if (typeof document === 'undefined') return null;
+  const canvas = document.getElementById('game');
+  if (!canvas) return null;
+  const app = bootGame(canvas);
+  window.__game = app;
+  const boot = document.getElementById('boot');
+  function hideBoot() {
+    if (boot && boot.parentNode) {
+      boot.classList.add('hide');
+      setTimeout(() => { try { boot.remove(); } catch (e) {} }, 420);
+    }
+    app.begin();
+  }
+  if (boot) boot.addEventListener('pointerdown', hideBoot, { once: true });
+  window.addEventListener('pointerdown', () => app.begin(), { once: true });
+  return app;
+}
+
+// 仅在存在 #game 的 DOM 页面自动启动（单文件/工程版）；Cocos 内由宿主调用 bootGame
+if (typeof document !== 'undefined' && document.getElementById('game')) bootDom();
+
+return { bootGame, bootDom };
+})();
+})();
+
+</script>
+</body>
+</html>

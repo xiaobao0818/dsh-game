@@ -1,7 +1,8 @@
 # 小宝游戏引擎 · Xiaobao Game Engine
 
 > **一句话或一份资料 → 一款完整可玩、可编辑、可构建、可验收的三引擎游戏。**
-> **v2.4 三引擎可选**：**HTML5 / JavaScript 单文件**（默认 · 首推首版原型与实时预览）、**Cocos Creator 3.8 原生工程**（场景 / Prefab / 组件 / 序列化属性）、**Godot 4.8 / GDScript 原生工程**（新：逐关仿真 + 真机截图 + Web 导出 + 工作台实测可玩）。
+> **v2.5 新：WebGL 3D 直接开发 + AI 引导 2.0** —— 真 3D 星轨跑酷 / 星环飞行 / 叠叠高，2D 弹球打砖块，4 套新题材；AI 引导变成「7 步路线 → 全流程体检 → 现在就做这一件事」的新手向导（规则引擎降级也给完整引导）。
+> **三引擎可选**：**HTML5 / JavaScript 单文件**（默认 · 首推首版原型与实时预览）、**Cocos Creator 3.8 原生工程**（场景 / Prefab / 组件 / 序列化属性）、**Godot 4.8 / GDScript 原生工程**（逐关仿真 + 真机截图 + Web 导出 + 工作台实测可玩；原生支持 merge / hook）。
 > 自带验收：逐关机器人仿真（bot 全通关 + 摆烂反例）→ 引擎构建/加载 → 真机或浏览器截图 → 24 道交付门禁。**选型建议见 [docs/ENGINE-CHOICE.md](docs/ENGINE-CHOICE.md)。**
 
 这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 **11 个模型工具**、`/xb-game` 命令、一个随包 skill，以及 **v2.3「星夜工作台」右侧栏实时游戏工作台**（`client.js`）。
@@ -23,7 +24,7 @@
   - **界面**：自建「星夜工作台」设计系统（深空靛蓝 + 星云光晕 + 玻璃卡片 + 暖金点缀；深/浅双主题）；容器查询自适应分屏/全屏/窄栏；新 BrandMark 与插件图标；功能地图（6 大能力 + 快捷键）；自绘工程下拉、录制菜单、提示气泡；选区卡片/视频窗口/引导 Hero 全量重做；
   - **实时预览**：右侧栏里看当前游戏（HTML 源码直出 / Cocos 构建产物），自动演示、状态栏 FPS、源码/构建变化自动刷新、`⌥⌘↩` 全屏大画面；
   - **选区 → AI 修改**：点选按钮/元素或拖拽框选任意区域，从实时画面裁剪截图，写一句要求即可「放入输入框」「发送给 AI 修改」或「**AI 直接改**」（构建模型精确改源码 → 完整验收 → 失败自动回滚）；
-  - **AI 开发引导**：5 个智能体并行评审（关卡/系统/玩家/美术/QA，附真实截图）+ 制作人综合 → 3–5 个带证据/步骤/风险/可直接执行 prompt 的方案；工具完成、源码/构建变化、快改、录视频后**自动评审**，失败有规则引擎降级并明确标注；
+  - **AI 开发引导 2.0（v2.5）**：5 个智能体并行评审 + 制作人综合 → 3–5 个带证据/步骤/风险/可直接执行 prompt 的方案（每个方案还有大白话 `plain` / 做完能得到什么 / 大概多久 / 做完怎么检查）；结果新增 `review.guide`：**7 步开发路线「你现在在这里」→ 6 维全流程大白话体检 → 现在最值得做的一件事 → 术语人话词典**；规则引擎降级也给完整引导；工具完成、源码/构建变化、快改、录视频后**自动评审**；
   - **视频与 AI 审片**：录制 5–12 秒真实游戏画面 → MP4/GIF/海报/3×2 分镜；多模态模型看画面+验收数据给评分/返工结论/问题/建议。
 
 ![v2.3 星夜工作台：全屏预览 + 多智能体开发引导](evidence/v2.3/screenshots/01-preview-and-director-wide.jpg)
@@ -41,6 +42,32 @@
 ![合成塔防 · 标题](samples/tower-merge/shots/cocos-title.png)
 ![合成塔防 · 战斗](samples/tower-merge/shots/cocos-play.png)
 ![深海钩爪 · 战斗](samples/hook-salvage/shots/cocos-play.png)
+
+## v2.5 新：WebGL 3D 直接开发 + AI 引导 2.0
+
+### 3D 直接开发（HTML5 / WebGL2，零依赖）
+- **零依赖 WebGL2 渲染器** `engine/base/js/gl3d.js`：透视相机、平行光 + 环境光 + 雾、1024² 实时阴影（4-tap PCF 半影）、渐变天空 + 太阳辉光、加色点粒子（星尘/光晕/拖尾）、程序化几何（box / cylinder / cone / sphere / torus / octa）；静态世界合并成 1 个 draw call。无 Three.js、无模型/贴图/外链，单文件仍零外部请求。
+- **`GLApp` 3D 壳层** `engine/base/js/glapp.js`：独立 WebGL2 画布先渲染 3D → `drawImage` 到主 Canvas2D → 再叠 2D 标题 / HUD / 暂停 / 结算。完整复用 App 的存档、输入、音频、按钮命中、`window.__game`；**game_check / bot / 预览 / 视频 / 选区修改整条链路可复用**。
+- **3 个 3D 基因（各 10 关）**：
+  - `runner3d` **3D 星轨跑酷**：三车道高速冲刺 + 跳跃路障 + 躲星柱 + 金币 + 能量；`← →` 变道、`↑/空格` 跳；带金框拱门、灯柱、远山、终点光环、拖尾与阴影。
+  - `ring3d` **3D 星环飞行**：拖动 / 方向键操控星梭，穿环心得分、连击、时限内达成目标；大行星 + 行星环 + 浮空水晶 + 发光 torus 星环。
+  - `stack3d` **3D 叠叠高**：等方块摆到塔顶正中时放下；完美不缩边、连击加分，放歪缩边，太偏掉落；镜头随塔高拉远。
+- **2D 新基因** `brick` **弹球打砖块**（竖屏 15 关；挡板角度反弹 / 反死球 / 反卡死 / bot 主动打斜线），以及 **4 套新题材**：`ink` 水墨山河、`sakura` 樱夜和风、`steampunk` 蒸汽朋克、`aurora` 极光雪原（共 **14 套题材**、**10 个基因**：7 个 2D + 3 个 3D）。
+- **实测（examples/07–10）**：`game_check` 全部 pass；bot 10/10、10/10、10/10、15/15；摆烂 0；无头 Chrome 60fps（3D 阴影开启）；单文件 ~130–150KB。`node engine/forge.mjs genres` 可见 `dimension/renderer/htmlOnly`；`game_plan` 返回 `dimension: "3d" | "2d"`、`renderer`。
+- **边界**：3D 基因目前**仅 HTML5/WebGL2**（Cocos/Godot 3D 运行时在路线图；非 html 引擎会返回 `E_ENGINE_GENRE` 并说明）。详解：[docs/WEBGL-3D.md](docs/WEBGL-3D.md)。
+
+### AI 引导 2.0（面向第一次做游戏的人）
+- 评审结果新增 `review.guide`：**7 步开发路线**（想清楚 → 做出能玩的第一版 → 做够关卡 → 打磨画面 → 新手引导 → 试玩修问题 → 上线准备）「你现在在这里」、**6 维全流程体检**（能玩吗 / 内容够吗 / 会报错吗 / 新玩家看得懂吗 / 第一眼好看吗 / 离发布还差什么，全部好/还行/要补/没验 + 大白话解释）、**现在最值得做的一件事**（为什么先做它 / 2–3 步怎么做 / 做完怎么算成了 / 大概多久 / 一键复制给 AI）、**术语翻译成人话**。
+- 方案卡新增 `plain`（大白话）/ `whatYouGet`（做完能得到什么）/ `time`（大概多久）/ `doneWhen`（做完怎么检查）；5 个角色与制作人的提示词都要求「说人话，黑话要括号解释」；`buildGuide` 是纯确定性函数，**规则引擎降级也有完整通俗引导**（`heuristicReview` 一并重写为新人语气）。
+- 详解：[docs/AI-GUIDE-2.md](docs/AI-GUIDE-2.md)；UI 实拍与记录：[evidence/v2.5/README.md](evidence/v2.5/README.md)。
+
+| 3D 星轨跑酷（runner3d） | 3D 星环飞行（ring3d） |
+|---|---|
+| ![星轨快跑](evidence/v2.5/shots/02-runner-play.png) | ![极光穿环](evidence/v2.5/shots/04-ring-play.png) |
+| **3D 叠叠高（stack3d）** | **弹球打砖块（brick · 2D）** |
+| ![樱夜叠高](evidence/v2.5/shots/06-stack-play.png) | ![齿轮砖阵](evidence/v2.5/shots/08-brick-play.png) |
+
+> 4 个新样例：`examples/07-webgl-runner`《星轨快跑》/ `examples/08-webgl-ring`《极光穿环》/ `examples/09-webgl-stack`《樱夜叠高》/ `examples/10-steam-brick`《齿轮砖阵》。全部 `game_check` 通过，bot 全通关、摆烂 0，浏览器截图与真实 FPS 均通过。
 
 ## v2.4 新：Godot 4.8 / GDScript 原生运行时
 

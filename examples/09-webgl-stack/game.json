@@ -1,0 +1,52 @@
+{
+  "generator": "dsh-game-studio",
+  "version": 1,
+  "slug": "stack3d-115sujs",
+  "title": "樱夜叠高",
+  "subtitle": "樱夜和风 · 浪人的冒险",
+  "tagline": "在 3D 高塔上叠方块：等移动的方块和塔顶对齐时放下，越准越稳；完美对齐不缩边，叠到目标层数通关。",
+  "genre": "stack3d",
+  "theme": "sakura",
+  "themeName": "樱夜和风",
+  "orientation": "landscape",
+  "levels": 10,
+  "seed": 2246992552,
+  "brief": "做一个3D叠高堆塔游戏，10关横屏，樱夜和风",
+  "plan": {
+    "theme": "sakura",
+    "themeReason": "sakura(3) / city(1)",
+    "genre": "stack3d",
+    "genreReason": "叠高,堆塔",
+    "title": "樱夜叠高",
+    "levels": 10,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "html",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "dimension": "3d",
+    "renderer": "webgl",
+    "htmlOnly": true,
+    "scope": "minimal"
+  },
+  "createdAt": "2026-12-15T11:09:08.334Z"
+}

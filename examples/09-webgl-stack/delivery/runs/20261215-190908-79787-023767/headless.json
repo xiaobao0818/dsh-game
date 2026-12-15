@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack",
+  "page": "delivery/runs/20261215-190908-79787-023767/staging/dist/樱夜叠高.html",
+  "errors": [],
+  "warnings": [],
+  "diag": {
+    "ok": true,
+    "scene": "play",
+    "level": 3,
+    "status": "playing",
+    "fps": 60,
+    "W": 1280,
+    "H": 720,
+    "portrait": false,
+    "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+    },
+    "buttons": [
+      {
+        "w": 56,
+        "h": 56,
+        "disabled": false
+      }
+    ],
+    "minButtonH": 56,
+    "rule": {
+      "placed": 0,
+      "target": 9,
+      "perfect": 0,
+      "combo": 0,
+      "topWidth": 2.45,
+      "movingX": -1.71,
+      "topX": 0,
+      "status": "playing"
+    },
+    "save": {
+      "unlocked": 1,
+      "stars": 0,
+      "totalClears": 0,
+      "settings": {
+        "music": true,
+        "sfx": true,
+        "haptic": true,
+        "lowfx": false
+      }
+    }
+  },
+  "steps": [],
+  "shots": {
+    "play.png": {
+      "file": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack/delivery/runs/20261215-190908-79787-023767/shots/play.png",
+      "bytes": 272853
+    }
+  },
+  "durationMs": 3873
+}

@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "project": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick",
+  "page": "delivery/runs/20261215-190951-79887-ae48a1/staging/dist/齿轮砖阵.html",
+  "errors": [],
+  "warnings": [],
+  "diag": {
+    "ok": true,
+    "scene": "play",
+    "level": 3,
+    "status": "playing",
+    "fps": 60,
+    "W": 720,
+    "H": 1280,
+    "portrait": true,
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+    },
+    "buttons": [
+      {
+        "w": 56,
+        "h": 56,
+        "disabled": false
+      }
+    ],
+    "minButtonH": 56,
+    "rule": {
+      "cleared": 0,
+      "total": 21,
+      "lives": 3,
+      "ballX": null,
+      "ballY": null,
+      "ballVX": 0,
+      "ballVY": 0,
+      "paddleX": 360,
+      "waiting": true,
+      "status": "playing"
+    },
+    "save": {
+      "unlocked": 1,
+      "stars": 0,
+      "totalClears": 0,
+      "settings": {
+        "music": true,
+        "sfx": true,
+        "haptic": true,
+        "lowfx": false
+      }
+    }
+  },
+  "steps": [],
+  "shots": {
+    "play.png": {
+      "file": "/Volumes/张小宝/202612/dsh-game/examples/10-steam-brick/delivery/runs/20261215-190951-79887-ae48a1/shots/play.png",
+      "bytes": 334702
+    }
+  },
+  "durationMs": 3874
+}

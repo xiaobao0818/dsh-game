@@ -6,13 +6,30 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 # 小宝游戏引擎 · 作业手册
 
 一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及实时工作台（v2.2 功能 + v2.3「星夜工作台」界面）的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
-支持三种运行时（用 `game_plan` 可看 `engineOptions` / `engineGenreSupport`，**默认与首推都是 HTML5/JS**）：
+**v2.5 新**：**WebGL 3D 直接开发**（`runner3d` 3D 星轨跑酷 / `ring3d` 3D 星环飞行 / `stack3d` 3D 叠叠高；零依赖 WebGL2 渲染器：实时阴影、雾、粒子、程序化几何；HTML5 独占，Cocos/Godot 原生 3D 在路线图）＋ **2D 弹球打砖块 `brick`** ＋ 4 套新题材（水墨山河 / 樱夜和风 / 蒸汽朋克 / 极光雪原，共 14 套；共 10 个基因）。**AI 引导 2.0**：`game_director` 的 review 里新增 `guide`（7 步路线定位 / 6 维全流程大白话体检 / 现在最值得做的一件事 / 术语人话）；每个方案新增 `plain / whatYouGet / time / doneWhen`。读 [`docs/WEBGL-3D.md`](../../docs/WEBGL-3D.md)、[`docs/AI-GUIDE-2.md`](../../docs/AI-GUIDE-2.md)。
 
-- **HTML5 / JavaScript（默认 · 首推原型与实时预览）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；最快迭代，支持完整实时预览 / 选区 AI 改 / 视频审片 / 逐关仿真。
+支持三种运行时（用 `game_plan` 可看 `engineOptions` / `engineGenreSupport` / `dimension` / `renderer`，**默认与首推都是 HTML5/JS**）：
+
+- **HTML5 / JavaScript（默认 · 首推原型与实时预览）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas2D 程序化美术 + WebAudio 合成 + localStorage 存档；v2.5 起 3D 基因用 WebGL2，仍零外链）；最快迭代，支持完整实时预览 / 选区 AI 改 / 视频审片 / 逐关仿真。当前 7 个 2D 基因（horde / merge / sort / survivor / hook / idle / brick）＋ 3 个 3D 基因（runner3d / ring3d / stack3d）。
 - **Cocos Creator 3.8**：生成可打开的 Cocos 工程（场景/TS 脚本/项目配置齐全），与 HTML 版共用同一套内容与规则，可用 Cocos CLI 构建 Web/Android/iOS/鸿蒙（`bash tools/build-web.sh`）。
 - **Godot 4.8 / GDScript（v2.4 新）**：真实 `project.godot` + `main.tscn` + GDScript 规则/视图工程；含 headless 逐关机器人仿真（`tools/godot_sim.gd`）、真机标题/战斗截图、Godot Web 导出（`build/web/`，thread_support=false，无需 COOP/COEP；可进工作台 iframe 预览）、`godot-check.json`；**原生当前支持 merge / hook 两个基因**（与 cocos-native 对齐，其它基因请先用 HTML5）。
 
 三种目标都保留可编辑的多文件工程（内容表与规则分离）；Godot 档同一份 `content.json` 直接由 `buildNativeContent` 生成。
+
+### v2.5 速查：3D 与新 2D 基因
+
+| 用户说法 | 基因 | 备注 |
+|---|---|---|
+| 3D 跑酷 / 极速跑 / 三车道冲刺 | `runner3d` | 横屏 10 关；`←→` 变道、`↑/空格` 跳；HTML5 WebGL2 |
+| 3D 穿环 / 星环飞行 / 滑翔穿越 | `ring3d` | 横屏 10 关；拖动/方向键操控；`--theme aurora` 很搭 |
+| 3D 叠高 / 叠叠乐 / 堆塔平衡 | `stack3d` | 横屏 10 关；点击/空格放下；完美连击 |
+| 打砖块 / 弹球 / 挡板 | `brick` | 竖屏 15 关；拖动挡板 + 点击发射 |
+| 水墨 / 樱夜和风 / 蒸汽朋克 / 极光 | `--theme ink|sakura|steampunk|aurora` | 所有 2D/3D 基因通用；共 14 套题材 |
+
+- 3D 基因只支持 `engine=html`（`htmlOnly: true`）；`game_forge --engine godot|cocos` 会返回 `E_ENGINE_GENRE` 并解释边界。`game_plan` 的 `dimension` 为 `"3d"` 或 `"2d"`；`game_genres` 含 `renderer/htmlOnly`。
+- 3D 自检用 `game_check`（无头 Chrome 默认加 `--enable-unsafe-swiftshader`；**不要**额外强制 `--use-angle=swiftshader`，2D 会掉到 ~12fps）；3D 页面正常 60fps。**不要**在 `game_check` 之外假设 WebGL 在所有环境都可用来做验收。
+- 3D 截图/自动演示：`game_video` 录制或 `game_preview capture`；标题页可 `headless --eval "window.__game.begin(); document.getElementById('boot')?.remove()"` 后截屏。
+
 
 ## 1. 什么时候用哪个工具
 
@@ -29,7 +46,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 | "上线前检查/手机能不能玩" | `game_check({dir})`，看 `shots/` 截图与 `check-report.json` |
 | "生成的新游戏打不开/不好玩" | 先 `game_check` 拿到失败项，再按 §10 的坑排查 |
 | "打开实时预览 / 在右边看游戏 / 选一块让它改" | 顶栏「🎮 游戏」打开右侧栏工作台；或 `game_preview({action:"status"|"projects"|"select_project"|"last_selection"|"capture"})`；用户做了选区（选区卡片/配置）时按 §1.9 的选区约定处理 |
-| "下一步做什么 / 给我几个优化方案 / 评审一下" | `game_director({action:"review", dir?, focus?})`（多智能体 5 角色+制作人，约 40–60s）；或读 `game_director({action:"latest"})`；面板里「采用并执行」的方案会以用户消息形式发来 |
+| "下一步做什么 / 给我几个优化方案 / 评审一下 / 我现在做到哪一步了" | `game_director({action:"review", dir?, focus?})`（多智能体 5 角色+制作人，约 40–60s）；或读 `game_director({action:"latest"})`；返回含 `guide`（7 步路线 / 6 维体检 / nextStep / 术语人话），先看 `guide.stage` 与 `guide.nextStep` 再用通俗语言回答，不要堆术语；面板里「采用并执行」的方案会以用户消息形式发来 |
 | "录一段演示视频 / 看看视频有什么问题" | `game_video({action:"record", dir?, level?, seconds?, review?})` → `game_video({action:"review", videoId?})`；视频在 `<工程>/videos/<id>/` |
 | "就改这一块 / 把暂停按钮放大 / 按选区直接改" | 优先 `game_ai_edit({instruction, dir?, selectionId?, dryRun?})`（不经过对话直接改+验收+失败回滚）；复杂/涉及数值走 `game_spec` 或对话修改 |
 

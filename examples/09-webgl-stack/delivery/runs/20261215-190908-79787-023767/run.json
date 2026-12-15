@@ -1,0 +1,71 @@
+{
+  "runId": "20261215-190908-79787-023767",
+  "command": "forge",
+  "engine": "html",
+  "argv": [
+    "forge",
+    "--brief",
+    "做一个3D叠高堆塔游戏，10关横屏，樱夜和风",
+    "--dir",
+    "examples/09-webgl-stack",
+    "--genre",
+    "stack3d",
+    "--theme",
+    "sakura",
+    "--levels",
+    "10",
+    "--orientation",
+    "landscape",
+    "--title",
+    "樱夜叠高",
+    "--check"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/examples/09-webgl-stack",
+  "startedAt": "2026-12-15T11:09:08.328Z",
+  "endedAt": "2026-12-15T11:09:12.331Z",
+  "status": "pass",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [
+    {
+      "path": "dist/樱夜叠高.html",
+      "type": "file"
+    }
+  ],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "html",
+    "title": "樱夜叠高",
+    "delivery": {
+      "status": "pass",
+      "missing": [],
+      "failures": []
+    },
+    "singleFile": "dist/樱夜叠高.html",
+    "checks": [
+      {
+        "name": "data",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "singlefile",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      }
+    ]
+  },
+  "failures": []
+}
