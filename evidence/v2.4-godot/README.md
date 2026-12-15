@@ -30,6 +30,7 @@
 | [04-workbench-godot-web-play.jpg](04-workbench-godot-web-play.jpg) | 同工作台内**点击「开始游戏」后进入第 1 关实时游玩**（HUD：得分 0/180、时间 01:16、体力 3/3） |
 | [07-godot-web-hub-hook-title.png](07-godot-web-hub-hook-title.png) · [08-godot-web-hub-merge-title.png](08-godot-web-hub-merge-title.png) | 通过 hub `/p/<id>/`（shell + Godot Web build）无头 Chrome 截的标题；验证 `thread_support=false`、无 COOP/COEP、`application/wasm` + `.pck` 正常加载 |
 | [09-preview-capture-hook-title.png](09-preview-capture-hook-title.png) | `game_preview({action:'capture'})` 对 Godot 工程写出的 720×1280 无头截图（Godot Web shell → 标题） |
+| [10-plugin-detail-v2.4.0.jpg](10-plugin-detail-v2.4.0.jpg) | DSH 插件详情页实拍：`v2.4.0` 徽章 + 三引擎新描述（含 Godot 4.8）+ 实时 3D 概念演示《星陨之门》 |
 
 ## 3. 数据 / 配置快照
 
