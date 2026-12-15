@@ -1,0 +1,86 @@
+{
+  "runId": "20261215-182555-36368-2b04aa",
+  "command": "forge",
+  "engine": "godot",
+  "argv": [
+    "forge",
+    "--brief",
+    "做一个合成塔防，横屏 8 关，糖果童话",
+    "--dir",
+    "samples/godot-tower-merge",
+    "--engine",
+    "godot",
+    "--genre",
+    "merge",
+    "--levels",
+    "8",
+    "--orientation",
+    "landscape",
+    "--theme",
+    "candy",
+    "--title",
+    "糖果森林合成记"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/samples/godot-tower-merge",
+  "startedAt": "2026-12-15T10:25:55.299Z",
+  "endedAt": "2026-12-15T10:26:03.395Z",
+  "status": "pass",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "godot",
+    "title": "糖果森林合成记",
+    "delivery": {
+      "status": "pass",
+      "failures": [],
+      "missing": []
+    },
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass",
+        "msg": "Godot 4.8 工程 · merge · 1280×720 · content.json 可读"
+      },
+      {
+        "name": "environment",
+        "status": "pass",
+        "msg": "Godot 4.8（/Applications/Godot.app/Contents/MacOS/Godot）"
+      },
+      {
+        "name": "parse",
+        "status": "pass",
+        "msg": "Godot headless：project.godot/main.tscn 加载通过，无脚本错误"
+      },
+      {
+        "name": "web-export",
+        "status": "pass",
+        "msg": "Godot Web 导出 build/web（9 文件 / 45.7 MiB，3374ms；thread_support=false）"
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": "机器人逐关 8/8 通关；摆烂 0/8 通关（1091ms）"
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": "Godot 真机渲染：标题 + 战斗截图（1280×720，87.0 FPS；warmup 40s）"
+      },
+      {
+        "name": "build",
+        "status": "pass",
+        "msg": "Godot 4.8 工程（36 文件 / 16620 KB，免构建；export via Godot）"
+      },
+      {
+        "name": "audit",
+        "status": "pass",
+        "msg": "证据：bot 全通关 / 摆烂 0 通关 / 真机截图"
+      }
+    ]
+  },
+  "failures": []
+}

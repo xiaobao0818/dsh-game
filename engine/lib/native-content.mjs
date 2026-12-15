@@ -64,7 +64,7 @@ export function mergeLevelFromRow(row, index, total, R) {
     boss,
     grid: layout.grid,
     path: layout.path,
-    startGold: Math.round(num(row.startGold, 120)),
+    startGold: Math.round(num(row.startGold, 120 + index * 10)),
     baseHp: Math.round(num(row.baseHp, 20)),
     baseHpMax: Math.round(num(row.baseHp, 20)),
     placeCost: Math.round(num(raw['放置价格'], rules['economy.placeCost'] != null ? rules['economy.placeCost'] : 20)),

@@ -196,7 +196,7 @@ function heuristicReview({ project, facts, id, trigger, focus }) {
   if (audit && audit.status === 'fail') problems.push({ problem: '独立审计发现问题', evidence: (audit.checks || []).filter((c) => c.status === 'fail').map((c) => c.id).join(',') || 'audit fail', severity: 'high' });
   if (audit && audit.status === 'incomplete') problems.push({ problem: '独立审计有未评估项（常见原因：缺规格 / 缺证据）', evidence: (audit.checks || []).filter((c) => c.status === 'unevaluated').map((c) => c.id).join(',') || 'audit incomplete', severity: 'medium' });
   if (!facts.spec) problems.push({ problem: '没有 design/game-spec.json：无法做规格↔内容对账与需求追溯', evidence: 'audit A0-spec unevaluated', severity: 'medium' });
-  if (!r || !r.runId) problems.push({ problem: '没有最近一次验收报告（cocos-check/check-report）', evidence: '缺少 check 证据', severity: 'medium' });
+  if (!r || !r.runId) problems.push({ problem: '没有最近一次验收报告（check 报告）', evidence: '缺少 check 证据', severity: 'medium' });
   const ls = facts.levelStats;
   if (ls) {
     if (ls.avgSeconds != null && ls.avgSeconds < 20) problems.push({ problem: `单关平均仅 ${ls.avgSeconds}s，节奏偏短、策略空间容易不足`, evidence: `levelStats avg=${ls.avgSeconds}s（${ls.count} 关）`, severity: 'medium' });
@@ -219,7 +219,7 @@ function heuristicReview({ project, facts, id, trigger, focus }) {
   };
   const highProblems = sortedProblems.filter((p) => p.severity === 'high');
   if (highProblems.length) {
-    addOpt('质量', '先修验收红灯：' + highProblems[0].problem.slice(0, 16), '把未通过/未完成项清零，恢复可发布状态', '验收红线未过时，继续加内容会放大风险。', highProblems.slice(0, 3).map((p) => p.problem + '（' + p.evidence + '）'), ['按证据定位失败检查项', '修复后跑 game_check（含浏览器+审计）', '确认门禁全绿并记录 runId'], 'S', 'high', '修复可能牵动其他检查，需回归', ['production/GATES.md', 'cocos-check.json'], `请先修复当前工程验收红灯：${highProblems.map((p) => p.problem).join('；')}。定位证据后修复，运行 game_build 与 game_check（不跳过浏览器和审计），确认门禁通过；最后汇报改了什么与验证结果。`);
+    addOpt('质量', '先修验收红灯：' + highProblems[0].problem.slice(0, 16), '把未通过/未完成项清零，恢复可发布状态', '验收红线未过时，继续加内容会放大风险。', highProblems.slice(0, 3).map((p) => p.problem + '（' + p.evidence + '）'), ['按证据定位失败检查项', '修复后跑 game_check（含浏览器+审计）', '确认门禁全绿并记录 runId'], 'S', 'high', '修复可能牵动其他检查，需回归', ['production/GATES.md', 'check 报告'], `请先修复当前工程验收红灯：${highProblems.map((p) => p.problem).join('；')}。定位证据后修复，运行 game_build 与 game_check（不跳过浏览器和审计），确认门禁通过；最后汇报改了什么与验证结果。`);
   }
   if (ls && ls.slowest && ls.slowest.length) {
     const slow = ls.slowest[0]; const fast = (ls.fastest || [])[0];

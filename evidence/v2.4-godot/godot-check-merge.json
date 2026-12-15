@@ -1,0 +1,246 @@
+{
+  "runtime": "godot-gdscript",
+  "engine": "godot",
+  "runId": "20261215-183406-37048-74c78d",
+  "startedAt": "2026-12-15T10:34:06.890Z",
+  "endedAt": "2026-12-15T10:34:15.375Z",
+  "ok": true,
+  "delivery": {
+    "status": "pass",
+    "failures": [],
+    "missing": []
+  },
+  "checks": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "msg": "Godot 4.8 工程 · merge · 1280×720 · content.json 可读"
+    },
+    {
+      "name": "environment",
+      "status": "pass",
+      "msg": "Godot 4.8（/Applications/Godot.app/Contents/MacOS/Godot）"
+    },
+    {
+      "name": "parse",
+      "status": "pass",
+      "msg": "Godot headless：project.godot/main.tscn 加载通过，无脚本错误"
+    },
+    {
+      "name": "web-export",
+      "status": "pass",
+      "msg": "Godot Web 导出 build/web（12 文件 / 45.9 MiB，3746ms；thread_support=false）"
+    },
+    {
+      "name": "sim",
+      "status": "pass",
+      "msg": "机器人逐关 8/8 通关；摆烂 0/8 通关（1015ms）"
+    },
+    {
+      "name": "browser",
+      "status": "pass",
+      "msg": "Godot 真机渲染：标题 + 战斗截图（1280×720，209.9 FPS；warmup 39s）"
+    },
+    {
+      "name": "build",
+      "status": "pass",
+      "msg": "Godot 4.8 工程（37 文件 / 16626 KB，免构建；export via Godot）"
+    },
+    {
+      "name": "audit",
+      "status": "pass",
+      "msg": "证据：bot 全通关 / 摆烂 0 通关 / 真机截图"
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "stats": {
+    "structure": {
+      "ok": true,
+      "missing": [],
+      "genre": "merge",
+      "design": {
+        "w": 1280,
+        "h": 720
+      }
+    },
+    "godot": {
+      "bin": "/Applications/Godot.app/Contents/MacOS/Godot",
+      "version": "4.8",
+      "raw": "4.8.stable.official.6b1d9928d"
+    },
+    "parse": {
+      "ok": true,
+      "code": 0,
+      "log": "/logs/godot-parse.log"
+    },
+    "webExport": {
+      "ok": true,
+      "ms": 3746,
+      "files": 12,
+      "bytes": 48107946,
+      "outDir": "build/web",
+      "error": null
+    },
+    "sim": {
+      "levels": [
+        {
+          "id": 1,
+          "name": "第 1 关",
+          "status": "won",
+          "seconds": 54.5,
+          "score": 240,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 2,
+          "name": "第 2 关",
+          "status": "won",
+          "seconds": 50.5,
+          "score": 271,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 3,
+          "name": "第 3 关",
+          "status": "won",
+          "seconds": 52.6,
+          "score": 302,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 4,
+          "name": "第 4 关",
+          "status": "won",
+          "seconds": 52.9,
+          "score": 333,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 5,
+          "name": "第 5 关",
+          "status": "won",
+          "seconds": 54,
+          "score": 364,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 6,
+          "name": "第 6 关",
+          "status": "won",
+          "seconds": 53.3,
+          "score": 395,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 7,
+          "name": "第 7 关",
+          "status": "won",
+          "seconds": 55.9,
+          "score": 426,
+          "stars": 3,
+          "idleStatus": "lost"
+        },
+        {
+          "id": 8,
+          "name": "第 8 关",
+          "status": "won",
+          "seconds": 69.6,
+          "score": 484,
+          "stars": 3,
+          "idleStatus": "lost"
+        }
+      ],
+      "wins": 8,
+      "total": 8,
+      "seeds": 1,
+      "idleWins": 0,
+      "idleTotal": 8,
+      "ms": 1015
+    },
+    "browser": {
+      "status": "pass",
+      "attempted": true,
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "scene": "play",
+      "fps": 209.9,
+      "shots": [
+        "shots/godot-title.png",
+        "shots/godot-play.png"
+      ],
+      "warmup": 39,
+      "playState": {
+        "baseHp": 20,
+        "buffGiven": 2,
+        "buffRecycled": 0,
+        "enemies": 8,
+        "gold": 6,
+        "kills": 1,
+        "leaks": 0,
+        "merges": 4,
+        "score": 13,
+        "spawned": 9,
+        "status": "playing",
+        "time": 39.9,
+        "totalEnemies": 9,
+        "units": 2,
+        "waves": 2
+      },
+      "title": {
+        "ok": true,
+        "bytes": 133820
+      },
+      "play": {
+        "ok": true,
+        "bytes": 69130
+      },
+      "sha256": {
+        "title": "0ee16a9fe6cb31f190127ccc6d0410b0f86ebc5566c8ff23baaa5a86f3abe0ad",
+        "play": "dca666a0612acf618cceb6e37566bd7d22e31bdaa1602c52ccb487ff08963261"
+      }
+    },
+    "build": {
+      "ok": true,
+      "files": 37,
+      "bytes": 17024565,
+      "ms": 0,
+      "godot": "4.8",
+      "type": "godot-project",
+      "web": {
+        "ok": true,
+        "ms": 3746,
+        "files": 12,
+        "bytes": 48107946,
+        "outDir": "build/web",
+        "error": null
+      },
+      "note": "Godot 工程免编译；Web 导出 build/web 供工作台预览，平台包由 Godot 官方导出链完成"
+    },
+    "audit": {
+      "ok": true,
+      "note": "Godot 原生档：规则仿真（bot/摆烂）与真机截图构成验收证据"
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "attempted": true,
+    "diag": {
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "fps": 209.9,
+      "scene": "play"
+    }
+  },
+  "exitCode": 0
+}

@@ -43,7 +43,7 @@ function parseJsonOut(out) {
   return null;
 }
 function readReportFile(dir) {
-  for (const rel of ['cocos-check.json', 'check-report.json']) {
+  for (const rel of ['cocos-check.json', 'godot-check.json', 'check-report.json']) {
     try { return JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8')); } catch (e) { /* next */ }
   }
   return null;
@@ -64,7 +64,7 @@ function findOccurrences(hay, needle) {
 }
 
 function readReport(dir) {
-  for (const rel of ['cocos-check.json', 'check-report.json']) {
+  for (const rel of ['cocos-check.json', 'godot-check.json', 'check-report.json']) {
     try { const j = JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf8')); return { file: rel, ok: j.ok, delivery: j.delivery && j.delivery.status, runId: j.runId, checks: (j.checks || []).map((c) => c.name + ':' + c.status) }; } catch (e) { /* next */ }
   }
   return null;
@@ -157,7 +157,7 @@ const SYSTEM = [
   '2) 尽量小改动；不要重写整个文件；不要改导入/导出签名除非必要；保持 TypeScript/JavaScript 语法正确（Cocos 原生是 TS，注意类型/语法；HTML 是 ESM JS）。',
   '3) 选中区域优先：如果给了选区命中信息，只改与它直接相关的 UI/绘制/文案/规则；不要顺手改其他元素（例如选中暂停按钮就只改暂停按钮，不要顺带挪金币/其他 HUD）；不要顺手重构无关内容，不要改其他功能。',
   '3.5) edits 数组里的多个编辑必须互不重叠、按顺序应用后仍各自有效：同一处只改一次，通常 1–2 个 edits 就够；优先改最小范围。',
-  '4) 不要改：build/、dist/、delivery/、production/、shots/、docs/、design/game-spec.json、cocos-check.json、check-report.json、package.json（除非确实必要）。',
+  '4) 不要改：build/、dist/、delivery/、production/、shots/、docs/、design/game-spec.json、cocos-check.json、godot-check.json、check-report.json、package.json（除非确实必要）。',
   '5) 若需求涉及「关卡数值/规则参数/标题等规格生成字段」（金币、血量、波次、目标、时限、倍率等），不要手改 content 里的生成字段；如同时有展示层可改则改展示层，并设置 needSpecUpdate=true、specHint 写明应如何通过 game_spec update 处理。',
   '6) 若你判断改动需要新增文件/复杂玩法重写而无法用精确替换完成，设置 needAgent=true 并用 agentHint 说明，edits 可为空。',
   '7) 只输出 JSON 对象，不要 Markdown 代码块、不要解释文字。',

@@ -1,0 +1,758 @@
+{
+  "slug": "merge-19oyuby",
+  "gameId": "merge-19oyuby",
+  "genre": "merge",
+  "engine": "godot",
+  "runtime": "godot-gdscript",
+  "title": "糖果森林合成记",
+  "subtitle": "糖果童话 · 果冻的冒险",
+  "tagline": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+  "orientation": "landscape",
+  "designResolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "config": {
+    "seed": 2762914318,
+    "maxLevel": 8,
+    "fixedStep": 0.016666666666666666
+  },
+  "rules": {},
+  "theme": {
+    "id": "candy",
+    "name": "糖果童话",
+    "mood": "day",
+    "palette": {
+      "sky": [
+        "#ffd6f0",
+        "#c7e8ff"
+      ],
+      "ground": "#ff9ad5",
+      "groundDark": "#b85a94",
+      "accent": "#ffd166",
+      "accent2": "#8f7bff",
+      "hero": "#fff3c4",
+      "hero2": "#d18a4a",
+      "enemy": "#8f5ad1",
+      "enemy2": "#4a2a7a",
+      "gold": "#ffd166",
+      "danger": "#ff5d8f",
+      "ok": "#7be0b0",
+      "ui": "rgba(70,40,90,.82)",
+      "ui2": "rgba(255,255,255,.22)",
+      "ink": "#3a2050",
+      "text": "#ffffff"
+    },
+    "music": {
+      "root": -2,
+      "scale": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "tempo": 108
+    },
+    "vocab": {
+      "hero": [
+        "糖豆",
+        "棉花糖",
+        "小饼干",
+        "巧克力",
+        "果冻",
+        "棒棒糖"
+      ],
+      "enemy": [
+        "苦瓜怪",
+        "蛀牙虫",
+        "黑糖兵",
+        "酸味精",
+        "焦糖怪",
+        "打嗝怪"
+      ],
+      "boss": [
+        "牙医大王",
+        "黑糖女王",
+        "暴食巨兽",
+        "苦涩魔王"
+      ],
+      "building": [
+        "糖果屋",
+        "冰淇淋塔",
+        "蛋糕台",
+        "棒棒糖阵",
+        "巧克力墙",
+        "果冻池"
+      ],
+      "item": [
+        "糖豆",
+        "星星糖",
+        "果冻",
+        "饼干",
+        "巧克力",
+        "彩虹糖",
+        "奶泡",
+        "樱桃"
+      ],
+      "place": [
+        "糖霜平原",
+        "巧克力森林",
+        "果冻海",
+        "棉花糖云",
+        "饼干城堡",
+        "彩虹桥"
+      ],
+      "power": [
+        "糖霜喷射",
+        "甜甜圈",
+        "彩虹弹",
+        "棉花云",
+        "果冻护盾",
+        "星星雨"
+      ],
+      "currency": "糖果"
+    }
+  },
+  "levels": [
+    {
+      "id": 1,
+      "name": "第 1 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 120,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 4,
+          "hp": 46,
+          "speed": 22,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 5,
+          "hp": 59.800000000000004,
+          "speed": 24,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 1
+    },
+    {
+      "id": 2,
+      "name": "第 2 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 130,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 5,
+          "hp": 72,
+          "speed": 23,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 6,
+          "hp": 93.60000000000001,
+          "speed": 25,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 1
+    },
+    {
+      "id": 3,
+      "name": "第 3 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 140,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 6,
+          "hp": 98,
+          "speed": 24,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 7,
+          "hp": 127.4,
+          "speed": 26,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 2
+    },
+    {
+      "id": 4,
+      "name": "第 4 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 150,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 7,
+          "hp": 124,
+          "speed": 25,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 8,
+          "hp": 161.20000000000002,
+          "speed": 27,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 2
+    },
+    {
+      "id": 5,
+      "name": "第 5 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 160,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 8,
+          "hp": 150,
+          "speed": 26,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 9,
+          "hp": 195,
+          "speed": 28,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 3
+    },
+    {
+      "id": 6,
+      "name": "第 6 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 170,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 9,
+          "hp": 176,
+          "speed": 27,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 10,
+          "hp": 228.8,
+          "speed": 29,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 3
+    },
+    {
+      "id": 7,
+      "name": "第 7 关",
+      "boss": false,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 180,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 10,
+          "hp": 202,
+          "speed": 28,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 11,
+          "hp": 262.6,
+          "speed": 30,
+          "reward": 7
+        }
+      ],
+      "waveCount": 2,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 4
+    },
+    {
+      "id": 8,
+      "name": "第 8 关",
+      "boss": true,
+      "grid": {
+        "x": 120,
+        "y": 250,
+        "cell": 100,
+        "cols": 5,
+        "rows": 4
+      },
+      "path": [
+        {
+          "x": 1360,
+          "y": 150
+        },
+        {
+          "x": -40,
+          "y": 150
+        }
+      ],
+      "startGold": 190,
+      "baseHp": 20,
+      "baseHpMax": 20,
+      "placeCost": 20,
+      "summonCost": 20,
+      "baseRange": 230,
+      "rangeBonus": 0.12,
+      "rangePerTier": null,
+      "adjacentBuff": 0.08,
+      "maxBuffStacks": 3,
+      "maxTier": 6,
+      "sellRefund": 0.5,
+      "leakDamage": 3,
+      "attackInterval": 0.55,
+      "baseAtk": 11,
+      "atkPerTier": 2,
+      "enemyRadius": 16,
+      "designWidth": 1280,
+      "waves": [
+        {
+          "at": 6,
+          "count": 11,
+          "hp": 228,
+          "speed": 29,
+          "reward": 6
+        },
+        {
+          "at": 20,
+          "count": 12,
+          "hp": 296.40000000000003,
+          "speed": 31,
+          "reward": 7
+        },
+        {
+          "at": 40,
+          "count": 1,
+          "hp": 1368,
+          "speed": 18,
+          "reward": 30,
+          "boss": true
+        }
+      ],
+      "waveCount": 3,
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 4
+    }
+  ],
+  "chapters": [
+    {
+      "name": "起势",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "交锋",
+      "levels": [
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "defs": {
+    "board": {
+      "summonCost": 20,
+      "sellRefund": 0.5,
+      "leakDamage": 3
+    },
+    "tiers": [
+      {
+        "tier": 1,
+        "name": "守军 Lv.1",
+        "atk": 11,
+        "range": 230,
+        "sell": 10
+      },
+      {
+        "tier": 2,
+        "name": "守军 Lv.2",
+        "atk": 22,
+        "range": 258,
+        "sell": 20
+      },
+      {
+        "tier": 3,
+        "name": "守军 Lv.3",
+        "atk": 44,
+        "range": 289,
+        "sell": 30
+      },
+      {
+        "tier": 4,
+        "name": "守军 Lv.4",
+        "atk": 88,
+        "range": 323,
+        "sell": 40
+      },
+      {
+        "tier": 5,
+        "name": "守军 Lv.5",
+        "atk": 176,
+        "range": 362,
+        "sell": 50
+      },
+      {
+        "tier": 6,
+        "name": "守军 Lv.6",
+        "atk": 352,
+        "range": 405,
+        "sell": 60
+      }
+    ],
+    "enemies": [
+      {
+        "name": "来敌·档 1",
+        "gold": 6,
+        "hp": 46
+      },
+      {
+        "name": "来敌·档 2",
+        "gold": 7,
+        "hp": 72
+      },
+      {
+        "name": "来敌·档 3",
+        "gold": 30,
+        "hp": 98
+      }
+    ],
+    "modifiers": [
+      {
+        "name": "合成范围成长",
+        "perTier": "12%",
+        "formula": "range = base × (1 + 0.12)^(tier-1)"
+      },
+      {
+        "name": "相邻增益",
+        "perStack": "8%",
+        "maxStacks": 3,
+        "scope": "上下左右相邻格"
+      }
+    ]
+  },
+  "help": {
+    "goal": "在网格上放兵，把同级单位两两合成：合成后攻击范围提升，并给相邻单位叠加增益。守住山门，清光所有来敌即通关。",
+    "controls": [
+      "点空格：花费金币放兵",
+      "依次点两个同级单位：合成（等级 +1，范围 +26）",
+      "再点已选中的单位：出售（返还 40%，增益回收）",
+      "Esc / P：暂停"
+    ],
+    "tips": [
+      "把兵放在靠路径的一排，范围才够得到",
+      "合成会消耗一个单位，但换来范围与邻域增益",
+      "相邻增益最多叠 3 层，卖掉源单位会立刻回收",
+      "第 8 关有 Boss，提前攒高等级单位"
+    ]
+  },
+  "saveDefaults": {
+    "v": 1,
+    "seenIntro": false
+  },
+  "assets": {
+    "sprites": [
+      "unit",
+      "enemy",
+      "boss",
+      "pickup",
+      "popup"
+    ],
+    "audio": [
+      "bgm",
+      "hit",
+      "win",
+      "lose",
+      "click"
+    ],
+    "fonts": []
+  },
+  "controls": [
+    {
+      "action": "tap",
+      "text": "点空格放兵；点两个同级单位合成"
+    },
+    {
+      "action": "tap-selected",
+      "text": "再点已选中的单位出售（返还 40%）"
+    },
+    {
+      "action": "key-esc",
+      "text": "Esc / P 暂停"
+    }
+  ]
+}

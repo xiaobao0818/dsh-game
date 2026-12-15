@@ -1,5 +1,47 @@
 # 更新日志
 
+## v2.4.0 · 三引擎时代：Godot 4.8 / GDScript 原生运行时（merge / hook）
+
+> 用户原话：「全面增强本插件引擎对 Godot 的支持。尽量做到最好，不限预算，火力全开。在游戏开发的时候，我们会让用户自己选择使用什么方式进行开发。是直接开发 JS 版本，还是 Cocos 版本，还是 GoDot 版本？……充分思考现在你的大模型能力对于游戏开发，我们此刻的状态还有哪些能够用到的能力和支持？打开想象力。」
+> 补充：「最开始的预览版本，游戏开发版本，我们推荐直接使用代码进行 JS 的开发，以达到最好的效果。」
+
+### 一句话
+**JS（默认 · 首推原型/预览） / Cocos Creator 3.8 / Godot 4.8 三引擎可选**——三档共用同一份 `content.json` 与设计 token；Godot 是**真原生工程**，不是包装：GDScript 规则/视图 + headless 逐关 bot 仿真 + Godot 真机截图 + Web 导出 + 星夜工作台里实测可玩。
+
+### 新增：`engine/godot/` 运行时（~2,600 行 GDScript）
+- **真原生结构**：`main.tscn`（Control + `scripts/app.gd`）、`project.godot`（4.8 / GL Compatibility / 画布拉伸 / 触控映射）、`export_presets.cfg`（Web，`thread_support=false`）、`icon.svg`、`fonts/`（Noto Sans SC Regular/Bold，SIL OFL）。
+- **壳层 `scripts/app.gd`**：标题 / 选关（星级、解锁、BOSS、锁）/ 战斗 HUD / 暂停 / 结算（星级、统计、下一关/重玩/选关）/ 设置（音乐、音效、震动、低动态、清档）/ 结局；固定 1/60 步；`_gui_input` 按钮命中 + 点按规则；Esc/P 暂停、Enter/Space；`user://` 版本化存档；运行时合成音效 + 4 秒循环主题；`--shot` 截图（`--shot-after` / `--level` / `--scene` / `--auto` / `--warmup`）CLI。
+- **纯逻辑规则**（`scripts/rules/merge_rule.gd` / `hook_rule.gd`，无渲染依赖）：移植 Cocos 原生 TS 规则 + 重写 bot（merge 采用「能合就合→有空位就放兵（路径最近格）→满盘卖最低级」；hook 沿原策略）；`setup/update/tap/boost/swipe/bot/snapshot/drain_events/result/debug/get_status`。
+- **独立视图**（`scripts/views/*_view.gd`）：Godot 2D 立即绘制——渐变天空、柔光、星尘、路径带/山门/5×4 格/单位/敌人/弹道/飘字/粒子；海/月/水波/光柱/气泡/菱形打捞物/绳/钩爪/体力/加速环/连击。`gd_util.gd`（颜色解析、渐变、柔光圆、文字基线/换行+行首禁则、圆角、环）、`rng.gd`（mulberry32）、`save_store.gd`。
+- **真机截图 + Web 中文**：Godot `SystemFont` 在 Web 导出无中文字体（tofu）→ 内嵌 Noto Sans SC（`U.make_font` 优先加载，桌面 fallback 系统字体）；Web 截图中文正常。
+- **Web 导出→工作台**：`build/web/index.html`（12 文件 / 45.9MiB，~3–4s）；`thread_support=false`，**无需 COOP/COEP**；hub `previewRoot` 对 Godot 指向 `build/web`；实测 `/p/<id>/` iframe 加载并点击「开始游戏」进入第 1 关游玩（证据 `evidence/v2.4-godot/04-workbench-godot-web-play.jpg`）；`game_preview capture` 可用（自动演示/选区为 generic/best-effort）。
+- **headless 仿真 `tools/godot_sim.gd`**：逐关 bot + 摆烂反例 → JSON；本机 merge 8/8（摆烂 0/8）~1.1s、hook 6/6（摆烂 0/6）~0.1s；`--warmup` 可复现任意时刻画面。
+
+### 引擎选择 / 生成 / 校验 / 预览集成
+- `engine/lib/forge.mjs`：`ENGINES=[html,cocos,godot]`、`RUNTIMES+godot-gdscript`、`ENGINE_OPTIONS`（推荐 `html`，`bestFor`）、`ENGINE_GENRE_SUPPORT={godot:[merge,hook],cocos-native:[merge,hook]}`；`planGame` 识别 Godot 并给 `engineOptions`/`recommendedEngine`/`godotGenreSupported`；forge/rebuild/checkProject 增加 `engine=godot` 分支；不支持基因返回 `E_ENGINE_GENRE`。
+- `engine/lib/godot-build.mjs` / `godot-check.mjs`：写工程；`findGodot` / `godotTemplatesDir` / `exportGodotWeb` / `checkGodot` / `buildGodot`；`godot-check.json` 与 `cocos-check.json` 同形（checks: structure/environment/parse/web-export/sim/browser/build/audit；stats 兼容 G16/G17/G18/G19 门禁）。
+- `engine/lib/spec.mjs`：`RUNTIMES+godot-gdscript`、`defaultImplementation` Godot 文件映射、`specToPlan` 引擎推断；`game_spec build --engine godot` + `forge --spec` 已实测通过（merge 8 关 / hook 6 关）。
+- `engine/lib/native-content.mjs`：空行 `startGold` 默认从固定 120 改为 `120 + index*10`（解决 spec 默认关 7/8 关在 native 规则下 bot 打不过；首关不变）。
+- `engine/lib/studio.mjs`：`loadProjectContent` 读 `content.json`；`buildGates` G16/G19 支持 Godot；risk 三条；`contract.mjs` / `index.js` 工具描述与回执 `nextSteps`；`engine/studio/projects.mjs` engine=godot、previewRoot=build/web、stamps/buildStamp/sourceNewer/check-report；`hub.mjs` 补 `.pck` MIME。
+- `client.js`：`proj.engine.godot`、Godot 徽章/图标/构建状态/stale 提示（v2.4.0 版本号）。
+- **工具描述**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` 说明三引擎与「默认+首推 JS」；`game_forge` 回执 Godot `nextSteps`。
+
+### 文档 / 选型 / AI 能力地图
+- 新增 [`docs/ENGINE-CHOICE.md`](docs/ENGINE-CHOICE.md)：十秒决策树、对比矩阵、三引擎各自适合/不适合、迁移与命令；明确「先用 JS 做，再按需出 Cocos/Godot」。
+- 新增 [`docs/GODOT.md`](docs/GODOT.md)：工程结构、CLI、`checkGodot` 检查表、Web 导出/工作台预览、字体授权、覆盖面与边界、实现索引、加新基因步骤。
+- 新增 [`docs/AI-GAME-ROADMAP.md`](docs/AI-GAME-ROADMAP.md)：能力盘点（看图/看视频/多智能体/结构化/工具编排/模拟）+ 五条新战线（AI 试玩员 / 平衡 Copilot / 跨引擎等价性 / AI 美术声音导演 / 工作室记忆）+ 90 天优先级；明确 AI 评审不是验收。
+- README v2.4 三引擎章节 + Godot 样例截图 + 工作台截图；skill 三引擎选择/命令；locale 中英 `meta.description`；版本 `2.4.0`。
+
+### 样例 / 验收证据
+- 新增 [`samples/godot-tower-merge/`](samples/godot-tower-merge/)（糖果森林合成记 · 横屏 1280×720 · 8 关 merge）与 [`samples/godot-hook-salvage/`](samples/godot-hook-salvage/)（珊瑚海打捞记 · 竖屏 720×1280 · 6 关 hook）：`game_check` **8/8 pass、delivery pass**；真机截图 `shots/godot-{title,play}.png`、`shots/godot-sim.json`、`godot-check.json`、`production/`（17 pass / 1 warn / 0 fail / 4 unevaluated / 2 manual）。
+- 证据索引：[`evidence/v2.4-godot/README.md`](evidence/v2.4-godot/README.md)（Godot 标题/战斗截图、工作台内 Godot Web 标题/战斗实拍、计划/校验摘要）。
+- 其它已验证：`game_build`（Godot 加载校验 + 重新 Web 导出）；spec→Godot（merge/hook）；`game_preview` 工程列表出现 2 个 Godot 工程并可 capture；hub `/p/<id>/` 显示 Godot Web 游戏。
+
+### 已知边界（如实记录）
+- Godot 原生目前仅 **merge / hook**；`game_spec update` 仍仅 `cocos-native`（Godot 用 spec→重新 forge 或手改后 check）；独立审计/视觉量测/策略退化门禁对 Godot 暂为 unevaluated（G24/G21/G22）；`--headless` 无法截图（真机截图需桌面窗口）；Windows/Linux 未实机验证；Android/iOS/Windows 导出模板与签名未验证。
+
+---
+
 ## v2.3.1 · 插件介绍升级：实时 3D 概念演示《星陨之门》 + 六道 3D 制作工序
 
 > 用户原话：「我想要的是更酷炫的图片。你的实时预览我希望是一个 3D 游戏的一个演示，然后介绍里面也是整讲一个 3D 游戏怎么去做的，要有顶级的画面质量，3A 的制作水平。注意，我只是讲在 DSH 的插件里面要去渲染这样一个东西。火力全开，不限预算，做到你能做到的最好，你能想到的最好水平。」

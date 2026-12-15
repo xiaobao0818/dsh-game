@@ -119,6 +119,11 @@ export function analyze(content, opts = {}) {
     risks.push({ risk: 'Cocos 绘制桥对径向光晕/阴影/虚线的近似，观感与 HTML 版有差异', probability: '高', impact: '低', verify: '对比 shots/ 与 HTML 截图' });
     risks.push({ risk: 'Cocos 原生平台（Android/iOS/鸿蒙）未在生成器内验证，需 Cocos Creator 平台构建', probability: '中', impact: '高', verify: '导出目标平台包并真机冒烟' });
   }
+  if (opts.engine === 'godot') {
+    risks.push({ risk: 'Godot 原生运行时目前支持 merge / hook 两个基因（与 cocos-native 对齐）；其它基因请用 HTML5（推荐）或 Cocos', probability: '高', impact: '中', verify: 'game_genres / game_plan 会给出 engineGenreSupport' });
+    risks.push({ risk: 'Godot 桌面/移动导出包需安装同版本导出模板，生成器只做 headless 加载/仿真/真机截图', probability: '中', impact: '中', verify: 'Godot 编辑器 → 导出 → 在目标平台冒烟' });
+    risks.push({ risk: 'Godot 版与 HTML 版的观感/字体渲染不同（Immediate-mode 2D 重画，同一调色板）', probability: '中', impact: '低', verify: '对比 shots/godot-*.png 与 HTML shots' });
+  }
   risks.push({ risk: '内容同质化：6 种基因 × 10 题材的组合可能产生重复感', probability: '中', impact: '中', verify: '连续试玩 3 款，记录重复点' });
   risks.push({ risk: '数值曲线在长关卡数（>40）下后期可能失衡', probability: '中', impact: '中', verify: '机器人逐关仿真 + 摆烂反例' });
   if (lowContrast.length) risks.push({ risk: '部分文字/背景对比度低于 4.5:1', probability: '已发生', impact: '中', verify: '本文件第 9 节实测值' });
@@ -254,6 +259,7 @@ function buildGates({ content, engine, checks, lowContrast, placeholders, contig
   const single = s.singlefile || {};
   const build = s.build || {};
   const isCocos = engine === 'cocos';
+  const isGodot = engine === 'godot';
   const browserDiag = (isCocos ? (s.browser && (s.browser.play || s.browser.boot)) : null) || s.browser || {};
   const simLevels = Array.isArray(sim.levels) ? sim.levels : null;
   const allWon = !!(simLevels && simLevels.length && simLevels.every((r) => r.status === 'won'));
@@ -291,7 +297,10 @@ function buildGates({ content, engine, checks, lowContrast, placeholders, contig
 
   // G16 —— 构建证据必须来自本次运行
   let g16 = 'unevaluated', g16ev = '尚未构建';
-  if (isCocos) {
+  if (isGodot) {
+    if (build.ok) { g16 = 'pass'; g16ev = `Godot ${u(build.godot || '4.8')} 工程加载通过（${u(build.files)} 个文件 / ${Math.round((build.bytes || 0) / 1024)}KB，免构建；export 由 Godot 官方链完成）`; }
+    else if (checks) { g16 = 'fail'; g16ev = '本次 Godot 工程加载/校验失败'; }
+  } else if (isCocos) {
     if (build.envMissing) { g16ev = '缺少 Cocos Creator（' + build.envMissing + '），构建未执行'; }
     else if (build.ok) { g16 = 'pass'; g16ev = `本次 Cocos 构建 ${u(build.ms)}ms，产物 ${u(build.files)} 个文件 / ${Math.round((build.bytes || 0) / 1024)}KB${build.indexSha256 ? '，index sha256 ' + String(build.indexSha256).slice(0, 12) : ''}`; }
     else if (checks) { g16 = 'fail'; g16ev = '本次 Cocos 构建失败（未采用旧产物）'; }
@@ -319,7 +328,7 @@ function buildGates({ content, engine, checks, lowContrast, placeholders, contig
   if (browserStatus === 'pass') {
     const d = isCocos ? (s.browser && (s.browser.play || s.browser.boot)) : s.browser;
     g19 = 'pass';
-    g19ev = `本次运行：scene=${u(d && d.scene)} fps=${u(d && d.fps)} 视口 ${u(vp && vp.w)}×${u(vp && vp.h)}；截图 ${isCocos ? 'shots/cocos-*.png' : 'shots/play.png'}`;
+    g19ev = `本次运行：scene=${u(d && d.scene)} fps=${u(d && d.fps)} 视口 ${u(vp && vp.w)}×${u(vp && vp.h)}；截图 ${isGodot ? 'shots/godot-*.png' : (isCocos ? 'shots/cocos-*.png' : 'shots/play.png')}`;
   } else if (browserStatus === 'fail') { g19 = 'fail'; g19ev = '本次浏览器冒烟失败'; }
   else if (browser.envMissing) { g19ev = '浏览器环境缺失（' + browser.envMissing + '），未执行'; }
   else if (checks) { g19ev = '本次显式跳过浏览器（--no-browser），交付未完成'; }
@@ -1630,6 +1639,10 @@ export async function loadProjectContent(dir) {
     const i = text.indexOf('{'), j = text.lastIndexOf('}');
     if (i < 0 || j <= i) throw new Error('Cocos content.ts 无法解析');
     return { content: JSON.parse(text.slice(i, j + 1)), engine: 'cocos' };
+  }
+  const godot = path.join(dir, 'content.json');
+  if (fs.existsSync(godot)) {
+    return { content: JSON.parse(fs.readFileSync(godot, 'utf8')), engine: 'godot' };
   }
   throw new Error('未找到 content：' + dir);
 }

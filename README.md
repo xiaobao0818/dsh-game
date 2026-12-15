@@ -1,8 +1,8 @@
 # 小宝游戏引擎 · Xiaobao Game Engine
 
-> **一句话或一份资料 → 一款完整可玩、可在 Cocos Creator 3.8 里编辑、可构建、可验收、可增量更新的游戏。**
-> 两种运行时：HTML5 单文件（双击即玩）与 **原生 Cocos Creator 3.8 工程**（场景 / Prefab / 组件 / 序列化属性）。
-> 自带验收：Node 逐关规则仿真 → Cocos CLI 构建 → 无头浏览器运行时逐关仿真 + 玩家流程 + 截图 + 24 道交付门禁。
+> **一句话或一份资料 → 一款完整可玩、可编辑、可构建、可验收的三引擎游戏。**
+> **v2.4 三引擎可选**：**HTML5 / JavaScript 单文件**（默认 · 首推首版原型与实时预览）、**Cocos Creator 3.8 原生工程**（场景 / Prefab / 组件 / 序列化属性）、**Godot 4.8 / GDScript 原生工程**（新：逐关仿真 + 真机截图 + Web 导出 + 工作台实测可玩）。
+> 自带验收：逐关机器人仿真（bot 全通关 + 摆烂反例）→ 引擎构建/加载 → 真机或浏览器截图 → 24 道交付门禁。**选型建议见 [docs/ENGINE-CHOICE.md](docs/ENGINE-CHOICE.md)。**
 
 这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 **11 个模型工具**、`/xb-game` 命令、一个随包 skill，以及 **v2.3「星夜工作台」右侧栏实时游戏工作台**（`client.js`）。
 
@@ -11,9 +11,10 @@
 ![星陨之门 · 3D 概念演示主视觉](docs/preview3d.zh.webp)
 
 > DSH 插件页「小宝游戏引擎 → 介绍」在 v2.3.1 升级为一场**可直接操作的 3D 概念演示**：实时 WebGL 渲染《星陨之门 · 永夜回响》+ 四道制作阶段（白模 / 线框 / 灯光 / 成片，右侧面板一键切换）+ 六道 3D 制作工序卡片（概念 → 白模 → 线框 → 灯光 → 成片 → 交付）。标题旁「▶ 3D 实机演示」可一键跳到演示；移动鼠标有镜头视差。**全部像素由代码生成**——Three.js + 自定义 GLSL + 程序化 Canvas 天空 + 实时镜面海反射 + Bloom / GodRays / ACES；没有预渲染视频、外链素材或模型文件。源码：[`engine/studio/intro3d/`](engine/studio/intro3d/)；说明：[`docs/3D-SHOWCASE.md`](docs/3D-SHOWCASE.md)。
-> 详情文档仍只有一行图片：[`docs/DETAIL.zh.md`](docs/DETAIL.zh.md) / [`docs/DETAIL.en.md`](docs/DETAIL.en.md)（`docs/preview3d.{zh,en}.webp`，1280×720）。完整操作手册见 [`docs/PREVIEW.md`](docs/PREVIEW.md)。3D 演示为介绍用概念视觉；引擎当前产出 HTML5 / Cocos Creator 3.8 游戏。
+> 详情文档仍只有一行图片：[`docs/DETAIL.zh.md`](docs/DETAIL.zh.md) / [`docs/DETAIL.en.md`](docs/DETAIL.en.md)（`docs/preview3d.{zh,en}.webp`，1280×720）。完整操作手册见 [`docs/PREVIEW.md`](docs/PREVIEW.md)。3D 演示为介绍用概念视觉；引擎实际产出 **HTML5 / Cocos Creator 3.8 / Godot 4.8** 三档游戏（推荐先用 JS 原型）。
 
-- **资料工作流**：导入资料 → 结构化规格（`game-spec.json`）→ 原生 Cocos 生成 → 构建/游玩验收 → 用改过的规格增量更新。
+- **三引擎（v2.4）**：`game_plan` 返回 `engineOptions` + `recommendedEngine: "html"`；`engine: html | cocos | godot`。三档共用同一份 `content.json` 与设计 token。Godot 原生支持 **merge / hook**（与 cocos-native 对齐），其它基因请先用 HTML5。
+- **资料工作流**：导入资料 → 结构化规格（`game-spec.json`）→ 原生 Cocos / Godot 生成 → 构建/游玩验收 → 用改过的规格增量更新。
 - **原生 Cocos**：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、Unit/Enemy/Pickup/PopText 四个 Prefab（节点池复用）、可在 Inspector 改的序列化字段（颜色、timeScale、Prefab 引用）、资源 PNG/WAV + 稳定 uuid。
 - **规则与视图分离**：规则层是纯逻辑 TS（无 `cc` 依赖），既能被 Cocos 组件驱动，也能在 Node 里跑逐关仿真；视图用 Cocos 原生 Graphics/Sprite/Label/Prefab 渲染。
 - **验收不认旧账**：每次运行有唯一 `runId`，构建/自检都写本次独立暂存目录，成功才发布；旧产物归档可回退；`--no-browser` 记为**未评估**而不是通过。
@@ -40,6 +41,23 @@
 ![合成塔防 · 标题](samples/tower-merge/shots/cocos-title.png)
 ![合成塔防 · 战斗](samples/tower-merge/shots/cocos-play.png)
 ![深海钩爪 · 战斗](samples/hook-salvage/shots/cocos-play.png)
+
+## v2.4 新：Godot 4.8 / GDScript 原生运行时
+
+- **真原生工程**：`project.godot` + `main.tscn` + `scripts/rules/*.gd` + `scripts/views/*.gd` + `content.json`（同源）+ `export_presets.cfg`；Godot 4.8 编辑器直接打开/运行/导出。
+- **完整验收链**：headless 加载（GDScript 解析）→ **逐关机器人仿真**（`tools/godot_sim.gd`，bot 全通关 + 摆烂 0 通关）→ **Godot 真机截图**（标题 + 战斗）→ **Web 导出**（`build/web/`，thread_support=false，无需 COOP/COEP）→ `godot-check.json` → 24 门禁。
+- **工作台实测可玩**：`engine=godot` 工程进「星夜工作台」工程下拉（Godot 徽章），预览 iframe 加载 Godot Web 构建；点「开始游戏」进入第 1 关实时游玩。证据：[`evidence/v2.4-godot/`](evidence/v2.4-godot/README.md)。
+- **中文 Web 渲染**：内嵌 Noto Sans SC（OFL），修复 Godot Web 无系统字体导致的方块字；Godot 版为独立 `_draw` 重画（渐变/柔光/粒子/飘字），运行时合成音效与循环主题。
+- **两个 Godot 样例**：[`samples/godot-tower-merge`](samples/godot-tower-merge/)（横屏 8 关 merge）、[`samples/godot-hook-salvage`](samples/godot-hook-salvage/)（竖屏 6 关 hook）——均 `game_check` 通过（bot 8/8、6/6；摆烂 0；真机截图；Web 导出）。
+- 详细文档：[docs/GODOT.md](docs/GODOT.md)；选型：[docs/ENGINE-CHOICE.md](docs/ENGINE-CHOICE.md)；AI 能力地图：[docs/AI-GAME-ROADMAP.md](docs/AI-GAME-ROADMAP.md)。
+
+![Godot 4.8 · 糖果森林合成记 · 标题](samples/godot-tower-merge/shots/godot-title.png)
+![Godot 4.8 · 糖果森林合成记 · 战斗](samples/godot-tower-merge/shots/godot-play.png)
+![Godot 4.8 · 珊瑚海打捞记 · 战斗](samples/godot-hook-salvage/shots/godot-play.png)
+
+| 星夜工作台里运行 Godot Web 预览 | 点「开始游戏」→ 第 1 关实时游玩 |
+|---|---|
+| ![工作台 · Godot Web 标题](evidence/v2.4-godot/03-workbench-godot-web-title.jpg) | ![工作台 · Godot Web 战斗](evidence/v2.4-godot/04-workbench-godot-web-play.jpg) |
 
 ## 两个验收样例（由本仓库自建资料生成）
 
@@ -71,8 +89,9 @@ plugin_manager { action: "install_bundle", target: "<此目录绝对路径>" }
 ```bash
 # 一句话
 node engine/forge.mjs plan  --brief "海底钩爪打捞，24关竖屏"
-node engine/forge.mjs forge --brief "做一个塔防，30关横屏" --dir /tmp/my-game
-node engine/forge.mjs forge --brief "做一个塔防，30关横屏" --dir /tmp/my-cocos --engine cocos   # 默认 cocos-native
+node engine/forge.mjs forge --brief "做一个塔防，30关横屏" --dir /tmp/my-game            # 默认 engine=html（JS 原型，推荐先做）
+node engine/forge.mjs forge --brief "做一个合成塔防，8关横屏" --dir /tmp/my-godot --engine godot  # Godot 4.8 GDScript 原生
+node engine/forge.mjs forge --brief "做一个塔防，30关横屏" --dir /tmp/my-cocos --engine cocos   # Cocos Creator 3.8 原生
 
 # 资料工程（推荐）
 node engine/forge.mjs import --dir /abs/proj --files 简介.md,规则.md,关卡.csv,参考图.png
@@ -103,11 +122,11 @@ node engine/tools/playtest-pack.mjs --project samples/tower-merge         # 真�
 | 工具 | 作用 |
 |---|---|
 | `game_genres` | 列出玩法基因、引擎与适配关键词 |
-| `game_plan` | 一句话 → 题材/基因/标题/关卡数/方向/运行时（不落盘） |
-| `game_forge` | 一句话**或 spec** → 完整工程 + 构建 + 自检；`engine: html \| cocos`，`runtime: cocos-native \| cocos-bridge` |
-| `game_build` | 重新构建（HTML 单文件 / Cocos Web Mobile） |
+| `game_plan` | 一句话 → 题材/基因/标题/关卡数/方向/运行时 + `engineOptions`（推荐 html）/ `engineGenreSupport`（不落盘） |
+| `game_forge` | 一句话**或 spec** → 完整工程 + 构建 + 自检；`engine: html \| cocos \| godot`，`runtime: cocos-native \| cocos-bridge \| godot-gdscript` |
+| `game_build` | 重新构建（HTML 单文件 / Cocos Web Mobile / Godot 加载校验 + Web 导出） |
 | `game_spec` | 资料工程：`import` / `build`(规格) / `validate` / `update` / `preview` |
-| `game_check` | 本次运行自检：数据/逐关仿真/构建/浏览器/玩家流程/门禁 |
+| `game_check` | 本次运行自检：数据/逐关仿真/构建/浏览器(或 Godot 真机截图与仿真)/玩家流程/门禁 |
 | `game_docs` | 刷新 `production/` 文档包与 24 道门禁（保留人工修改，输出候选差异） |
 | `game_preview` | **v2.2+** 实时工作台（v2.3 UI）：`status` / `projects` / `select_project` / `last_selection` / `capture`（无头截图） |
 | `game_director` | **v2.2+** 多智能体开发引导：`review`（5 角色 + 制作人，约 40–60s）或 `latest`；可传 `focus` |
@@ -146,7 +165,8 @@ videos/<v-id>/                 演示视频 mp4/gif/webm + poster + storyboard +
 ## 验收口径
 
 - **数据/规格**：`game-spec.json` 校验（版本、字段类型、跨表引用、关卡 id 连续、数值有限、素材状态、需求→来源→测试闭环）。
-- **规则/关卡**：Node 逐关机器人仿真（可多种子）+ 摆烂反例；**Cocos 运行时**内同一份规则再跑一遍逐关仿真。
+- **规则/关卡**：Node 逐关机器人仿真（可多种子）+ 摆烂反例；**Cocos 运行时**内同一份规则再跑一遍逐关仿真；**Godot** 用 `tools/godot_sim.gd` 跑同一内容的逐关 bot + 摆烂反例。
+- **Godot 档**：`godot --headless` 加载校验 → 真机窗口标题/战斗截图 → Web 导出 → `godot-check.json`；G16/G19 读取本次实测，未做的（G11/G21/G22/G24）如实 unevaluated，未评估不冒充通过。
 - **工程/构建**：本次运行的 Cocos CLI 构建（Creator 退出码写日志；以本次产物完整性为准，绝不读旧产物）。
 - **玩家路径**：真实无头浏览器点击：标题→战斗→暂停→音频开关→继续→结算→下一关→刷新后存档恢复。
 - **界面/触控**：实测最小触控目标（≥44px）、视口、方向一致性、截图。
@@ -159,6 +179,7 @@ videos/<v-id>/                 演示视频 mp4/gif/webm + poster + storyboard +
 
 - **HTML 档**：6 个示例继续按原路径打开/构建/自检（Canvas 壳层与规则不变）。
 - **Cocos 档**：6 个旧桥接工程继续可构建；新项目默认走原生工程。旧桥接运行时仍可用 `--runtime cocos-bridge` 显式选择。
+- **Godot 档（v2.4 新）**：只新增 `engine=godot` 分支；不指定引擎的默认仍是 HTML（推荐），描述含 Godot 才自动选 Godot。Godot 原生支持 merge / hook；其它基因返回 `E_ENGINE_GENRE`。Web 导出依赖本机 4.8 export templates（没有时 web-export 记未评估）。
 - 旧工程调用 `check` 时会自动同步构建/冒烟脚本模板，因此也能拿到「本次运行」判定。
 
 已知边界：
@@ -167,9 +188,14 @@ videos/<v-id>/                 演示视频 mp4/gif/webm + poster + storyboard +
 - 不生成联网玩法；平台安装包（Android/iOS/鸿蒙）需在 Cocos Creator 用对应 SDK 构建，本机缺 SDK/签名/真机时按缺口记录。
 - 无头环境用软件渲染，帧率不能代表真机。
 - **v2.2/v2.3 工作台**：视频录制无音频、实时录制；AI 直接改只改源码文本（不改二进制资源/规格数值），验收失败必回滚；generic/旧工程（无 `__game`/`uiInventory`）命中降级为区域选择/静态录制；Windows/Linux 未实机验证；详见 [docs/PREVIEW.md](docs/PREVIEW.md) 第 10 节。
+- **v2.4 Godot 档**：原生支持 merge / hook；Web 导出无 COOP/COEP 但需 4.8 export templates；工作台「自动演示」/选区节点命中依赖 `window.__game`，Godot 画布为 best-effort（可手动点玩）；`game_spec update` 仍仅 cocos-native（Godot 走 spec→重新 forge）；独立审计/视觉量测/策略退化门禁对 Godot 暂为 unevaluated；详见 [docs/GODOT.md](docs/GODOT.md) §7。
 
 ## 文档
 
+- [Godot 4.8 / GDScript 原生运行时（v2.4：工程结构 / 仿真 / 真机截图 / Web 导出 / 工作台预览）](docs/GODOT.md)
+- [引擎选择指南：JS / Cocos / Godot 怎么选（v2.4）](docs/ENGINE-CHOICE.md)
+- [AI 时代游戏开发能力地图与路线（v2.4）](docs/AI-GAME-ROADMAP.md)
+- [v2.4 Godot 验收证据索引](evidence/v2.4-godot/README.md)
 - [实时游戏工作台（v2.3 星夜工作台：预览 / 选区 AI 修改 / 多智能体引导 / 视频与审片）](docs/PREVIEW.md)
 - [界面设计指南 · 星夜工作台（v2.3：设计系统 / 组件 / 响应式 / 验收）](docs/UI-GUIDE.md)
 - [资料到 Cocos 游戏施工与验收方案](docs/资料到Cocos游戏_施工与验收方案.md)

@@ -1,0 +1,53 @@
+{
+  "generator": "dsh-game-studio",
+  "engine": "godot",
+  "runtime": "godot-gdscript",
+  "godot": "4.8",
+  "slug": "hook-kyg4lx",
+  "gameId": "hook-kyg4lx",
+  "title": "珊瑚海打捞记",
+  "subtitle": "海底打捞 · 水手的冒险",
+  "tagline": "摆钩抓宝，越重越慢；限时达标，升级钩爪。",
+  "genre": "hook",
+  "theme": "ocean",
+  "orientation": "portrait",
+  "levels": 6,
+  "seed": 1267182933,
+  "brief": "做一个海底钩爪打捞，竖屏 6 关，海底打捞",
+  "plan": {
+    "theme": "ocean",
+    "themeReason": "ocean(4)",
+    "genre": "hook",
+    "genreReason": "钩爪,打捞,海底",
+    "title": "珊瑚海打捞记",
+    "levels": 6,
+    "orientation": "portrait",
+    "orientationReason": "explicit",
+    "engine": "godot",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "runtime": "godot-gdscript",
+    "scope": "minimal",
+    "godotGenreSupported": true
+  },
+  "createdAt": "2026-12-15T10:34:15.483Z"
+}

@@ -1,18 +1,18 @@
 ---
 name: xiaobao-game-engine
-description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTML5 游戏或 Cocos Creator 3.8 工程，或按已沉淀的流水线手工开发/迭代游戏。用于"做一个小游戏/复刻某玩法/把原型做成完整游戏/要 Cocos 工程做多端发行/加关卡加美术加音效/游戏上线前自检"，也用于审查游戏工程质量与移动端体验。
+description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTML5 游戏、Cocos Creator 3.8 工程或 Godot 4.8 GDScript 原生工程，或按已沉淀的流水线手工开发/迭代游戏。用于"做一个小游戏/复刻某玩法/把原型做成完整游戏/要 Cocos 工程做多端发行/要 Godot 工程做原生管线/加关卡加美术加音效/游戏上线前自检"，也用于审查游戏工程质量与移动端体验。
 ---
 
 # 小宝游戏引擎 · 作业手册
 
 一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及实时工作台（v2.2 功能 + v2.3「星夜工作台」界面）的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
-支持两种运行时：
+支持三种运行时（用 `game_plan` 可看 `engineOptions` / `engineGenreSupport`，**默认与首推都是 HTML5/JS**）：
 
-- **HTML5（默认）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；
-- **Cocos Creator 3.8**：生成可打开的 Cocos 工程（场景/TS 脚本/项目配置齐全），与 HTML 版共用同一套内容与规则，
-  可用 Cocos CLI 构建 Web/Android/iOS/鸿蒙（`bash tools/build-web.sh`）。
+- **HTML5 / JavaScript（默认 · 首推原型与实时预览）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；最快迭代，支持完整实时预览 / 选区 AI 改 / 视频审片 / 逐关仿真。
+- **Cocos Creator 3.8**：生成可打开的 Cocos 工程（场景/TS 脚本/项目配置齐全），与 HTML 版共用同一套内容与规则，可用 Cocos CLI 构建 Web/Android/iOS/鸿蒙（`bash tools/build-web.sh`）。
+- **Godot 4.8 / GDScript（v2.4 新）**：真实 `project.godot` + `main.tscn` + GDScript 规则/视图工程；含 headless 逐关机器人仿真（`tools/godot_sim.gd`）、真机标题/战斗截图、Godot Web 导出（`build/web/`，thread_support=false，无需 COOP/COEP；可进工作台 iframe 预览）、`godot-check.json`；**原生当前支持 merge / hook 两个基因**（与 cocos-native 对齐，其它基因请先用 HTML5）。
 
-两种目标都保留可编辑的多文件工程（内容表与规则分离）。
+三种目标都保留可编辑的多文件工程（内容表与规则分离）；Godot 档同一份 `content.json` 直接由 `buildNativeContent` 生成。
 
 ## 1. 什么时候用哪个工具
 
@@ -20,6 +20,8 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 |---|---|
 | "做一个小游戏：……" / "复刻这个玩法" | 直接 `game_forge({brief, dir})`，一句话即可；不要先写代码 |
 | "要 Cocos 工程 / 要能打包安卓鸿蒙 / 用 Cocos 做" | `game_forge({brief, dir, engine: "cocos"})`；描述里出现 Cocos 也会自动选 Cocos |
+| "要 Godot 工程 / 用 Godot 4.8 做 / 用 GDScript" | `game_forge({brief, dir, engine: "godot"})`；描述里出现 Godot 也会自动选 Godot。当前 Godot 原生支持 merge / hook；其它基因先 HTML 后 Cocos（或等扩展） |
+| "用哪种开发方式？JS 还是 Cocos 还是 Godot？" | 先读 `docs/ENGINE-CHOICE.md`；`game_plan` 会返回 `engineOptions` + `recommendedEngine: "html"`；推荐 **先用 JS 把玩法做对**，需要原生工程时再选 Cocos / Godot |
 | "补项目文档 / 设计文档 / GDD / 发布清单 / 门禁报告" | `game_docs({dir})`；`game_check` 会顺带刷新并给出 20 道门禁判定 |
 | "先看看你会做成什么" / 描述很模糊 | `game_plan({brief})` 确认题材/基因/标题/关卡数，再 forge |
 | "换个题材/换风格/改关卡数" | 重新 `game_forge`（新 dir），或改 `js/content.js` 的 theme/levels 后 `game_build` |
@@ -84,18 +86,31 @@ Agent 需要知道的行为约定：
 - 服务只监听回环 `127.0.0.1:57321..57348`（`DSH_XB_PORT` 覆盖）；`/p/<projectId>/` 壳页、`/g/<projectId>/*` 实时源文件或 `build/web-mobile`、`/media` 仅白名单目录；写操作只落在已发现工程目录的 `.xiaobao/`、`videos/`；预览/评审只读。
 - 工作台数据不手工改；不要清 `.xiaobao/` 里用户的选区/评审/备份（除非用户同意）。测试工作台/快改/录制请用 `samples/*` 或 `examples/*` 或副本，**不要动用户的真实工程**（如工作区的 `yangcun-jam` 堵羊啦、`cocos-niandai-zahuopu`；堵羊啦只读预览，`cocos-niandai-zahuopu` 无 `__game` 仅区域/静态）。
 
-## 1.5 两种运行时怎么选
+## 1.5 三种运行时怎么选
 
-| | HTML5 | Cocos Creator 3.8 |
-|---|---|---|
-| 交付物 | `dist/<名>.html` 单文件，双击即玩 | Cocos 工程 + `build/web-mobile/index.html`（可再接 Android/iOS/鸿蒙导出） |
-| 适合 | 网页/小游戏平台/IAA 试玩/邮件附件 | 需要接 Cocos 生态、原生包、团队美术动效、渠道发行 |
-| 构建 | 自写零依赖打包器，秒级 | Cocos CLI，首次约 40~60s（引擎缓存后 5~20s） |
-| 自检 | 数据 + 机器人逐关仿真 + 单文件 + 无头 Chrome | 工程结构 + Cocos CLI 构建 + 无头 Chrome(WebGL) 启动/战斗/结算 + 截图 |
-| 渲染 | Canvas2D 立即模式，视觉最接近设计 | Cocos Graphics + Label 桥（同一套绘制代码）；径向光晕/阴影/虚线为近似或省略 |
-| 性能 | 60fps（本机） | 真机/有 GPU 60fps；无头软件渲染约 20~26fps，勿据此判死 |
+| | HTML5 / JS（默认 · 首推） | Cocos Creator 3.8 | Godot 4.8 / GDScript（v2.4） |
+|---|---|---|---|
+| 交付物 | `dist/<名>.html` 单文件，双击即玩 | Cocos 工程 + `build/web-mobile/index.html` | Godot 工程 + `build/web/index.html`（Web 导出，工作台可 iframe 预览） |
+| 适合 | 首版原型、实时预览、AI 选区改、视频审片、网页/小游戏/IAA | Cocos 生态、原生包、Prefab/Inspector、团队美术动效、渠道发行 | 开源原生管线、轻量 GDScript、Godot 编辑器/桌面或移动导出 |
+| 构建 | 自写零依赖打包器，秒级 | Cocos CLI，首次约 40~60s（缓存后 5~20s） | 免编译；`godot --headless --path . --quit-after 5` 加载校验；Web 导出 ~3s（需 4.8 export templates） |
+| 自检 | 数据 + 机器人逐关仿真 + 单文件 + 无头 Chrome | 工程结构 + Cocos CLI 构建 + 无头 Chrome(WebGL) 启动/战斗/结算 + 截图 | 结构 + headless 加载 + **逐关 bot 仿真（含摆烂反例）** + **Godot 真机标题/战斗截图** + Web 导出 + `godot-check.json` |
+| 渲染 | Canvas2D 立即模式，视觉最接近设计 | Cocos Graphics + Label 桥；径向光晕/阴影/虚线为近似 | Godot `_draw` 立即模式重画（同调色板/粒子/飘字）；内嵌 Noto Sans SC，Web 也可显示中文 |
+| 性能 | 60fps（本机） | 真机/有 GPU 60fps；无头约 20~26fps | 真机 ~90–145fps（本机）；无头 Chrome Web 导出约 60fps（SwiftShader）；原生截图 133–144fps |
+| 支持基因 | 全部 | 原生：merge/hook；桥接：全部 | **merge / hook**（其它基因会返回 `E_ENGINE_GENRE` 并建议 HTML/Cocos） |
 
-选型原则：**先用 HTML 验证玩法与数值**（快、可视化验收成本最低），玩法成立后再 `engine: "cocos"` 出工程做多端与美术升级。
+选型原则：**先用 HTML 验证玩法与数值**（最快、可视化验收成本最低），玩法成立后按需 `engine: "cocos"` 或 `engine: "godot"` 出原生工程。完整对比、适用场景与迁移建议见 `docs/ENGINE-CHOICE.md`；Godot 细节见 `docs/GODOT.md`。
+
+**Godot 档常用命令**（工作目录 = 工程 dir）：
+
+```bash
+godot --headless --path . --quit-after 5                                   # 加载/解析校验
+godot --headless --path . --script tools/godot_sim.gd -- --out=shots/godot-sim.json   # bot 逐关 / 摆烂反例
+godot --path . --resolution 1280x720 -- --shot=shots/godot-play.png --shot-after=1.0 --level=1 --auto --warmup=40
+godot --headless --path . --export-release "Web" build/web/index.html    # Web 导出（templates 4.8.stable）
+# 或者直接：node engine/forge.mjs check --dir <proj> / build --dir <proj>（插件 game_check / game_build 同源）
+```
+
+注意：Godot `--headless` 无渲染（不能截图）；截图要走真机窗口（会短暂弹窗）；`--warmup=N` 不渲染快进机器人到第 N 秒；Web 导出需 `~/Library/Application Support/Godot/export_templates/4.8.stable/`（`web_nothreads_release.zip`）——没装时 `web-export` 记为未评估，不影响原生校验；Godot 4.8 的 Web 导出启用 `thread_support=false`，**无需 COOP/COEP 头**。Web 预览里工作台「自动演示」按钮对 Godot 暂为 best-effort（手动点击游戏可玩；需在画布里点按钮）。
 
 ## 1.6 AI 工作室层（项目文档 + 20 门禁 + 三档流程）
 

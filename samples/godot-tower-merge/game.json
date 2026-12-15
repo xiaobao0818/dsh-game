@@ -1,0 +1,53 @@
+{
+  "generator": "dsh-game-studio",
+  "engine": "godot",
+  "runtime": "godot-gdscript",
+  "godot": "4.8",
+  "slug": "merge-19oyuby",
+  "gameId": "merge-19oyuby",
+  "title": "糖果森林合成记",
+  "subtitle": "糖果童话 · 果冻的冒险",
+  "tagline": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+  "genre": "merge",
+  "theme": "candy",
+  "orientation": "landscape",
+  "levels": 8,
+  "seed": 2762914318,
+  "brief": "做一个合成塔防，横屏 8 关，糖果童话",
+  "plan": {
+    "theme": "candy",
+    "themeReason": "candy(4)",
+    "genre": "merge",
+    "genreReason": "合成",
+    "title": "糖果森林合成记",
+    "levels": 8,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "godot",
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+      }
+    ],
+    "recommendedEngine": "html",
+    "runtime": "godot-gdscript",
+    "scope": "minimal",
+    "godotGenreSupported": true
+  },
+  "createdAt": "2026-12-15T10:34:06.886Z"
+}

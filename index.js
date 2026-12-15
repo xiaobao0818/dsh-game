@@ -89,6 +89,7 @@ function lossless(v) {
 function compactForge(data) {
   if (!data || data.ok === false && data.error) return data;
   const isCocos = data.engine === 'cocos';
+  const isGodot = data.engine === 'godot';
   const checks = data.checks ? {
     ok: data.checks.ok,
     sim: data.checks.stats?.sim,
@@ -130,7 +131,12 @@ function compactForge(data) {
     traceability: data.traceability || null,
     warnings: data.warnings || [],
     error: data.error,
-    nextSteps: data.ok ? (isCocos ? [
+    nextSteps: data.ok ? (isGodot ? [
+      '用 Godot 4.8 打开工程：' + data.dir + '（godot -e --path .）；直接运行：godot --path . --resolution ' + (data.designResolution ? data.designResolution.width + 'x' + data.designResolution.height : '设计分辨率'),
+      '工作台预览：Web 导出已写到 ' + path.join(data.dir, 'build', 'web', 'index.html') + '（thread_support=false；如未导出可 game_build 重建；需 4.8 export templates）',
+      '改玩法/数值：' + path.join(data.dir, 'content.json') + '、' + path.join(data.dir, 'scripts', 'rules', data.genre + '_rule.gd') + '、' + path.join(data.dir, 'scripts', 'views', data.genre + '_view.gd') + '，再跑 game_build / game_check',
+      'headless 逐关仿真：godot --headless --path . --script tools/godot_sim.gd；截图与报告：' + path.join(data.dir, 'shots') + '、' + path.join(data.dir, 'godot-check.json'),
+    ] : isCocos ? [
       '用 Cocos Creator 3.8.8 打开工程目录：' + data.dir,
       '构建 Web Mobile：cd ' + data.dir + ' && bash tools/build-web.sh（产物 build/web-mobile/index.html，可直接浏览器打开）',
       '改玩法/数值：' + path.join(data.dir, 'assets', 'scripts', 'game', 'content.ts') + ' 与 ' + path.join(data.dir, 'assets', 'scripts', 'game', 'rules', data.genre + '.ts') + '，再跑 game_build / game_check',
@@ -172,7 +178,7 @@ export function apply(ctx) {
   const definitions = [
     {
       name: 'game_genres',
-      description: '列出小宝游戏引擎内置玩法基因（塔防/割草/合成/排序/钩爪/放置…）、支持的引擎（html / cocos）与各自适配的一句话关键词。做新游戏前可先看这里，或直接 game_forge。',
+      description: '列出小宝游戏引擎内置玩法基因（塔防/割草/合成/排序/钩爪/放置…）、支持的引擎（html / cocos / godot）与各自适配的一句话关键词、engineOptions 与 engineGenreSupport（Godot 原生当前支持 merge / hook）。做新游戏前可先看这里，或直接 game_forge。',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
@@ -181,7 +187,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_plan',
-      description: '只解析不落盘：把一句话描述映射成 题材、玩法基因、标题、关卡数、横竖屏，并解释依据。适合在真正生成前确认选型，或用户描述模糊时先看默认决策。',
+      description: '只解析不落盘：把一句话描述映射成 题材、玩法基因、标题、关卡数、横竖屏、引擎，并解释依据。支持 engine=html（默认，推荐首版原型/预览）/ cocos / godot；返回 engineOptions（谁推荐、适合什么）与 engineGenreSupport。适合在真正生成前确认选型，或用户描述模糊时先看默认决策。',
       parameters: {
         type: 'object',
         properties: {
@@ -191,8 +197,8 @@ export function apply(ctx) {
           levels: { type: 'integer', description: '关卡数（可选，6~60）' },
           title: { type: 'string', description: '指定游戏名（可选）' },
           seed: { type: 'integer', description: '随机种子（可选；同种子可复现同一套关卡与标题）' },
-          engine: { type: 'string', description: 'html / cocos（可选）' },
-          runtime: { type: 'string', description: 'cocos-native / cocos-bridge（可选）' },
+          engine: { type: 'string', description: 'html（默认，首推原型/预览） / cocos / godot（可选）' },
+          runtime: { type: 'string', description: 'cocos-native / cocos-bridge / godot-gdscript（可选）' },
           orientation: { type: 'string', description: 'portrait / landscape（可选）' },
         },
         required: ['brief'],
@@ -205,7 +211,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_forge',
-      description: '【核心】一句话生成一个完整可玩游戏，支持两种运行时：engine=html（默认，Canvas2D 单文件离线版，双击即玩）或 engine=cocos（Cocos Creator 3.8 工程，可用 Cocos CLI 构建 Web/Android/iOS/鸿蒙）。流程：解析选型 → 生成内容与关卡 → 写出完整工程 → 构建 → 无头浏览器冒烟与截图（HTML 档还会跑机器人逐关仿真）。描述里出现“Cocos”会自动选 Cocos 工程。返回工程路径、构建产物、自检摘要；生成后编辑 content / rules 再用 game_build / game_check 迭代。',
+      description: '【核心】一句话生成一个完整可玩游戏，支持三种运行时：engine=html（默认 · 首推首版原型与预览：Canvas2D 单文件离线版，双击即玩，迭代最快）、engine=cocos（Cocos Creator 3.8 原生工程，可构建 Web/Android/iOS/鸿蒙）、engine=godot（Godot 4.8 / GDScript 原生工程：project.godot + 规则/视图脚本 + headless 逐关仿真 + 真机截图 + Web 导出预览）。流程：解析选型 → 生成内容与关卡 → 写出工程 → 自检。描述里出现 Godot / Cocos 会自动选对应引擎；未指定时默认 html（推荐先 JS 把玩法做对，再按需选 Godot / Cocos 出原生工程）。Godot 原生当前支持 merge / hook 两个基因。返回工程路径、产物、自检摘要；生成后编辑 content / rules 再用 game_build / game_check 迭代。',
       parameters: {
         type: 'object',
         properties: {
@@ -217,8 +223,8 @@ export function apply(ctx) {
           levels: { type: 'integer', description: '关卡数 6~60（可选，默认按基因）' },
           title: { type: 'string', description: '游戏名（可选，默认由题材+基因生成）' },
           seed: { type: 'integer', description: '随机种子（可选）' },
-          engine: { type: 'string', description: '运行时：html（默认）或 cocos（Cocos Creator 3.8 工程）。描述里出现 Cocos 时自动选 cocos' },
-          runtime: { type: 'string', description: 'Cocos 目标：cocos-native（默认，原生场景/Prefab/组件）或 cocos-bridge（旧 Canvas 桥，兼容用）' },
+          engine: { type: 'string', description: '运行时：html（默认，首推原型/预览）、cocos（Cocos Creator 3.8 工程）或 godot（Godot 4.8 GDScript 原生工程）。描述里出现 Godot/Cocos 会自动选对应引擎' },
+          runtime: { type: 'string', description: 'Cocos 目标：cocos-native（默认）/ cocos-bridge；Godot 固定 godot-gdscript（可省略）' },
           orientation: { type: 'string', description: '方向：portrait / landscape（默认按玩法；资料里写了横/竖屏会覆盖默认）' },
           check: { type: 'boolean', description: '是否跑完整自检（默认 true；false 时只写工程+构建，快很多）' },
           browser: { type: 'boolean', description: '自检是否包含无头浏览器与截图（默认 true；机器没有 Chrome 时传 false）' },
@@ -254,7 +260,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_build',
-      description: '重新构建游戏产物：HTML 工程 → 单文件离线版 dist/<游戏名>.html；Cocos 工程 → Cocos CLI 构建 build/web-mobile/index.html。改完 content / rules 后用它。',
+      description: '重新构建游戏产物：HTML 工程 → 单文件离线版 dist/<游戏名>.html；Cocos 工程 → Cocos CLI 构建 build/web-mobile/index.html；Godot 工程 → headless 加载校验 + Web 导出 build/web/index.html（供工作台 iframe 预览；需 4.8 export templates）。改完 content / rules 后用它。',
       parameters: {
         type: 'object',
         properties: { dir: { type: 'string', description: '游戏工程目录（game_forge 返回的 dir）' } },
@@ -282,7 +288,7 @@ export function apply(ctx) {
           brief: { type: 'string', description: '一句话需求（可空，资料里也可包含）' },
           notes: { type: 'string', description: '用户补充说明（可选）' },
           spec: { type: 'string', description: '规格文件路径（validate/update 用；update 省略则读 <dir>/design/game-spec.json）' },
-          engine: { type: 'string', description: 'build 时的引擎：html / cocos' },
+          engine: { type: 'string', description: 'build 时的引擎：html / cocos / godot' },
           runtime: { type: 'string', description: 'build 时的 Cocos 目标：cocos-native（默认）/ cocos-bridge' },
           orientation: { type: 'string', description: 'portrait / landscape（可选，覆盖资料默认）' },
           levels: { type: 'integer', description: '没有关卡 CSV 时的关卡数（可选）' },
@@ -307,12 +313,12 @@ export function apply(ctx) {
     },
     {
       name: 'game_check',
-      description: '对已生成工程跑交付自检：HTML 档 = 数据校验 / 机器人逐关仿真（要求全通关且摆烂不通关）/ 单文件零外部引用 / 无头浏览器；Cocos 档 = 工程结构 / Cocos CLI 构建 / 逐关仿真 / 无头 Chrome(WebGL) 启动·战斗·结算冒烟与截图 / 玩家流程 / 视觉清单 / Bot 批量退化检查 / 独立审计。',
+      description: '对已生成工程跑交付自检：HTML 档 = 数据校验 / 机器人逐关仿真（要求全通关且摆烂不通关）/ 单文件零外部引用 / 无头浏览器；Cocos 档 = 工程结构 / Cocos CLI 构建 / 逐关仿真 / 无头 Chrome(WebGL) 启动·战斗·结算冒烟与截图 / 玩家流程 / 视觉清单 / Bot 批量退化检查 / 独立审计；Godot 档 = 结构 / headless 加载 / 逐关 bot 仿真+摆烂反例 / Godot 真机标题·战斗截图 / Web 导出 / 门禁（写 godot-check.json）。',
       parameters: {
         type: 'object',
         properties: {
           dir: { type: 'string', description: '游戏工程目录' },
-          browser: { type: 'boolean', description: '是否包含浏览器冒烟（默认 true）' },
+          browser: { type: 'boolean', description: '是否包含浏览器/真机截图冒烟（默认 true；Godot 为真机 Godot 窗口截图）' },
         },
         required: ['dir'],
         additionalProperties: false,

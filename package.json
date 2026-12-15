@@ -1,9 +1,9 @@
 {
   "name": "dsh-xiaobao-game-engine",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
-  "description": "v2.3.1 插件介绍页升级：实时 3D 概念演示《星陨之门》 + 六道 3D 制作工序（概念视觉；引擎当前产出 HTML5 / Cocos Creator 3.8 游戏）。小宝游戏引擎（Xiaobao Game Engine）v2.3「星夜工作台」：一句话或一份资料 → 可在 Cocos Creator 3.8 编辑、可构建、可增量更新的原生工程，也支持 HTML5 单文件。v2.3 对实时工作台做全界面美术升级：深空星夜设计系统与全新品牌图标、功能地图、自绘工程/录制菜单、重做选区卡片与 AI 直接改进度/结果卡、视频窗口与 AI 审片（评分环/问题卡/建议/亮点）、5 角色+制作人 AI 开发引导（findings/提案/历史评审/角色分歧）；容器查询自适应分屏/全屏/窄栏与浅色主题。原有逐关仿真、独立审计、视觉清单、Bot 批量难度验证、真人盲测包与 24 道交付门禁全部保留。",
+  "description": "v2.4.0：新增 Godot 4.8 / GDScript 原生运行时（merge / hook）——同一份 content.json → project.godot + GDScript 规则/视图 + headless 逐关 bot 仿真 + Godot 真机标题/战斗截图 + Web 导出（thread_support=false）+ 星夜工作台 iframe 实测可玩。三引擎可选：HTML5 / JavaScript（默认 · 首推首版原型与实时预览）、Cocos Creator 3.8 原生工程、Godot 4.8。game_plan 返回 engineOptions 推荐与 engineGenreSupport；含 11 个模型工具、/xb-game、星夜工作台（选区 AI 直接改、5 角色 AI 引导、AI 审片）、24 门禁；保留 v2.3 实时 3D 概念演示《星陨之门》。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

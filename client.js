@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     const NS = 'xbGame';
-    const VERSION = '2.3.1';
+    const VERSION = '2.4.0';
     const TAB_ID_PREVIEW = 'dsh-xiaobao-game-engine/preview';
     const TAB_ID_GUIDE = 'dsh-xiaobao-game-engine/guide';
     const KIND_PREVIEW = 'xb-game-preview';
@@ -54,12 +54,12 @@ window.__ModuleLoader__.load({
         'header.autoOpened': '已打开游戏工作台',
         'app.previewTitle': '游戏预览', 'app.previewSub': '小宝游戏引擎 · 实时工作台',
         'app.guideTitle': 'AI 开发引导', 'app.guideSub': '小宝游戏引擎 · 多智能体评审',
-        'app.version': 'v2.3.1 · 实时工作台',
+        'app.version': 'v2.4.0 · 实时工作台',
         'common.refresh': '刷新', 'common.cancel': '取消', 'common.copy': '复制', 'common.copied': '已复制', 'common.retry': '重试',
         'common.close': '关闭', 'common.loading': '加载中…', 'common.details': '详情', 'common.hide': '收起',
         'common.recommended': '推荐', 'common.optional': '可选', 'common.working': '进行中…', 'common.done': '完成', 'common.doing': '进行中', 'common.wait': '等待',
         'proj.switch': '切换工程', 'proj.search': '搜索工程…', 'proj.count': '共 {n} 个工程', 'proj.workspace': '工作区',
-        'proj.engine.cocos': 'Cocos', 'proj.engine.html': 'HTML', 'proj.levels': '{n} 关', 'proj.built': '已构建', 'proj.noBuild': '未构建',
+        'proj.engine.cocos': 'Cocos', 'proj.engine.html': 'HTML', 'proj.engine.godot': 'Godot', 'proj.levels': '{n} 关', 'proj.built': '已构建', 'proj.noBuild': '未构建',
         'preview.select': '选区', 'preview.select.on': '退出选区', 'preview.auto': '自动演示', 'preview.auto.on': '停止演示',
         'preview.autoShort': '演示', 'preview.rebuild': '构建验收', 'preview.rebuildShort': '构建', 'preview.rebuildLong': '重新构建并验收',
         'preview.record': '录制', 'preview.video': '视频', 'preview.aiGuide': 'AI 引导', 'preview.more': '更多',
@@ -155,7 +155,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI 审片', 'tour.f6.d': '多模态 AI 看海报 + 分镜 + GIF 关键帧 + 验收数据，给出评分、结论、带画面证据的问题与优先级建议。', 'tour.f6.h': '视频窗口 → AI 审片',
         'tour.sc1': '全屏 / 还原右侧栏', 'tour.sc2': '左右分屏', 'tour.sc3': '展开 / 收起右侧栏', 'tour.sc4': '退出选区 / 关闭弹层', 'tour.sc5': '选区里发送给 AI',
         'tour.note': '提示：横屏游戏建议按 ⌥⌘↩ 全屏右侧栏，预览会大很多；所有运行时数据都写在工程 .xiaobao/ 与 videos/，不会污染源码。',
-        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v2.3.1 · 实时工作台',
+        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v2.4.0 · 实时工作台 · 三引擎',
       },
       en: {
         'tab.preview': 'Game Preview', 'tab.guide': 'AI Director',
@@ -165,12 +165,12 @@ window.__ModuleLoader__.load({
         'header.autoOpened': 'Game Studio opened',
         'app.previewTitle': 'Game Preview', 'app.previewSub': 'Xiaobao Game Engine · Live Studio',
         'app.guideTitle': 'AI Director', 'app.guideSub': 'Xiaobao Game Engine · Multi-agent review',
-        'app.version': 'v2.3.1 · Live Studio',
+        'app.version': 'v2.4.0 · Live Studio',
         'common.refresh': 'Refresh', 'common.cancel': 'Cancel', 'common.copy': 'Copy', 'common.copied': 'Copied', 'common.retry': 'Retry',
         'common.close': 'Close', 'common.loading': 'Loading…', 'common.details': 'Details', 'common.hide': 'Collapse',
         'common.recommended': 'Recommended', 'common.optional': 'optional', 'common.working': 'Working…', 'common.done': 'Done', 'common.doing': 'Now', 'common.wait': 'Wait',
         'proj.switch': 'Switch project', 'proj.search': 'Search projects…', 'proj.count': '{n} projects', 'proj.workspace': 'Workspace',
-        'proj.engine.cocos': 'Cocos', 'proj.engine.html': 'HTML', 'proj.levels': '{n} levels', 'proj.built': 'Built', 'proj.noBuild': 'Not built',
+        'proj.engine.cocos': 'Cocos', 'proj.engine.html': 'HTML', 'proj.engine.godot': 'Godot', 'proj.levels': '{n} levels', 'proj.built': 'Built', 'proj.noBuild': 'Not built',
         'preview.select': 'Select', 'preview.select.on': 'Exit select', 'preview.auto': 'Auto demo', 'preview.auto.on': 'Stop demo',
         'preview.autoShort': 'Demo', 'preview.rebuild': 'Build & check', 'preview.rebuildShort': 'Build', 'preview.rebuildLong': 'Rebuild & check',
         'preview.record': 'Record', 'preview.video': 'Video', 'preview.aiGuide': 'AI Director', 'preview.more': 'More',
@@ -266,7 +266,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI review', 'tour.f6.d': 'Multimodal AI inspects poster + storyboard + GIF keyframes + check data for a score, verdict and evidence-backed issues.', 'tour.f6.h': 'Video window → AI review',
         'tour.sc1': 'Fullscreen / restore right sidebar', 'tour.sc2': 'Split panes', 'tour.sc3': 'Toggle right sidebar', 'tour.sc4': 'Exit select / close overlay', 'tour.sc5': 'Send selection to AI',
         'tour.note': 'Tip: press ⌥⌘↩ to fullscreen the right sidebar for landscape games. Runtime data lives in .xiaobao/ and videos/ without touching source.',
-        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v2.3.1 · Live Studio',
+        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v2.4.0 · Live Studio · 3 engines',
       },
     };
     function tx(t, key, vars) {
@@ -537,6 +537,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-kbd{background:#f2f4fa;border-color:
 .xb-eng{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
 .xb-eng.cocos{background:linear-gradient(145deg,rgba(139,123,255,.32),rgba(91,140,255,.16));border:1px solid rgba(139,123,255,.38);color:#cdc6ff}
 .xb-eng.html{background:linear-gradient(145deg,rgba(61,214,255,.28),rgba(91,140,255,.14));border:1px solid rgba(61,214,255,.36);color:#9be9ff}
+.xb-eng.godot{background:linear-gradient(145deg,rgba(90,200,255,.30),rgba(60,120,255,.16));border:1px solid rgba(90,190,255,.46);color:#bdeeff}
 .xb-proj-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px 0}
 .xb-proj-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:720;color:var(--xb-text);line-height:1.35}
 .xb-proj-name .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1332,7 +1333,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
 
     /* 样式挂载：每个面板各注入一份（React 19 支持 style 标签；dangerouslySetInnerHTML 避免大段转义开销） */
     function StyleTag() {
-      return h('style', { 'data-xb-ui': '2.3.1', dangerouslySetInnerHTML: { __html: CSS } });
+      return h('style', { 'data-xb-ui': '2.4.0', dangerouslySetInnerHTML: { __html: CSS } });
     }
 
     /* ============================== 通用工具 ============================== */
@@ -1740,8 +1741,8 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
       const close = () => { setOpen(false); setQ(''); };
       const pick = (id) => { if (id === project.id) { close(); return; } close(); onSelect(id); };
       if (!project) return null;
-      const engCls = project.engine === 'cocos' ? 'cocos' : 'html';
-      const engLabel = tx(t, 'proj.engine.' + (project.engine === 'cocos' ? 'cocos' : 'html'));
+      const engCls = project.engine === 'cocos' ? 'cocos' : (project.engine === 'godot' ? 'godot' : 'html');
+      const engLabel = tx(t, 'proj.engine.' + (project.engine === 'cocos' ? 'cocos' : (project.engine === 'godot' ? 'godot' : 'html')));
       const meta = [
         project.runtime === 'generic-cocos' ? 'Cocos 通用' : engLabel,
         project.genre && project.genre !== 'unknown' ? project.genre : null,
@@ -1754,7 +1755,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
           onClick: () => { if (!disabled) { setOpen((v) => !v); setQ(''); } }, disabled: !!disabled,
           'aria-haspopup': 'listbox', 'aria-expanded': open, title: project.dir || project.title,
         },
-          h('span', { className: 'xb-eng ' + engCls }, h(Icon, { name: project.engine === 'cocos' ? 'box' : 'code', size: 15 })),
+          h('span', { className: 'xb-eng ' + engCls }, h(Icon, { name: project.engine === 'cocos' ? 'box' : (project.engine === 'godot' ? 'sparkles' : 'code'), size: 15 })),
           h('span', { className: 'xb-proj-info' },
             h('span', { className: 'xb-proj-name' }, h('span', { className: 't' }, project.title || project.name || '未命名工程')),
             h('span', { className: 'xb-proj-meta' },
@@ -1770,10 +1771,10 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
               key: p.id, type: 'button', role: 'option', 'aria-selected': p.id === project.id,
               className: 'xb-proj-row' + (p.id === project.id ? ' on' : ''), onClick: () => pick(p.id),
             },
-              h('span', { className: 'xb-eng ' + (p.engine === 'cocos' ? 'cocos' : 'html'), style: { width: 26, height: 26, borderRadius: 8 } }, h(Icon, { name: p.engine === 'cocos' ? 'box' : 'code', size: 13 })),
+              h('span', { className: 'xb-eng ' + (p.engine === 'cocos' ? 'cocos' : (p.engine === 'godot' ? 'godot' : 'html')), style: { width: 26, height: 26, borderRadius: 8 } }, h(Icon, { name: p.engine === 'cocos' ? 'box' : (p.engine === 'godot' ? 'sparkles' : 'code'), size: 13 })),
               h('span', { style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 } },
                 h('span', { className: 'row-t' }, p.title),
-                h('span', { className: 'row-m' }, [tx(t, 'proj.engine.' + (p.engine === 'cocos' ? 'cocos' : 'html')), p.genre && p.genre !== 'unknown' ? p.genre : null, p.levels ? tx(t, 'proj.levels', { n: p.levels }) : null].filter(Boolean).join(' · ')),
+                h('span', { className: 'row-m' }, [tx(t, 'proj.engine.' + (p.engine === 'cocos' ? 'cocos' : (p.engine === 'godot' ? 'godot' : 'html'))), p.genre && p.genre !== 'unknown' ? p.genre : null, p.levels ? tx(t, 'proj.levels', { n: p.levels }) : null].filter(Boolean).join(' · ')),
               ),
               p.id === project.id ? h('span', { className: 'chk' }, h(Icon, { name: 'check', size: 14 })) : null,
             )) : h('div', { className: 'xb-menu-empty' }, '没有匹配的工程'),
@@ -2136,7 +2137,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
                 v.level != null ? h('span', { className: 'mchip' }, h(Icon, { name: 'layers', size: 11 }), `第 ${v.level} 关`) : null,
                 v.seconds ? h('span', { className: 'mchip' }, h(Icon, { name: 'clock', size: 11 }), `${v.seconds}s`) : null,
                 v.recorder && v.recorder.canvas ? h('span', { className: 'mchip' }, h(Icon, { name: 'monitor', size: 11 }), `${v.recorder.canvas.w}×${v.recorder.canvas.h}`) : null,
-                v.engine ? h('span', { className: 'mchip' }, h(Icon, { name: v.engine === 'cocos' ? 'box' : 'code', size: 11 }), v.engine === 'cocos' ? 'Cocos' : 'HTML') : null,
+                v.engine ? h('span', { className: 'mchip' }, h(Icon, { name: v.engine === 'cocos' ? 'box' : (v.engine === 'godot' ? 'sparkles' : 'code'), size: 11 }), v.engine === 'cocos' ? 'Cocos' : (v.engine === 'godot' ? 'Godot' : 'HTML')) : null,
                 files.mp4 ? h('a', { className: 'vlink', href: mediaBase + files.mp4, target: '_blank', rel: 'noreferrer' }, h(Icon, { name: 'external', size: 11 }), tx(t, 'preview.video.openMp4')) : null,
                 files.gif ? h('a', { className: 'vlink', href: mediaBase + files.gif, target: '_blank', rel: 'noreferrer' }, h(Icon, { name: 'image', size: 11 }), tx(t, 'preview.video.openGif')) : null,
                 files.storyboard ? h('a', { className: 'vlink', href: mediaBase + files.storyboard, target: '_blank', rel: 'noreferrer' }, h(Icon, { name: 'film', size: 11 }), tx(t, 'preview.video.storyboard')) : null,
@@ -2580,7 +2581,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
       const status = shell.status || {};
       const live = shell.ready;
       const hasNewReview = !!(reviewMeta && reviewMeta.id && reviewMeta.id !== seenReview && !dismissed.review);
-      const showStale = !!(project && project.engine === 'cocos' && project.staleBuild);
+      const showStale = !!(project && (project.engine === 'cocos' || project.engine === 'godot') && project.staleBuild);
       const videos = (state && Array.isArray(state.videos)) ? state.videos : [];
       const selRect = drag || null;
       const selHint = hover ? tx(t, 'preview.hintHover', { name: (hover.label || hover.name || '元素') }) : tx(t, 'preview.hint');
@@ -2589,7 +2590,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
       const statusText = rawStatus ? (tx(t, 'preview.status.' + rawStatus) || rawStatus) : '';
       const statusCls = /playing|won|lost|idle/.test(rawStatus) ? rawStatus : '';
       const quickResultBanner = quickResult && quickResult.ok && !dismissed.quick;
-      const engLabel = project ? (project.engine === 'cocos' ? (project.runtime === 'generic-cocos' ? 'Cocos 通用' : 'Cocos') : 'HTML') : '';
+      const engLabel = project ? (project.engine === 'cocos' ? (project.runtime === 'generic-cocos' ? 'Cocos 通用' : 'Cocos') : (project.engine === 'godot' ? 'Godot' : 'HTML')) : '';
       const helpBtn = h('button', { type: 'button', className: 'xb-btn ghost sm', title: tx(t, 'tour.featureList'), onClick: () => setTourOpen(true) },
         h(Icon, { name: 'book', size: 13 }), h('span', { className: 'xb-lbl-full' }, tx(t, 'tour.featureList')), h('span', { className: 'xb-lbl-short' }, '导览'));
 
@@ -2933,7 +2934,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-empty .art{color:#5a49d8}
               autoOn ? h('span', { className: 'sb-chip auto' }, h('span', { className: 'xb-dot busy', style: { width: 5, height: 5 } }), tx(t, 'preview.status.auto')) : null,
               (status.W && status.H) ? h('span', { className: 'sb-chip' }, tx(t, 'preview.res', { w: status.W, h: status.H })) : null,
               status.fps ? h('span', { className: 'sb-chip' }, status.fps + ' ' + tx(t, 'preview.fps')) : null,
-              project.engine === 'cocos' ? h('span', { className: 'sb-chip ' + (showStale ? 'warn' : 'built') }, h(Icon, { name: showStale ? 'alert' : 'check', size: 10 }), showStale ? tx(t, 'preview.staleTag') : tx(t, 'proj.built')) : null,
+              (project.engine === 'cocos' || project.engine === 'godot') ? h('span', { className: 'sb-chip ' + (showStale ? 'warn' : 'built') }, h(Icon, { name: showStale ? 'alert' : 'check', size: 10 }), showStale ? tx(t, 'preview.staleTag') : tx(t, 'proj.built')) : null,
               h('span', { className: 'sb-chip live' }, h('span', { className: 'sb-dot' + (live ? '' : ' warn') }), tx(t, 'preview.live')),
             ),
           ),

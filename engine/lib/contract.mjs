@@ -10,12 +10,13 @@ import path from 'node:path';
 
 export function writeAgentContract(dir, { content, spec, runtime, engine, runId } = {}) {
   const genre = (content && content.genre) || 'game';
+  const isGodot = engine === 'godot' || String(runtime || '').startsWith('godot');
   const isNative = (runtime || '').startsWith('cocos') || engine === 'cocos';
-  const engineLabel = isNative ? 'Cocos Creator 3.8（原生工程）' : 'HTML5 单文件（Canvas2D）';
-  const contentFile = isNative ? 'assets/scripts/game/content.ts' : 'js/content.js';
-  const rulesFile = isNative ? `assets/scripts/rules/${genre}.ts` : `js/rules/${genre}.js`;
+  const engineLabel = isGodot ? 'Godot 4.8（GDScript 原生工程）' : (isNative ? 'Cocos Creator 3.8（原生工程）' : 'HTML5 单文件（Canvas2D）');
+  const contentFile = isGodot ? 'content.json' : (isNative ? 'assets/scripts/game/content.ts' : 'js/content.js');
+  const rulesFile = isGodot ? `scripts/rules/${genre}_rule.gd` : (isNative ? `assets/scripts/rules/${genre}.ts` : `js/rules/${genre}.js`);
   const levels = content && content.levels ? content.levels.length : (spec && spec.levels && spec.levels.table ? spec.levels.table.length : 0);
-  const text = `# Agent 协作边界契约（AGENT-CONTRACT）
+  let text = `# Agent 协作边界契约（AGENT-CONTRACT）
 
 > 生成器：dsh-game-studio v2.1 · 运行：\`${runId || '(未记录)'}\` · 运行时：${engineLabel}
 > 规格：\`design/game-spec.json\` · 内容：\`${contentFile}\` · 规则：\`${rulesFile}\` · 关卡：${levels}
@@ -80,6 +81,15 @@ node engine/tools/bot-batch.mjs --project <本工程> --seeds 12   # 难度与�
 - [ ] 正式素材替换（当前为程序生成占位）
 - [ ] 目标平台构建（Android/iOS/鸿蒙需对应 SDK 与签名）
 `;
+  if (isGodot) {
+    text = text
+      .replace('| 场景 / Prefab / 序列化字段 | 用 Cocos Creator 编辑器或等价的序列化编辑 | 重新构建 + 冒烟；update 会保留你的版本并给候选 |', '| 场景 / 画面 / HUD | 用 Godot 编辑器，或直接改 `scripts/views/*_view.gd` / `scripts/app.gd` | `game_check`（headless 校验 + 仿真 + 截图） |')
+      .replace('| 美术 / 音频 | 同名同尺寸替换 \`assets/resources/\`（原生）或 \`js/art\`（HTML） | 重新构建 |', '| 美术 / 音频 | `scripts/views/*_view.gd`（程序化绘制）/ `content.json → theme.palette` / `scripts/app.gd` 音效合成 | `game_check` |')
+      .replace('| 发布配置 | \`game.json\` / \`settings/\` | 重新构建 |', '| 发布配置 | `project.godot` / Godot 导出预设 | 用 Godot 编辑器导出；`game_check` 复查 |')
+      .replace('4. 素材被替换 → 保留你的素材（同名同尺寸约定）。', '4. Godot 原生档的 views / app 手改请自行保存；重新 forge 会覆盖生成文件（建议另存或提交 git）。')
+      .replace('5. \`.meta\` 的 Cocos 导入回写字段与 \`createdAt\` 不算差异，不会制造无意义覆盖。', '5. Godot 工程不涉及 .meta：手改脚本/场景不会在 `game_check` 时被覆盖（check 只写报告与截图）。')
+      .replace('node engine/forge.mjs check --dir <本工程>     # 结构/仿真/构建/浏览器/流程/门禁\nnode engine/tools/audit.mjs --dir <本工程>     # 独立审计（规格对账/哈希/证据诚实）\nnode engine/tools/bot-batch.mjs --project <本工程> --seeds 12   # 难度与退化策略', 'node engine/forge.mjs check --dir <本工程>     # Godot headless 校验 / 逐关仿真 / 真机截图 / 门禁\ngodot --headless --path . --script tools/godot_sim.gd   # 单独跑 bot 逐关仿真\ngodot --path .   # 用 Godot 4.8 直接运行游戏');
+  }
   fs.writeFileSync(path.join(dir, 'AGENT-CONTRACT.md'), text);
   return path.join(dir, 'AGENT-CONTRACT.md');
 }

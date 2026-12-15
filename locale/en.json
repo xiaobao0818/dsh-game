@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "A live 3D concept showcase 《Starfall Gate》 + a six-step making-of: Concept → Blockout → Wireframe → Lighting → Final → Delivery, with switchable passes right on this page. The 3D piece is intro concept art; the engine ships HTML5 or Cocos Creator 3.8 games: one sentence or a docs pack → playable project, AI studio doc pack, 24 gates. Top-bar “Game” opens Starry Studio: live preview, selection → AI direct edit, 5-role AI Director, video + AI review, 11 model tools + /xb-game (AI reviews use your configured model · local loopback · edits stay in the chosen project).",
+    "description": "A live 3D concept showcase 《Starfall Gate》 + a six-step making-of (intro concept visuals). Three runtimes now: HTML5 / JavaScript single-file (default · recommended for prototyping and live preview), Cocos Creator 3.8, and Godot 4.8 / GDScript (new in v2.4: per-level bot simulation, real screenshots, Web export playable inside the workbench). One sentence or a docs pack → playable project, AI studio doc pack, 24 gates. Top-bar “Game” opens Starry Studio: live preview, selection → AI direct edit, 5-role AI Director, video + AI review, 11 model tools + /xb-game (AI reviews use your configured model · local loopback · edits stay in the chosen project). The 3D piece is intro concept art; actual output is the real three-engine projects.",
     "detail": "docs/DETAIL.en.md"
   }
 }

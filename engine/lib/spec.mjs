@@ -11,7 +11,7 @@ import { GENRE_META } from './genres.mjs';
 import { parseCsv, extractRequirementTables } from './sources.mjs';
 
 export const SPEC_SCHEMA = 1;
-export const RUNTIMES = ['cocos-native', 'cocos-bridge', 'html'];
+export const RUNTIMES = ['cocos-native', 'cocos-bridge', 'html', 'godot-gdscript'];
 export const PRIORITIES = ['must', 'should', 'could'];
 export const STATUSES = ['confirmed', 'pending', 'conflict'];
 export const ASSET_STATUSES = ['imported', 'placeholder', 'reference', 'missing'];
@@ -102,7 +102,7 @@ export function extractRuleValues(genre, requirements) {
 export function buildSpecFromBrief({ plan, sources, brief }) {
   const gameId = (plan.title || plan.genre).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-').replace(/^-|-$/g, '') || 'game';
   const theme = plan.theme || THEMES[GENRE_META[plan.genre].defaultTheme];
-  const runtime = plan.engine === 'cocos' ? (plan.runtime || 'cocos-native') : 'html';
+  const runtime = plan.engine === 'cocos' ? (plan.runtime || 'cocos-native') : (plan.engine === 'godot' ? 'godot-gdscript' : 'html');
   const W = plan.orientation === 'portrait' ? 720 : 1280;
   const H = plan.orientation === 'portrait' ? 1280 : 720;
   const srcItems = (sources && sources.items) || [];
@@ -435,6 +435,19 @@ export function buildTraceability(spec, { runId = null, evidence = null, impleme
 
 function defaultImplementation(spec) {
   const native = spec.runtime === 'cocos-native';
+  const isGodot = spec.runtime === 'godot-gdscript' || spec.engine === 'godot';
+  if (isGodot) {
+    const g = spec.gameplay.genre;
+    return {
+      rule: ['scripts/rules/' + (g === 'hook' ? 'hook_rule.gd' : 'merge_rule.gd'), 'scripts/app.gd'],
+      content: ['content.json', 'main.tscn', 'project.godot'],
+      ux: ['scripts/app.gd', 'main.tscn'],
+      save: ['scripts/save_store.gd'],
+      platform: ['project.godot'],
+      asset: ['scripts/views/' + (g === 'hook' ? 'hook_view.gd' : 'merge_view.gd')],
+      default: ['scripts/app.gd'],
+    };
+  }
   const base = native
     ? {
       rule: ['assets/scripts/rules/' + spec.gameplay.genre + '.ts', 'assets/scripts/app/RuleBridge.ts'],
@@ -482,7 +495,7 @@ export function specToPlan(spec, opts = {}) {
   const meta = GENRE_META[genre] || GENRE_META.horde;
   const theme = THEMES[opts.theme || spec.gameplay.theme] || THEMES[meta.defaultTheme] || THEMES.jiangshi;
   const orientation = opts.orientation || spec.orientation;
-  const engine = opts.engine || spec.engine || (spec.runtime === 'html' ? 'html' : 'cocos');
+  const engine = opts.engine || spec.engine || (spec.runtime === 'html' ? 'html' : (String(spec.runtime || '').startsWith('godot') ? 'godot' : 'cocos'));
   const levelCount = (spec.levels && spec.levels.table && spec.levels.table.length) || meta.defaultLevels;
   return {
     brief: spec.brief || (spec.title + ' 资料驱动生成'),

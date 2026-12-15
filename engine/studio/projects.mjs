@@ -43,8 +43,9 @@ export function projectMeta(dir) {
   const hasBuild = exists(path.join(abs, 'build/web-mobile/index.html'));
   const hasHtmlIndex = exists(path.join(abs, 'index.html')) && (exists(path.join(abs, 'js/content.js')) || exists(path.join(abs, 'js/main.js')));
   const hasNativeContent = exists(path.join(abs, 'assets/scripts/game/content.ts'));
+  const hasGodot = exists(path.join(abs, 'project.godot')) && exists(path.join(abs, 'content.json'));
   const genericCocos = !game && hasBuild && (exists(path.join(abs, 'assets/scripts')) || exists(path.join(abs, 'assets/scenes')));
-  if (!game && !hasHtmlIndex && !genericCocos) return null;
+  if (!game && !hasHtmlIndex && !genericCocos && !hasGodot) return null;
   // 引擎模板目录（engine/base 是生成器模板，不是可预览工程）
   if (!game && /[\\/]engine[\\/]base$/.test(abs)) return null;
   let engine = 'html', runtime = 'html', title = path.basename(abs), genre = 'unknown', levels = null, orientation = null, theme = null, version = null, slug = null;
@@ -58,14 +59,21 @@ export function projectMeta(dir) {
     const m = /<title>([^<]+)<\/title>/i.exec(t);
     if (m) title = m[1].trim();
     if (/__TITLE__|^__/.test(title)) return null;
+  } else if (hasGodot) {
+    engine = 'godot'; runtime = 'godot-gdscript';
+    try {
+      const c = readJson(path.join(abs, 'content.json'));
+      title = c.title || title; genre = c.genre || genre; levels = c.levels ? c.levels.length : levels;
+      orientation = c.orientation || null; theme = c.theme && c.theme.id ? c.theme.id : null; slug = c.gameId || c.slug || null;
+    } catch (e) { /* ignore */ }
   } else {
     engine = 'cocos'; runtime = 'generic-cocos';
     const readme = readText(path.join(abs, 'README.md'));
     const m = /^#\s+(.+)$/m.exec(readme);
     if (m) title = m[1].trim().replace(/\s*[·|—].*$/, '');
   }
-  // 预览入口
-  const previewRoot = engine === 'html' ? abs : path.join(abs, 'build', 'web-mobile');
+  // 预览入口：Godot 用 Web 导出（build/web/index.html，thread_support=false，无需 COOP/COEP）
+  const previewRoot = engine === 'html' ? abs : engine === 'godot' ? path.join(abs, 'build', 'web') : path.join(abs, 'build', 'web-mobile');
   let entry = '/index.html';
   if (engine === 'html') {
     if (!exists(path.join(abs, 'index.html'))) {
@@ -77,15 +85,15 @@ export function projectMeta(dir) {
   }
   const id = slugify(path.basename(abs)) + '-' + crypto.createHash('sha1').update(abs).digest('hex').slice(0, 6);
   const markers = [
-    path.join(abs, 'game.json'), path.join(abs, 'build/web-mobile/index.html'), path.join(abs, 'index.html'),
-    path.join(abs, 'assets/scripts/game/content.ts'), path.join(abs, 'js/content.js'),
+    path.join(abs, 'game.json'), path.join(abs, 'build/web-mobile/index.html'), path.join(abs, 'build/web/index.html'), path.join(abs, 'index.html'),
+    path.join(abs, 'assets/scripts/game/content.ts'), path.join(abs, 'js/content.js'), path.join(abs, 'project.godot'), path.join(abs, 'content.json'),
   ];
   return {
     id, dir: abs, name: path.basename(abs), title, engine, runtime, genre, levels, orientation, theme, version, slug,
     previewRoot, entry,
-    hasBuild: exists(path.join(previewRoot, 'index.html')) || exists(path.join(previewRoot, 'index.html')) || exists(path.join(abs, 'index.html')),
+    hasBuild: exists(path.join(previewRoot, 'index.html')) || exists(path.join(abs, 'index.html')),
     hasDebugApi: engine === 'cocos' && runtime === 'cocos-native' ? true : engine === 'html',
-    mtime: Math.max(...markers.map(mtime), mtime(path.join(abs, 'build/web-mobile')), mtime(path.join(abs, 'dist'))),
+    mtime: Math.max(...markers.map(mtime), mtime(path.join(abs, 'build/web-mobile')), mtime(path.join(abs, 'build/web')), mtime(path.join(abs, 'dist'))),
   };
 }
 
@@ -153,6 +161,10 @@ export function projectStamps(project) {
     }
   };
   if (project.engine === 'html') { collect('js', 4); collect('css', 2); if (exists(path.join(dir, 'index.html'))) srcFiles.push('index.html|' + size(path.join(dir, 'index.html')) + '|' + Math.round(mtime(path.join(dir, 'index.html')))); }
+  else if (project.engine === 'godot') {
+    collect('scripts', 5);
+    for (const extra of ['content.json', 'project.godot', 'main.tscn']) { if (exists(path.join(dir, extra))) srcFiles.push(extra + '|' + size(path.join(dir, extra)) + '|' + Math.round(mtime(path.join(dir, extra)))); }
+  }
   else { collect('assets/scripts', 5); collect('assets/scenes', 2); collect('assets/prefabs', 2); }
   for (const extra of ['design/game-spec.json', 'game.json']) { if (exists(path.join(dir, extra))) srcFiles.push(extra + '|' + size(path.join(dir, extra)) + '|' + Math.round(mtime(path.join(dir, extra)))); }
   const sourceStamp = crypto.createHash('sha1').update(srcFiles.sort().join('\n')).digest('hex').slice(0, 12);
@@ -161,6 +173,18 @@ export function projectStamps(project) {
     // 源码直出预览：HTML 的 buildStamp 等价于源码戳（内置 dist 仅用于导出）
     buildStamp = 'src-' + sourceStamp;
     buildMtime = Date.now();
+  } else if (project.engine === 'godot') {
+    const bdir = path.join(dir, 'build', 'web');
+    if (isDir(bdir)) {
+      const parts = [];
+      for (const rel of ['index.html', 'index.js', 'index.wasm', 'index.pck', 'index.png']) {
+        const p = path.join(bdir, rel);
+        if (!exists(p)) continue;
+        const st = (() => { try { return fs.statSync(p); } catch (e) { return null; } })();
+        if (st) { parts.push(`${rel}|${st.size}|${Math.round(st.mtimeMs)}`); buildMtime = Math.max(buildMtime, st.mtimeMs); }
+      }
+      buildStamp = crypto.createHash('sha1').update(parts.join('\n')).digest('hex').slice(0, 12);
+    }
   } else {
     const bdir = path.join(dir, 'build', 'web-mobile');
     if (isDir(bdir)) {
@@ -175,9 +199,19 @@ export function projectStamps(project) {
     }
   }
   const lastRun = readJson(path.join(dir, 'delivery/latest-run.json'));
-  const check = readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'check-report.json'));
-  const reportAt = readJson(path.join(dir, 'cocos-check.json')) ? (check && check.startedAt) || null : (check && check.startedAt) || null;
-  const sourceNewer = project.engine === 'cocos' && buildMtime > 0 ? (() => {
+  const check = readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'godot-check.json')) || readJson(path.join(dir, 'check-report.json'));
+  const reportAt = (readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'godot-check.json'))) ? (check && check.startedAt) || null : (check && check.startedAt) || null;
+  const sourceNewer = project.engine === 'godot' && buildMtime > 0 ? (() => {
+    const candidates = [path.join(dir, 'content.json'), path.join(dir, 'project.godot'), path.join(dir, 'main.tscn')];
+    for (const rootRel of ['scripts']) {
+      const d = path.join(dir, rootRel);
+      if (isDir(d)) {
+        const walk = (dd) => { for (const f of fs.readdirSync(dd, { withFileTypes: true })) { const q = path.join(dd, f.name); if (f.isDirectory()) walk(q); else if (/\.(gd|tscn|json)$/.test(f.name)) candidates.push(q); } };
+        walk(d);
+      }
+    }
+    return candidates.some((p) => mtime(p) > buildMtime + 1500);
+  })() : (project.engine === 'cocos' && buildMtime > 0 ? (() => {
     // 粗略判断：任一关键源码 mtime 晚于构建时间
     const candidates = [];
     for (const rel of ['assets/scripts/game/content.ts', 'assets/scripts/app/GameApp.ts', 'assets/scripts/app/UI.ts', 'assets/scripts/app/RuleBridge.ts', 'design/game-spec.json']) candidates.push(path.join(dir, rel));
@@ -186,7 +220,7 @@ export function projectStamps(project) {
       if (isDir(d)) for (const f of fs.readdirSync(d)) if (/\.(ts|js)$/.test(f)) candidates.push(path.join(d, f));
     }
     return candidates.some((p) => mtime(p) > buildMtime + 1500);
-  })() : false;
+  })() : false);
   return { sourceStamp, buildStamp, buildMtime, sourceNewer, lastRun: lastRun && { runId: lastRun.runId, at: lastRun.at || lastRun.startedAt }, reportAt, sourceFileCount: srcFiles.length };
 }
 
@@ -261,7 +295,7 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
     };
   }
   // 验收报告
-  const report = readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'check-report.json'));
+  const report = readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'godot-check.json')) || readJson(path.join(dir, 'check-report.json'));
   if (report) {
     const s = report.stats || {};
     const normChecks = (report.checks || []).map((c) => ({ name: c.name, status: c.status || (c.ok === true ? 'pass' : c.ok === false ? 'fail' : 'unevaluated'), msg: c.msg || (c.error && String(c.error).slice(0, 160)) || null }));

@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "generator": "dsh-game-studio",
+  "generatorVersion": "2.0.0",
+  "templateVersion": "native-cocos-3.8.8-v2",
+  "runId": "20261215-183406-37048-74c78d",
+  "createdAt": "2026-12-15T10:34:15.403Z",
+  "specHash": null,
+  "specRef": null,
+  "spec": null,
+  "files": {
+    ".dsh-run.lock": {
+      "sha256": "b745d2dcf02dd283200925527fe1374b5caaac645f7c945c1e40b285837c4dce",
+      "bytes": 134,
+      "kind": "other"
+    },
+    ".gitignore": {
+      "sha256": "4f13d23298417ec81d5e5293ee042e87c77b751790640293aa67b8fddd52ba45",
+      "bytes": 15,
+      "kind": "generated-config"
+    },
+    ".godot/.gdignore": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1,
+      "kind": "other"
+    },
+    ".godot/editor/NotoSansSC-Bold.otf-6bd4831f55ea38aed4f92a6326bb09c7.fontdata-folding-730fe344d493f01f2a9a7603ff854094.cfg": {
+      "sha256": "fa44dfbae9b3b64980c44d9922acdad9b34ea46c85cce8a917708577229c27f6",
+      "bytes": 49,
+      "kind": "other"
+    },
+    ".godot/editor/NotoSansSC-Regular.otf-99f26860db26de2c0797147c2aff0a67.fontdata-folding-1f0d68f67ad7c09b584cda500c353f82.cfg": {
+      "sha256": "fa44dfbae9b3b64980c44d9922acdad9b34ea46c85cce8a917708577229c27f6",
+      "bytes": 49,
+      "kind": "other"
+    },
+    ".godot/editor/export-3070c538c03ee49b7677ff960a3f5195-main.scn-folding-a944da49341e1e0a5ff3d39c72060b2d.cfg": {
+      "sha256": "fa44dfbae9b3b64980c44d9922acdad9b34ea46c85cce8a917708577229c27f6",
+      "bytes": 49,
+      "kind": "other"
+    },
+    ".godot/editor/filesystem_cache10": {
+      "sha256": "fe35b6b11e2aeea636f835e39347a78fd9abe164870fd68f205b2414e0e6d0a8",
+      "bytes": 7135,
+      "kind": "other"
+    },
+    ".godot/editor/project_metadata.cfg": {
+      "sha256": "758c962c251b008caed4ee6a156d2a907756d110d9dfb46724af32269657dd68",
+      "bytes": 139,
+      "kind": "other"
+    },
+    ".godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn": {
+      "sha256": "dee85f73fd4ccdb0c6ffe56522906aae96103067653790e6c324fb158fd4a4f7",
+      "bytes": 868,
+      "kind": "other"
+    },
+    ".godot/exported/133200997/file_cache": {
+      "sha256": "e837558861de1a33cdd236a508c6aa7ddf378e17e21a3146693f3034a2bab079",
+      "bytes": 144,
+      "kind": "other"
+    },
+    ".godot/global_script_class_cache.cfg": {
+      "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16",
+      "bytes": 8,
+      "kind": "other"
+    },
+    ".godot/imported/NotoSansSC-Bold.otf-6bd4831f55ea38aed4f92a6326bb09c7.fontdata": {
+      "sha256": "aede069b184f3530f29823d84296bec0cd7b4a0bff9874b9d1f84a7841485715",
+      "bytes": 7813293,
+      "kind": "other"
+    },
+    ".godot/imported/NotoSansSC-Bold.otf-6bd4831f55ea38aed4f92a6326bb09c7.md5": {
+      "sha256": "9b5dc0023a2ac7d190245de4e2c3c042fac4163f2467b027d15ccaeca2f23cc3",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/NotoSansSC-Regular.otf-99f26860db26de2c0797147c2aff0a67.fontdata": {
+      "sha256": "cc6723ccd70cd95bef2332d81bb03656841a3bf66d9bc3554039430608dc9e10",
+      "bytes": 7596392,
+      "kind": "other"
+    },
+    ".godot/imported/NotoSansSC-Regular.otf-99f26860db26de2c0797147c2aff0a67.md5": {
+      "sha256": "418d69d52979a2cd6d812c996936124c2fff303638a1f0521e54260545ca6ba4",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/godot-play.png-9c41d278bf4b6618d0c3a8af5acf7722.ctex": {
+      "sha256": "ec7472609244d14ccdc2733548aa2ae7796467759707996d0f50b8bca8b4871b",
+      "bytes": 39528,
+      "kind": "other"
+    },
+    ".godot/imported/godot-play.png-9c41d278bf4b6618d0c3a8af5acf7722.md5": {
+      "sha256": "26ec0da0d811a368a8eb7a6452b37cfa37e9eb440bbe0240976e6a7e9fd26ed2",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/godot-title.png-39bcc8001255ef5137a4b6b1e0ed0951.ctex": {
+      "sha256": "35db9716e7fcbabe0bc99cf90602428acbaa6f0d3877d6e98fc97b12918bdf9a",
+      "bytes": 76812,
+      "kind": "other"
+    },
+    ".godot/imported/godot-title.png-39bcc8001255ef5137a4b6b1e0ed0951.md5": {
+      "sha256": "589f284b6b182529749e2ddb36551f06523dd55fe164b9b9cab5d2b127246792",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex": {
+      "sha256": "9b4a58b929b1039ecfa53a5e9defbb78273ad1246e709f98715cca9edc663ebe",
+      "bytes": 4724,
+      "kind": "other"
+    },
+    ".godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.md5": {
+      "sha256": "b6735cf3b9059b79e2ca92717fe91ef2ce531802cb88102f7a9a031c1669eed9",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/index.apple-touch-icon.png-21031f526f7942c8019a62913b80e091.ctex": {
+      "sha256": "faff4de24b19dcbbc5bd24716d515e84a52c9d22b015e80512489675b38636ab",
+      "bytes": 11278,
+      "kind": "other"
+    },
+    ".godot/imported/index.apple-touch-icon.png-21031f526f7942c8019a62913b80e091.md5": {
+      "sha256": "1dcc9f5590c1fa09fa08254a4fb520f0ab7d60268ab0bd9112214473efec95ef",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/index.icon.png-a9d2f4f7433eeddc29dad75f5e7f8710.ctex": {
+      "sha256": "9b4a58b929b1039ecfa53a5e9defbb78273ad1246e709f98715cca9edc663ebe",
+      "bytes": 4724,
+      "kind": "other"
+    },
+    ".godot/imported/index.icon.png-a9d2f4f7433eeddc29dad75f5e7f8710.md5": {
+      "sha256": "91a296dcc9392eda6bb74f3617e8fdae162d74064f45b17cb1a93e933666f786",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/imported/index.png-7e97af7272d6fa0065ffc53e96463470.ctex": {
+      "sha256": "7ec60c8eedee8f1b6dc30239dc3b59f67b5f85d9de6df76d1ae4cc02092b42a0",
+      "bytes": 11520,
+      "kind": "other"
+    },
+    ".godot/imported/index.png-7e97af7272d6fa0065ffc53e96463470.md5": {
+      "sha256": "f4c1c336755c55e47d227ae2b87c61920b7647d3c9d2c2f447b88fb9ab47daf9",
+      "bytes": 91,
+      "kind": "other"
+    },
+    ".godot/uid_cache.bin": {
+      "sha256": "3100c4f52f681fb0e0e44b4570f436194ed7058c6848ac9d8aea68e0439504c5",
+      "bytes": 682,
+      "kind": "other"
+    },
+    "AGENT-CONTRACT.md": {
+      "sha256": "df1a03630b2446d755bd4cfd51260be17437ee463e33219fa6cfab77ab4f6ee8",
+      "bytes": 4368,
+      "kind": "other"
+    },
+    "README.md": {
+      "sha256": "8ea98e5e058b4b198772f1f94c4916524032f41bb29d69a99860234f10310c02",
+      "bytes": 5077,
+      "kind": "generated-doc"
+    },
+    "content.json": {
+      "sha256": "d3e72d8b10cdb165078a792ba7c8c39b797d271d79895f1fe23ad3ccc8cdd9b1",
+      "bytes": 14864,
+      "kind": "other"
+    },
+    "docs/GODOT.md": {
+      "sha256": "8ea98e5e058b4b198772f1f94c4916524032f41bb29d69a99860234f10310c02",
+      "bytes": 5077,
+      "kind": "generated-doc"
+    },
+    "export_presets.cfg": {
+      "sha256": "c881413a46a4db84294eb11d1c4aeebaeff55b629bc1a3539861e340c1c088bc",
+      "bytes": 1125,
+      "kind": "other"
+    },
+    "fonts/NotoSansSC-Bold.otf": {
+      "sha256": "c6cb5a93abaa9edc8ee7463b7ebb7f42d618d40e6ed2f7a5371c97b0b64767c0",
+      "bytes": 8543168,
+      "kind": "other"
+    },
+    "fonts/NotoSansSC-Bold.otf.import": {
+      "sha256": "0f97ffa53d6e06dba70eecf46d38ddeaaab2dbdb666b5ab747db9b6b0f76dc49",
+      "bytes": 776,
+      "kind": "other"
+    },
+    "fonts/NotoSansSC-Regular.otf": {
+      "sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+      "bytes": 8331336,
+      "kind": "other"
+    },
+    "fonts/NotoSansSC-Regular.otf.import": {
+      "sha256": "c5de8fc28fc26a1ea91f2e7be54d29e659b1ce8cc3416059a0aa3cd4ce6103f8",
+      "bytes": 784,
+      "kind": "other"
+    },
+    "fonts/OFL.txt": {
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "bytes": 4301,
+      "kind": "other"
+    },
+    "game.json": {
+      "sha256": "cae74dc86508b7eff620834434e934ffc007317bf796c5bc60b522729d96b978",
+      "bytes": 1559,
+      "kind": "generated-meta"
+    },
+    "godot-check.json": {
+      "sha256": "e54d2208dc4479e5644fb47f09feb71c8ea284b10c3a06a44bafad1c43a845ad",
+      "bytes": 5612,
+      "kind": "other"
+    },
+    "icon.svg": {
+      "sha256": "a34e9de95eea851673c922e3a146724dc58ca43e0bd078610c48ea9e679c5d51",
+      "bytes": 560,
+      "kind": "other"
+    },
+    "icon.svg.import": {
+      "sha256": "21a52b0780e18e7eddb80b34ba96db9861d546035e9286e1769bd19e90a547f0",
+      "bytes": 1117,
+      "kind": "other"
+    },
+    "main.tscn": {
+      "sha256": "e5f69a8b8973c49a153b0d77952694613696c552860daf345af0c9610a56acb5",
+      "bytes": 283,
+      "kind": "other"
+    },
+    "production/00-一页纸.md": {
+      "sha256": "c19f571f2b0f454cfb053202f0175213e2ddbc37704f8c0a2de5eef14a666eb1",
+      "bytes": 1542,
+      "kind": "managed-production"
+    },
+    "production/01-概念文档.md": {
+      "sha256": "f81929a17e6cfabd6371cce977856e8f72a16395a8483917ffdf259879d7ccb7",
+      "bytes": 3899,
+      "kind": "managed-production"
+    },
+    "production/02-游戏支柱.md": {
+      "sha256": "218e24ca31f81edef219313ba0dde8154fd3ce9a2311eee2661d74dc37d1ee3e",
+      "bytes": 2924,
+      "kind": "managed-production"
+    },
+    "production/03-系统GDD.md": {
+      "sha256": "f527a184bfa9e66fa2306cd6857a6bf3c819cee25f37b78933766ca32f586edd",
+      "bytes": 2635,
+      "kind": "managed-production"
+    },
+    "production/04-关卡与难度.md": {
+      "sha256": "15598e3a9f7557c1fa96b745e668fba3747a3d8adf8548c9560495d8211e6946",
+      "bytes": 1897,
+      "kind": "managed-production"
+    },
+    "production/05-经济模型.md": {
+      "sha256": "f147ea9333fc64181f83b00d6895fc47415e84c890fbe3d75493eb671e2a0f4c",
+      "bytes": 1709,
+      "kind": "managed-production"
+    },
+    "production/06-UX与HUD.md": {
+      "sha256": "03631a7ec3059dc647ba04e1fe1e90f70380f39ef5e036561bf6b3e87ed06c91",
+      "bytes": 1966,
+      "kind": "managed-production"
+    },
+    "production/07-美术圣经.md": {
+      "sha256": "84dde12feed9340ee88f01734a5de2ae86a41742bd333800e57d8acb88065ef5",
+      "bytes": 2173,
+      "kind": "managed-production"
+    },
+    "production/08-音频圣经.md": {
+      "sha256": "57f1858f31b317086974d90099328881438cf1f659927d3d1e5daf1cfcec8897",
+      "bytes": 1246,
+      "kind": "managed-production"
+    },
+    "production/09-无障碍.md": {
+      "sha256": "122bdfd0e7c40eb2e847bcb4262ac1bd45c4b4e1b756a50b8748bed9db0b4020",
+      "bytes": 1774,
+      "kind": "managed-production"
+    },
+    "production/10-测试计划.md": {
+      "sha256": "7fc18906298379ccdffbae35c4924ccac61da4eacdad33e7570ae5e2ccf6844c",
+      "bytes": 1663,
+      "kind": "managed-production"
+    },
+    "production/11-发布清单.md": {
+      "sha256": "6ed8579cc8c84f88731027d1f0c672894029b2f5e40305d864a29b64945ab172",
+      "bytes": 1520,
+      "kind": "managed-production"
+    },
+    "production/12-风险登记.md": {
+      "sha256": "6b4f456ecbd7b9b2663b1091ec95c0f8b818f1762f66bf03fac12dbe5ec31c38",
+      "bytes": 1420,
+      "kind": "managed-production"
+    },
+    "production/13-本地化.md": {
+      "sha256": "9aaf69ce149371db76c0a864be294a5799f86e086e18fd476438e300332047fd",
+      "bytes": 875,
+      "kind": "managed-production"
+    },
+    "production/14-玩家旅程.md": {
+      "sha256": "675b5536f36ba5b9dc50eb139434b70734230291c2bba1ef1cad2a92fb19d4e4",
+      "bytes": 1039,
+      "kind": "managed-production"
+    },
+    "production/15-复盘模板.md": {
+      "sha256": "53079d93aa42919ba55d1215d85d7efad508b3845f2eebd601f0311cb0faa3f2",
+      "bytes": 627,
+      "kind": "managed-production"
+    },
+    "production/16-团队角色与门禁.md": {
+      "sha256": "c7d0122d17da0bce7e8d4b3ae73ec53f240c61835580ca4c56ca7cf348d8c98b",
+      "bytes": 2151,
+      "kind": "managed-production"
+    },
+    "production/ACCEPTANCE.md": {
+      "sha256": "f8dbb65e4a68e633da6fcef3dfb7e938e4712dc0accab7430c96ad44ca103099",
+      "bytes": 4075,
+      "kind": "managed-production"
+    },
+    "production/GATES.md": {
+      "sha256": "a00a41eed5fead8cd1ee98fdcd2a4de820fe0794f7bd42576727e9463ed8565a",
+      "bytes": 4429,
+      "kind": "managed-production"
+    },
+    "production/README.md": {
+      "sha256": "88e4eed4de2ba6429bec1db7ac772f925b02f8697bf22a25a737b15a3ffc75e7",
+      "bytes": 1911,
+      "kind": "managed-production"
+    },
+    "production/studio.json": {
+      "sha256": "10e93e67aebe958e7004141a8e72f1b994d81f40b611ccb73fdc5971ea29d9ba",
+      "bytes": 10437,
+      "kind": "managed-production"
+    },
+    "project.godot": {
+      "sha256": "2da1d808b1f8a42ad00539d421cee4e7e907b6717726c2e1a671e6cc02528d3b",
+      "bytes": 1207,
+      "kind": "other"
+    },
+    "scripts/app.gd": {
+      "sha256": "297171b9a1ce8e447af6624a5c79dea797283d4a1a954e4d39a855f902f45a6d",
+      "bytes": 34719,
+      "kind": "other"
+    },
+    "scripts/app.gd.uid": {
+      "sha256": "f766347d465d49a42efd8cc5804e8d747c0442e0bbf1700228e2f936c88187a2",
+      "bytes": 19,
+      "kind": "other"
+    },
+    "scripts/gd_util.gd": {
+      "sha256": "5f1e848edeaa33eda8f519c6b4759ea7d196e4675c32ea8c20adbfe3c4650fb4",
+      "bytes": 7400,
+      "kind": "other"
+    },
+    "scripts/gd_util.gd.uid": {
+      "sha256": "c74ef32ee14aa69fdf36177db04c5f4ad5cfa3d4c375140e800834ef5718d211",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "scripts/rng.gd": {
+      "sha256": "eae8943b1df196aa0bfca2a58f162f289b3bcccea94a5e6d1b38c6e679d03ccc",
+      "bytes": 1349,
+      "kind": "other"
+    },
+    "scripts/rng.gd.uid": {
+      "sha256": "1cea831da0fb2e8f37666c3aaaba92513dde564a7f9acf8d68395967fa0cc75a",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "scripts/rules/hook_rule.gd": {
+      "sha256": "0f3f85352860c007824cf546afa8b06326a56c857a7188d815c7e1b65dc2cbb9",
+      "bytes": 13864,
+      "kind": "other"
+    },
+    "scripts/rules/hook_rule.gd.uid": {
+      "sha256": "563d119d423d6033f2c02b0ca703d34ba2a0aef39cd1047f20064144d2040765",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "scripts/rules/merge_rule.gd": {
+      "sha256": "cd078911b942da2ff79b4c07a3cdd2de83a6a2007022afd830db8bb0a3289075",
+      "bytes": 19666,
+      "kind": "other"
+    },
+    "scripts/rules/merge_rule.gd.uid": {
+      "sha256": "973fa963b74cdfff3acfa0741c61d9b62d18c7352ed8feea02d7c2ab8b43deb6",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "scripts/save_store.gd": {
+      "sha256": "91b8d362b0f2b97deaf8fdd80de3346587ce2703f933bb4f6af64b6c5cfc79e9",
+      "bytes": 3611,
+      "kind": "other"
+    },
+    "scripts/save_store.gd.uid": {
+      "sha256": "09ddbd6c0fcdf4f6210e5c4a9b0f14a0136d600e9171f5e0945827f4e1d727e6",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "scripts/views/hook_view.gd": {
+      "sha256": "0db54c437e12532f0f1b362c14374ac78499ec2da09888b4cf5cb910ef139c2b",
+      "bytes": 8676,
+      "kind": "other"
+    },
+    "scripts/views/hook_view.gd.uid": {
+      "sha256": "b4033b3cdd639bcb19e6b72c4e4785f483d9dc4e1efea16a9bb900ab3167fe7b",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "scripts/views/merge_view.gd": {
+      "sha256": "c2606c8262fab1df2b33ebfa42a633495b976c11a805eded4fe7979e45d0c954",
+      "bytes": 9740,
+      "kind": "other"
+    },
+    "scripts/views/merge_view.gd.uid": {
+      "sha256": "eaf716ed0b0beec6960b31b8968f5accc2a4402b2fa6fae2a5f75a6e45e63abd",
+      "bytes": 20,
+      "kind": "other"
+    },
+    "tools/godot_sim.gd": {
+      "sha256": "c26f8f10f7e4b0753a314233ea4aa032c016134b3de06d0be40f0d73d23cd569",
+      "bytes": 3456,
+      "kind": "generated-tool"
+    },
+    "tools/godot_sim.gd.uid": {
+      "sha256": "bb86fa19da5da756028fc278414186495e4c1d240dd5092b20b4394d57394c7d",
+      "bytes": 20,
+      "kind": "generated-tool"
+    },
+    "tools/run.sh": {
+      "sha256": "f36e40e654f4a16e91de37f9a043f3e79675ed919b198e1a90d3a1df315a4136",
+      "bytes": 545,
+      "kind": "generated-tool"
+    }
+  },
+  "assets": [],
+  "managedFields": [],
+  "contentSnapshot": null
+}

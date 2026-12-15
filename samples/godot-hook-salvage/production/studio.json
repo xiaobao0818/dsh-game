@@ -1,0 +1,343 @@
+{
+  "generatedAt": "2026-12-15T10:35:35.804Z",
+  "engine": "godot",
+  "runId": "20261215-183535-37267-764417",
+  "fingerprint": "99ee6211bd63fa6f",
+  "gates": [
+    {
+      "id": "G01",
+      "name": "一页纸完整性",
+      "status": "pass",
+      "evidence": "标题/副标题/卖点/目标/操作齐备；关卡 6、章节 2",
+      "owner": "创意总监",
+      "source": "generated"
+    },
+    {
+      "id": "G02",
+      "name": "支柱压力测试",
+      "status": "pass",
+      "evidence": "3 条支柱 + 张力 + 反支柱已生成（见 02-游戏支柱）",
+      "owner": "创意总监",
+      "source": "generated"
+    },
+    {
+      "id": "G03",
+      "name": "系统拆解",
+      "status": "pass",
+      "evidence": "系统：economy / items / upgrades / gestures",
+      "owner": "游戏设计师",
+      "source": "generated"
+    },
+    {
+      "id": "G04",
+      "name": "关卡覆盖",
+      "status": "pass",
+      "evidence": "id 连续=true，章节覆盖=true",
+      "owner": "关卡设计师",
+      "source": "derived"
+    },
+    {
+      "id": "G05",
+      "name": "难度曲线",
+      "status": "pass",
+      "evidence": "最大相邻跳变 10%（>25% 告警）",
+      "owner": "系统设计师",
+      "source": "estimated"
+    },
+    {
+      "id": "G06",
+      "name": "教学关",
+      "status": "pass",
+      "evidence": "第 1 关承担教学（无文字弹窗，必须用才能过）",
+      "owner": "关卡设计师",
+      "source": "estimated"
+    },
+    {
+      "id": "G07",
+      "name": "经济水龙头/水池",
+      "status": "pass",
+      "evidence": "金币经济：目标分数随关卡上涨，若打捞产出增长慢于目标，会出现“必须升级才能达标”的硬卡点——这是设计意图，需保证升级金币可由前几关攒出。",
+      "owner": "经济设计师",
+      "source": "generated"
+    },
+    {
+      "id": "G08",
+      "name": "数值离群",
+      "status": "pass",
+      "evidence": "所有定义表数值均为有限正数，无 NaN/Infinity",
+      "owner": "经济设计师",
+      "source": "derived"
+    },
+    {
+      "id": "G09",
+      "name": "存档版本/迁移",
+      "status": "pass",
+      "evidence": "save.v=1，存档走 deepMerge 迁移",
+      "owner": "程序",
+      "source": "generated"
+    },
+    {
+      "id": "G10",
+      "name": "确定性",
+      "status": "pass",
+      "evidence": "内容指纹 99ee6211bd63fa6f（同种子可复现）",
+      "owner": "程序",
+      "source": "derived"
+    },
+    {
+      "id": "G11",
+      "name": "输入可达性",
+      "status": "unevaluated",
+      "evidence": "需要一次浏览器运行（game_check / tools/headless.mjs）读取实际按钮矩形",
+      "owner": "UX",
+      "source": "measured"
+    },
+    {
+      "id": "G12",
+      "name": "对比度",
+      "status": "pass",
+      "evidence": "正文/强调/危险/成功/次要文字均 ≥4.5:1",
+      "owner": "无障碍",
+      "source": "derived"
+    },
+    {
+      "id": "G13",
+      "name": "减少动态效果",
+      "status": "pass",
+      "evidence": "设置项 lowfx 可关闭震动/闪屏（P0 光敏安全）",
+      "owner": "无障碍",
+      "source": "generated"
+    },
+    {
+      "id": "G14",
+      "name": "本地化就绪",
+      "status": "pass",
+      "evidence": "玩家可见字符串约 18 条 / 中文 142 字；建议抽 i18n 表",
+      "owner": "本地化",
+      "source": "generated"
+    },
+    {
+      "id": "G15",
+      "name": "无占位内容",
+      "status": "pass",
+      "evidence": "未发现 TODO/占位/待定",
+      "owner": "QA",
+      "source": "derived"
+    },
+    {
+      "id": "G16",
+      "name": "构建与单文件",
+      "status": "pass",
+      "evidence": "Godot 4.8 工程加载通过（53 个文件 / 16882KB，免构建；export 由 Godot 官方链完成）",
+      "owner": "主程序",
+      "source": "measured"
+    },
+    {
+      "id": "G17",
+      "name": "机器人全通关",
+      "status": "pass",
+      "evidence": "逐关机器人 6/6 通关（种子 1 个，6 条逐关记录）",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G18",
+      "name": "摆烂反例",
+      "status": "pass",
+      "evidence": "不操作通关 0/6",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G19",
+      "name": "浏览器冒烟/截图",
+      "status": "pass",
+      "evidence": "本次运行：scene=play fps=173 视口 720×1280；截图 shots/godot-*.png",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G20",
+      "name": "发布清单/法务",
+      "status": "manual",
+      "evidence": "见 11-发布清单：字体/音乐/素材版权、干净机器验证、隐私与年龄分级",
+      "owner": "制作人",
+      "source": "manual"
+    },
+    {
+      "id": "G21",
+      "name": "视觉清单/可读性",
+      "status": "unevaluated",
+      "evidence": "需要一次带视觉采集的浏览器运行（原生工程 check 默认采集）",
+      "owner": "UX",
+      "source": "measured"
+    },
+    {
+      "id": "G22",
+      "name": "策略退化反例",
+      "status": "unevaluated",
+      "evidence": "需要一次 Bot 批量运行（原生工程 check 默认跑 4 seed × 多策略）",
+      "owner": "QA",
+      "source": "measured"
+    },
+    {
+      "id": "G23",
+      "name": "真人盲测",
+      "status": "manual",
+      "evidence": "用 playtest/ 盲测包找不了解规则的玩家试玩并填 feedback.csv；机器人只保证能通关/摆烂不通关",
+      "owner": "制作人",
+      "source": "manual"
+    },
+    {
+      "id": "G24",
+      "name": "独立审计",
+      "status": "unevaluated",
+      "evidence": "审计 undefined：通过 0 / 失败 0 / 未评估 0（规格对账、构建哈希、截图新鲜度、规则探针）",
+      "owner": "QA",
+      "source": "measured"
+    }
+  ],
+  "gateSummary": {
+    "pass": 18,
+    "unevaluated": 4,
+    "manual": 2
+  },
+  "delivery": {
+    "status": "pass",
+    "failures": [],
+    "missing": []
+  },
+  "quality": {
+    "levels": 6,
+    "chapters": 2,
+    "strings": 18,
+    "cjkChars": 142,
+    "contrast": [
+      {
+        "label": "正文 text / 深底 ink",
+        "fg": "#ffffff",
+        "bg": "#041a22",
+        "ratio": 17.86,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "正文 text / 面板 ui",
+        "fg": "#ffffff",
+        "bg": "rgba(6,30,42,.86)",
+        "ratio": 17.12,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "强调 accent / 深底 ink",
+        "fg": "#5ce1e6",
+        "bg": "#041a22",
+        "ratio": 11.37,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "危险 danger / 面板 ui",
+        "fg": "#ff5d5d",
+        "bg": "rgba(6,30,42,.86)",
+        "ratio": 5.69,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "成功 ok / 面板 ui",
+        "fg": "#6ff0c0",
+        "bg": "rgba(6,30,42,.86)",
+        "ratio": 12.15,
+        "bodyPass": true,
+        "largePass": true
+      },
+      {
+        "label": "次要文字 / 天空 sky",
+        "fg": "#ffffff",
+        "bg": "#062a3a",
+        "ratio": 15,
+        "bodyPass": true,
+        "largePass": true
+      }
+    ],
+    "placeholders": [],
+    "economy": "金币经济",
+    "difficultyJump": 0.1
+  },
+  "managed": {
+    "00-一页纸.md": {
+      "sha256": "6955f7f3a006aebda447290f30b58a29a19bac668e9a276559627fcb30273315",
+      "generatedAt": "2026-12-15T10:35:35.805Z"
+    },
+    "01-概念文档.md": {
+      "sha256": "d3c88b5a23e02a2082dace5ef5cc7e90ee32d6b99b6310edaa81daf593a651f2",
+      "generatedAt": "2026-12-15T10:35:35.805Z"
+    },
+    "02-游戏支柱.md": {
+      "sha256": "689d26ba0cf460464ba49b03e497a15aeb1170121abd7a7804622227d3c1b88e",
+      "generatedAt": "2026-12-15T10:35:35.805Z"
+    },
+    "03-系统GDD.md": {
+      "sha256": "7bea19e69ba078d5dea658d36361a6919903a677594018e819ec82d9a65857a9",
+      "generatedAt": "2026-12-15T10:35:35.806Z"
+    },
+    "04-关卡与难度.md": {
+      "sha256": "0e6a3c05bad801b46acdf2a007d4aeba53677352f79952058d91819b86a8e9e8",
+      "generatedAt": "2026-12-15T10:35:35.806Z"
+    },
+    "05-经济模型.md": {
+      "sha256": "39761219411c3c750ce1b779d9e88f1049a76ed6af7917d28bc15db87767a9c3",
+      "generatedAt": "2026-12-15T10:35:35.806Z"
+    },
+    "06-UX与HUD.md": {
+      "sha256": "3c1794933ac6367b1b55fa99de2f41000ffbe31ca356a10fdedcf75a2506ed26",
+      "generatedAt": "2026-12-15T10:35:35.806Z"
+    },
+    "07-美术圣经.md": {
+      "sha256": "74b7ea074bf00b7d03458aa3d56d8c0141cb2eda58c8530c46f3856a763278a3",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "08-音频圣经.md": {
+      "sha256": "7d34ea95300370a794a00609027b2080328ca2560b45287e9de0eabb525c52c0",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "09-无障碍.md": {
+      "sha256": "d10ce3b2f1335bea355868c255aa9b8b43de135df658ad6a3028519bcf196043",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "10-测试计划.md": {
+      "sha256": "fd910f09faf80953ce2a0bead1d5a609180daa181e4702fbc71b7845d1187522",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "11-发布清单.md": {
+      "sha256": "6cd15ac419345398400398302238b22717bb43aaf74f66f063789ae6c399175c",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "12-风险登记.md": {
+      "sha256": "cd9becc006f74ba2f65de1ad965a28e19f74a87a3f106af59fa31310417ec2ec",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "13-本地化.md": {
+      "sha256": "e574094ba8d11394e5f4782335e82b005b2e482a7188c2d9ce1d9b2b6c1606f8",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "14-玩家旅程.md": {
+      "sha256": "9a36a5636b60b31a281c95b683b53418440f380cbd9ffe81587141daff5e9ea4",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "15-复盘模板.md": {
+      "sha256": "cf801ae8c0f24c50f9bd8799db0eb2da56fd21422c30bc0c4b98e052c3474289",
+      "generatedAt": "2026-12-15T10:35:35.807Z"
+    },
+    "16-团队角色与门禁.md": {
+      "sha256": "ad889241c212cb99e121e680879b06bf03a5ebb7083f4420efdc9f387f770ad1",
+      "generatedAt": "2026-12-15T10:35:35.808Z"
+    },
+    "README.md": {
+      "sha256": "b29e4abdeebb9d67678bd29542894c39660a1bd7762322e01e1dd5feb072c44c",
+      "generatedAt": "2026-12-15T10:35:35.808Z"
+    }
+  }
+}

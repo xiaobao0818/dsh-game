@@ -19,28 +19,46 @@ import { writeNativeProject } from './cocos-native.mjs';
 import { buildNativeContent } from './native-content.mjs';
 import { writeProduction, writeAcceptanceEvidence, loadProjectContent, analyze } from './studio.mjs';
 import { checkCocos, buildCocos, publishCocosBuild, syncCocosTools } from './cocos-check.mjs';
+import { writeGodotProject, GODOT_SUPPORTED_GENRES } from './godot-build.mjs';
+import { checkGodot, buildGodot } from './godot-check.mjs';
 import { Run, acquireLock, runProcess, errorReceipt, BusyError, isDir, readLatestRun } from './run.mjs';
 import { buildSpecFromBrief, loadSpec, writeSpecArtifacts, validateSpec, specToPlan, buildTraceability } from './spec.mjs';
 import { importSources } from './sources.mjs';
 import { buildManifest, writeManifest, planUpdate, applyUpdate, renderPlan, readManifest, specHash } from './update.mjs';
 import { writeAgentContract } from './contract.mjs';
 
-export const ENGINES = ['html', 'cocos'];
-export const RUNTIMES = ['cocos-native', 'cocos-bridge'];
+export const ENGINES = ['html', 'cocos', 'godot'];
+export const RUNTIMES = ['cocos-native', 'cocos-bridge', 'godot-gdscript'];
+export const ENGINE_OPTIONS = [
+  { id: 'html', name: 'HTML5 / JavaScript', label: 'JS 单文件（推荐首选）', recommended: true, bestFor: '首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代', how: '直接写代码 / Canvas 2D + WebAudio，单文件双击即玩' },
+  { id: 'cocos', name: 'Cocos Creator 3.8', label: 'Cocos Creator 3.8', recommended: false, bestFor: 'Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab', how: 'TS 组件 + 场景/Prefab + Cocos CLI 构建' },
+  { id: 'godot', name: 'Godot 4.8', label: 'Godot 4.8 · GDScript', recommended: false, bestFor: '开源原生管线 · 轻量 GDScript · 桌面/移动导出', how: 'project.godot + .tscn + GDScript 规则/视图 + headless 仿真' },
+];
+export const ENGINE_GENRE_SUPPORT = { godot: GODOT_SUPPORTED_GENRES, 'cocos-native': GODOT_SUPPORTED_GENRES };
 
 /* ------------------------------------------------------------------ 选型 */
 export function planGame(brief, opts = {}) {
   const plan = parseBrief(brief, opts);
   plan.reason = explainPlan(plan);
-  const mentioned = /cocos|creator\s*3/i.test(String(brief || ''));
-  plan.engine = ENGINES.includes(opts.engine) ? opts.engine : (mentioned ? 'cocos' : 'html');
-  // 原生 Cocos 是新默认；只有显式要求桥接旧运行时才走 cocos-bridge
-  plan.runtime = plan.engine !== 'cocos' ? null
-    : (opts.runtime === 'cocos-bridge' ? 'cocos-bridge' : (plan.meta.native === false ? 'cocos-bridge' : 'cocos-native'));
+  const mentionedGodot = /godot/i.test(String(brief || ''));
+  const mentionedCocos = /cocos|creator\s*3/i.test(String(brief || ''));
+  plan.engine = ENGINES.includes(opts.engine) ? opts.engine : (mentionedGodot ? 'godot' : (mentionedCocos ? 'cocos' : 'html'));
+  // 默认/首推：HTML5 JS（首版原型与实时预览最快）。Cocos-native 仍是 Cocos 的默认；Godot 固定 GDScript。
+  if (plan.engine === 'godot') plan.runtime = opts.runtime === 'godot-gdscript' || !opts.runtime ? 'godot-gdscript' : 'godot-gdscript';
+  else if (plan.engine === 'cocos') plan.runtime = (opts.runtime === 'cocos-bridge' ? 'cocos-bridge' : (plan.meta.native === false ? 'cocos-bridge' : 'cocos-native'));
+  else plan.runtime = null;
   plan.scope = plan.levelCount <= 10 ? 'minimal' : plan.levelCount <= 30 ? 'standard' : 'full';
   plan.reason.engine = plan.engine;
+  plan.reason.engineOptions = ENGINE_OPTIONS.map((e) => ({ id: e.id, name: e.name, recommended: !!e.recommended, bestFor: e.bestFor }));
+  plan.reason.recommendedEngine = 'html';
   if (plan.runtime) plan.reason.runtime = plan.runtime;
   plan.reason.scope = plan.scope;
+  if (plan.engine === 'godot' && !GODOT_SUPPORTED_GENRES.includes(plan.genre)) {
+    plan.reason.godotGenreSupported = false;
+    plan.reason.godotGenreNote = 'Godot 原生运行时当前支持 ' + GODOT_SUPPORTED_GENRES.join(' / ') + '；建议先用 html 做 JS 原型（推荐），或改为 cocos。';
+  } else if (plan.engine === 'godot') {
+    plan.reason.godotGenreSupported = true;
+  }
   return plan;
 }
 
@@ -121,7 +139,8 @@ export async function forge(opts) {
     if (e instanceof BusyError) return errorReceipt(e);
     throw e;
   }
-  const run = new Run({ dir: target, command: 'forge', engine: engine === 'cocos' || /cocos/i.test(brief || '') ? 'cocos' : 'html', argv: process.argv.slice(2) });
+  const runEngine0 = ENGINES.includes(engine) ? engine : (/godot/i.test(brief || '') ? 'godot' : (/cocos|creator\s*3/i.test(brief || '') ? 'cocos' : 'html'));
+  const run = new Run({ dir: target, command: 'forge', engine: runEngine0, argv: process.argv.slice(2) });
   const receipt = receiptBase(run, 'forge');
   try {
     let plan, content, spec = null;
@@ -150,7 +169,13 @@ export async function forge(opts) {
       return { ...receipt, ok: false, error: err, delivery: deliveryOf('fail', [err]) };
     }
 
-    const native = plan.engine === 'cocos' && plan.runtime === 'cocos-native';
+    const native = (plan.engine === 'cocos' && plan.runtime === 'cocos-native') || plan.engine === 'godot';
+    if (plan.engine === 'godot' && !GODOT_SUPPORTED_GENRES.includes(plan.genre)) {
+      const err = { code: 'E_ENGINE_GENRE', message: `Godot 4.8 原生运行时当前支持 ${GODOT_SUPPORTED_GENRES.join(' / ')}（实际基因：${plan.genre}）。请选择 engine=html 先做 JS 原型（推荐），或 engine=cocos；Godot 支持正在扩展。` };
+      run.finish('fail', { error: err });
+      receipt.ok = false; receipt.error = err; receipt.delivery = deliveryOf('fail', [err]);
+      return { ...receipt, ...err, delivery: receipt.delivery };
+    }
     content = native
       ? buildNativeContent({ plan, spec, genre: plan.genre })
       : buildContent(plan, builder, spec ? specToContentOverride(spec, plan) : {});
@@ -197,6 +222,37 @@ export async function forge(opts) {
       writeManifest(target, buildManifest(target, { spec, runId: run.id }));
       receipt.manifest = { file: 'delivery/generation-manifest.json' };
       return finishForge(run, receipt, receipt.ok, [], receipt.delivery);
+    }
+
+    if (plan.engine === 'godot') {
+      // ---------- Godot 4.8 原生工程（GDScript） ----------
+      const written = writeGodotProject({ dir: target, content, plan, spec, runId: run.id });
+      receipt.runtime = 'godot-gdscript';
+      receipt.godot = '4.8';
+      receipt.designResolution = { width: written.W, height: written.H };
+      receipt.files = countFiles(target);
+      if (spec) receipt.specArtifacts = writeSpecArtifacts(target, spec);
+      receipt.contract = writeAgentContract(target, { content, spec, runtime: 'godot-gdscript', engine: 'godot', runId: run.id });
+
+      let godotReport = null;
+      if (check) {
+        const report = await checkGodot(target, { run, browser });
+        godotReport = report;
+        receipt.checks = summarizeChecks(report);
+        receipt.delivery = report.delivery;
+        receipt.ok = report.ok;
+        fs.writeFileSync(path.join(target, 'godot-check.json'), JSON.stringify(report, null, 2) + '\n');
+      } else {
+        const built = await buildGodot(target, { run });
+        receipt.build = { ok: built.ok, code: built.code, ms: built.ms, godot: built.godot || null, log: built.logPath ? run.rel(built.logPath) : null, web: built.web ? { ok: built.web.ok, ms: built.web.ms, files: built.web.files, bytes: built.web.bytes, outDir: 'build/web', envMissing: built.web.envMissing || null } : null };
+        receipt.delivery = built.ok ? deliveryOf('incomplete', [], ['check']) : deliveryOf('fail', [{ code: 'E_BUILD', message: built.envMissing ? '未找到 Godot 4.8（' + built.envMissing + '）' : 'Godot 工程加载校验失败' }]);
+        receipt.ok = built.ok;
+      }
+      if (spec) receipt.traceability = writeTraceabilityEvidence(target, spec, godotReport, run.id);
+      receipt.production = writeStudio(target, content, plan, 'godot', receipt.checks, run);
+      writeManifest(target, buildManifest(target, { spec, runId: run.id }));
+      receipt.manifest = { file: 'delivery/generation-manifest.json' };
+      return finishForge(run, receipt, receipt.ok, receipt.delivery.failures || [], receipt.delivery);
     }
 
     /* ---------------- HTML5 ---------------- */
@@ -368,6 +424,17 @@ export async function rebuild(dir) {
         run: { id: rec.runId, status: rec.status },
       };
     }
+    if (engine === 'godot') {
+      const built = await buildGodot(target, { run });
+      const delivery = built.ok ? deliveryOf('incomplete', [], ['check']) : deliveryOf('fail', [{ code: built.envMissing ? 'E_ENV' : 'E_BUILD', message: built.envMissing ? '未找到 Godot 4.8（' + built.envMissing + '）' : 'Godot headless 加载校验失败' }]);
+      const rec = run.finish(built.ok ? 'incomplete' : 'fail', { build: { ok: built.ok, code: built.code, ms: built.ms, godot: built.godot || null } });
+      return {
+        ok: built.ok, engine: 'godot', runId: run.id, runDir: run.rel(run.root), delivery,
+        build: { ok: built.ok, code: built.code, ms: built.ms, godot: built.godot || null, log: built.logPath ? run.rel(built.logPath) : null, web: built.web ? { ok: built.web.ok, ms: built.web.ms, files: built.web.files, bytes: built.web.bytes, outDir: 'build/web', envMissing: built.web.envMissing || null } : null, note: 'Godot 工程免构建；此步骤为 headless 加载校验 + Web 导出（build/web，供工作台预览）' },
+        replaced: run.replaced, error: built.ok ? null : { code: 'E_BUILD', message: 'Godot 工程加载校验失败（详见 build.log）' },
+        run: { id: rec.runId, status: rec.status },
+      };
+    }
     const stagedDist = path.join(run.staging, 'dist');
     const b = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'build-single.mjs'), '--project', target, '--out', stagedDist, '--json'], { cwd: target, timeout: 180000, logFile: path.join(run.logDir, 'build.log') });
     let parsed = null;
@@ -409,6 +476,12 @@ export async function checkProject(dir, { browser = true } = {}) {
       fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
       // 发布本次报告（旧报告归档）
       run.publish([{ from: out, to: path.join(target, 'cocos-check.json'), type: 'file' }]);
+    } else if (engine === 'godot') {
+      report = await checkGodot(target, { run, browser });
+      const out = path.join(run.root, 'godot-check.json');
+      fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
+      if (report.delivery.status !== 'fail') run.publish([{ from: out, to: path.join(target, 'godot-check.json'), type: 'file' }]);
+      else fs.copyFileSync(out, path.join(target, 'godot-check.json'));
     } else {
       const stagedReport = path.join(run.root, 'check-report.json');
       const stagedDist = path.join(run.staging, 'dist');
@@ -576,7 +649,7 @@ export async function docsProject(dir) {
     const { content, engine } = await loadProjectContent(target);
     const runtime = projectRuntime(target);
     let checks = null;
-    try { checks = JSON.parse(fs.readFileSync(path.join(target, engine === 'cocos' ? 'cocos-check.json' : 'check-report.json'), 'utf8')); } catch (e) { /* 还没跑过自检 */ }
+    try { checks = JSON.parse(fs.readFileSync(path.join(target, engine === 'cocos' ? 'cocos-check.json' : engine === 'godot' ? 'godot-check.json' : 'check-report.json'), 'utf8')); } catch (e) { /* 还没跑过自检 */ }
     const r = writeProduction({ dir: target, content, plan: { reason: { engine, runtime } }, engine, checks, runId: run.id, detectManualEdits: true });
     const rec = run.finish('pass', { production: { files: r.files.length, preserved: r.preserved.length, candidates: r.candidates.length } });
     return {

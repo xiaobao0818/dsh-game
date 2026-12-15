@@ -1,0 +1,87 @@
+{
+  "runId": "20261215-183415-37077-cfb7c0",
+  "command": "forge",
+  "engine": "godot",
+  "argv": [
+    "forge",
+    "--brief",
+    "做一个海底钩爪打捞，竖屏 6 关，海底打捞",
+    "--dir",
+    "samples/godot-hook-salvage",
+    "--engine",
+    "godot",
+    "--genre",
+    "hook",
+    "--levels",
+    "6",
+    "--orientation",
+    "portrait",
+    "--theme",
+    "ocean",
+    "--title",
+    "珊瑚海打捞记",
+    "--overwrite"
+  ],
+  "dir": "/Volumes/张小宝/202612/dsh-game/samples/godot-hook-salvage",
+  "startedAt": "2026-12-15T10:34:15.454Z",
+  "endedAt": "2026-12-15T10:34:22.445Z",
+  "status": "pass",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [],
+  "replaced": [],
+  "receipt": {
+    "ok": true,
+    "engine": "godot",
+    "title": "珊瑚海打捞记",
+    "delivery": {
+      "status": "pass",
+      "failures": [],
+      "missing": []
+    },
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass",
+        "msg": "Godot 4.8 工程 · hook · 720×1280 · content.json 可读"
+      },
+      {
+        "name": "environment",
+        "status": "pass",
+        "msg": "Godot 4.8（/Applications/Godot.app/Contents/MacOS/Godot）"
+      },
+      {
+        "name": "parse",
+        "status": "pass",
+        "msg": "Godot headless：project.godot/main.tscn 加载通过，无脚本错误"
+      },
+      {
+        "name": "web-export",
+        "status": "pass",
+        "msg": "Godot Web 导出 build/web（12 文件 / 45.9 MiB，3425ms；thread_support=false）"
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": "机器人逐关 6/6 通关；摆烂 0/6 通关（64ms）"
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": "Godot 真机渲染：标题 + 战斗截图（720×1280，173.0 FPS；warmup 7.4s）"
+      },
+      {
+        "name": "build",
+        "status": "pass",
+        "msg": "Godot 4.8 工程（53 文件 / 16882 KB，免构建；export via Godot）"
+      },
+      {
+        "name": "audit",
+        "status": "pass",
+        "msg": "证据：bot 全通关 / 摆烂 0 通关 / 真机截图"
+      }
+    ]
+  },
+  "failures": []
+}

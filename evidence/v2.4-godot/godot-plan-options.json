@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "plan": {
+    "brief": "做一个合成塔防，横屏 8 关",
+    "seed": 239750128,
+    "title": "巧克力森林合成记",
+    "subtitle": "糖果童话 · 果冻的冒险",
+    "tagline": "同级单位两两合成，越合越强；自动攻击来敌，守住底线。",
+    "genre": "merge",
+    "genreName": "合成塔防",
+    "theme": "candy",
+    "themeName": "糖果童话",
+    "levels": 8,
+    "orientation": "landscape",
+    "orientationReason": "explicit",
+    "engine": "godot",
+    "runtime": "godot-gdscript",
+    "scope": "minimal",
+    "reason": {
+      "theme": "candy",
+      "themeReason": "default",
+      "genre": "merge",
+      "genreReason": "合成",
+      "title": "巧克力森林合成记",
+      "levels": 8,
+      "orientation": "landscape",
+      "orientationReason": "explicit",
+      "engine": "godot",
+      "engineOptions": [
+        {
+          "id": "html",
+          "name": "HTML5 / JavaScript",
+          "recommended": true,
+          "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代"
+        },
+        {
+          "id": "cocos",
+          "name": "Cocos Creator 3.8",
+          "recommended": false,
+          "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab"
+        },
+        {
+          "id": "godot",
+          "name": "Godot 4.8",
+          "recommended": false,
+          "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出"
+        }
+      ],
+      "recommendedEngine": "html",
+      "runtime": "godot-gdscript",
+      "scope": "minimal",
+      "godotGenreSupported": true
+    },
+    "engineOptions": [
+      {
+        "id": "html",
+        "name": "HTML5 / JavaScript",
+        "label": "JS 单文件（推荐首选）",
+        "recommended": true,
+        "bestFor": "首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代",
+        "how": "直接写代码 / Canvas 2D + WebAudio，单文件双击即玩"
+      },
+      {
+        "id": "cocos",
+        "name": "Cocos Creator 3.8",
+        "label": "Cocos Creator 3.8",
+        "recommended": false,
+        "bestFor": "Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab",
+        "how": "TS 组件 + 场景/Prefab + Cocos CLI 构建"
+      },
+      {
+        "id": "godot",
+        "name": "Godot 4.8",
+        "label": "Godot 4.8 · GDScript",
+        "recommended": false,
+        "bestFor": "开源原生管线 · 轻量 GDScript · 桌面/移动导出",
+        "how": "project.godot + .tscn + GDScript 规则/视图 + headless 仿真"
+      }
+    ],
+    "engineGenreSupport": {
+      "godot": [
+        "merge",
+        "hook"
+      ],
+      "cocos-native": [
+        "merge",
+        "hook"
+      ]
+    },
+    "recommendedEngine": "html",
+    "themes": {
+      "jiangshi": 0,
+      "space": 0,
+      "forest": 0,
+      "city": 0,
+      "ocean": 0,
+      "kitchen": 0,
+      "cyber": 0,
+      "wuxia": 0,
+      "candy": 0,
+      "wasteland": 0
+    }
+  }
+}

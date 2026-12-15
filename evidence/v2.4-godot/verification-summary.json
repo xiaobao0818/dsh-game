@@ -1,0 +1,308 @@
+{
+  "merge": {
+    "runId": "20261215-183406-37048-74c78d",
+    "startedAt": "2026-12-15T10:34:06.890Z",
+    "endedAt": "2026-12-15T10:34:15.375Z",
+    "ok": true,
+    "delivery": {
+      "status": "pass",
+      "failures": [],
+      "missing": []
+    },
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass",
+        "msg": "Godot 4.8 工程 · merge · 1280×720 · content.json 可读"
+      },
+      {
+        "name": "environment",
+        "status": "pass",
+        "msg": "Godot 4.8（/Applications/Godot.app/Contents/MacOS/Godot）"
+      },
+      {
+        "name": "parse",
+        "status": "pass",
+        "msg": "Godot headless：project.godot/main.tscn 加载通过，无脚本错误"
+      },
+      {
+        "name": "web-export",
+        "status": "pass",
+        "msg": "Godot Web 导出 build/web（12 文件 / 45.9 MiB，3746ms；thread_support=false）"
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": "机器人逐关 8/8 通关；摆烂 0/8 通关（1015ms）"
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": "Godot 真机渲染：标题 + 战斗截图（1280×720，209.9 FPS；warmup 39s）"
+      },
+      {
+        "name": "build",
+        "status": "pass",
+        "msg": "Godot 4.8 工程（37 文件 / 16626 KB，免构建；export via Godot）"
+      },
+      {
+        "name": "audit",
+        "status": "pass",
+        "msg": "证据：bot 全通关 / 摆烂 0 通关 / 真机截图"
+      }
+    ],
+    "godot": {
+      "bin": "/Applications/Godot.app/Contents/MacOS/Godot",
+      "version": "4.8",
+      "raw": "4.8.stable.official.6b1d9928d"
+    },
+    "webExport": {
+      "ok": true,
+      "ms": 3746,
+      "files": 12,
+      "bytes": 48107946,
+      "outDir": "build/web"
+    },
+    "sim": {
+      "wins": 8,
+      "total": 8,
+      "idleWins": 0,
+      "idleTotal": 8,
+      "ms": 1015
+    },
+    "simLevels": [
+      {
+        "id": 1,
+        "status": "won",
+        "seconds": 54.5,
+        "score": 240,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 2,
+        "status": "won",
+        "seconds": 50.5,
+        "score": 271,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 3,
+        "status": "won",
+        "seconds": 52.6,
+        "score": 302,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 4,
+        "status": "won",
+        "seconds": 52.9,
+        "score": 333,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 5,
+        "status": "won",
+        "seconds": 54,
+        "score": 364,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 6,
+        "status": "won",
+        "seconds": 53.3,
+        "score": 395,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 7,
+        "status": "won",
+        "seconds": 55.9,
+        "score": 426,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 8,
+        "status": "won",
+        "seconds": 69.6,
+        "score": 484,
+        "stars": 3,
+        "idleStatus": "lost"
+      }
+    ],
+    "browser": {
+      "status": "pass",
+      "fps": 209.9,
+      "warmup": 39,
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "shots": [
+        "shots/godot-title.png",
+        "shots/godot-play.png"
+      ],
+      "sha256": {
+        "title": "0ee16a9fe6cb31f190127ccc6d0410b0f86ebc5566c8ff23baaa5a86f3abe0ad",
+        "play": "dca666a0612acf618cceb6e37566bd7d22e31bdaa1602c52ccb487ff08963261"
+      }
+    },
+    "build": {
+      "ok": true,
+      "files": 37,
+      "bytes": 17024565,
+      "godot": "4.8"
+    }
+  },
+  "hook": {
+    "runId": "20261215-183415-37077-cfb7c0",
+    "startedAt": "2026-12-15T10:34:15.485Z",
+    "endedAt": "2026-12-15T10:34:22.409Z",
+    "ok": true,
+    "delivery": {
+      "status": "pass",
+      "failures": [],
+      "missing": []
+    },
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass",
+        "msg": "Godot 4.8 工程 · hook · 720×1280 · content.json 可读"
+      },
+      {
+        "name": "environment",
+        "status": "pass",
+        "msg": "Godot 4.8（/Applications/Godot.app/Contents/MacOS/Godot）"
+      },
+      {
+        "name": "parse",
+        "status": "pass",
+        "msg": "Godot headless：project.godot/main.tscn 加载通过，无脚本错误"
+      },
+      {
+        "name": "web-export",
+        "status": "pass",
+        "msg": "Godot Web 导出 build/web（12 文件 / 45.9 MiB，3425ms；thread_support=false）"
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": "机器人逐关 6/6 通关；摆烂 0/6 通关（64ms）"
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": "Godot 真机渲染：标题 + 战斗截图（720×1280，173.0 FPS；warmup 7.4s）"
+      },
+      {
+        "name": "build",
+        "status": "pass",
+        "msg": "Godot 4.8 工程（53 文件 / 16882 KB，免构建；export via Godot）"
+      },
+      {
+        "name": "audit",
+        "status": "pass",
+        "msg": "证据：bot 全通关 / 摆烂 0 通关 / 真机截图"
+      }
+    ],
+    "godot": {
+      "bin": "/Applications/Godot.app/Contents/MacOS/Godot",
+      "version": "4.8",
+      "raw": "4.8.stable.official.6b1d9928d"
+    },
+    "webExport": {
+      "ok": true,
+      "ms": 3425,
+      "files": 12,
+      "bytes": 48151041,
+      "outDir": "build/web"
+    },
+    "sim": {
+      "wins": 6,
+      "total": 6,
+      "idleWins": 0,
+      "idleTotal": 6,
+      "ms": 64
+    },
+    "simLevels": [
+      {
+        "id": 1,
+        "status": "won",
+        "seconds": 13.4,
+        "score": 313,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 2,
+        "status": "won",
+        "seconds": 19.1,
+        "score": 397,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 3,
+        "status": "won",
+        "seconds": 16.1,
+        "score": 428,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 4,
+        "status": "won",
+        "seconds": 8.7,
+        "score": 519,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 5,
+        "status": "won",
+        "seconds": 21.5,
+        "score": 558,
+        "stars": 3,
+        "idleStatus": "lost"
+      },
+      {
+        "id": 6,
+        "status": "won",
+        "seconds": 18.6,
+        "score": 680,
+        "stars": 3,
+        "idleStatus": "lost"
+      }
+    ],
+    "browser": {
+      "status": "pass",
+      "fps": 173,
+      "warmup": 7.4,
+      "viewport": {
+        "w": 720,
+        "h": 1280
+      },
+      "shots": [
+        "shots/godot-title.png",
+        "shots/godot-play.png"
+      ],
+      "sha256": {
+        "title": "adb9aed09250f99b9c6aa1c0e051a0ddd925f70572a793ee4a674cffe59dc4bc",
+        "play": "367c0c39109a44de955fdac88537e4359bc8052ef34c11f937cf12fe2d27d8a7"
+      }
+    },
+    "build": {
+      "ok": true,
+      "files": 53,
+      "bytes": 17286961,
+      "godot": "4.8"
+    }
+  }
+}

@@ -59,7 +59,9 @@ export function listVideos(project) {
 /** 选一个适合录演示的关卡：优先「典型时长」关卡，其次第 3 关/第 1 关。 */
 export function pickDemoLevel(project) {
   try {
-    const report = JSON.parse(fs.readFileSync(path.join(project.dir, 'cocos-check.json'), 'utf8'));
+    let report = null;
+    for (const rel of ['cocos-check.json', 'godot-check.json', 'check-report.json']) { try { report = JSON.parse(fs.readFileSync(path.join(project.dir, rel), 'utf8')); break; } catch (e) { /* next */ } }
+    if (!report) throw new Error('no report');
     const rows = ((report.stats && report.stats.runtimeSim && report.stats.runtimeSim.rows) || (report.stats && report.stats.sim && report.stats.sim.levels) || []).filter((r) => r.status === 'won' && Number(r.seconds) > 0);
     if (rows.length) {
       const sorted = [...rows].sort((a, b) => a.seconds - b.seconds);

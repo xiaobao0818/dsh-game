@@ -1,0 +1,39 @@
+; 小宝游戏引擎 · Godot 4.8 工程（自动生成；可用 Godot 编辑器打开）
+config_version=5
+
+[application]
+
+config/name="糖果森林合成记 · Godot"
+config/description="同级单位两两合成，越合越强；自动攻击来敌，守住底线。 — 小宝游戏引擎 Godot 4.8 / GDScript 运行时"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.280, 0.235, 0.264, 1)
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.280, 0.235, 0.264, 1)
+anti_aliasing/quality/msaa_2d=1
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true

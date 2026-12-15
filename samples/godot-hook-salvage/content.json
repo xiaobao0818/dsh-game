@@ -1,0 +1,686 @@
+{
+  "slug": "hook-kyg4lx",
+  "gameId": "hook-kyg4lx",
+  "genre": "hook",
+  "engine": "godot",
+  "runtime": "godot-gdscript",
+  "title": "珊瑚海打捞记",
+  "subtitle": "海底打捞 · 水手的冒险",
+  "tagline": "摆钩抓宝，越重越慢；限时达标，升级钩爪。",
+  "orientation": "portrait",
+  "designResolution": {
+    "width": 720,
+    "height": 1280
+  },
+  "config": {
+    "seed": 1267182933,
+    "maxLevel": 6,
+    "fixedStep": 0.016666666666666666
+  },
+  "rules": {},
+  "theme": {
+    "id": "ocean",
+    "name": "海底打捞",
+    "mood": "underwater",
+    "palette": {
+      "sky": [
+        "#062a3a",
+        "#0c5a6e"
+      ],
+      "ground": "#0a3a4a",
+      "groundDark": "#04202b",
+      "accent": "#5ce1e6",
+      "accent2": "#ffd166",
+      "hero": "#bff3ff",
+      "hero2": "#3f8fa8",
+      "enemy": "#ff8a6a",
+      "enemy2": "#7a3040",
+      "gold": "#ffe066",
+      "danger": "#ff5d5d",
+      "ok": "#6ff0c0",
+      "ui": "rgba(6,30,42,.86)",
+      "ui2": "rgba(140,240,255,.14)",
+      "ink": "#041a22",
+      "text": "#ffffff"
+    },
+    "music": {
+      "root": -10,
+      "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "tempo": 72
+    },
+    "vocab": {
+      "hero": [
+        "潜水员",
+        "渔夫",
+        "船长",
+        "水手",
+        "深海机师",
+        "打捞员"
+      ],
+      "enemy": [
+        "电鳗",
+        "鲨鱼",
+        "章鱼",
+        "水母群",
+        "螃蟹怪",
+        "海盗"
+      ],
+      "boss": [
+        "巨型章鱼",
+        "幽灵船主",
+        "深海巨鲨",
+        "海妖"
+      ],
+      "building": [
+        "木筏",
+        "渔网",
+        "氧气站",
+        "打捞机",
+        "灯塔",
+        "船坞"
+      ],
+      "item": [
+        "珍珠",
+        "珊瑚",
+        "金锭",
+        "旧瓶",
+        "海星",
+        "破罐",
+        "宝石",
+        "鱼干"
+      ],
+      "place": [
+        "浅滩",
+        "珊瑚海",
+        "沉船区",
+        "深海沟",
+        "漩涡",
+        "幽灵湾"
+      ],
+      "power": [
+        "声呐",
+        "渔网",
+        "氧气补给",
+        "探照灯",
+        "鱼群",
+        "深海炸弹"
+      ],
+      "currency": "金币"
+    }
+  },
+  "levels": [
+    {
+      "id": 1,
+      "name": "第 1 关",
+      "boss": false,
+      "timeLimit": 75,
+      "quota": 180,
+      "swingSpeed": 55,
+      "swingLimit": 75,
+      "clawSpeed": 760,
+      "weightFactor": 0.35,
+      "boostMul": 1.9,
+      "staminaMax": 3,
+      "staminaRegen": 5,
+      "boostCost": 1,
+      "refreshInterval": 1.2,
+      "itemCount": 10,
+      "itemMix": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 10
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 24
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 60
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 5
+        }
+      ],
+      "itemDefs": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 10
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 24
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 60
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 5
+        }
+      ],
+      "anchor": {
+        "x": 360,
+        "y": 228
+      },
+      "maxLen": 900,
+      "field": {
+        "x": 40,
+        "y": 360,
+        "w": 640,
+        "h": 810
+      },
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 1
+    },
+    {
+      "id": 2,
+      "name": "第 2 关",
+      "boss": false,
+      "timeLimit": 75,
+      "quota": 245,
+      "swingSpeed": 58,
+      "swingLimit": 75,
+      "clawSpeed": 760,
+      "weightFactor": 0.35,
+      "boostMul": 1.9,
+      "staminaMax": 3,
+      "staminaRegen": 5,
+      "boostCost": 1,
+      "refreshInterval": 1.2,
+      "itemCount": 10,
+      "itemMix": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 12
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 28
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 70
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 6
+        }
+      ],
+      "itemDefs": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 12
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 28
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 70
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 6
+        }
+      ],
+      "anchor": {
+        "x": 360,
+        "y": 228
+      },
+      "maxLen": 900,
+      "field": {
+        "x": 40,
+        "y": 360,
+        "w": 640,
+        "h": 810
+      },
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 1
+    },
+    {
+      "id": 3,
+      "name": "第 3 关",
+      "boss": false,
+      "timeLimit": 65,
+      "quota": 310,
+      "swingSpeed": 61,
+      "swingLimit": 75,
+      "clawSpeed": 760,
+      "weightFactor": 0.35,
+      "boostMul": 1.9,
+      "staminaMax": 3,
+      "staminaRegen": 5,
+      "boostCost": 1,
+      "refreshInterval": 1.2,
+      "itemCount": 10,
+      "itemMix": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 14
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 32
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 80
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 7
+        }
+      ],
+      "itemDefs": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 14
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 32
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 80
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 7
+        }
+      ],
+      "anchor": {
+        "x": 360,
+        "y": 228
+      },
+      "maxLen": 900,
+      "field": {
+        "x": 40,
+        "y": 360,
+        "w": 640,
+        "h": 810
+      },
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 2
+    },
+    {
+      "id": 4,
+      "name": "第 4 关",
+      "boss": false,
+      "timeLimit": 65,
+      "quota": 375,
+      "swingSpeed": 64,
+      "swingLimit": 75,
+      "clawSpeed": 760,
+      "weightFactor": 0.35,
+      "boostMul": 1.9,
+      "staminaMax": 3,
+      "staminaRegen": 5,
+      "boostCost": 1,
+      "refreshInterval": 1.2,
+      "itemCount": 10,
+      "itemMix": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 16
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 36
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 90
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 8
+        }
+      ],
+      "itemDefs": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 16
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 36
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 90
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 8
+        }
+      ],
+      "anchor": {
+        "x": 360,
+        "y": 228
+      },
+      "maxLen": 900,
+      "field": {
+        "x": 40,
+        "y": 360,
+        "w": 640,
+        "h": 810
+      },
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 2
+    },
+    {
+      "id": 5,
+      "name": "第 5 关",
+      "boss": false,
+      "timeLimit": 55,
+      "quota": 440,
+      "swingSpeed": 67,
+      "swingLimit": 75,
+      "clawSpeed": 760,
+      "weightFactor": 0.35,
+      "boostMul": 1.9,
+      "staminaMax": 3,
+      "staminaRegen": 5,
+      "boostCost": 1,
+      "refreshInterval": 1.2,
+      "itemCount": 10,
+      "itemMix": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 18
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 40
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 100
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 9
+        }
+      ],
+      "itemDefs": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 18
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 40
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 100
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 9
+        }
+      ],
+      "anchor": {
+        "x": 360,
+        "y": 228
+      },
+      "maxLen": 900,
+      "field": {
+        "x": 40,
+        "y": 360,
+        "w": 640,
+        "h": 810
+      },
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 3
+    },
+    {
+      "id": 6,
+      "name": "第 6 关",
+      "boss": false,
+      "timeLimit": 55,
+      "quota": 505,
+      "swingSpeed": 70,
+      "swingLimit": 75,
+      "clawSpeed": 760,
+      "weightFactor": 0.35,
+      "boostMul": 1.9,
+      "staminaMax": 3,
+      "staminaRegen": 5,
+      "boostCost": 1,
+      "refreshInterval": 1.2,
+      "itemCount": 10,
+      "itemMix": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 20
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 44
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 110
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 10
+        }
+      ],
+      "itemDefs": [
+        {
+          "name": "铜箱",
+          "weight": 1,
+          "value": 20
+        },
+        {
+          "name": "铁箱",
+          "weight": 3,
+          "value": 44
+        },
+        {
+          "name": "金像",
+          "weight": 6,
+          "value": 110
+        },
+        {
+          "name": "贝壳",
+          "weight": 0.5,
+          "value": 10
+        }
+      ],
+      "anchor": {
+        "x": 360,
+        "y": 228
+      },
+      "maxLen": 900,
+      "field": {
+        "x": 40,
+        "y": 360,
+        "w": 640,
+        "h": 810
+      },
+      "source": null,
+      "note": "默认关卡表",
+      "chapter": 3
+    }
+  ],
+  "chapters": [
+    {
+      "name": "起势",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "交锋",
+      "levels": [
+        5,
+        6
+      ]
+    }
+  ],
+  "defs": {
+    "economy": {
+      "startCoins": 0,
+      "winBase": 0,
+      "winPerLevel": 0
+    },
+    "items": [
+      {
+        "name": "铜箱",
+        "weight": 1,
+        "value": 10,
+        "tag": "轻物"
+      },
+      {
+        "name": "铁箱",
+        "weight": 3,
+        "value": 24,
+        "tag": "重物"
+      },
+      {
+        "name": "金像",
+        "weight": 6,
+        "value": 60,
+        "tag": "重物"
+      },
+      {
+        "name": "贝壳",
+        "weight": 0.5,
+        "value": 5,
+        "tag": "轻物"
+      }
+    ],
+    "upgrades": [
+      {
+        "name": "钩爪",
+        "base": 760,
+        "growth": 1,
+        "max": 1,
+        "desc": "钩速由关卡表指定，回收速度随重量下降"
+      }
+    ],
+    "gestures": [
+      {
+        "name": "下滑加速",
+        "cost": 1,
+        "max": 3,
+        "regenSec": 5,
+        "mul": 1.9
+      }
+    ]
+  },
+  "help": {
+    "goal": "在限时内打捞到足够的价值：点击发射钩爪，重物回收更慢，达标即通关。",
+    "controls": [
+      "点击：发射 / 提前收回钩爪",
+      "下滑：加速回收（消耗体力，最多 3 点，每 5 秒回 1 点）",
+      "Esc / P：暂停"
+    ],
+    "tips": [
+      "先抓轻而值钱的贝壳与铜箱滚分",
+      "重物先攒体力再用加速",
+      "时间过半还没达标就优先金像"
+    ]
+  },
+  "saveDefaults": {
+    "v": 1,
+    "seenIntro": false
+  },
+  "assets": {
+    "sprites": [
+      "unit",
+      "enemy",
+      "boss",
+      "pickup",
+      "popup"
+    ],
+    "audio": [
+      "bgm",
+      "hit",
+      "win",
+      "lose",
+      "click"
+    ],
+    "fonts": []
+  },
+  "controls": [
+    {
+      "action": "tap",
+      "text": "点击画面发射钩爪（再点提前收回）"
+    },
+    {
+      "action": "swipe-down",
+      "text": "回收时下滑加速（消耗 1 点体力）"
+    },
+    {
+      "action": "key-esc",
+      "text": "Esc / P 暂停"
+    }
+  ]
+}

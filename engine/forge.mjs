@@ -18,7 +18,7 @@
  *
  * 退出码（与插件回执一致）：0 = 通过；2 = 完成但有未评估的必验项（未完成交付）；1 = 本次失败
  * ========================================================================= */
-import { forge, rebuild, checkProject, docsProject, planGame, listGenres, importProjectSources, buildSpec, validateSpecFile, previewHtml, updateProject } from './lib/forge.mjs';
+import { forge, rebuild, checkProject, docsProject, planGame, listGenres, importProjectSources, buildSpec, validateSpecFile, previewHtml, updateProject, ENGINE_OPTIONS, ENGINE_GENRE_SUPPORT } from './lib/forge.mjs';
 import { errorReceipt } from './lib/run.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,7 +39,7 @@ function fail(e, extra) { print(errorReceipt(e, extra)); process.exit(1); }
 
 try {
   if (cmd === 'genres') {
-    print({ ok: true, genres: listGenres(), engines: ['html', 'cocos'], runtimes: ['cocos-native', 'cocos-bridge'] });
+    print({ ok: true, genres: listGenres(), engines: ['html', 'cocos', 'godot'], runtimes: ['cocos-native', 'cocos-bridge', 'godot-gdscript'], engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html' });
   } else if (cmd === 'plan') {
     const brief = arg('brief', '');
     const plan = planGame(brief, { genre: arg('genre'), theme: arg('theme'), levels: arg('levels'), title: arg('title'), seed: arg('seed'), engine: arg('engine'), runtime: arg('runtime'), orientation: arg('orientation') });
@@ -49,6 +49,7 @@ try {
       genre: plan.genre, genreName: plan.meta.name, theme: plan.theme.id, themeName: plan.theme.name,
       levels: plan.levelCount, orientation: plan.orientation, orientationReason: plan.orientationReason,
       engine: plan.engine, runtime: plan.runtime, scope: plan.scope, reason: plan.reason,
+      engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html',
       themes: Object.fromEntries(Object.entries(plan.scores)),
     } });
   } else if (cmd === 'forge') {

@@ -1,0 +1,21 @@
+{
+  "runId": "20261215-182953-36764-c6d41b",
+  "command": "build",
+  "engine": "godot",
+  "argv": [],
+  "dir": "/Volumes/张小宝/202612/dsh-game/samples/godot-hook-salvage",
+  "startedAt": "2026-12-15T10:29:53.861Z",
+  "endedAt": "2026-12-15T10:29:58.078Z",
+  "status": "incomplete",
+  "node": "v26.4.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "artifacts": [],
+  "replaced": [],
+  "build": {
+    "ok": true,
+    "code": 0,
+    "ms": 4217,
+    "godot": "/Applications/Godot.app/Contents/MacOS/Godot"
+  }
+}

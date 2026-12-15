@@ -1,5 +1,7 @@
 # 交付说明（v2.0.0 · 资料 → 原生 Cocos / HTML5 / AI 工作室层）
 
+> **v2.4 更新**：新增第三运行时 **Godot 4.8 / GDScript**（merge / hook）与 `engineOptions` 引擎选择；详见 [GODOT.md](GODOT.md)、[ENGINE-CHOICE.md](ENGINE-CHOICE.md)、[AI-GAME-ROADMAP.md](AI-GAME-ROADMAP.md)、[evidence/v2.4-godot/](../evidence/v2.4-godot/README.md)。以下为 v2.0 的交付说明基线（三档均适用同一 24 门禁与追溯口径）。
+
 > 一句话**或一份资料**生成完整可玩的游戏：原生 Cocos Creator 3.8 工程（可构建 Web / Android / iOS / 鸿蒙）或 HTML5 单文件离线版，
 > 并自动产出结构化规格、追溯表、AI 游戏工作室层的 18 份项目文档与 20 道交付门禁。三种产物共用同一套规则与内容数据。
 >

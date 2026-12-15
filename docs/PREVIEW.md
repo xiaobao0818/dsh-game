@@ -7,6 +7,8 @@
 > **v2.3 界面全面升级**：整套 UI 换为「星夜工作台 Starry Studio」设计系统（深/浅主题、容器查询响应式、功能地图、自绘工程/录制菜单、选区卡片、视频审片、角色意见、历史评审、结果浮卡等）。设计规范、组件清单与验收见 **[docs/UI-GUIDE.md](UI-GUIDE.md)**；v2.3 截图见 **[evidence/v2.3/](../evidence/v2.3/README.md)**。下面的操作与 API 说明仍适用。
 >
 > 入口：对话顶栏右侧的 **🎮 游戏** 按钮；或直接让 Agent 调用 `game_preview` / `game_director` / `game_video` / `game_ai_edit`。
+>
+> **v2.4 Godot 支持**：`engine=godot` 的工程会出现在工程下拉（Godot 徽章），预览 iframe 加载其 Web 导出 `build/web/` 并可实际点玩（已实测：点「开始游戏」进第 1 关）；构建状态 chip 读 `godot-check.json`。不过 shell 的「自动演示」与选区节点命中依赖 `window.__game`，Godot 画布是 `generic` 兜底（选区走区域/直接对话改脚本，`game_preview capture` 对 Godot 截到的是标题）；详见 [GODOT.md](GODOT.md) §5。
 
 ![实时工作台（v2.3）：左侧预览 + 右侧 AI 开发引导](../evidence/v2.3/screenshots/01-preview-and-director-wide.jpg)
 
