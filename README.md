@@ -61,6 +61,10 @@
 - 方案卡新增 `plain`（大白话）/ `whatYouGet`（做完能得到什么）/ `time`（大概多久）/ `doneWhen`（做完怎么检查）；5 个角色与制作人的提示词都要求「说人话，黑话要括号解释」；`buildGuide` 是纯确定性函数，**规则引擎降级也有完整通俗引导**（`heuristicReview` 一并重写为新人语气）。
 - 详解：[docs/AI-GUIDE-2.md](docs/AI-GUIDE-2.md)；UI 实拍与记录：[evidence/v2.5/README.md](evidence/v2.5/README.md)。
 
+![AI 引导 2.0 · 7 步路线 / 你现在在这里 / 6 维体检](evidence/v2.5/shots/09b-guide-v25-panel.png)
+
+![AI 引导 2.0 · 现在最值得做的一件事](evidence/v2.5/shots/11b-guide-v25-nextstep-panel.png)
+
 | 3D 星轨跑酷（runner3d） | 3D 星环飞行（ring3d） |
 |---|---|
 | ![星轨快跑](evidence/v2.5/shots/02-runner-play.png) | ![极光穿环](evidence/v2.5/shots/04-ring-play.png) |

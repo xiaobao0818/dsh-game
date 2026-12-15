@@ -64,15 +64,24 @@
 - 另一份 `game_director`（早先对 `examples/08-webgl-ring`，同样真实模型 39.7s）存 [`guide/review-ring-multiagent.json`](guide/review-ring-multiagent.json)：5 个方案 / guide 一致；其 `assessment` 在注入 `preGuide` 前生成，写了「第 3 步」而 guide 算的是「第 4 步」——这正是随后加 `preGuide` 注入的原因，runner 复测已一致。
 - 无模型降级：`guide/review-runner-heuristic.json` + `guide/guide-runner-heuristic.json`（`source="heuristic-fallback"`，3 个通俗方案 + 完整 guide）。
 
-### 4.3 界面（AI 引导 2.0）验收步骤（待桌面解锁补实拍）
-- 状态：收尾时 macOS 桌面处于锁屏（`cua.getCapabilities().sessionLocked === true`，`SESSION_LOCKED`），无法进行 CUA 截图；**未得到 `09-guide-v25-*.png` 实拍**。`client.js` 已通过 `node --check`，`/api/health` = 2.5.0，`/api/state` 可读出 4 个新工程；LLM 评审 JSON 已验证 `guide` + 新 option 字段；`hub.reviewSummary` 透传 `guide`。
-- 解锁后验收步骤：DSH 重载 → 打开星夜工作台 → 在工程下拉选「星轨快跑」→ 触发 `game_director` 或「重新分析」→ AI 引导面板显示：
-  1) 7 步路线 stepper（含进度、完成/进行中/待做）；
-  2) 「你现在在这里」；
-  3) 6 格全流程体检（好/还行/要补/没验）；
-  4) 「现在最值得做的一件事」hero（用时/为什么/步骤/做完怎么算成了/复制给 AI/聚焦重评）；
-  5) 术语词典折叠；
-  6) 方案卡显示大白话、做完能得到、用时、做完怎么检查。
+### 4.3 界面实拍（已补 · 桌面解锁后 CUA 验收）
+- 状态：桌面解锁后，用 CUA 打开 DSH 顶栏「游戏」→ 星夜工作台（当前工程「星轨快跑」，AI 开发引导显示「已评审 2 次」），完整看到并截图：
+  1) **7 步路线 stepper**（含进度条 5/7 步已完成、完成勾 / 进行中高亮 / 待做）；
+  2) **「你现在在这里」**：「你正在第 4 步：打磨手感和画面」+ 细节 + 证据；
+  3) **6 格全流程体检**（好 / 还行 / 要补 / 没验 + 大白话 + 依据）；
+  4) **「现在最值得做的一件事」hero**（15–30 分钟 / 为什么先做 / 3 步怎么做 / 做完怎么算成了 / 复制这段话给 AI / 聚焦这件事再分析 / 术语词典折叠）；
+  5) **下一步方案 5**：大白话 `plain`、`30–45 分钟`、`做完能得到`、`做完怎么算成了`、`依据`、`执行步骤`，以及「采用并执行 / 放入输入框 / 复制方案」；
+  6) **交互**：点击「复制这段话给 AI」→ 右下出现「已复制，可以粘贴给 AI」toast（见 `15-guide-v25-copied-toast.png`）。
+- 实拍（深色主题，macOS DSH 窗口 1920×970 → 截图 1820×919）：
+  - [`09-guide-v25-overview.png`](shots/09-guide-v25-overview.png)（整窗：左侧对话 + 中间游戏预览 + 右侧 AI 引导）· 右侧栏特写 [`09b-guide-v25-panel.png`](shots/09b-guide-v25-panel.png)
+  - [`10-guide-v25-checkup.png`](shots/10-guide-v25-checkup.png)（全流程体检 6 格）
+  - [`11-guide-v25-next-step.png`](shots/11-guide-v25-next-step.png)（「现在最值得做的一件事」）· 特写 [`11b-guide-v25-nextstep-panel.png`](shots/11b-guide-v25-nextstep-panel.png)
+  - [`12-guide-v25-problems.png`](shots/12-guide-v25-problems.png)（值得优先解决的问题 6 条）
+  - [`13-guide-v25-option-plain.png`](shots/13-guide-v25-option-plain.png)（方案大白话 + 做完能得到 + 用时）
+  - [`14-guide-v25-option-done.png`](shots/14-guide-v25-option-done.png)（方案「做完怎么算成了」+ 操作按钮）
+  - [`15-guide-v25-copied-toast.png`](shots/15-guide-v25-copied-toast.png)（复制成功 toast）
+- 检查结论：7 步 stepper、6 维体检、nextStep、术语折叠、方案新字段均按预期渲染；未出现 React/CSS 异常或明显错位；深色主题文字对比正常。文字说明：本次没有实拍浅色主题（CSS 已写覆盖）与窄屏布局（媒体查询已写）。
+- 复现路径：DSH 顶栏「游戏」→ 星夜工作台（当前工程「星轨快跑」）→ 查看「AI 引导」；若工程没有评审，点「重新分析」或 `game_director`。
 - 历史评审兼容：没有 `guide` 的旧 review 仍按旧 UI 显示（`review.guide ? ... : null`）。
 
 ### 4.4 复现命令
@@ -99,7 +108,7 @@ node --input-type=module -e "import { runDirector } from './engine/studio/direct
 - 3D 无外部模型/贴图/PBR/骨骼/Bloom 后处理；仅 1 盏平行光阴影；默认横屏；真机 iOS/Android 未测。
 - `game_check` 的 HTML 浏览器阶段只截开始图；动作截图是另用 `headless` + `setAuto(true)` 拍的，不是 check 自动产出。
 - `guide` 是新手向导（启发式阈值），不是硬性验收；「好看/好玩」仍需人看/真人试玩。
-- 本轮桌面在收尾阶段出现 `sessionLocked=true`（CUA 报 `SESSION_LOCKED`）；**AI 引导的界面实拍未取得**（`shots/09-guide-*` 缺）。已用 Node 直接验证 guide/heuristic/multi-agent 真实数据、`/api/health`=2.5.0、`/api/state` 能列 4 个新工程、`client.js` 语法通过；界面渲染本身（React/CSS）尚未由截图确认。解锁后按 4.3 步骤补拍即可。
+- 界面实拍在桌面解锁后已补齐（09–15，共 8 张 + 2 张右侧栏特写）；实拍环境为 macOS DSH 深色主题，浅色主题与窄屏布局尚未实拍（CSS 覆盖已写）。
 
 ## 7. 文件清单
 ```
@@ -113,5 +122,13 @@ evidence/v2.5/
   guide/review-ring-multiagent.json + .md      # 真实模型（preGuide 前）
   guide/review-runner-heuristic.json            # 无模型降级 review
   guide/guide-runner-heuristic.json             # 确定性 guide
-  （shots/09-guide-v25-*.png 未取得：桌面锁屏 SESSION_LOCKED，解锁后按 §4.3 补拍）
+  shots/09-guide-v25-overview.png        # 整窗：预览 + AI 引导 2.0
+        09b-guide-v25-panel.png           # 右侧栏特写：7 步 stepper + 你现在在这里
+        10-guide-v25-checkup.png          # 6 维全流程体检
+        11-guide-v25-next-step.png        # 现在最值得做的一件事
+        11b-guide-v25-nextstep-panel.png  # 右侧栏特写
+        12-guide-v25-problems.png         # 值得优先解决的问题
+        13-guide-v25-option-plain.png     # 方案大白话 + 做完能得到
+        14-guide-v25-option-done.png      # 做完怎么算成了 + 操作按钮
+        15-guide-v25-copied-toast.png     # 点击复制 → toast
 ```

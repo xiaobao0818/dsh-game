@@ -98,7 +98,7 @@ node --input-type=module -e "import { runDirector } from './engine/studio/direct
 ```
 - 已实测（`examples/07-webgl-runner`，无模型）：`source=heuristic-fallback`，3 个通俗方案（关卡节奏 / 录演示 / 第一眼），`guide.stage=「你正在第 4 步：打磨手感和画面」`，`nextStep=「打开预览，亲自看一眼第一关」`；6 维体检状态：playable good / content good / stable good / onboard good / look ok / release ok。
 - 预期：LLM 可用时 `source=multi-agent*`，仍会带 `review.guide`（确定性）；option 的 `plain/whatYouGet/time/doneWhen` 来自模型；缺失的由 normalizeReview 自动补默认。
-- UI 实拍与完整记录：[`evidence/v2.5/README.md`](../evidence/v2.5/README.md)。
+- UI 实拍与完整记录：[`evidence/v2.5/README.md`](../evidence/v2.5/README.md)（CUA 已实拍：`09–15`，含 7 步 stepper、6 维体检、nextStep、方案新字段与复制 toast）。
 
 ## 5. 已知边界
 - `guide` 的 7 步判断来自固定阈值（8 关、help 完整性等），是「新手向导」不是硬性验收；真实标准以 `game_check`/门禁为准。
