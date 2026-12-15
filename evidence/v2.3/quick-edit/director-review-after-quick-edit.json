@@ -1,0 +1,796 @@
+{
+  "id": "r20261215064130",
+  "projectId": "tower-merge-a67ad1",
+  "projectTitle": "合成塔防·山门阵",
+  "projectDir": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+  "engine": "cocos",
+  "genre": "merge",
+  "createdAt": "2026-12-15T06:41:55.774Z",
+  "trigger": "auto:录制了演示视频",
+  "focus": "",
+  "source": "multi-agent",
+  "model": "deepseek-account/deepseek-flash · max",
+  "headline": "规格未冻结、结算空白，先清口径再修体验与曲线",
+  "assessment": "门禁全绿、8/8 通关、botRate 1.0，机制骨架已成立（noBoost=0、idle=0 证明合成与增益是承重件）；但当前更像验证原型而非可放行版本：规格存在 5×4 与 6×3、+12% 与 +26、50% 与 40% 三处冲突，结算页两个次级按钮是空白白块，第 8 关 96.1s 反而快于第 7 关 98.4s，且退化策略 noMerge 0.25、spam 0.125 仍有通关余量。排序逻辑是：先冻结唯一口径（否则后续任何调参都在互相打架的数上返工），再修玩家第一眼会判定“坏了”的结算页，再立难度曲线，最后补多种子/多视口/存档证据。推荐第 1 项“冻结规格口径”，因为它是其余所有方案的前置依赖，成本 S、影响全链路。",
+  "strengths": [
+    "机制承重成立：noBoostWinRate=0、idleWinRate=0、sellAllWinRate=0，合成与相邻增益是通关必需",
+    "8 关全通、botWinRate=1.0、P50 85.7s，节奏在 70–98s 可玩区间",
+    "交付门禁 22 项 pass/2 manual，build/browser/flow/audit 全绿，browser fps=60、minButtonH=52",
+    "美术替换约定清晰（sprites/ 同名同尺寸覆盖），网格 5×4、等级 6 上限、3 层增益上限等硬规则已落配置"
+  ],
+  "problems": [
+    {
+      "problem": "规格口径三处冲突，关卡数值与教学处于自证状态",
+      "evidence": "Design Note 写 Grid 6x3/18 slots，spec merge.gridCols=5、gridRows=4、R-002 写 5×4=20 格；help.controls 写范围 +26、返还 40%，R-004 为每级 +12%、R-012 为 50%；REQ-016/017 仍 pending，gates 有 2 项 manual",
+      "severity": "high"
+    },
+    {
+      "problem": "结算页次级按钮空白，玩家第一眼会判定游戏坏了",
+      "evidence": "cocos-result.png 与 cocos-result-flow.png 中“下一关”下方两个圆角白按钮内无文字/图标；visual 门禁仅统计 labels=11/buttons=1，未拦截空文案",
+      "severity": "high"
+    },
+    {
+      "problem": "难度曲线平台化且 Boss 关倒挂，第 8 关不是峰值",
+      "evidence": "levelStats.slowest 首项 id=7 98.4s，id=8 仅 96.1s（Boss 血量 1350）；id=6 85.7s 短于 id=3 89.1s；score 从 7 关 951 回落到 8 关 903",
+      "severity": "high"
+    },
+    {
+      "problem": "退化策略仍有通关余量，增益/合成门槛不够硬",
+      "evidence": "botBatch noMergeWinRate=0.25（p50 69.8s 快于标准 bot 85.7s）、spamWinRate=0.125；anomalies merge-tutorial-only 8/32",
+      "severity": "medium"
+    },
+    {
+      "problem": "验收证据单薄：单 seed、无 2340×1080 对比、audit 无明细、视频无 review",
+      "evidence": "sim/runtimeSim seeds=1；shots 仅 5 张 title/result/result-flow/play/pause；audit.checks=[]；videos[0].review=null",
+      "severity": "medium"
+    }
+  ],
+  "options": [
+    {
+      "id": "opt-1",
+      "rank": 1,
+      "category": "系统",
+      "title": "冻结唯一规格口径并对齐文案",
+      "oneLiner": "以 R-001~R-012 为唯一权威，清除 6×3/+26/40% 冲突并推进 pending。",
+      "whyNow": "所有关卡、结算、教学数值都挂在口径上，不先冻结则后续调参必然返工。",
+      "evidence": [
+        "Design Note 'Grid: 6x3 placement board, 18 slots' vs merge.gridCols=5/gridRows=4/R-002 5×4",
+        "help.controls '范围 +26'、'返还 40%' vs R-004 +12%、R-012 50%",
+        "spec.pending 含 REQ-016 存档、REQ-017 Web Mobile 构建；gates 2 项 manual"
+      ],
+      "plan": [
+        "以 R-001~R-012 为唯一权威写入单一配置与 Design Note",
+        "同步修 help 文案与结算页说明",
+        "推进 REQ-016/017 并补 audit 逐项明细"
+      ],
+      "effort": "S",
+      "impact": "high",
+      "risk": "若产品方其实想要 6×3 或 40%，则返工方向相反，需先拍板",
+      "files": [
+        "assets/resources/",
+        "assets/scripts/config/",
+        "docs/"
+      ],
+      "prompt": "在工程 /Volumes/张小宝/202612/dsh-game/samples/tower-merge 中执行规格冻结：以规格表 R-001~R-012 为唯一权威口径。目标：消除所有冲突文案与冲突配置，使游戏内提示、帮助、网格与数值规则完全一致。具体步骤：1) 将网格配置统一为 5 列 4 行共 20 格，并删除/改写 Design Note 中“6x3 placement board, 18 slots”的描述，改为 5×4、20 格、单条折线路径；2) 将 help.controls 中“范围 +26”改为“每合成一级攻击范围 +12%（按等级累乘）”，将“返还 40%”改为“返还放置价格 50%（向下取整）”，并核对数值与 HUD 显示一致；3) 将 combat.* 中 4 条 engine-default 规则（baseRange 230、baseAtk 11、atkPerTier 2、attackInterval 0.55）固化写入项目配置而非依赖引擎默认；4) 确认存档键为 tower_merge_save_v1、版本号 1，REQ-016 存档与 REQ-017 Web Mobile 构建补齐证据并推进状态，不删除旧存档文件；5) 在 audit 中输出逐条检查明细（不再为空数组）。涉及文件：assets/resources/（文案与 Prefab 文本）、assets/scripts/config/（网格/经济/战斗规则配置）、docs/（Design Note 与规格）。验收标准：game_build 通过、game_check 通过，且不跳过浏览器验证与 audit 审计；浏览器打开标题进入第 1 关可完成，两张视口截图（1280×720 与 2340×1080）无控件裁切；audit 检查项非空且无 fail。",
+      "recommended": true
+    },
+    {
+      "id": "opt-2",
+      "rank": 2,
+      "category": "交互",
+      "title": "补齐结算页操作区与星级依据",
+      "oneLiner": "给两个空白次级按钮上字、分主次，并补星级与剩余生命依据。",
+      "whyNow": "空白白块是最直接的“游戏坏了”信号，成本 S 却能立刻提升信任与重玩意愿。",
+      "evidence": [
+        "cocos-result.png / cocos-result-flow.png 中两个圆角白按钮内无文字",
+        "结算页无剩余基地生命、无星级评定依据，而规则按剩余生命 3/2/1 星",
+        "R-009 要求暂停、重试、下一关单次点击可达，结算页未明确承载重试"
+      ],
+      "plan": [
+        "两个次级按钮补“再战本关”“返回关卡”，主按钮仅保留暖金“下一关”",
+        "次级按钮改深蓝灰底+浅描边，最小高度 52px，间距 12–16px",
+        "加一行星级依据与剩余生命，并区分本局得分/最佳分"
+      ],
+      "effort": "S",
+      "impact": "high",
+      "risk": "按钮文字过长在窄视口换行；需验证 2340×1080 下不裁切",
+      "files": [
+        "assets/resources/sprites/ui_*.png",
+        "assets/scripts/ui/",
+        "assets/prefabs/"
+      ],
+      "prompt": "在工程 /Volumes/张小宝/202612/dsh-game/samples/tower-merge 中修复结算页。目标：结算页所有按钮都有可读文案并明确主次层级，且呈现星级评定依据。具体步骤：1) 定位结算面板 Prefab/脚本，为“下一关”下方两个空白圆角按钮分别写入文案“再战本关”和“返回关卡”，点击分别触发重试本关与返回关卡选择（单次点击可达，符合 R-009）；2) 主按钮“下一关”保持暖金 #ffcf5c + 深色文字，两个次级按钮改为深蓝灰 #1a1f2b 底 + 浅描边 + 浅色文字，按钮高度不小于 52px，按钮间距 12–16px，文字垂直居中；3) 在星级下方新增一行小字显示剩余基地生命与星级依据（例：剩余生命 18/20，满血 3 星），并把“得分”旁标注本局得分与最佳分对比；2 星时提示距 3 星还差的生命值；4) 未满星槽位用灰阶占位，保持整屏颜色不超过六种；5) 不改核心玩法与波次数值。涉及文件：assets/prefabs/（结算面板）、assets/scripts/ui/（结算逻辑）、assets/resources/sprites/ui_*.png。验收标准：game_build 通过、game_check 通过且不跳过浏览器与 audit 审计；1280×720 与 2340×1080 两张结算页截图均无空白按钮、无控件裁切、无文字溢出；点击“再战本关”回到本关初始金币与基地生命，点击“返回关卡”回到关卡选择。",
+      "recommended": false
+    },
+    {
+      "id": "opt-3",
+      "rank": 3,
+      "category": "关卡",
+      "title": "重排 3–8 关曲线并立住 Boss 峰",
+      "oneLiner": "让第 8 关成为唯一最慢关，消除 6 关平台点，压低 noMerge/spam。",
+      "whyNow": "Boss 关反比第 7 关快，挑战段落失焦，且退化策略仍有通关余量。",
+      "evidence": [
+        "levelStats.slowest id=7 98.4s > id=8 96.1s；score 7 关 951 → 8 关 903",
+        "botBatch noMergeWinRate=0.25、spamWinRate=0.125、noBoostWinRate=0",
+        "第 3 关血量 252 → 第 4 关 165 出现回落，3–4 与 5–7 波次结构重复"
+      ],
+      "plan": [
+        "第 8 关 Boss 血量 1350→1800+ 并设前哨精英，目标时长 ≥115s",
+        "修第 4 关血量回落与第 6 关平台点，波次血量单调递增",
+        "5–7 关各加一个机制变体并复测 noMerge/spam 胜率 <0.15"
+      ],
+      "effort": "M",
+      "impact": "high",
+      "risk": "加强后 bot p90 可能超 110s 影响节奏；需跑 seed 复核",
+      "files": [
+        "assets/resources/levels/",
+        "assets/scripts/level/",
+        "assets/scripts/config/"
+      ],
+      "prompt": "在工程 /Volumes/张小宝/202612/dsh-game/samples/tower-merge 中重排第 3–8 关难度曲线。目标：消除平台化与 Boss 关倒挂，使第 8 关成为唯一最慢关，且退化策略胜率降到阈值以下。具体步骤：1) 第 8 关 Boss 血量由 1350 提至 1800 以上，并在第 5 波增加精英前哨单位，使 bot p90 时长 ≥115 秒且显著高于第 7 关的 98.4 秒；2) 修复第 4 关血量从 252 回落到 165 的问题，使第 3–8 关波次血量单调递增；调整第 6 关波次或波次间隔（现 85.7s 短于第 3 关 89.1s），消除平台点；3) 为第 5、6、7 关各引入一个机制变体（如第 5 关需 3 层增益破甲的敌人、第 6 关高速敌人、第 7 关金币吃紧迫使出售腾位），并在波次表标注变体标记；4) 通过提高第 5–8 关放置成本或压缩初始金币，使不合成铺量不再可通；5) 重跑 bot-batch，确认 noMergeWinRate < 0.15、spamWinRate < 0.15、noBoostWinRate = 0，且第 8 关为 levelStats 最慢关。涉及文件：assets/resources/levels/（关卡与波次表）、assets/scripts/level/、assets/scripts/config/（经济与血量系数）。验收标准：game_build 通过、game_check 通过且不跳过浏览器与 audit 审计；bot-batch 多种子（≥3 seed）输出每关胜率与时长，第 8 关为唯一最慢关，上述退化策略阈值达标。",
+      "recommended": false
+    },
+    {
+      "id": "opt-4",
+      "rank": 4,
+      "category": "质量",
+      "title": "补多种子多视口与存档/Boss 证据",
+      "oneLiner": "跑多 seed、加窄宽视口截图、补存档刷新回退与 Boss/结局证据。",
+      "whyNow": "单 seed、5 张截图、audit 空明细，无法支撑 R-001/R-005/R-006/R-007/R-008 放行。",
+      "evidence": [
+        "sim/runtimeSim seeds=1；shots 仅 title/result/result-flow/play/pause",
+        "audit.checks=[]；videos[0].review=null",
+        "R-001 要求 2340×1080 截图、R-008 存档刷新保持、R-005/R-006 增益叠层与回收"
+      ],
+      "plan": [
+        "bot-batch ≥3 seed 分层输出每关胜率/时长/增益层数",
+        "补 1280×720 与 2340×1080 对比截图及 Boss/增益叠层特写",
+        "补存档刷新/损坏回退与暂停恢复不跳帧的浏览器实测记录"
+      ],
+      "effort": "M",
+      "impact": "medium",
+      "risk": "补证据本身不改玩法，若前两项未完成可能白跑；需在口径冻结后执行",
+      "files": [
+        "shots/",
+        "videos/",
+        "tools/",
+        "assets/scripts/save/"
+      ],
+      "prompt": "在工程 /Volumes/张小宝/202612/dsh-game/samples/tower-merge 中补齐放行证据。目标：为 R-001/R-005/R-006/R-007/R-008 提供可复核的独立证据。具体步骤：1) 将 bot-batch 扩到 ≥3 个 seed 并分层输出每关胜率、P50/P90 时长、平均增益层数；2) 新增 2340×1080 与 1280×720 两张对比截图，以及第 8 关 Boss 出场、通关结局、3 层增益叠层与出售后增益回收的特写截图；3) 在浏览器实测并记录：刷新页面从上次解锁关卡继续、清空存档回第 1 关且音频开关恢复默认、损坏存档回退初始并保留旧文件、暂停后恢复不跳帧；4) 为 videos 中 gameplay 补充 review 字段结论；5) 在 audit 输出逐条检查明细与截图/记录对应关系。涉及文件：shots/、videos/、tools/（批量脚本）、assets/scripts/save/。验收标准：game_build 通过、game_check 通过且不跳过浏览器与 audit 审计；上述截图与实测记录归档可查，audit 明细非空且无 fail。",
+      "recommended": false
+    }
+  ],
+  "disagreements": [
+    {
+      "topic": "网格是 5×4 还是 6×3、返还 50% 还是 40%",
+      "views": [
+        {
+          "role": "关卡与玩法设计师",
+          "stance": "以 R-001~R-012 为准：5×4、+12%、50% 返还，改 Design Note 与 help"
+        },
+        {
+          "role": "系统与数值设计师",
+          "stance": "同意冻结 R 口径，并把 engine-default 规则固化"
+        },
+        {
+          "role": "QA 与发布风险",
+          "stance": "必须先冻口径再谈放行，否则门禁自证"
+        },
+        {
+          "role": "美术与 UI 审片",
+          "stance": "玩家会对比价、比货，口径冲突直接损伤信任"
+        }
+      ],
+      "takeaway": "全员一致：以 R-001~R-012 唯一权威，但需产品方拍板确认不是反方向"
+    },
+    {
+      "topic": "先修体验还是先调难度",
+      "views": [
+        {
+          "role": "玩家体验官",
+          "stance": "先补空白按钮，这是“游戏坏了”的最直接信号"
+        },
+        {
+          "role": "关卡与玩法设计师",
+          "stance": "先冻结规格再调 3–8 关曲线"
+        },
+        {
+          "role": "系统与数值设计师",
+          "stance": "先冻结规格并补承重证据，再重排门槛"
+        },
+        {
+          "role": "QA 与发布风险",
+          "stance": "规格与退化胜率都是放行硬门槛"
+        }
+      ],
+      "takeaway": "先冻结规格（前置依赖），紧接着修结算页（S 成本高收益），难度曲线排第三"
+    },
+    {
+      "topic": "是否现在做 Android/iOS 真机",
+      "views": [
+        {
+          "role": "QA 与发布风险",
+          "stance": "R-011 要求后续多平台，需真机构建与实测记录"
+        },
+        {
+          "role": "系统与数值设计师",
+          "stance": "先确认 Web 必验与存档待定项，多平台可后续"
+        },
+        {
+          "role": "关卡与玩法设计师",
+          "stance": "优先关卡与规格，不阻塞在真机"
+        }
+      ],
+      "takeaway": "Web Mobile 为必验先放行，多平台真机排在本轮之后"
+    }
+  ],
+  "nextQuestion": "是否确认以 R-001~R-012 为唯一权威口径（5×4 网格、每级 +12% 范围、50% 返还），并把 noMerge/spam 胜率压到 <0.15、第 8 关为唯一最慢关作为放行硬门槛？",
+  "roleSummaries": [
+    {
+      "role": "关卡与玩法设计师",
+      "verdict": "机制承重成立，但 3–8 关曲线平台化、Boss 关倒挂，需先冻结规格再调关卡"
+    },
+    {
+      "role": "系统与数值设计师",
+      "verdict": "核心机制数据承重，但曲线平坦、星级与出售不承重，规格多处矛盾"
+    },
+    {
+      "role": "玩家体验官",
+      "verdict": "结算页两个空白白按钮会让人怀疑游戏坏了，且看不到星级依据"
+    },
+    {
+      "role": "美术与 UI 审片",
+      "verdict": "布局配色可接受，但次级按钮无文案、结算面板缺题材气质与反馈层次"
+    },
+    {
+      "role": "QA 与发布风险",
+      "verdict": "不建议按当前全绿放行：规格未冻结、退化策略未压住、证据单薄"
+    }
+  ],
+  "roles": [
+    {
+      "id": "level",
+      "name": "关卡与玩法设计师",
+      "ok": true,
+      "verdict": "机制承重成立（noBoost 0%、noMerge 仅 25%），但 3–8 关曲线无递进、Boss 关比第 7 关更短，且规格口径存在冲突，需先冻结规格再调关卡。",
+      "topFinding": "难度曲线在 5–8 关平台化甚至倒挂，第 8 关 Boss 不是最难关（high）",
+      "ms": 5414,
+      "error": null,
+      "findings": [
+        {
+          "issue": "难度曲线在 5–8 关平台化甚至倒挂，第 8 关 Boss 不是最难关",
+          "evidence": "第 7 关 98.4s 最慢，第 8 关仅 96.1s（Boss 血量 1350 却更快）；第 6 关 85.7s 反比第 3 关 89.1s 短；血量系数 1.58→2.3 递增但时长无响应，且得分从第 7 关 951 回落到第 8 关 903",
+          "severity": "high"
+        },
+        {
+          "issue": "3–4 关与 5–7 关体感重复，双路/三路仅是数量堆叠，未形成新的决策压力",
+          "evidence": "第 3 关波次 3/4/5/6 与第 4 关 4/5/6/7 血量 252→165 出现回落；第 5/6/7 关波次表结构同为 4-8、5-9、5-10 递增，缺少机制变量（无新兵种/无路径变化数据）",
+          "severity": "medium"
+        },
+        {
+          "issue": "规格口径多处冲突，直接决定关卡数值与教学是否有效",
+          "evidence": "网格 spec 5×4=20 格 vs Design Note 6×3=18；出售返还 R-012 写 50%（20→10）vs help 文本写 40%；范围 +12% 每级 vs help 写 +26；存档与 Web 构建两条为 pending，而 R-008/R-011 已 confirmed",
+          "severity": "high"
+        },
+        {
+          "issue": "退化策略仍有余量：第 1–2 关可绕过合成与增益通关，教学目标未强制",
+          "evidence": "anomalies 显示 merge-tutorial-only 8/32，即第 1–2 关存在不合成通关；noMerge 胜率 0.25、spam 0.125，noBoost 0% 与 idle 0% 说明增益/合成确为承重机制",
+          "severity": "medium"
+        }
+      ],
+      "proposals": [
+        {
+          "title": "重排 3–8 关难度坡并立住第 8 关为唯一最慢关",
+          "why": "当前 85.7–98.4s 挤在 13s 区间内，Boss 关不成峰值，挑战段落失焦",
+          "effort": "M",
+          "impact": "high"
+        },
+        {
+          "title": "冻结唯一规格口径，并给 5–7 关各加一个区分机制变量",
+          "why": "网格 5×4/6×3、返还 50%/40%、范围 +12%/+26 三处冲突会让关卡数值与教学全部失效；同时 5–7 关只有数量差没有机制差",
+          "effort": "M",
+          "impact": "high"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "系统与数值设计师",
+      "ok": true,
+      "verdict": "核心机制（合成+相邻增益）在数据上确实承重，但难度曲线平坦、无重玩钩子、且规格多处自相矛盾，当前更像「能通关的验证原型」而非可留存数值系统。",
+      "topFinding": "难度曲线几乎没有曲线：8 关时长全部落在 69–98 秒窄带内，第 8 关 Boss 关仅 96.1 秒、反比第 7 关（98.4 秒）快，唯一「最慢关」是普通挑战关 7（high）",
+      "ms": 7514,
+      "error": null,
+      "findings": [
+        {
+          "issue": "难度曲线几乎没有曲线：8 关时长全部落在 69–98 秒窄带内，第 8 关 Boss 关仅 96.1 秒、反比第 7 关（98.4 秒）快，唯一「最慢关」是普通挑战关 7",
+          "evidence": "botBatch: botWinRate=1、botP50=85.7、botP90=98.4；levelStats 最慢第7关98.4 / 第8关96.1，最快第1关69；同时血量系数 1→2.3、金币系数 1→1.35、波间隔 6→4.8 的调参对通关时间无可见影响",
+          "severity": "high"
+        },
+        {
+          "issue": "增益/合成门槛偏软：不合成仍有 25% 通关，乱点(spam)有 12.5% 通关，说明「必须靠层层增益堆伤害」在多数关卡并未真正成为限制",
+          "evidence": "noMerge winRate=0.25（p50 69.8 秒，快于标准 bot 的 85.7 秒——不合成反而更快）；spam winRate=0.125；仅 noBoost=0 才证明增益非零，但非「必需」",
+          "severity": "high"
+        },
+        {
+          "issue": "经济与星级系统「看似有、不承重」：结算里只有分数，星级（满血3星/损30%内2星）与经济决策无约束力，出售返还比例口径冲突（规格 50% vs help 文案 40%），sellAll 0% 胜率却无任何关卡逼迫玩家使用出售",
+          "evidence": "report 中无星级分布；sellAll winRate=0、spam 12.5%；content.help 写「返还 40%」而 rules.economy.sellRefund=0.5、R-012 写 50%",
+          "severity": "medium"
+        },
+        {
+          "issue": "规格未冻结且开发成本压在错处：网格 5×4(20格) 与 Design Note 6×3(18格) 冲突，13 条 rules 中 4 条为 engine-default，2 项 must 需求 pending；8 关共用同一 tar 配置、单张参考图 + 几何体占位美术，缺少可复用的关卡/波次数据结构",
+          "evidence": "spec.pending 含存档与多平台构建；rules origin 含 combat.* engine-default；Review 已指出「规格未冻结」；34→8 关仅靠血量/金币/间隔三系数缩放",
+          "severity": "medium"
+        }
+      ],
+      "proposals": [
+        {
+          "title": "把 3–8 关重排成「必须增益才过」的硬门槛曲线，并让 Boss 关成为唯一最慢关",
+          "why": "当前曲线平坦且退化策略高效；只有把胜利条件绑到增益层数与等级上，合成循环才真正承重，同时天然抬高重玩难度",
+          "effort": "M",
+          "impact": "high"
+        },
+        {
+          "title": "冻结唯一规格并补齐承重性证据（星级+多种子+存档/多平台门槛）",
+          "why": "机制已跑通，但星级/出售/存档三项看似有、实则无约束；不先冻结口径，后续调参都在互相冲突的数值上返工",
+          "effort": "S",
+          "impact": "medium"
+        }
+      ]
+    },
+    {
+      "id": "player",
+      "name": "玩家体验官",
+      "ok": true,
+      "verdict": "关卡结算能让我看懂「过关了、下了关可继续」，但结算页正下方两个按钮是白块、空按钮，像没加载完，会让我怀疑游戏坏了，是否推荐给朋友先看这点。",
+      "topFinding": "结算页两个次级按钮没有任何文字，视觉上像占位白块，玩家不知道点它们会发生什么（high）",
+      "ms": 5444,
+      "error": null,
+      "findings": [
+        {
+          "issue": "结算页两个次级按钮没有任何文字，视觉上像占位白块，玩家不知道点它们会发生什么",
+          "evidence": "cocos-result.png 与 cocos-result-flow.png 中，「下一关」下方两个白色圆角按钮内均无任何文字/图标，且白块与上方暖黄色主按钮对比突兀，四个按钮层级里三个是白底",
+          "severity": "high"
+        },
+        {
+          "issue": "结算页信息给了「第几关、得分、星级」，但没告诉玩家这一局是怎么赢的、残血多少、为什么只给 2 星而不是 3 星，我无法从结果里学到下一局该改进什么",
+          "evidence": "两张截图仅显示「通关！第 N 关·得分 XXX」和 3 星，无剩余基地生命、无星级评定依据；规格里星级是按剩余生命 3/2/1 星判定，但界面没有呈现",
+          "severity": "medium"
+        },
+        {
+          "issue": "对话的上下文里存在两套数字（网格 5×4 与 6×3、出售返还 50% 与 40%），如果游戏内提示/帮助也照搬了不一致的口径，我作为新玩家会比价、会比货，产生不信任",
+          "evidence": "规格规则 merge.gridCols=5 / merge.gridRows=4 且 R-002 写 5×4，而 Design Note 写 6x3 placement board；规则 economy.sellRefund=0.5 与 help.controls「返还 40%」冲突",
+          "severity": "medium"
+        },
+        {
+          "issue": "一局大概 70–98 秒、8 关全部可通，节奏上是好的，但结算页只有「下一关」一个明确动作，我找不到「重试/回关卡选择」的清晰出口，想重打这一关刷 3 星时不知道去哪",
+          "evidence": "截图底部两个白色空白按钮位置像次级操作（重试、返回），但无标签；规格 R-009 要求暂停、重试、下一关单次点击可达，结算页未明确承载「重试」语义",
+          "severity": "medium"
+        }
+      ],
+      "proposals": [
+        {
+          "title": "补齐结算页按钮文字并明确主次层级",
+          "why": "截图里两个白色无字按钮是最直接的「游戏坏了」信号，会挡住玩家继续玩和推荐给朋友",
+          "effort": "S",
+          "impact": "high"
+        },
+        {
+          "title": "结算页补一行星级评定依据",
+          "why": "目前只看得到 3 星，不知道差距，无法从结果里形成下一局的改进目标",
+          "effort": "S",
+          "impact": "medium"
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "name": "美术与 UI 审片",
+      "ok": true,
+      "verdict": "结算面板的问题是次级按钮没有文案，导致用户看不到可执行动作；布局和配色可以接受，但缺少题材气质与反馈层次。",
+      "topFinding": "下方两个次级按钮只有白色色块、没有文字，等于不可读且不可信。（high）",
+      "ms": 5951,
+      "error": null,
+      "findings": [
+        {
+          "issue": "下方两个次级按钮只有白色色块、没有文字，等于不可读且不可信。",
+          "evidence": "两张截图的结算卡片下半部：黄色“下一关”下方有两个圆角白块，内部空白，无法判断是重试、返回关卡还是有状态占位；视觉门禁只统计到 labels/buttons，未拦截空文案。",
+          "severity": "high"
+        },
+        {
+          "issue": "关闭结算面板后看不透背景，且缺少通关语境，整体过空、偏模板化。",
+          "evidence": "截图外侧大面积接近纯黑 #0a0a12，卡片居中 600×400 左右，除标题、关卡/得分、三颗星、一个主按钮外没有山门、波次、剩余生命或新纪录等信息，像通用弹窗而非“山门阵”。",
+          "severity": "medium"
+        },
+        {
+          "issue": "星级/得分信息层级弱，三颗星与数字缺少状态对比。",
+          "evidence": "“★★★”为统一实心金色，紧贴得分下方；“第 3 关·得分 395”字号明显小于标题，未区分本局得分、最佳分、剩余生命或解锁提示；重复截图中仅有数字变化，容易显得廉价。",
+          "severity": "medium"
+        },
+        {
+          "issue": "标题字与按钮字偏通用无衬线，题材特征不足。",
+          "evidence": "“通关！”和“下一关”使用粗黑体，无印章/匾额/毛笔或山门纹样；与项目设定的中式僵尸山门气质关联弱。",
+          "severity": "low"
+        }
+      ],
+      "proposals": [
+        {
+          "title": "补齐并重排结算面板操作区",
+          "why": "先解决次级按钮空白这一硬伤，再让操作顺序一眼可读。",
+          "effort": "S",
+          "impact": "high"
+        },
+        {
+          "title": "用“山门结算”信息组替换通用弹窗感",
+          "why": "在不改核心玩法的前提下，把结算页从模板弹窗变成有题材的战后收束。",
+          "effort": "M",
+          "impact": "medium"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "QA 与发布风险",
+      "ok": true,
+      "verdict": "不建议按当前“全绿”放行：规格未冻结导致门禁自证、退化策略与暂停/Boss 终局未压住，且关键验收（多视口/存档/Boss 星级）缺独立证据。",
+      "topFinding": "唯一规格未冻结，门禁按错误/漂移口径自证：Design Note 写 6×3=18 格与单路径，与 R-002 的 5×4=20 格冲突；帮助文案写返还 40%、范围 +26，与 R-004/R-012 的 +12%、50% 冲突；REQ-016/017 仍 pending，gates 有 2 项 manual 未评估、audit.checks 为空。（high）",
+      "ms": 5475,
+      "error": null,
+      "findings": [
+        {
+          "issue": "唯一规格未冻结，门禁按错误/漂移口径自证：Design Note 写 6×3=18 格与单路径，与 R-002 的 5×4=20 格冲突；帮助文案写返还 40%、范围 +26，与 R-004/R-012 的 +12%、50% 冲突；REQ-016/017 仍 pending，gates 有 2 项 manual 未评估、audit.checks 为空。",
+          "evidence": "Design Note: 'Grid: 6x3 placement board, 18 slots'; spec rules: merge.gridCols=5, gridRows=4; help.controls: '范围 +26'、'返还 40%'; R-004 +12%、R-012 50%; report.gat",
+          "severity": "high"
+        },
+        {
+          "issue": "退化策略未压到门禁阈值，难度曲线未立住：noMerge 胜率 0.25、spam 0.125 仍能通关，第 8 关 96.1s 快于第 7 关 98.4s 且非唯一最慢；botBatch 仅 32 局/1 seed，置信度不足。",
+          "evidence": "botBatch.summary: noMergeWinRate=0.25、spamWinRate=0.125、noBoostWinRate=0；levelStats.slowest 首项为 id=7(98.4s)、id=8(96.1s)；sim/runtimeSim 均 seeds=1、wins 8/8；lastRu",
+          "severity": "high"
+        },
+        {
+          "issue": "真机/平台与合规风险未覆盖：必验平台仅为 Web Mobile（浏览器 60fps），无 Android/iOS 真机构建、存档刷新/损坏回退、暂停恢复不跳帧及音频开关持久化的实测证据。",
+          "evidence": "R-011 要求 Web Mobile 必验，Android/iOS 后续；R-008/R-009 仍主要靠人工项；browser 仅 {scene:play,fps:60,minButtonH:52}，无 2340×1080 截图对比与真机记录；gates 中 2 项 manual",
+          "severity": "high"
+        },
+        {
+          "issue": "独立审计与视觉证据缺口：audit 声明通过但无逐条检查明细，videos[0].review=null；截图仅 5 张且无 2340×1080 对比、无 Boss/结局/增益叠层特写，无法核对 R-001/R-005/R-006/R-007。",
+          "evidence": "audit: {status:pass, counts:{pass:9,fail:0,unevaluated:0}, checks:[]}; videos[0]: {seconds:8, level:5, review:null}; shots: cocos-title/result/result-flow/play/",
+          "severity": "medium"
+        }
+      ],
+      "proposals": [
+        {
+          "title": "先冻结唯一规格并清零待评估门禁",
+          "why": "避免门禁继续按冲突文案自证，先消除 5×4 与 6×3、+12%/50% 与 +26/40% 的口径分裂，再谈放行。",
+          "effort": "S",
+          "impact": "high"
+        },
+        {
+          "title": "补多视口+多种子+真机验收并压退化胜率",
+          "why": "当前单一 seed 与 Web 单点证据无法支撑难度、存档、Boss 终局与平台放行。",
+          "effort": "M",
+          "impact": "high"
+        }
+      ]
+    }
+  ],
+  "context": {
+    "checks": [
+      {
+        "name": "structure",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "build",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "runtime-sim",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "browser",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "flow",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "visual",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "bot-batch",
+        "status": "pass",
+        "msg": null
+      },
+      {
+        "name": "audit",
+        "status": "pass",
+        "msg": null
+      }
+    ],
+    "gates": {
+      "pass": 22,
+      "manual": 2
+    },
+    "bot": {
+      "ok": true,
+      "summary": {
+        "botWinRate": 1,
+        "botP50": 85.7,
+        "botP90": 98.4,
+        "idleWinRate": 0,
+        "spamWinRate": 0.125,
+        "noMergeWinRate": 0.25,
+        "noBoostWinRate": 0,
+        "difficulty": "适中"
+      },
+      "anomalies": [
+        {
+          "type": "merge-tutorial-only",
+          "severity": "info",
+          "detail": "仅教学关可不合成通关（8/32）"
+        }
+      ],
+      "byPolicy": {
+        "bot": {
+          "winRate": 1,
+          "p50Seconds": 85.7,
+          "p90Seconds": 98.4
+        },
+        "idle": {
+          "winRate": 0,
+          "p50Seconds": null,
+          "p90Seconds": null
+        },
+        "noMerge": {
+          "winRate": 0.25,
+          "p50Seconds": 69.8,
+          "p90Seconds": 75.9
+        },
+        "sellAll": {
+          "winRate": 0,
+          "p50Seconds": null,
+          "p90Seconds": null
+        },
+        "spam": {
+          "winRate": 0.125,
+          "p50Seconds": 69.6,
+          "p90Seconds": 89.2
+        },
+        "noBoost": {
+          "winRate": 0,
+          "p50Seconds": null,
+          "p90Seconds": null
+        }
+      }
+    },
+    "visual": {
+      "ok": true,
+      "stats": {
+        "nodes": 31,
+        "labels": 11,
+        "buttons": 1,
+        "minButtonH": 52,
+        "fails": 0,
+        "warns": 0
+      },
+      "issues": []
+    },
+    "levels": {
+      "count": 8,
+      "avgSeconds": 84.3,
+      "minSeconds": 69,
+      "maxSeconds": 98.4,
+      "slowest": [
+        {
+          "id": 7,
+          "seconds": 98.4,
+          "status": "won"
+        },
+        {
+          "id": 8,
+          "seconds": 96.1,
+          "status": "won"
+        },
+        {
+          "id": 3,
+          "seconds": 89.1,
+          "status": "won"
+        },
+        {
+          "id": 5,
+          "seconds": 88.3,
+          "status": "won"
+        },
+        {
+          "id": 6,
+          "seconds": 85.7,
+          "status": "won"
+        },
+        {
+          "id": 4,
+          "seconds": 77.5,
+          "status": "won"
+        }
+      ],
+      "fastest": [
+        {
+          "id": 6,
+          "seconds": 85.7,
+          "status": "won"
+        },
+        {
+          "id": 4,
+          "seconds": 77.5,
+          "status": "won"
+        },
+        {
+          "id": 2,
+          "seconds": 70.5,
+          "status": "won"
+        },
+        {
+          "id": 1,
+          "seconds": 69,
+          "status": "won"
+        }
+      ],
+      "failed": []
+    },
+    "lastRun": {
+      "runId": "20261215-143913-26757-0cbfe8",
+      "at": "2026-12-15T06:39:13.692Z",
+      "ok": null
+    },
+    "shots": [
+      {
+        "file": "shots/cocos-title.png",
+        "bytes": 71414,
+        "mtime": "2026-12-15T06:39:48.356Z"
+      },
+      {
+        "file": "shots/cocos-result.png",
+        "bytes": 20592,
+        "mtime": "2026-12-15T06:39:48.355Z"
+      },
+      {
+        "file": "shots/cocos-result-flow.png",
+        "bytes": 20111,
+        "mtime": "2026-12-15T06:39:48.355Z"
+      },
+      {
+        "file": "shots/cocos-play.png",
+        "bytes": 52189,
+        "mtime": "2026-12-15T06:39:48.355Z"
+      }
+    ],
+    "videos": [
+      {
+        "id": "v20261215064115",
+        "seconds": 8,
+        "level": 5,
+        "mp4": "gameplay.mp4",
+        "gif": "gameplay.gif",
+        "createdAt": "2026-12-15T06:41:27.288Z",
+        "review": null
+      }
+    ],
+    "spec": {
+      "gameId": "合成塔防-山门阵",
+      "requirements": 17,
+      "rules": 13
+    }
+  },
+  "ms": 25309,
+  "factsDigest": {
+    "title": "合成塔防·山门阵",
+    "engine": "cocos",
+    "genre": "merge",
+    "levels": 8,
+    "checks": [
+      "structure:pass",
+      "sim:pass",
+      "build:pass",
+      "runtime-sim:pass",
+      "browser:pass",
+      "flow:pass",
+      "visual:pass",
+      "bot-batch:pass",
+      "audit:pass"
+    ],
+    "gates": {
+      "pass": 22,
+      "manual": 2
+    },
+    "bot": {
+      "botWinRate": 1,
+      "botP50": 85.7,
+      "botP90": 98.4,
+      "idleWinRate": 0,
+      "spamWinRate": 0.125,
+      "noMergeWinRate": 0.25,
+      "noBoostWinRate": 0,
+      "difficulty": "适中"
+    },
+    "levelStats": {
+      "count": 8,
+      "avgSeconds": 84.3,
+      "minSeconds": 69,
+      "maxSeconds": 98.4,
+      "slowest": [
+        {
+          "id": 7,
+          "seconds": 98.4,
+          "status": "won"
+        },
+        {
+          "id": 8,
+          "seconds": 96.1,
+          "status": "won"
+        },
+        {
+          "id": 3,
+          "seconds": 89.1,
+          "status": "won"
+        },
+        {
+          "id": 5,
+          "seconds": 88.3,
+          "status": "won"
+        },
+        {
+          "id": 6,
+          "seconds": 85.7,
+          "status": "won"
+        },
+        {
+          "id": 4,
+          "seconds": 77.5,
+          "status": "won"
+        }
+      ],
+      "fastest": [
+        {
+          "id": 6,
+          "seconds": 85.7,
+          "status": "won"
+        },
+        {
+          "id": 4,
+          "seconds": 77.5,
+          "status": "won"
+        },
+        {
+          "id": 2,
+          "seconds": 70.5,
+          "status": "won"
+        },
+        {
+          "id": 1,
+          "seconds": 69,
+          "status": "won"
+        }
+      ],
+      "failed": []
+    },
+    "lastRun": {
+      "runId": "20261215-143913-26757-0cbfe8",
+      "at": "2026-12-15T06:39:13.692Z",
+      "ok": null
+    }
+  }
+}

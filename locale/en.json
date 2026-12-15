@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "Xiaobao Game Engine v2.2: turn one sentence or a set of design docs into a complete playable game (single-file HTML5 or Cocos Creator 3.8 project) with a full AI game-studio doc pack and 24 delivery gates. New in v2.2: live Studio — preview the real game in the right sidebar, select any region/element to send a screenshot + hit context to AI or let the code-building model edit and verify (auto-rollback on failure), a multi-agent AI Director (5 roles + producer) proposing 3–5 executable next steps, and real gameplay video recording (MP4/GIF/storyboard) with multimodal AI review.",
+    "description": "Xiaobao Game Engine v2.3 “Starry Studio”: turn a sentence or design docs into a complete playable game (single-file HTML5 or Cocos Creator 3.8 project) with an AI game-studio doc pack and 24 delivery gates. v2.3 is a full art & UX redesign of the whole plugin — a starry-ink design system and new brand icon, live preview (hover/click/drag a region → screenshot + hit context → send to AI or let AI quick-edit source with auto checks/rollback), a 5-role + producer AI Director (options with evidence, steps, role findings and review history), 8-second demo video (MP4/GIF/storyboard) with multimodal AI review (score/issues/suggestions), and a Feature Map that makes all six capabilities and shortcuts clear at a glance. Responsive from narrow split panes to fullscreen.",
     "detail": "docs/PREVIEW.md"
   }
 }

@@ -1,6 +1,6 @@
 # engine/studio —— 实时游戏工作台 Host 侧
 
-v2.2 的「实时预览 + 选区 AI 修改 + 多智能体开发引导 + 视频/AI 审片」Host 模块。用户文档见 [`docs/PREVIEW.md`](../../docs/PREVIEW.md)，客户端在仓库根 [`client.js`](../../client.js)。
+「实时预览 + 选区 AI 修改 + 多智能体开发引导 + 视频/AI 审片」Host 模块（v2.2 功能；v2.3 升级为「星夜工作台」界面）。用户文档见 [`docs/PREVIEW.md`](../../docs/PREVIEW.md)，界面设计规范见 [`docs/UI-GUIDE.md`](../../docs/UI-GUIDE.md)，客户端在仓库根 [`client.js`](../../client.js)。v2.3 接口补充：`/api/state` 的 `videos[].review` 现为完整 `review.json`（含 score/issues/suggestions/strengths），`reviews`/`roles[]` 含 findings/proposals、`disagreements[].takeaway`。
 
 | 模块 | 职责 |
 |---|---|

@@ -41,7 +41,16 @@ export function listVideos(project) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (!e.isDirectory()) continue;
-    try { const meta = JSON.parse(fs.readFileSync(path.join(dir, e.name, 'meta.json'), 'utf8')); out.push({ ...meta, dir: path.join(dir, e.name), relDir: 'videos/' + e.name }); } catch (err) { /* ignore */ }
+    try {
+      const meta = JSON.parse(fs.readFileSync(path.join(dir, e.name, 'meta.json'), 'utf8'));
+      // 把完整审片（含 score/issues/suggestions/strengths）一并带给前端；meta.json 里只有摘要
+      let review = meta.review || null;
+      try {
+        const full = JSON.parse(fs.readFileSync(path.join(dir, e.name, 'review.json'), 'utf8'));
+        if (full && typeof full === 'object') review = full;
+      } catch (err2) { /* no full review yet */ }
+      out.push({ ...meta, review, dir: path.join(dir, e.name), relDir: 'videos/' + e.name });
+    } catch (err) { /* ignore */ }
   }
   out.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
   return out;
@@ -197,8 +206,15 @@ export async function reviewVideo(ctx, { project, videoId = '', route = null, si
     '如果视频画面有文字/布局明显问题，请指出具体位置。',
   ].join('\n');
   let res;
-  if (route) res = await studioJson(ctx, { route, system, userText: user, images, maxTokens: 1400, effortMode: 'fast', signal }, { retry: true });
-  else res = { ok: false, error: '未配置模型路由' };
+  if (route) {
+    res = await studioJson(ctx, { route, system, userText: user, images, maxTokens: 2800, effortMode: 'fast', signal }, { retry: true });
+    if (!res.ok || !res.json) {
+      // 审片 JSON 偶发被截断：用更精炼的输出要求再试一次（仍然保留多模态画面证据）
+      const concise = user + '\n\n上一次输出没有形成完整 JSON（可能被截断）。请只输出一个合法 JSON 对象，不要 Markdown 代码块、不要注释；务必精炼：summary 不超过 2 句，issues 最多 4 条，suggestions 最多 3 条，strengths 最多 3 条。';
+      const res2 = await studioJson(ctx, { route, system, userText: concise, images, maxTokens: 2800, effortMode: 'fast', signal }, { retry: true });
+      if (res2.ok && res2.json) res = res2;
+    }
+  } else res = { ok: false, error: '未配置模型路由' };
   let review;
   let source = 'llm';
   if (res.ok && res.json && typeof res.json === 'object') {

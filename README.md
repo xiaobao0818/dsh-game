@@ -4,24 +4,31 @@
 > 两种运行时：HTML5 单文件（双击即玩）与 **原生 Cocos Creator 3.8 工程**（场景 / Prefab / 组件 / 序列化属性）。
 > 自带验收：Node 逐关规则仿真 → Cocos CLI 构建 → 无头浏览器运行时逐关仿真 + 玩家流程 + 截图 + 20 道交付门禁。
 
-这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 **11 个模型工具**、`/xb-game` 命令、一个随包 skill，以及 **v2.2 右侧栏实时游戏工作台**（`client.js`）。
+这是 [DeepSeek Harness](https://github.com/deepseek-ai) 的插件（bundle），中文名 **小宝游戏引擎**：注册 **11 个模型工具**、`/xb-game` 命令、一个随包 skill，以及 **v2.3「星夜工作台」右侧栏实时游戏工作台**（`client.js`）。
 
 - **资料工作流**：导入资料 → 结构化规格（`game-spec.json`）→ 原生 Cocos 生成 → 构建/游玩验收 → 用改过的规格增量更新。
 - **原生 Cocos**：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、Unit/Enemy/Pickup/PopText 四个 Prefab（节点池复用）、可在 Inspector 改的序列化字段（颜色、timeScale、Prefab 引用）、资源 PNG/WAV + 稳定 uuid。
 - **规则与视图分离**：规则层是纯逻辑 TS（无 `cc` 依赖），既能被 Cocos 组件驱动，也能在 Node 里跑逐关仿真；视图用 Cocos 原生 Graphics/Sprite/Label/Prefab 渲染。
 - **验收不认旧账**：每次运行有唯一 `runId`，构建/自检都写本次独立暂存目录，成功才发布；旧产物归档可回退；`--no-browser` 记为**未评估**而不是通过。
 - **独立审查 + 量化试玩**（v2.1）：`audit` 不信任生成器报告、独立对账；`bot-batch` 用多策略跑出「不合成/乱点/不加速也能通关」的退化问题；`visual` 清单检查越界/裁切/压盖/对比度；`playtest-pack` 生成真人盲测包。见 [AGENT-PLAYBOOK](docs/AGENT-PLAYBOOK.md)。
-- **实时工作台**（v2.2，见 [docs/PREVIEW.md](docs/PREVIEW.md)）：
+- **实时工作台**（v2.3「星夜工作台」界面全面升级，见 [docs/PREVIEW.md](docs/PREVIEW.md)；设计规范见 [docs/UI-GUIDE.md](docs/UI-GUIDE.md)）：
+  - **界面**：自建「星夜工作台」设计系统（深空靛蓝 + 星云光晕 + 玻璃卡片 + 暖金点缀；深/浅双主题）；容器查询自适应分屏/全屏/窄栏；新 BrandMark 与插件图标；功能地图（6 大能力 + 快捷键）；自绘工程下拉、录制菜单、提示气泡；选区卡片/视频窗口/引导 Hero 全量重做；
   - **实时预览**：右侧栏里看当前游戏（HTML 源码直出 / Cocos 构建产物），自动演示、状态栏 FPS、源码/构建变化自动刷新、`⌥⌘↩` 全屏大画面；
   - **选区 → AI 修改**：点选按钮/元素或拖拽框选任意区域，从实时画面裁剪截图，写一句要求即可「放入输入框」「发送给 AI 修改」或「**AI 直接改**」（构建模型精确改源码 → 完整验收 → 失败自动回滚）；
   - **AI 开发引导**：5 个智能体并行评审（关卡/系统/玩家/美术/QA，附真实截图）+ 制作人综合 → 3–5 个带证据/步骤/风险/可直接执行 prompt 的方案；工具完成、源码/构建变化、快改、录视频后**自动评审**，失败有规则引擎降级并明确标注；
   - **视频与 AI 审片**：录制 5–12 秒真实游戏画面 → MP4/GIF/海报/3×2 分镜；多模态模型看画面+验收数据给评分/返工结论/问题/建议。
 
-![实时工作台：全屏预览 + 多智能体开发引导](evidence/v2.2/screenshots/03-fullscreen-preview-and-guide.jpg)
+![v2.3 星夜工作台：全屏预览 + 多智能体开发引导](evidence/v2.3/screenshots/01-preview-and-director-wide.jpg)
 
-| 选区卡片（点选/框选 → 让 AI 改这一块） | 演示视频 + AI 审片 | AI 直接改（自动验收/回滚） |
+| 功能地图（6 大能力 + 快捷键） | 选区卡片 → AI 直接改 | 视频 + AI 审片（评分 / 问题 / 建议） |
 |---|---|---|
-| ![选区卡片](evidence/v2.2/screenshots/05-selection-dialog-pause-button.jpg) | ![视频与 AI 审片](evidence/v2.2/screenshots/02-video-modal-ai-review.jpg) | ![AI 直接改](evidence/v2.2/screenshots/08-quick-edit-running.jpg) |
+| ![功能地图](evidence/v2.3/screenshots/03-feature-map.jpg) | ![选区卡片](evidence/v2.3/screenshots/05-selection-sheet.jpg) | ![视频与 AI 审片](evidence/v2.3/screenshots/09-video-review-details.jpg) |
+
+| 普通分屏（窄栏 + 功能速览卡） | 角色意见（findings + 提案） | 浅色主题 |
+|---|---|---|
+| ![分屏](evidence/v2.3/screenshots/02-preview-and-director-split.jpg) | ![角色意见](evidence/v2.3/screenshots/11-role-opinions.jpg) | ![浅色主题](evidence/v2.3/screenshots/13-light-theme.jpg) |
+
+> v2.3 全部界面截图与验收记录：[`evidence/v2.3/`](evidence/v2.3/README.md)；设计 token / 组件 / 响应式 / 无障碍约定：[`docs/UI-GUIDE.md`](docs/UI-GUIDE.md)。
 
 ![合成塔防 · 标题](samples/tower-merge/shots/cocos-title.png)
 ![合成塔防 · 战斗](samples/tower-merge/shots/cocos-play.png)
@@ -95,10 +102,10 @@ node engine/tools/playtest-pack.mjs --project samples/tower-merge         # 真�
 | `game_spec` | 资料工程：`import` / `build`(规格) / `validate` / `update` / `preview` |
 | `game_check` | 本次运行自检：数据/逐关仿真/构建/浏览器/玩家流程/门禁 |
 | `game_docs` | 刷新 `production/` 文档包与 24 道门禁（保留人工修改，输出候选差异） |
-| `game_preview` | **v2.2** 实时工作台：`status` / `projects` / `select_project` / `last_selection` / `capture`（无头截图） |
-| `game_director` | **v2.2** 多智能体开发引导：`review`（5 角色 + 制作人，约 40–60s）或 `latest`；可传 `focus` |
-| `game_video` | **v2.2** 录制演示视频（`record`）、多模态 AI 审片（`review`）、列出视频（`list`） |
-| `game_ai_edit` | **v2.2** 选区/指令 → 代码构建模型直接改源码 + 完整验收 + 失败回滚（`dryRun` 可只校验计划） |
+| `game_preview` | **v2.2+** 实时工作台（v2.3 UI）：`status` / `projects` / `select_project` / `last_selection` / `capture`（无头截图） |
+| `game_director` | **v2.2+** 多智能体开发引导：`review`（5 角色 + 制作人，约 40–60s）或 `latest`；可传 `focus` |
+| `game_video` | **v2.2+** 录制演示视频（`record`）、多模态 AI 审片（`review`）、列出视频（`list`） |
+| `game_ai_edit` | **v2.2+** 选区/指令 → 代码构建模型直接改源码 + 完整验收 + 失败回滚（`dryRun` 可只校验计划） |
 
 命令 `/xb-game`：`info` / `status` / `review [focus]` / `video [seconds]` / `preview`（无客户端时的诊断/触发入口）。
 
@@ -121,7 +128,7 @@ delivery/archive/<runId>/      被替换的旧产物（回退用）
 delivery/candidates/           增量更新时与用户手改冲突的候选文件
 delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、管理字段、内容快照）
 
-# v2.2 工作台运行时数据（gitignore；不污染源码）
+# 工作台运行时数据（v2.2+，gitignore；不污染源码）
 .xiaobao/selections/           选区 json + 裁剪 png + latest.json
 .xiaobao/reviews/<id>/         角色原始 JSON + 制作人返回 + review.json；latest.json / latest.md（保留最近 12 次）
 .xiaobao/edits/                每次「AI 直接改」记录（指令/编辑/验收结果/是否回滚）
@@ -152,11 +159,12 @@ videos/<v-id>/                 演示视频 mp4/gif/webm + poster + storyboard +
 - 美术/音频为**程序生成占位**（几何 PNG / 合成 WAV），正式素材同名同尺寸替换即可，需用户提供授权。
 - 不生成联网玩法；平台安装包（Android/iOS/鸿蒙）需在 Cocos Creator 用对应 SDK 构建，本机缺 SDK/签名/真机时按缺口记录。
 - 无头环境用软件渲染，帧率不能代表真机。
-- **v2.2 工作台**：视频录制无音频、实时录制；AI 直接改只改源码文本（不改二进制资源/规格数值），验收失败必回滚；generic/旧工程（无 `__game`/`uiInventory`）命中降级为区域选择/静态录制；Windows/Linux 未实机验证；详见 [docs/PREVIEW.md](docs/PREVIEW.md) 第 10 节。
+- **v2.2/v2.3 工作台**：视频录制无音频、实时录制；AI 直接改只改源码文本（不改二进制资源/规格数值），验收失败必回滚；generic/旧工程（无 `__game`/`uiInventory`）命中降级为区域选择/静态录制；Windows/Linux 未实机验证；详见 [docs/PREVIEW.md](docs/PREVIEW.md) 第 10 节。
 
 ## 文档
 
-- [实时游戏工作台（v2.2：预览 / 选区 AI 修改 / 多智能体引导 / 视频与审片）](docs/PREVIEW.md)
+- [实时游戏工作台（v2.3 星夜工作台：预览 / 选区 AI 修改 / 多智能体引导 / 视频与审片）](docs/PREVIEW.md)
+- [界面设计指南 · 星夜工作台（v2.3：设计系统 / 组件 / 响应式 / 验收）](docs/UI-GUIDE.md)
 - [资料到 Cocos 游戏施工与验收方案](docs/资料到Cocos游戏_施工与验收方案.md)
 - [《驯服 Agent 做游戏》→ 本项目落地清单](docs/AGENT-PLAYBOOK.md)
 - [原生 Cocos 流水线说明](docs/NATIVE-PIPELINE.md)

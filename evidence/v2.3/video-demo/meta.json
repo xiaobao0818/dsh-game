@@ -1,0 +1,62 @@
+{
+  "id": "v20261215064115",
+  "projectId": "tower-merge-a67ad1",
+  "title": "合成塔防·山门阵",
+  "dir": "/Volumes/张小宝/202612/dsh-game/samples/tower-merge",
+  "level": 5,
+  "seconds": 8,
+  "fps": 30,
+  "orientation": "landscape",
+  "engine": "cocos",
+  "createdAt": "2026-12-15T06:41:27.288Z",
+  "trigger": "video",
+  "recorder": {
+    "mime": "video/webm;codecs=vp9",
+    "bytes": 323412,
+    "canvas": {
+      "w": 1280,
+      "h": 720
+    },
+    "status": {
+      "ready": true,
+      "generic": false,
+      "hasGame": true,
+      "engine": "cocos",
+      "scene": "play",
+      "sceneLabel": "第 5 关 · 三路混战",
+      "levelId": 5,
+      "levelName": "三路混战",
+      "paused": false,
+      "status": "playing",
+      "auto": false,
+      "fps": 60,
+      "title": "合成塔防·山门阵",
+      "W": 1280,
+      "H": 720
+    },
+    "hasDebug": true
+  },
+  "files": {
+    "webm": "gameplay.webm",
+    "mp4": "gameplay.mp4",
+    "gif": "gameplay.gif",
+    "poster": "poster.png",
+    "storyboard": "storyboard.png"
+  },
+  "sizes": {
+    "webm": 323412,
+    "mp4": 57691,
+    "gif": 186091,
+    "poster": 58545,
+    "storyboard": 95304
+  },
+  "ms": 12496,
+  "durationSec": 8,
+  "ffmpeg": true,
+  "review": {
+    "score": 38,
+    "summary": "目前画面更像一个未着色/未接美术的合成玩法原型：960×540 的横屏里，合成盘只占左侧约四分之一，右侧和下方大片空黑，顶部血条与“山门”只剩一条扁平色带，第一眼完全看不出塔防和山门题材。HUD 文字虽可读，但位置、层级和视觉反馈都很弱，整体完成度不足以称为可交付的第 5 关。",
+    "verdict": "rework",
+    "source": "llm"
+  }
+}

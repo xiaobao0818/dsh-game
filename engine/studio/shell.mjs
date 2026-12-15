@@ -49,25 +49,54 @@ export function renderShell({ projectId, entry = '/index.html', engine = 'html',
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${String(title || '预览').replace(/[<>&]/g, '')}</title>
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #0b0d12; overflow: hidden; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #070910; overflow: hidden; }
   #stage { position: fixed; inset: 0; }
-  #game { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0b0d12; }
-  #veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
-          background: #0b0d12; color: #cfd6e4; font: 500 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-          transition: opacity .25s ease; z-index: 5; pointer-events: none; text-align: center; padding: 20px; }
-  #veil.hidden { opacity: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #070910; }
+  #veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+          background:
+            radial-gradient(72% 62% at 50% 16%, rgba(124,108,255,.24), transparent 62%),
+            radial-gradient(52% 48% at 92% 98%, rgba(61,214,255,.10), transparent 60%),
+            #070910;
+          color: #e8ebf7; font: 500 13px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+          transition: opacity .28s ease, visibility .28s ease; z-index: 5; pointer-events: none; text-align: center; padding: 22px; }
+  #veil.hidden { opacity: 0; visibility: hidden; }
   #veil.error { pointer-events: auto; }
-  #veil .spinner { width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.16); border-top-color: #6aa7ff; border-radius: 50%; animation: xbspin .8s linear infinite; }
-  #veil.error .spinner { display: none; }
-  #veil .msg { max-width: 380px; word-break: break-word; }
-  #veil .sub { color: #8b94a7; font-size: 12px; }
-  #veil code { color: #9fc3ff; font-size: 12px; }
+  #veil .logo { position: relative; width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+          background: linear-gradient(140deg, #8471ff 0%, #5b7bff 52%, #3fa6ff 100%);
+          box-shadow: 0 14px 36px rgba(91,123,255,.42), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -12px 18px rgba(28,18,92,.3); }
+  #veil .logo:before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 26% 14%, rgba(255,255,255,.42), transparent 58%); }
+  #veil .logo svg { width: 38px; height: 38px; position: relative; z-index: 1; }
+  #veil .ring { position: absolute; inset: -10px; border-radius: 26px; border: 1.5px solid transparent; border-top-color: rgba(156,141,255,.9); animation: xbspin 1.4s linear infinite; }
+  #veil .ring.r2 { inset: -19px; border-radius: 34px; border-top-color: transparent; border-right-color: rgba(61,214,255,.55); animation-duration: 2.4s; animation-direction: reverse; }
+  #veil.error .ring { display: none; }
+  #veil.error .logo { background: linear-gradient(140deg, #ff7b93, #c24d76); box-shadow: 0 14px 36px rgba(255,123,147,.32), inset 0 1px 0 rgba(255,255,255,.34); }
+  #veil .msg { max-width: 430px; word-break: break-word; font-size: 14px; font-weight: 650; letter-spacing: .01em; color: #f2f4fb; }
+  #veil .sub { color: #96a0bd; font-size: 11.5px; max-width: 430px; line-height: 1.6; }
+  #veil code { color: #b3c9ff; font-size: 11.5px; }
+  #veil .bar { width: 190px; height: 3px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; margin-top: 5px; }
+  #veil .bar i { display: block; height: 100%; width: 36%; border-radius: 99px; background: linear-gradient(90deg, #8b7bff, #5b8cff, #3dd6ff); animation: xbveil 1.35s ease-in-out infinite; }
+  #veil.error .bar { display: none; }
   @keyframes xbspin { to { transform: rotate(360deg); } }
+  @keyframes xbveil { 0% { transform: translateX(-110%); } 100% { transform: translateX(330%); } }
 </style></head>
 <body>
 <div id="stage">
   <iframe id="game" title="game preview" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-  <div id="veil"><div class="spinner"></div><div class="msg" id="veil-msg">正在加载游戏…</div><div class="sub" id="veil-sub"></div></div>
+  <div id="veil">
+    <div class="logo">
+      <span class="ring"></span><span class="ring r2"></span>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M9.6 12.2h12.8c2.4 0 4.3 1.8 4.7 4.1l.5 3.1c.4 2.4-1.4 4.4-3.7 4.4-1.2 0-2.2-.5-2.9-1.4l-1.1-1.5c-.8-1-2.1-1-2.9 0l-1.1 1.5c-.7.9-1.7 1.4-2.9 1.4-2.3 0-4.1-2-3.7-4.4l.5-3.1c.4-2.3 2.3-4.1 4.7-4.1Z" fill="#fff" fill-opacity=".96"/>
+        <path d="M11.5 15v3.6M9.7 16.8h3.6" stroke="#5b58c9" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="20.2" cy="16" r="1.45" fill="#ffcf5c"/><circle cx="22.4" cy="18.4" r="1.15" fill="#ff8fd8"/>
+        <path d="M23.6 5.2l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#ffd77a"/>
+        <circle cx="9.2" cy="7.2" r="1.1" fill="#9ef0ff"/><circle cx="6.2" cy="10.6" r=".7" fill="#9ef0ff" fill-opacity=".8"/>
+      </svg>
+    </div>
+    <div class="msg" id="veil-msg">正在加载游戏…</div>
+    <div class="sub" id="veil-sub">小宝游戏引擎 · 实时工作台</div>
+    <div class="bar"><i></i></div>
+  </div>
 </div>
 <script>
 (function () {

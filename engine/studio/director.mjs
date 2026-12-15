@@ -65,7 +65,7 @@ const PRODUCER_SYSTEM = [
   '4) 每个方案的 prompt 字段写成可以直接发给实现 Agent 的完整中文指令（包含：工程路径/目标/具体步骤/涉及文件或关卡/验收标准：game_build + game_check 通过且不跳过浏览器与审计），不要写“你来决定”之类的空话；',
   '5) 证据必须来自事实（数字、关卡号、门禁 ID、审计项），不要编造；数据不足时在方案里先补数据/先验证。',
   '只输出一个 JSON 对象（不要 Markdown 代码块、不要解释）；文字精炼、确保 JSON 完整闭合。结构：',
-  '{"headline":"一句现状判断（≤30字）","assessment":"完整思考（3–5 句：现在在哪、最关键的问题/机会、为什么这样排序）","strengths":["..."],"problems":[{"problem":"...","evidence":"...","severity":"high|medium|low"}],"options":[{"category":"关卡|玩法|系统|美术|交互|引导|技术|质量|发布","title":"≤20字","oneLiner":"≤40字","whyNow":"为什么是现在（1–2句）","evidence":["引用事实"],"plan":["步骤1","步骤2"],"effort":"S|M|L","impact":"high|medium|low","risk":"主要风险","files":["可能涉及的路径或目录"],"prompt":"可直接发给实现 Agent 的完整指令","recommended":true}],"disagreements":[{"topic":"分歧点","views":[{"role":"角色名","stance":"立场"}]}],"nextQuestion":"需要人拍板的一个问题","roleSummaries":[{"role":"角色名","verdict":"该角色的一句话判断"}]}',
+  '{"headline":"一句现状判断（≤30字）","assessment":"完整思考（3–5 句：现在在哪、最关键的问题/机会、为什么这样排序）","strengths":["..."],"problems":[{"problem":"...","evidence":"...","severity":"high|medium|low"}],"options":[{"category":"关卡|玩法|系统|美术|交互|引导|技术|质量|发布","title":"≤20字","oneLiner":"≤40字","whyNow":"为什么是现在（1–2句）","evidence":["引用事实"],"plan":["步骤1","步骤2"],"effort":"S|M|L","impact":"high|medium|low","risk":"主要风险","files":["可能涉及的路径或目录"],"prompt":"可直接发给实现 Agent 的完整指令","recommended":true}],"disagreements":[{"topic":"分歧点","views":[{"role":"角色名","stance":"立场"}],"takeaway":"制作人的取舍建议"}],"nextQuestion":"需要人拍板的一个问题","roleSummaries":[{"role":"角色名","verdict":"该角色的一句话判断"}]}',
 ].join('\n');
 
 const REVIEW_SCHEMA_HINT = '注意：如果项目事实里没有关卡时长等数据，先基于可见数据判断，并建议先跑验收/仿真补齐；不要编造数字。';
@@ -132,7 +132,10 @@ function normalizeReview(raw, { project, id, trigger, focus, model, source, role
     if (!options.some((o) => o.prompt)) { for (const o of options) if (!o.prompt) o.prompt = fallbackOptionPrompt(project, o); }
   }
   const roles = (Array.isArray(roleResults) ? roleResults : []).map((rr) => ({
-    id: rr.id, name: rr.name, ok: !!rr.ok, verdict: rr.verdict || (rr.error ? '未完成：' + rr.error : ''), topFinding: rr.topFinding || '', proposals: rr.proposals || [], error: rr.error || null, ms: rr.ms || null,
+    id: rr.id, name: rr.name, ok: !!rr.ok, verdict: rr.verdict || (rr.error ? '未完成：' + rr.error : ''), topFinding: rr.topFinding || '',
+    findings: (Array.isArray(rr.findings) ? rr.findings : []).slice(0, 4).map((f) => ({ issue: sanitizeString(f.issue, 220), evidence: sanitizeString(f.evidence, 160), severity: normSeverity(f.severity) })),
+    proposals: (Array.isArray(rr.proposals) ? rr.proposals : []).slice(0, 2).map((p) => ({ title: sanitizeString(p.title, 80), why: sanitizeString(p.why, 240), effort: normEffort(p.effort), impact: normImpact(p.impact) })),
+    error: rr.error || null, ms: rr.ms || null,
   }));
   let roleSummaries = (Array.isArray(r.roleSummaries) ? r.roleSummaries : []).map((x) => ({ role: sanitizeString(x.role, 40), verdict: sanitizeString(x.verdict, 240) })).filter((x) => x.role || x.verdict);
   if (!roleSummaries.length) roleSummaries = roles.map((rr) => ({ role: rr.name, verdict: rr.verdict, ok: rr.ok }));
@@ -144,7 +147,7 @@ function normalizeReview(raw, { project, id, trigger, focus, model, source, role
     strengths: sanitizeArray(r.strengths, 6, (x) => sanitizeString(x, 200)).filter(Boolean),
     problems: (Array.isArray(r.problems) ? r.problems : []).slice(0, 8).map((p) => ({ problem: sanitizeString(p.problem || p.issue || '', 220), evidence: sanitizeString(p.evidence || '', 180), severity: normSeverity(p.severity) })).filter((p) => p.problem),
     options,
-    disagreements: (Array.isArray(r.disagreements) ? r.disagreements : []).slice(0, 4).map((d) => ({ topic: sanitizeString(d.topic, 100), views: (Array.isArray(d.views) ? d.views : []).slice(0, 5).map((v) => ({ role: sanitizeString(v.role, 40), stance: sanitizeString(v.stance, 240) })) })),
+    disagreements: (Array.isArray(r.disagreements) ? r.disagreements : []).slice(0, 4).map((d) => ({ topic: sanitizeString(d.topic, 100), views: (Array.isArray(d.views) ? d.views : []).slice(0, 5).map((v) => ({ role: sanitizeString(v.role, 40), stance: sanitizeString(v.stance, 240) })), takeaway: sanitizeString(d.takeaway || d.producer || d.resolution || '', 240) })),
     nextQuestion: sanitizeString(r.nextQuestion || '', 240),
     roleSummaries, roles,
     context: {
@@ -359,7 +362,11 @@ export async function runDirector(ctx, { project, agent = null, route = null, fo
   review.projectDir = project.dir;
   review.engine = project.engine;
   review.genre = project.genre;
-  review.roles = roleResults.map((r) => ({ id: r.id, name: r.name, ok: r.ok, verdict: r.verdict, topFinding: r.topFinding, ms: r.ms, error: r.error }));
+  review.roles = roleResults.map((r) => ({
+    id: r.id, name: r.name, ok: r.ok, verdict: r.verdict, topFinding: r.topFinding, ms: r.ms, error: r.error,
+    findings: (Array.isArray(r.findings) ? r.findings : []).slice(0, 4).map((f) => ({ issue: sanitizeString(f.issue, 220), evidence: sanitizeString(f.evidence, 160), severity: normSeverity(f.severity) })),
+    proposals: (Array.isArray(r.proposals) ? r.proposals : []).slice(0, 2).map((p) => ({ title: sanitizeString(p.title, 80), why: sanitizeString(p.why, 240), effort: normEffort(p.effort), impact: normImpact(p.impact) })),
+  }));
   review.factsDigest = {
     title: project.title, engine: project.engine, genre: project.genre, levels: project.levels,
     checks: facts.report ? (facts.report.checks || []).map((c) => c.name + ':' + c.status) : null,

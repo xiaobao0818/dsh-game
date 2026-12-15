@@ -5,7 +5,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 
 # 小宝游戏引擎 · 作业手册
 
-一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及 v2.2 实时工作台的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
+一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及实时工作台（v2.2 功能 + v2.3「星夜工作台」界面）的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
 支持两种运行时：
 
 - **HTML5（默认）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas 程序化美术 + WebAudio 合成 + localStorage 存档）；
@@ -33,9 +33,11 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 
 `dir` 用工作区内新目录（英文/拼音），例如 `<workspace>/games/moon-defense`。默认不覆盖非空目录。
 
-## 1.9 实时工作台与选区修改（v2.2）
+## 1.9 实时工作台与选区修改（v2.2 功能 · v2.3 星夜工作台界面）
 
-工作台由 `client.js`（右侧栏「游戏预览」+「AI 引导」，顶栏「🎮 游戏」）与 `engine/studio/`（本机回环服务 + 工具）组成；详细操作见 `docs/PREVIEW.md`。Agent 需要知道的行为约定：
+工作台由 `client.js`（右侧栏「游戏预览」+「AI 引导」，顶栏「🎮 游戏」）与 `engine/studio/`（本机回环服务 + 工具）组成；详细操作见 `docs/PREVIEW.md`，v2.3 设计系统/组件/验收见 `docs/UI-GUIDE.md`。**v2.3 界面速记**：右上「功能地图」= 6 大能力 + 快捷键；工程条可搜索切换、可回看历史评审；「AI 直接改」有 5 步进度与成功结果浮卡；「AI 引导」含评审团 5 角色、亮点/问题/分歧/方案/拍板 + 角色 findings 与提案手风琴；视频窗口含评分环与完整审片（问题/建议/亮点）；选区坐标在卡片里展示为「中心 (cx%,cy%) · 占画面 w%×h% · 约 px×px」，但**发送给 AI 的消息格式仍为 `x=… y=… w=… h=…`**（服务端/Agent 约定不变）。
+
+Agent 需要知道的行为约定：
 
 ### 选区消息（「发送给 AI 修改」/ 方案「采用并执行」）
 

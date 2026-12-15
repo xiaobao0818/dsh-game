@@ -1,9 +1,9 @@
 {
   "name": "dsh-xiaobao-game-engine",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
-  "description": "小宝游戏引擎（Xiaobao Game Engine）v2.2：一句话或一份资料 → 可在 Cocos Creator 3.8 编辑、可构建、可增量更新的原生工程，也支持 HTML5 单文件。新增「实时工作台」：右侧栏实时预览（HTML 源码直出 / Cocos 构建产物自动刷新）、框选/点选画面区域直接让 AI 修改、多智能体开发引导（5 角色评审 + 制作人综合 → 3–5 个可执行下一步方案）、演示视频录制与 AI 审片；原有逐关仿真、独立审计、视觉清单、Bot 批量难度验证、真人盲测包与 24 道交付门禁全部保留。",
+  "description": "小宝游戏引擎（Xiaobao Game Engine）v2.3「星夜工作台」：一句话或一份资料 → 可在 Cocos Creator 3.8 编辑、可构建、可增量更新的原生工程，也支持 HTML5 单文件。v2.3 对实时工作台做全界面美术升级：深空星夜设计系统与全新品牌图标、功能地图、自绘工程/录制菜单、重做选区卡片与 AI 直接改进度/结果卡、视频窗口与 AI 审片（评分环/问题卡/建议/亮点）、5 角色+制作人 AI 开发引导（findings/提案/历史评审/角色分歧）；容器查询自适应分屏/全屏/窄栏与浅色主题。原有逐关仿真、独立审计、视觉清单、Bot 批量难度验证、真人盲测包与 24 道交付门禁全部保留。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -53,7 +53,9 @@
     "live-preview",
     "ai-director",
     "game-video",
-    "multi-agent"
+    "multi-agent",
+    "game-ui",
+    "design-system"
   ],
   "repository": {
     "type": "git",

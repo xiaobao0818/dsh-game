@@ -1,29 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Game studio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="小宝游戏引擎 · 实时工作台">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b2340"/>
-      <stop offset="1" stop-color="#2c1840"/>
+      <stop offset="0" stop-color="#242252"/>
+      <stop offset=".48" stop-color="#151539"/>
+      <stop offset="1" stop-color="#0b1030"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe9a8"/>
-      <stop offset="1" stop-color="#f2a33c"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d7bff"/>
+      <stop offset=".55" stop-color="#5b7cff"/>
+      <stop offset="1" stop-color="#3aa7ff"/>
     </linearGradient>
-    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8ff0ff"/>
-      <stop offset="1" stop-color="#3f7ea8"/>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dde3ff"/>
     </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffa83e"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#8d7bff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#8d7bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.92" cy="0.92" r="0.7">
+      <stop offset="0" stop-color="#3ad6ff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#3ad6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.86" cy="0.14" r="0.42">
+      <stop offset="0" stop-color="#ffcf5c" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
   </defs>
-  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)" stroke="#3a2d5a" stroke-width="2"/>
-  <!-- gamepad body -->
-  <path d="M32 58c0-12 9-20 21-20h22c12 0 21 8 21 20v14c0 12-9 20-21 20h-4c-5 0-8-3-11-7l-4-6c-2-3-6-3-8 0l-4 6c-3 4-6 7-11 7h-4c-12 0-21-8-21-20z"
-        fill="none" stroke="url(#cyan)" stroke-width="6" stroke-linejoin="round"/>
-  <!-- dpad -->
-  <path d="M47 60h8M51 56v8" stroke="url(#cyan)" stroke-width="5" stroke-linecap="round"/>
-  <!-- buttons -->
-  <circle cx="80" cy="57" r="4.5" fill="url(#gold)"/>
-  <circle cx="91" cy="68" r="4.5" fill="#ff7ad9"/>
-  <!-- spark of creation -->
-  <path d="M92 22l3.2 7.8 7.8 3.2-7.8 3.2-3.2 7.8-3.2-7.8-7.8-3.2 7.8-3.2z" fill="url(#gold)"/>
-  <circle cx="76" cy="30" r="2.4" fill="#8ff0ff"/>
-  <circle cx="101" cy="39" r="1.8" fill="#8ff0ff"/>
+
+  <!-- 圆角星夜底板 -->
+  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#glowA)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#glowB)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="url(#glowC)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="30" fill="none" stroke="#8d7bff" stroke-opacity=".42" stroke-width="2"/>
+  <rect x="4" y="4" width="120" height="120" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1.2"/>
+
+  <!-- 星点 -->
+  <circle cx="104" cy="31" r="2.2" fill="#9ef0ff" opacity=".9"/>
+  <circle cx="96" cy="20" r="1.4" fill="#9ef0ff" opacity=".65"/>
+  <circle cx="27" cy="28" r="1.6" fill="#c9c1ff" opacity=".7"/>
+  <circle cx="18" cy="46" r="1.1" fill="#c9c1ff" opacity=".5"/>
+  <circle cx="111" cy="95" r="1.5" fill="#9ef0ff" opacity=".55"/>
+
+  <!-- 品牌光晕 + 主体手柄 -->
+  <ellipse cx="64" cy="76" rx="46" ry="30" fill="#4d5bff" opacity=".5" filter="url(#soft)"/>
+  <g>
+    <path d="M32 51.5h64c11.6 0 20.7 8.6 22.3 19.7l2.5 16.6c2.3 15.2-9.1 24.7-19.7 24.7-6 0-11.1-2.6-14.7-7.3l-5.2-6.9c-3.7-4.9-9.8-4.9-13.5 0l-5.2 6.9c-3.6 4.7-8.7 7.3-14.7 7.3-10.6 0-22-9.5-19.7-24.7l2.5-16.6C18.3 60.1 27.4 51.5 39 51.5Z" fill="url(#pad)"/>
+    <path d="M32 51.5h64c11.6 0 20.7 8.6 22.3 19.7l.8 5.2c-8.2-3.4-17.4-5.4-27-5.8-7.4-.3-14.5.4-21.2 2-10.9 2.6-20.3 7.8-28.2 14.9l-.6-2.3C18.3 60.1 27.4 51.5 39 51.5Z" fill="#ffffff" opacity=".55"/>
+    <!-- 摇杆十字键 -->
+    <path d="M47.6 61.8v10.4M42.4 67h10.4" stroke="#5955c7" stroke-width="7.4" stroke-linecap="round"/>
+    <path d="M47.6 62.4v9.2M42.8 67h9.6" stroke="#7b76e8" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
+    <!-- 按键 -->
+    <circle cx="82.5" cy="63.6" r="6.6" fill="url(#gold)"/>
+    <circle cx="82.5" cy="63.6" r="6.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/>
+    <circle cx="95.2" cy="73.8" r="5.8" fill="#ff8fda"/>
+    <circle cx="95.2" cy="73.8" r="5.4" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/>
+    <circle cx="70.2" cy="77.2" r="3.9" fill="#3ad6ff"/>
+    <circle cx="70.2" cy="77.2" r="3.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+    <!-- 高光 -->
+    <path d="M40 55.5c5.2-1.7 12.4-2.2 20-2.2" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 创造星芒 -->
+  <g>
+    <circle cx="98" cy="26" r="15" fill="#ffcf5c" opacity=".25" filter="url(#soft)"/>
+    <path d="M97 12.5l3.4 8.7 8.7 3.4-8.7 3.4-3.4 8.7-3.4-8.7-8.7-3.4 8.7-3.4 3.4-8.7Z" fill="url(#gold)"/>
+    <path d="M97 18.4l1.5 4.1 4.1 1.5-4.1 1.5-1.5 4.1-1.5-4.1-4.1-1.5 4.1-1.5 1.5-4.1Z" fill="#fff8dc" opacity=".9"/>
+    <circle cx="110.5" cy="43" r="2.4" fill="#ffe08a"/>
+    <circle cx="84" cy="20.5" r="1.8" fill="#9ef0ff"/>
+  </g>
 </svg>
