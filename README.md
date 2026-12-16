@@ -126,6 +126,10 @@ plugin_manager { action: "install_bundle", target: "<此目录绝对路径>" }
 
 > 做一个僵尸围山门的塔防，30 关，手机横屏
 
+### 不能访问 GitHub？用离线安装包
+
+把 [`release/dsh-xiaobao-game-engine-2.5.1-offline.zip`](release/dsh-xiaobao-game-engine-2.5.1-offline.zip)（或 [`.tar.gz`](release/dsh-xiaobao-game-engine-2.5.1-offline.tar.gz)）发给对方 → 对方解压 → DSH 左栏「插件」→ 右上「添加插件」→ 粘贴解压出的 `dsh-xiaobao-game-engine/` 文件夹**绝对路径** → 安装 → 启用 → ⌘R/Ctrl+R。离线包约 21 MB、无第三方依赖、不访问 GitHub；完整步骤 / 常见问题见 **[docs/INSTALL-OFFLINE.md](docs/INSTALL-OFFLINE.md)**，校验用 `release/SHA256SUMS.txt`。
+
 ### CLI（不进 DSH 也能用）
 
 ```bash
