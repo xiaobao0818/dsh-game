@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon-1024.png" width="112" alt="小宝 — 泰迪狗创作者" />
+  <img src="docs/icon-1024.png" width="112" alt="小宝 — 一只泰迪狗，我们的 icon 与吉祥物" />
 </p>
 
 <h1 align="center">小宝游戏引擎 · Xiaobao Game Engine</h1>
@@ -15,13 +15,13 @@
   <a href="#license"><img alt="license" src="https://img.shields.io/badge/license-not%20declared-8b91b4?style=flat-square"></a>
 </p>
 
-<p align="center"><sub>DeepSeek Harness（DSH）插件 · 11 个模型工具 · <code>/xb-game</code> 命令 · 随包 skill · 星夜工作台</sub></p>
+<p align="center"><sub>DeepSeek Harness（DSH）插件 · 11 个模型工具 · <code>/xb-game</code> 命令 · 随包 skill · 游戏预览 · AI 引导 2.0</sub></p>
 
 ![小宝游戏引擎 · 一句话，做出一个真正能玩的游戏](docs/readme-hero.png)
 
-> **小宝**是一只泰迪狗 —— 卷毛垂耳、奶白吻部、吐舌笑；双爪握着紫罗兰游戏手柄，耳后别一支金色星笔，右上落着星芒与像素方块。**一手游戏，一手创作**，这就是小宝游戏引擎的吉祥物与品牌符号（[新图标 v2.5.1](docs/icon-showcase.png)）。
+> **小宝**是我们的 icon 与吉祥物 —— 一只泰迪狗：卷毛垂耳、奶白吻部、吐舌笑；双爪握着紫罗兰游戏手柄，耳后别一支金色星笔，右上落着星芒与像素方块。**一手游戏，一手创作**（[新图标 v2.5.1](docs/icon-showcase.png)）。
 
-**目录** · [它是什么](#what) · [效果画廊](#gallery) · [三引擎](#engines) · [基因 × 题材](#genres) · [星夜工作台](#studio) · [AI 引导 2.0](#guide) · [资料工程](#spec) · [验收与门禁](#quality) · [11 个工具](#tools) · [安装](#install) · [30 秒上手](#start) · [样例库](#examples) · [仓库地图](#tree) · [文档地图](#docs) · [边界](#limits) · [更新摘要](#changelog) · [License](#license)
+**目录** · [它是什么](#what) · [星夜工作台](#studio) · [游戏预览](#preview) · [选区 AI 改](#selection) · [AI 引导 2.0](#guide) · [视频审片](#video-review) · [效果画廊](#gallery) · [三引擎](#engines) · [基因 × 题材](#genres) · [资料工程](#spec) · [验收与门禁](#quality) · [11 个工具](#tools) · [安装](#install) · [30 秒上手](#start) · [样例库](#examples) · [仓库地图](#tree) · [文档地图](#docs) · [边界](#limits) · [更新摘要](#changelog) · [License](#license)
 
 ---
 
@@ -35,7 +35,9 @@
 1. **选型**：从 10 个玩法基因 × 14 套题材中确定玩法、题材、标题、关卡数、方向与引擎；
 2. **生成 + 构建**：写出完整工程并构建可玩产物 —— **HTML5 单文件**（默认）/ **Cocos Creator 3.8** / **Godot 4.8**；
 3. **真的玩一遍**：逐关机器人仿真 + 摆烂反例 + 真实无头浏览器（或 Godot 真机窗口）→ 截图 → **24 道交付门禁**；
-4. **陪你继续做**：在 DSH 右侧「星夜工作台」里实时预览、框选画面让 AI 直接改、看 5 角色 **AI 开发引导 2.0**、录视频 + 多模态审片。
+4. **陪你继续做**：在 DSH 右侧「星夜工作台」里实时预览、框选画面让 AI 直接改、看 5 角色 **AI 引导 2.0**、录视频 + 多模态审片。
+
+**两个最不一样的地方**：**[星夜工作台](#studio)**（游戏预览 · 选区 AI 改 · 视频审片）与 **[AI 引导 2.0](#guide)**（7 步路线 · 6 维体检 · 现在最值得做的一件事）。下面先展开这两块，再讲引擎与样例。
 
 ```mermaid
 flowchart LR
@@ -60,6 +62,205 @@ flowchart LR
 | 一个引擎定死 | 同一份 `content.json`：**先用 HTML5 把玩法做对**，再出 **Cocos Creator 3.8 / Godot 4.8** 原生工程 |
 
 > **它不是什么**：不是通用游戏编辑器、不是美术/音效素材库、不生成联网玩法、不代签 Android/iOS 安装包。默认美术与音频是**程序生成占位**（正式素材同名同尺寸替换即可）；3D 基因目前只走 HTML5 / WebGL2；Godot 原生只覆盖 `merge` / `hook`。先看清[边界](#limits)，再决定要不要用。
+
+<a id="studio"></a>
+## 星夜工作台：在 DSH 右边栏里，把游戏做出来
+
+> **这是小宝最不一样的部分。** 不是生成完就丢给你一段代码，而是在 DSH 右侧栏里给你一个 **能真的玩、能点着改、有人评、能出片、做完还接着告诉你下一步** 的实时游戏工作台：**游戏预览 + 选区 AI 改 + AI 引导 2.0 + 视频审片**，全部连到同一个工程、同一个本机回环 hub（`127.0.0.1`）和同一份验收证据。
+
+![v2.3 星夜工作台：左侧实时预览 + 右侧 AI 开发引导](evidence/v2.3/screenshots/01-preview-and-director-wide.jpg)
+
+<sub>↑ 左边「游戏预览」是真的能玩的游戏；右边「AI 开发引导」正在评审同一个工程 —— 不是静态截图，也不是各说各话。</sub>
+
+**入口**：对话顶栏 **「游戏」** 按钮；首次进入有工程的工作区会自动打开。右侧栏两个 Tab：**游戏预览** / **AI 引导**。快捷键：`⌥⌘↩` 全屏、`⌘\` 分屏、`⌥⌘B` 开关右栏；「功能地图」里有 6 大能力 + 5 组快捷键。
+
+<a id="preview"></a>
+### ① 游戏预览：真的在玩，不是截图
+
+- **实时 iframe**：画面是真正在运行的游戏（`/p/<projectId>/` 预览壳页），不是静态截图；状态栏显示场景 / 关卡、FPS、「实时」。
+- **工程切换**：工作区里所有可预览工程都在下拉里 —— HTML / Cocos / Godot 徽章 + 基因 + 关卡数 + 比例；切换即加载。切到没有评审（或评审已过期）的工程，会自动开始一次 AI 引导。
+- **改了立刻看到**：客户端每 2.2s 拉 `/api/state`，对比 `sourceStamp` / `buildStamp`；源码或构建一变就重载 iframe，并提示「检测到更新，已自动刷新」。HTML 直接服务源码（改 `js/` / `index.html` 刷新即生效），Cocos 服务最近一次 `build/web-mobile`，Godot 服务 Web 导出 `build/web/`。
+- **源码比构建新** → 横幅提醒 + **一键「重新构建并验收」**：跑完整 `game_check`（数据 / 逐关 bot / 浏览器 / 门禁），完成后自动刷新预览并触发 AI 引导评审。
+- **自动演示**：`▶ 自动演示` 让内置 bot 真的玩（新工程 `setAuto(true, level)`；旧工程 / 无 `setAuto` 用 rAF 外部驱动 `rule.bot(dt)`）；可指定关卡，录视频时也能自动演示。
+- **画面比例 / 全屏**：自适应 · 16:9 · 9:16；`⌥⌘↩` 全屏大画面；`⋯ 更多` 可「在浏览器打开」「重新构建并验收」「刷新预览」。
+- **Cocos / Godot**：Cocos WebGL 注入 `preserveDrawingBuffer`，让选区裁剪 / 录像拿得到真实画面；Godot 用 Web 导出可实际点玩（自动演示 / 选区命中对 Godot 画布为 best-effort，见[边界](#limits)）。
+- **可测**：`game_preview` = `status / projects / select_project / last_selection / capture`（无头截图可进指定关卡并自动演示）。
+
+<a id="selection"></a>
+### ② 指哪改哪：选区 → 发送给 AI / AI 直接改
+
+不用再说「左上角那个按钮」——**直接在实时画面上点或拖框**。
+
+1. **选**：点工具栏「选区」→ 鼠标悬停高亮。命中按钮 / 元素 → 高亮矩形并显示 `按钮「⏸」` / 节点路径（`window.__game.uiInventory()`；旧工程 `buttons` 自动换算；空白处给智能区域；也可以拖拽框选）。
+2. **裁**：从**实时 canvas** 裁出选区缩略图（不是整屏截图）。选区卡片显示：画面 / 命中节点 / 归一化矩形 + 像素 / 截图文件；6 个快捷 chip：**更醒目 / 改配色 / 改文案 / 放大 / 简化 / 这是什么**。
+3. **改**（三个出口）：
+   - **放入输入框** → 结构化修改指令写进对话输入框，可继续编辑；
+   - **发送给 AI 修改** → 指令 + 选区截图作为一条用户消息发给当前会话 Agent，自动带工程 / 命中 / 坐标 / 截图，以及「改完必须 `game_build` + `game_check`」的约定；
+   - **AI 直接改** → 不经过对话：构建模型输出精确 `find/replace` → 备份 → 改源码 → 跑完整 `game_check` → **通过才保留，失败自动回滚并恢复现场**。
+4. **AI 直接改的内部**：按指令 / 命中路径 / 文件名挑约 60KB 最相关源码；每条 `find` 必须在当前文件唯一匹配、`edits` 互不重叠（最多 2 轮纠错）；只允许工程内文本源码；修改前备份到 `.xiaobao/backups/<editId>/`；成功自动刷新预览 + 触发 AI 引导；结果写 `.xiaobao/edits/`（摘要 / 文件 / runId / 门禁 / 耗时）。
+5. **保护**：模型判断是数值 / 规格问题 → 返回 `NEED_SPEC_UPDATE`，不硬改（走 `game_spec update` 或「发送给 AI 修改」）；无可用模型 → `E_NO_LLM`，提示改用「发送给 AI 修改」；`game_ai_edit(dryRun:true)` 只生成并校验编辑计划、不落盘。
+
+| 选区卡片 → 6 个快捷 chip | AI 直接改：验收通过 → 保留 + 查看 AI 引导 |
+|---|---|
+| ![选区卡片](evidence/v2.3/screenshots/05-selection-sheet.jpg) | ![AI 直接改结果](evidence/v2.3/screenshots/07-quick-edit-result.jpg) |
+
+> 边界：AI 直接改只改**文本源码**（`js/`、`assets/scripts/`、样式等），不改二进制资源 / 规格数值；需要改数值请走 `game_spec update`。验收失败必定回滚；成功后旧源码仍可在 `.xiaobao/backups/` 手工恢复。
+
+<a id="video-review"></a>
+### ③ 视频 + 多模态 AI 审片
+
+- 录 **5 / 8 / 12 秒**真实游戏画面：无头 Chrome 打开预览壳页 → 自动演示 → `canvas.captureStream()` + `MediaRecorder` 录 VP9 → ffmpeg 转 **MP4 (H.264) / GIF / 海报 / 3×2 分镜**；写 `videos/<id>/meta.json`，可回放、下载、看历史。
+- **AI 审片**：把 `poster` + 3×2 分镜 + GIF 多帧 + 验收数据（bot / 门禁 / 时长）一起给多模态模型 → 输出 **0–100 分、ship / polish / rework 结论、带画面证据的问题与优先级建议**；可在录制时直接勾「录完顺便做 AI 审片」。
+- 实测（塔防 8 秒视频）：多模态模型 12.6s 返回 **52 分 / 返工**，7 条带画面证据的问题 + 4 条优先级建议；结果写 `videos/<id>/review.json` 并回写 `meta.json`。
+- 边界：录像**无音频**、**实时**录制（8 秒视频约 12–15 秒完成）；generic 工程只能录初始静态画面；AI 审片基于关键帧 / 海报 / 分镜，不替代真人验收。
+
+| 视频窗口：评分 / 结论 / 画面证据 | 视频 + AI 审片详情 |
+|---|---|
+| ![视频审片摘要](evidence/v2.3/screenshots/08-video-review-summary.jpg) | ![视频审片详情](evidence/v2.3/screenshots/09-video-review-details.jpg) |
+
+### ④ 工作台的记忆：数据落在工程里
+
+```text
+.xiaobao/selections/   选区 json + 裁剪 png + latest.json
+.xiaobao/reviews/      每次评审的 role-*.json / producer-raw.json / review.json + latest.json/latest.md（最近 12 次）
+.xiaobao/edits/        每次 AI 直接改：指令 / edits / 验收结果 / 是否回滚
+.xiaobao/backups/<id>/ 改前源码备份
+videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.json / review.json
+```
+
+`client.js` 是 DSH 客户端插件；`engine/studio/hub.mjs` 是随插件启动的本机回环服务（`127.0.0.1:57321–57348`）。**不依赖外网**——只有调用模型时才走 DSH 的模型路由。  
+小彩蛋：v2.5.1 起，插件图标与工作台 BrandMark 都换成了吉祥物**小宝**（一只泰迪狗）——[新图标展示板](docs/icon-showcase.png) · [实拍与复盘](evidence/v2.5/icon/README.md)。  
+完整操作 / API / 安全边界：[docs/PREVIEW.md](docs/PREVIEW.md) · 界面规范：[docs/UI-GUIDE.md](docs/UI-GUIDE.md)
+
+<a id="guide"></a>
+## AI 引导 2.0：不只说哪里不好，还告诉你「现在先做什么」
+
+> 大多数 AI 评审会给你 10 条建议，看完更迷茫。
+> **AI 引导 2.0** 把这套话讲完：**7 步路线里标出「你现在在这里」→ 6 个维度全流程大白话体检 → 只给「现在最值得做的一件事」→ 为什么 / 2–3 步怎么做 / 做完怎么检查 / 大概多久 / 可直接发给 AI 的话 → 做完自动再评。**
+
+它不只「多智能体评审」：更是一套**从真实验收数据长出来的新手向导**。即使模型不可用，规则引擎也能给出完整 7 步路线、6 维体检与下一步。
+
+### 一、它替你回答 4 个问题
+
+| 你的困惑 | AI 引导 2.0 的回答 |
+|---|---|
+| **我现在做到哪了？** | **7 步开发路线** + 「你现在在这里」+ 每步完成情况 + 进度（如 `5/7 步已完成`） |
+| **整体到底怎么样？** | **6 维全流程体检**：能玩 / 内容 / 稳定 / 新手 / 画面 / 发布 —— 每项 `挺好 / 还行 / 要补 / 没验` + 大白话结论 + 数据依据 |
+| **现在先做什么？** | **现在最值得做的一件事**：唯一优先项 —— 为什么先做它 / 2–3 步怎么做 / 做完怎么算成了 / 大概多久 |
+| **做完之后呢？** | 一键复制或「采用并执行」→ 改完 `game_check` → **自动重新评审** → 进度前进、下一件事更新、历史留档 |
+
+### 二、7 步开发路线：从「有想法」到「能发布」
+
+`想清楚要做什么 → 做出能玩的第一版 → 做够可玩的关卡 → 打磨手感和画面 → 让新玩家一学就会 → 试玩、找问题、修问题 → 整理上线、准备发布`
+
+- 顶部**进度条 + 7 个步骤卡**：已完成 ✓ / 进行中 / 待做；当前步高亮。
+- **「你现在在这里」**：例如「你正在第 4 步：打磨手感和画面」，下面给出具体判断（「有截图了，但还没跑视觉体检或还没过关；建议先打开预览，自己看一眼第一关」）+ 一行证据。
+- **步数不是文案模板**，是从真实事实算出来的：
+
+| 步骤 | 什么算完成（判定依据） |
+|---|---|
+| 想清楚要做什么 | 有内容与关卡（`content.levels > 0`） |
+| 做出能玩的第一版 | 机器人逐关仿真 `wins === total`（全通关） |
+| 做够可玩的关卡 | `levelCount ≥ 8` 且至少 2 章 |
+| 打磨手感和画面 | 视觉检查通过 + 已有截图 |
+| 让新玩家一学就会 | 帮助说明有目标 + ≥2 条操作 + ≥1 条技巧 |
+| 试玩、找问题、修问题 | 最近自检 delivery 通过、无 fail、无高优问题 |
+| 整理上线、准备发布 | delivery 通过且门禁无 fail（仍有 warn / 未评估会显示「进行中」提醒） |
+
+### 三、6 维全流程体检：不懂术语，也知道哪里要补
+
+| 体检项 | 它在看什么真实数据 |
+|---|---|
+| **能顺利玩完吗** | 机器人逐关胜率 / 通关时长、摆烂是否 0 通关 |
+| **内容够玩吗** | 关卡数、章节数、每关时长分布 |
+| **会不会报错卡住** | 本次自检 delivery、失败检查项、报错 |
+| **新玩家看得懂吗** | 帮助文案是否有目标 + 操作 + 技巧、教学关 |
+| **第一眼好不好看** | 视觉检查、真实截图（并明确写「最终还要用眼睛判断」） |
+| **离能发出去还差多少** | 门禁的 fail / warn / unevaluated / manual 计数与未通过项 |
+
+- 每项都是 **`挺好 / 还行 / 要补 / 没验`** 四档之一 + 一句大白话 + 数据依据；**没测的写「没验」**，不冒充好。
+- 实测（《星轨快跑》）：能玩 挺好 · 内容 挺好 · 稳定 挺好 · 新手 挺好 · 第一眼 还行 · 发布 还行 —— 于是「现在最值得做的一件事」是 **「打开预览，亲自看一眼第一关」**（15–30 分钟）。
+- 截图：见下方左二「全流程体检」。
+
+### 四、现在最值得做的一件事：只给一个下一步
+
+> 5 条同等重要的建议 = 没有建议。这里永远只给**一件**事。
+
+`guide.nextStep` 有：`title`（现在最值得做的一件事）、`plain`（要做什么）、`why`（为什么先做）、`steps`（2–3 步可执行）、`doneWhen`（做完怎么算成了）、`time`（大概多久）—— 以及可一键复制的 `prompt`。
+
+**确定性优先链**（先修硬伤，再谈美化；无模型也一样）：
+
+1. 还没有自检报告 → 先跑一次完整自检
+2. 有 fail / delivery 失败 → 先修第一条没通过项
+3. 机器人有未过关的关卡 → 先让机器人全通关
+4. 新手说明不完整 → 用三句话写清目标 / 操作 / 技巧
+5. 关卡 < 8 → 再加 4 关并分章节
+6. 还没视觉体检 / 没截图 → 打开预览，亲自看一眼第一关
+7. 发布门禁还有待确认项 → 对着发布清单补齐
+8. 全部通过 → 找 2–3 个没玩过的人试玩 5 分钟
+
+- **聚焦方向**：输入或点快捷 chip「关卡节奏 / 美术观感 / 新手引导 / 数值平衡 / 发布风险」→ 「重新分析」会让下一步优先匹配这个主题。
+- **两个动作**：**复制这段话给 AI**（一键复制完整 prompt）；**聚焦这件事再分析**（把它写入聚焦框并重评）。
+
+### 五、3–5 张方案卡：每张都能直接执行
+
+制作人不是给「建议」，而是给 **3–5 个按优先级排序、可以直接执行** 的方案；每张卡同时有专业字段与说人话字段：
+
+- **说人话四件套**：`plain`（一句大白话，≤60 字，具体会改变什么）、`whatYouGet`（做完能得到什么）、`time`（大概多久）、`doneWhen`（做完怎么检查）。
+- **可执行**：`whyNow`（为什么现在做）、`evidence`（引用真实数据）、`plan`（步骤）、`effort / impact / risk`、`files`（涉及文件）、`prompt`（可直接发给 Agent 的完整指令）。
+- **怎么用**：`★ 首选` 高亮；**采用并执行**（把 prompt 作为用户消息发给当前会话 Agent）、**放入输入框**、**复制方案**；可展开「依据与步骤」。还有 5 个角色意见、**分歧 + 制作人取舍**、需要用户拍板的问题。
+- 例（《星轨快跑》）：首选「先补跑多种子 + 乱按测试，并做一次带截图视觉体检」（质量 / 工作量中 / 30–45 分钟 / 影响大 / 3 个文件）；做完能得到「一份能证明好不好看、有没有难度的数据报告 + 4 张截图」。
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="evidence/v2.5/shots/09b-guide-v25-panel.png" width="320" alt="AI 引导 2.0：5 角色评审 + 7 步路线 + 你现在在这里"><br><sub>5 角色评审 → 现状判断 → 7 步路线 → 「你现在在这里」</sub></td>
+    <td align="center" width="50%"><img src="docs/readme-guide-checkup.png" width="320" alt="AI 引导 2.0：6 维全流程体检"><br><sub>6 维全流程体检：每项都是「挺好 / 还行 / 要补 / 没验」+ 人话 + 依据</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="evidence/v2.5/shots/11b-guide-v25-nextstep-panel.png" width="320" alt="AI 引导 2.0：现在最值得做的一件事"><br><sub>「现在最值得做的一件事」：为什么 / 怎么做 / 多久 / 怎么算成</sub></td>
+    <td align="center" width="50%"><img src="docs/readme-guide-options.png" width="320" alt="AI 引导 2.0：方案卡的白话字段与可执行按钮"><br><sub>方案卡：为什么现在做 / 做完能得到什么 / 依据 / 步骤 / 采用并执行</sub></td>
+  </tr>
+</table>
+
+### 六、5 个角色 + 1 个制作人：评审来自事实，不是泛泛而谈
+
+| 角色 | 关注什么 |
+|---|---|
+| 关卡与玩法设计师 | 关卡节奏、时长分布、机制承重（bot / 退化策略）、难度上限、新手引导 |
+| 系统与数值设计师 | 数值公式、经济 / 成长、合成 / 出售收益、规则一致性与可复现性 |
+| 玩家体验官 | 第一眼吸引力、目标感 / 反馈、挫败点、重玩动力（结合真实数据） |
+| 美术与 UI 审片 | **带上真实截图（最多 3–4 张）**：构图、层级、可读性、题材气质 |
+| QA 与发布风险 | 验收绿灯是否可信、未评估 / 人工项、规格 ↔ 实现一致性、证据缺口 |
+
+**输入不是「空泛描述」**，每个角色拿到的都是事实：`check-report.json` 各项检查与 delivery、逐关 bot 时长 / 胜率 / 摆烂、退化策略通关率（bot-batch）、独立审计（audit）、视觉检查、门禁计数、截图 / 视频列表、`game-spec` 摘要、上一轮评审摘要（避免重复建议）。制作人（第 6 次调用）再综合：现状判断、做得好、带证据的问题与严重度、角色分歧与取舍、3–5 个方案、需要拍板的问题。
+
+- **先算后写**：调模型前先用确定性函数算出「当前第几步 / 6 维体检 / 下一步」，注入 5 个角色与制作人的 prompt；制作人 `assessment` 的第一句必须与之一致 —— 防止模型自己乱猜步数。
+- **角色彼此独立**：5 个角色并行（本机实测约 10–20s）；制作人再约 20s；端到端约 **40–60 秒**（本机实测 40–45s）。5/5 角色完成、模型名、时间、触发原因、已评审次数都显示在面板上。
+- **容错**：单角色失败继续用其余角色（`multi-agent-partial` / `role-fallback`）；制作人失败用角色意见合并（`roles+heuristic`）；全部失败 / 没模型走规则引擎（`heuristic-fallback`）—— 界面明确标注来源，**不冒充多智能体结果**。
+
+### 七、自动评审：不是「点一下才评」
+
+| 什么时候评 | 规则 |
+|---|---|
+| 首次打开 / 切工程 | 没有评审，或评审超过 8 分钟 / 工程变化 → 自动评 |
+| 工具成功后 | `game_forge` / `game_build` / `game_check` / `game_spec update|import|build` 成功 → 3.5 秒后触发（原因写入 meta，如「验收 / 构建更新」） |
+| 源码 / 构建 / 报告变了 | 2.5s 轮询 stamp 变化 → 去抖 7 秒 → 触发（最小间隔 40 秒，如「源码变更」） |
+| AI 直接改成功后 | 2.5 秒后自动重评 |
+| 录完视频后 | 自动重评 |
+| 手动 | 「重新分析」/ 填聚焦方向 / 点 `game_director review` |
+
+- **自动评审开关**（面板右上）持久化在 hub（`POST /api/settings`）；重评中保留上一次结果，提示「正在重新评审，下方为上一次结果」。
+- **新结果** 自动切到最新，预览面板顶部出现「新的 AI 引导建议 → 查看方案」；**历史保留最近 12 次**，`latest.json` / `latest.md` 方便工具读取。
+- 每次评审的原始角色返回、制作人返回、`review.json` 都在 `.xiaobao/reviews/<id>/`，可回看。
+
+### 八、没有模型也不空白：确定性向导 + 规则引擎降级
+
+- `engine/studio/guide.mjs` 的 `buildGuide({project, facts, focus, review})` 是纯函数：**不调模型、不读时钟**；7 步状态、6 维体检、「现在最值得做的一件事」全部从真实工程事实推导；每次 `game_director` 都会把它挂进 `review.guide`。
+- 无可用模型 / 模型全失败时，`heuristicReview` 用新人语气给出完整的现状、问题、3 个通俗方案（也带 `plain / whatYouGet / time / doneWhen`）；不会编造数字，也不使用「退化解 / 门禁红线 / bot-batch」这种黑话。
+- **术语人话词典**（可折叠）：基因 / 机器人通关 / 自检 / 验收门禁 / 多智能体评审 / 选区修改 / WebGL 3D 等，都能一键看懂。
+- **诚实边界**：`guide` 的 7 步是新手向导（按 8 关、帮助完整度等阈值），不是硬性验收；「好看 / 好玩 / 真人反馈」必须打开预览、找人试玩；规则引擎无法理解你独有的创意。硬标准仍以 `game_check` / 24 门禁为准。
+
+> 详解：[docs/AI-GUIDE-2.md](docs/AI-GUIDE-2.md) · UI 实拍与验收：[evidence/v2.5/README.md](evidence/v2.5/README.md)（09–15 号截图）· 工具：`game_director({action:"review"|"latest", focus?})`。
 
 <a id="gallery"></a>
 ## 效果画廊
@@ -155,46 +356,6 @@ flowchart LR
 - 基因与关卡数可覆盖 6–60 关（按描述里的数字），方向（横 / 竖屏）自动识别，也可显式指定。
 - **3D 基因与 `brick` 目前只支持 HTML5**；其余 2D 基因支持 Cocos / Godot 的范围见[三引擎](#engines)。
 - 想看具体每款的截图和验收数据 → [样例库](#examples)；想加自己的玩法 / 题材 → `engine/lib/genres.mjs` / `engine/lib/themes.mjs`。
-
-<a id="studio"></a>
-## 星夜工作台：在 DSH 右侧栏里，把游戏做出来
-
-`client.js` 注册的 DSH 客户端插件。**不是静态截图**：预览、选区、AI 改、引导、视频都连到同一个回环 hub（`127.0.0.1`），直接在对话旁边工作。
-
-![v2.3 星夜工作台：实时预览 + 多智能体开发引导](evidence/v2.3/screenshots/01-preview-and-director-wide.jpg)
-
-| ① 实时预览 | ② 选区 → AI 直接改 |
-|---|---|
-| 源码直出 / Cocos 构建产物 / Godot Web 导出；自动演示、FPS 状态栏、源码或构建变化自动刷新；`⌥⌘↩` 全屏大画面 | 点选按钮或拖拽框选任意区域 → 从实时画面裁剪截图 → 写一句要求 → 「放入输入框」「发送给 AI 修改」或 **AI 直接改**：构建模型精确 find/replace → 完整验收 → 失败自动回滚 |
-| ![实时预览与分屏](evidence/v2.3/screenshots/02-preview-and-director-split.jpg) | ![选区卡片](evidence/v2.3/screenshots/05-selection-sheet.jpg) |
-| **③ 视频 + AI 审片** | **④ 浅色主题** |
-| 录 5–12 秒真实游戏画面 → MP4 / GIF / 海报 / 3×2 分镜；多模态模型看画面 + 验收数据，给评分、返工结论、问题与建议 | 深 / 浅双主题；容器查询自适应分屏 / 全屏 / 窄栏；自绘工程下拉、录制菜单、提示气泡、选区卡片、视频窗口、引导 Hero |
-| ![视频与 AI 审片](evidence/v2.3/screenshots/09-video-review-details.jpg) | ![浅色主题](evidence/v2.3/screenshots/13-light-theme.jpg) |
-
-- **品牌焕新（v2.5.1）**：插件图标、插件详情、工作台 `BrandMark` 都换成「泰迪狗创作者小宝」——工作台两个面板头、加载态、顶栏入口同步。实拍：[evidence/v2.5/icon/README.md](evidence/v2.5/icon/README.md)。
-- **功能地图**：一张卡看 6 大能力 + 快捷键（[截图](evidence/v2.3/screenshots/03-feature-map.jpg)）；**工程切换**：可切换本工作区所有游戏工程；状态栏显示方向 / 分辨率 / FPS / 构建状态。
-- **可测**：`game_preview` 支持 `status / projects / select_project / last_selection / capture`；视频、评审、选区数据落在 `.xiaobao/`（gitignore）与 `videos/`。
-- **详细操作 + API + 安全边界**：[docs/PREVIEW.md](docs/PREVIEW.md)；界面规范：[docs/UI-GUIDE.md](docs/UI-GUIDE.md)。
-
-<a id="guide"></a>
-## AI 引导 2.0：不只说哪不好，还告诉你「现在先做什么」
-
-`game_director` 会拉 5 个角色（关卡与玩法 / 系统与数值 / 玩家体验 / 美术与 UI / QA 与风险）并行评审，再由制作人综合成 3–5 个带证据、步骤、风险、可直接发给 AI 的方案。v2.5 把结论变成新人也能照着走的向导：
-
-- **7 步开发路线**：想清楚要做啥 → 做出能玩的第一版 → 做够关卡 → 打磨手感与画面 → 让新玩家一学就会 → 试玩修问题 → 上线准备；标出 **「你现在在这里」**。
-- **6 维全流程体检**：能玩吗 / 内容够吗 / 会报错吗 / 新玩家看得懂吗 / 第一眼好看吗 / 离发布还差什么 —— 每项「好 / 还行 / 要补 / 没验」+ 大白话解释。
-- **现在最值得做的一件事**：为什么先做它 / 2–3 步怎么做 / 做完怎么算成了 / 大概多久 / 一键复制给 AI。
-- **方案卡说人话**：`plain`（大白话）/ `whatYouGet`（做完能得到什么）/ `time`（大概多久）/ `doneWhen`（做完怎么检查）；提示词要求黑话必须括号解释；模型不可用时**规则引擎降级也给完整引导**。
-- 触发时机：工具完成、源码 / 构建变化、快改、录视频后自动评审；也可在面板输入关注点「重新分析」。
-
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="evidence/v2.5/shots/09b-guide-v25-panel.png" width="360" alt="AI 引导 2.0：7 步路线 + 6 维体检"><br><sub>7 步路线「你现在在这里」+ 5 角色评审结论</sub></td>
-    <td align="center" width="50%"><img src="evidence/v2.5/shots/11b-guide-v25-nextstep-panel.png" width="360" alt="AI 引导 2.0：现在最值得做的一件事"><br><sub>「现在最值得做的一件事」+ 三档下一步方案</sub></td>
-  </tr>
-</table>
-
-详解：[docs/AI-GUIDE-2.md](docs/AI-GUIDE-2.md) · 验收记录：[evidence/v2.5/README.md](evidence/v2.5/README.md) （含 09–15 号 UI 实拍与下拉 / 复制交互）。
 
 <a id="spec"></a>
 ## 资料 → 规格 → 工程 → 增量更新
@@ -481,7 +642,7 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 <a id="changelog"></a>
 ## 更新摘要
 
-- **v2.5.1**（2026-12-16）· 新插件图标「**泰迪狗创作者小宝**」+ 工作台 BrandMark 同稿焕新。[展示板](docs/icon-showcase.png) · [实拍与复盘](evidence/v2.5/icon/README.md)  
+- **v2.5.1**（2026-12-16）· 新插件图标：**小宝** —— 一只泰迪狗，我们的 icon 与吉祥物；工作台 BrandMark 同稿焕新。[展示板](docs/icon-showcase.png) · [实拍与复盘](evidence/v2.5/icon/README.md)  
   ![icon showcase](docs/icon-showcase.png)  
   <sub>暖杏卷毛泰迪狗 × 紫罗兰游戏手柄 × 耳后金色星笔 × 四角金星与像素方块；36×36 透明底 SVG（18.8 KB；DSH 自绘底板）。</sub>
 - **v2.5**（2026-12-15）· **WebGL 3D 直接开发**（零依赖 WebGL2 渲染器 + `runner3d` / `ring3d` / `stack3d` + `brick` + 4 新题材 → 共 10 基因 / 14 题材）+ **AI 引导 2.0**（7 步路线 / 6 维体检 / 现在最值得做的一件事 / 术语人话）→ [evidence/v2.5/README.md](evidence/v2.5/README.md)
@@ -498,7 +659,7 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 - **本仓库目前未声明开源许可证**（默认保留所有权利）。如果你希望别人可以自由使用、修改与再分发，建议补充一个 `LICENSE`（例如 MIT / Apache-2.0）；在补充之前，代码默认保留所有权利。
 - 第三方字体：**Noto Sans SC**（SIL Open Font License），放在 `engine/godot/fonts/`；见 [docs/LICENSE-ATTRIBUTION.md](docs/LICENSE-ATTRIBUTION.md)。
 - 所有示例的截图 / 画面 / 音效默认由本项目**程序生成**；DeepSeek Harness 的商标与软件归其权利人所有。
-- 这个插件由 **DeepSeek Harness** 的 Agent 与制作人合力做成；图标「泰迪狗创作者小宝」为原创矢量设计。
+- 这个插件由 **DeepSeek Harness** 的 Agent 与制作人合力做成；图标「小宝」为原创矢量设计。
 
 ---
 
