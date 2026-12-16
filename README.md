@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon-1024.png" width="112" alt="小宝 — 一只泰迪狗，我们的 icon 与吉祥物" />
+  <img src="docs/icon-1024.png" width="112" alt="小宝 — 星核小宝，我们的 icon 与吉祥物" />
 </p>
 
 <h1 align="center">小宝游戏引擎 · Xiaobao Game Engine</h1>
@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="#install"><img alt="DeepSeek Harness plugin" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c6cff?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-v2.5.1-ffbd68?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-v2.6.0-ffbd68?style=flat-square"></a>
   <a href="#engines"><img alt="engines" src="https://img.shields.io/badge/engines-HTML5%20%C2%B7%20Cocos%203.8%20%C2%B7%20Godot%204.8-4fa7ff?style=flat-square"></a>
   <a href="#genres"><img alt="genres" src="https://img.shields.io/badge/genres-10%20%C3%97%20themes%2014-5ce1ff?style=flat-square"></a>
   <a href="#quality"><img alt="gates and tools" src="https://img.shields.io/badge/delivery%20gates-24%20%C2%B7%20tools%2011-ffd76a?style=flat-square"></a>
@@ -17,11 +17,11 @@
 
 <p align="center"><sub>DeepSeek Harness（DSH）插件 · 11 个模型工具 · <code>/xb-game</code> 命令 · 随包 skill · 游戏预览 · AI 引导 2.0</sub></p>
 
-![小宝游戏引擎 · 一句话，做出一个真正能玩的游戏](docs/readme-hero.png)
+![星核小宝 · 把一句想法，捏成一个世界](docs/readme-hero.png)
 
-> **小宝**是我们的 icon 与吉祥物 —— 一只泰迪狗：卷毛垂耳、奶白吻部、吐舌笑；双爪握着紫罗兰游戏手柄，耳后别一支金色星笔，右上落着星芒与像素方块。**一手游戏，一手创作**（[新图标 v2.5.1](docs/icon-showcase.png)）。
+> **小宝**，我们的 icon 与吉祥物 —— **星核小宝**：卷毛是星云，星环是星夜工作台，双爪捧着的星核是正在诞生的世界。**头顶一颗灵感星，掌托一颗星核；把一句想法，捏成一个世界。** 品牌故事与规范见 [docs/BRAND.md](docs/BRAND.md)，完整品牌板见 [docs/icon-showcase.png](docs/icon-showcase.png)。
 
-**目录** · [它是什么](#what) · [星夜工作台](#studio) · [游戏预览](#preview) · [选区 AI 改](#selection) · [AI 引导 2.0](#guide) · [视频审片](#video-review) · [效果画廊](#gallery) · [三引擎](#engines) · [基因 × 题材](#genres) · [资料工程](#spec) · [验收与门禁](#quality) · [11 个工具](#tools) · [安装](#install) · [30 秒上手](#start) · [样例库](#examples) · [仓库地图](#tree) · [文档地图](#docs) · [边界](#limits) · [更新摘要](#changelog) · [License](#license)
+**目录** · [它是什么](#what) · [星夜工作台](#studio) · [游戏预览](#preview) · [选区 AI 改](#selection) · [AI 引导 2.0](#guide) · [视频审片](#video-review) · [效果画廊](#gallery) · [品牌：星核小宝](#brand) · [三引擎](#engines) · [基因 × 题材](#genres) · [资料工程](#spec) · [验收与门禁](#quality) · [11 个工具](#tools) · [安装](#install) · [30 秒上手](#start) · [样例库](#examples) · [仓库地图](#tree) · [文档地图](#docs) · [边界](#limits) · [更新摘要](#changelog) · [License](#license)
 
 ---
 
@@ -129,7 +129,7 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 ```
 
 `client.js` 是 DSH 客户端插件；`engine/studio/hub.mjs` 是随插件启动的本机回环服务（`127.0.0.1:57321–57348`）。**不依赖外网**——只有调用模型时才走 DSH 的模型路由。  
-小彩蛋：v2.5.1 起，插件图标与工作台 BrandMark 都换成了吉祥物**小宝**（一只泰迪狗）——[新图标展示板](docs/icon-showcase.png) · [实拍与复盘](evidence/v2.5/icon/README.md)。  
+小彩蛋：v2.6.0 起，插件图标与工作台 BrandMark 都是「**星核小宝**」——[品牌板](docs/icon-showcase.png) · [品牌手册](docs/BRAND.md) · [实拍与设计复盘](evidence/v2.6-brand/README.md)。  
 完整操作 / API / 安全边界：[docs/PREVIEW.md](docs/PREVIEW.md) · 界面规范：[docs/UI-GUIDE.md](docs/UI-GUIDE.md)
 
 <a id="guide"></a>
@@ -302,6 +302,30 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 </table>
 
 <p align="center"><sub>全部 HTML5 单文件（129–166 KB，零外链）、60 fps、逐关 bot 全通关、摆烂 0 通关；每一款都有一句原始需求，见 <a href="examples/README.md">examples/README.md</a>。</sub></p>
+
+
+<a id="brand"></a>
+## 品牌：星核小宝
+
+![星核小宝 · 品牌形象板（1600×1080）](docs/icon-showcase.png)
+
+**小宝就是小宝。** 我们的 icon 与吉祥物 —— 新品牌「**星核小宝**」以小宝的照片为原型重新绘制：蓬松的杏色卷毛、垂耳、黑亮圆眼与吐舌笑、海军蓝 × 奶油白条纹毛衣。旧手柄不在了：它双爪捧着**星核**，头顶悬着**灵感星**，倾斜的**星环**环抱着它。
+
+**意象公式：灵感星（想法）+ 星环（星夜工作台）+ 星核（引擎）= 一个可玩的世界。**
+
+| 符号 | 意象 | 来自照片 / 产品 |
+|---|---|---|
+| **灵感星** | 每一个「如果……会怎样？」 | 头顶四角金星 —— 想法落地前的那一点光 |
+| **星环** | **星夜工作台** / 星轨、轨道、星环飞行 | 倾斜椭圆轨道，青 → 紫 → 金 |
+| **卷毛星云** | 星云 / 想象 / 柔软 | 蓬松杏色卷毛、垂耳；毛里藏着星屑 |
+| **条纹毛衣** | 品牌签名、真实的小宝 | 海军蓝 × 奶油白横条纹 —— 照片里最醒目的穿搭 |
+| **星核** | **引擎** / 正在诞生的世界 | 深靛蓝星球 + 金环 + 四角金星 + 星云漩涡，双爪捧着 |
+
+**主句**：把一句想法，捏成一个世界。  
+**品牌色**：星夜靛 `#0B1026` · 星核金 `#FFCB62` · 卷毛杏 `#F7D6A0` · 焦糖棕 `#9A5C2F` · 条纹海军蓝 `#1D2949` · 奶油白 `#F3E4C5` · 星环青 `#6FE9FF` · 星云紫 `#9A8CFF` · 舌粉 `#F27D8D`。
+
+完整品牌手册（故事 / 五符号 / 色彩 / 字体 / 语调 / Do & Don't / icon 规范）：**[docs/BRAND.md](docs/BRAND.md)** · 品牌板：[docs/icon-showcase.png](docs/icon-showcase.png) · 实拍与复盘：[evidence/v2.6-brand/README.md](evidence/v2.6-brand/README.md)。  
+图标是 36×36 透明底、31.1 KB、181 个矢量形状 / 20 个本地渐变的 `icon.svg`；20px 仍可辨，不画底板（DSH 自绘）。**称呼规范：就叫小宝，不写品种，不加后缀。**
 
 <a id="engines"></a>
 ## 三引擎：先用 HTML5 把玩法做对，再出原生工程
@@ -477,7 +501,7 @@ git clone https://github.com/xiaobao0818/dsh-game.git
 1. 打开 DSH → 左侧 **插件** → 右上 **「+ 添加插件」**。
 2. 把仓库文件夹的**绝对路径**粘进去 → **安装**（支持本地目录路径；不是只复制文件）。
 3. 在「已安装插件」里开启 **启用 小宝游戏引擎**，按 **⌘R / Ctrl+R** 重载；必要时完全退出 DSH 重开。
-4. 验证：顶栏出现 **「游戏」** 入口；插件详情是 v2.5.1 + 泰迪狗图标；对话里说一句：
+4. 验证：顶栏出现 **「游戏」** 入口；插件详情是 v2.6.0 + 星核小宝图标；对话里说一句：
    > 用小宝游戏引擎做一个 3D 星轨跑酷游戏，10 关横屏，赛博朋克
 5. 或让 Agent 代装：
 
@@ -491,7 +515,7 @@ plugin_manager { action: "install_bundle", target: "<绝对路径>/dsh-game" }
 
 ### 方式 B · 不能访问 GitHub？用离线安装包
 
-[`release/dsh-xiaobao-game-engine-2.5.1-offline.zip`](release/dsh-xiaobao-game-engine-2.5.1-offline.zip)（17 MB，解压约 21 MB；[tar.gz](release/dsh-xiaobao-game-engine-2.5.1-offline.tar.gz)）—— 解压 → 添加插件 → 粘贴 `dsh-xiaobao-game-engine/` 文件夹绝对路径 → 安装 → 启用 → 刷新。无第三方依赖，运行时不访问 GitHub。
+[`release/dsh-xiaobao-game-engine-2.6.0-offline.zip`](release/dsh-xiaobao-game-engine-2.6.0-offline.zip)（19 MB，解压约 23 MB；[tar.gz](release/dsh-xiaobao-game-engine-2.6.0-offline.tar.gz)）—— 解压 → 添加插件 → 粘贴 `dsh-xiaobao-game-engine/` 文件夹绝对路径 → 安装 → 启用 → 刷新。无第三方依赖，运行时不访问 GitHub。
 完整步骤 / 常见问题 / 校验：[docs/INSTALL-OFFLINE.md](docs/INSTALL-OFFLINE.md) · 校验和：[release/SHA256SUMS.txt](release/SHA256SUMS.txt) · 发布目录：[release/README.md](release/README.md)。
 
 ### 方式 C · 不用 DSH，直接 CLI
@@ -567,7 +591,7 @@ node engine/forge.mjs --help
 ```text
 index.js                  Host 入口：11 个模型工具 + /xb-game（DSH Host 插件）
 client.js                 DSH 客户端插件：星夜工作台 / 选区 AI 改 / AI 引导 / 视频审片
-icon.svg  locale/         v2.5.1 新图标 + 中英文标题 / 描述
+icon.svg  locale/         v2.6.0 星核小宝品牌 icon + 中英文标题 / 描述
 cordis.patch.yml          DSH bundle patch
 engine/
   base/js/                Canvas2D App + WebGL2 GL3D / GLApp（零依赖）
@@ -581,7 +605,7 @@ samples/                  Cocos 3.8 / Godot 4.8 原生样例 + 2 个资料工程
 evidence/                 v2.2–v2.5 的验收截图、报告与证据索引（约 2 GB）
 docs/                     全部文档 + 新图标展示板 + 3D 概念演示封面
 skills/                   随包 skill（Agent 作业手册）
-release/                  离线安装包（17 MB zip / tar.gz + SHA-256）
+release/                  离线安装包（19 MB zip / tar.gz + SHA-256）
 ```
 
 <details>
@@ -642,9 +666,9 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 <a id="changelog"></a>
 ## 更新摘要
 
-- **v2.5.1**（2026-12-16）· 新插件图标：**小宝** —— 一只泰迪狗，我们的 icon 与吉祥物；工作台 BrandMark 同稿焕新。[展示板](docs/icon-showcase.png) · [实拍与复盘](evidence/v2.5/icon/README.md)  
-  ![icon showcase](docs/icon-showcase.png)  
-  <sub>暖杏卷毛泰迪狗 × 紫罗兰游戏手柄 × 耳后金色星笔 × 四角金星与像素方块；36×36 透明底 SVG（18.8 KB；DSH 自绘底板）。</sub>
+- **v2.6.0**（2026-12-16）· **品牌焕新「星核小宝」** —— 以小宝的照片为原型：卷毛是星云、星环是星夜工作台、掌心的星核是正在诞生的世界。去掉旧手柄，全案重做 icon / BrandMark / 品牌板 / README 头图 / 品牌手册。[品牌板](docs/icon-showcase.png) · [品牌手册](docs/BRAND.md) · [实拍与复盘](evidence/v2.6-brand/README.md)  
+  <sub>**星核小宝**：卷毛星云 × 灵感星 × 星环 × 星核 × 条纹毛衣；36×36 透明底 SVG（31.1 KB；DSH 自绘底板）。</sub>
+- **v2.5.1** · 初代「手柄 + 星笔」icon（已被 v2.6.0 星核小宝取代，仅留作历史：[旧展示板](evidence/v2.5/icon/README.md)）
 - **v2.5**（2026-12-15）· **WebGL 3D 直接开发**（零依赖 WebGL2 渲染器 + `runner3d` / `ring3d` / `stack3d` + `brick` + 4 新题材 → 共 10 基因 / 14 题材）+ **AI 引导 2.0**（7 步路线 / 6 维体检 / 现在最值得做的一件事 / 术语人话）→ [evidence/v2.5/README.md](evidence/v2.5/README.md)
 - **v2.4**（2026-12）· **Godot 4.8 / GDScript 原生运行时** + 2 个 Godot 样例 + 工作台可玩 Web 导出 → [docs/GODOT.md](docs/GODOT.md) · [evidence/v2.4-godot/README.md](evidence/v2.4-godot/README.md)
 - **v2.3** · **星夜工作台**界面全面升级（深 / 浅主题、自绘菜单、容器查询、功能地图、选区、视频窗口）→ [docs/UI-GUIDE.md](docs/UI-GUIDE.md) · [evidence/v2.3/README.md](evidence/v2.3/README.md)
@@ -659,7 +683,7 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 - **本仓库目前未声明开源许可证**（默认保留所有权利）。如果你希望别人可以自由使用、修改与再分发，建议补充一个 `LICENSE`（例如 MIT / Apache-2.0）；在补充之前，代码默认保留所有权利。
 - 第三方字体：**Noto Sans SC**（SIL Open Font License），放在 `engine/godot/fonts/`；见 [docs/LICENSE-ATTRIBUTION.md](docs/LICENSE-ATTRIBUTION.md)。
 - 所有示例的截图 / 画面 / 音效默认由本项目**程序生成**；DeepSeek Harness 的商标与软件归其权利人所有。
-- 这个插件由 **DeepSeek Harness** 的 Agent 与制作人合力做成；图标「小宝」为原创矢量设计。
+- 这个插件由 **DeepSeek Harness** 的 Agent 与制作人合力做成；图标「小宝」为原创矢量设计（以用户提供的小宝照片为原型，见 [docs/BRAND.md](docs/BRAND.md)）。
 
 ---
 
@@ -673,7 +697,8 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 - **Godot 4.8 / GDScript**: native project + headless per-level bot simulation + real Godot window screenshots + Web export + workbench preview (`merge`/`hook`).
 - **Verification-first**: per-level bot must clear every level while an idle bot must clear none; `game_check` runs data checks, build/single-file checks, browser (or real device) runs, player-flow checks and 24 gates; `audit` independently reconciles evidence.
 - **Workbench**: DSH right-side “Starry Studio” — live preview, select-an-area → AI code edit with rollback, 5-role **AI Director 2.0** (7-step roadmap / 6-dimension check-up / the one next thing), video recording + multimodal review.
-- **Install**: DSH → Plugins → Add plugin → paste the absolute path of this repo (or use the 17 MB [offline zip](release/dsh-xiaobao-game-engine-2.5.1-offline.zip)); or run `node engine/forge.mjs forge --brief "..." --dir ...` directly.
+- **Brand**: **Xiaobao — the Star-Core Spirit**. Curls are a nebula, the orbit is the Starry Studio workbench, the star core in Xiaobao’s paws is a world being born. *Turn one idea into a playable world.* See [docs/BRAND.md](docs/BRAND.md).
+- **Install**: DSH → Plugins → Add plugin → paste the absolute path of this repo (or use the 19 MB [offline zip](release/dsh-xiaobao-game-engine-2.6.0-offline.zip)); or run `node engine/forge.mjs forge --brief "..." --dir ...` directly.
 - **Boundaries**: procedural placeholder art/audio; 3D and `brick` are HTML5-only; Godot/Cocos native 3D is roadmap; macOS + DSH 0.3.0-rc.2 tested; license not declared (all rights reserved).
 
 Start here: [`docs/ENGINE-CHOICE.md`](docs/ENGINE-CHOICE.md) · [`docs/WEBGL-3D.md`](docs/WEBGL-3D.md) · [`docs/AI-GUIDE-2.md`](docs/AI-GUIDE-2.md) · [`examples/README.md`](examples/README.md).

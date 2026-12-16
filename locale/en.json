@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "v2.5.1 new icon “Xiaobao, the teddy-dog creator” + v2.5: WebGL 3D development + AI Guide 2.0. Three real 3D genres (star runner / ring flight / 3D stacker) plus a 2D brick-breaker: 10 gameplay genres and 14 themes; a zero-dependency WebGL2 renderer (real-time shadows, fog, particles, procedural 3D). AI Guide 2.0 gives beginners a 7-step journey, a plain-language whole-game check-up and the single next thing to do — even when the LLM is unavailable. Three runtimes remain: HTML5/JS (default, recommended), Cocos Creator 3.8, and Godot 4.8 / GDScript. One sentence or a docs pack → playable project, AI studio docs, 24 gates; the Starry Workbench includes live preview, selection-based AI edits, video & AI review, 11 tools / /xb-game.",
+    "description": "v2.6.0 brand refresh “Star-Core Xiaobao”: curls are a nebula, the orbit is the Starry Studio workbench, and the star core cradled in Xiaobao’s paws is a world being born (drawn from Xiaobao’s real photo) + v2.5: WebGL 3D development + AI Guide 2.0. Three real 3D genres (star runner / ring flight / 3D stacker) plus a 2D brick-breaker: 10 gameplay genres and 14 themes; a zero-dependency WebGL2 renderer (real-time shadows, fog, particles, procedural 3D). AI Guide 2.0 gives beginners a 7-step journey, a plain-language whole-game check-up and the single next thing to do — even when the LLM is unavailable. Three runtimes remain: HTML5/JS (default, recommended), Cocos Creator 3.8, and Godot 4.8 / GDScript. One sentence or a docs pack → playable project, AI studio docs, 24 gates; the Starry Workbench includes live preview, selection-based AI edits, video & AI review, 11 tools / /xb-game.",
     "detail": "docs/DETAIL.en.md"
   }
 }
