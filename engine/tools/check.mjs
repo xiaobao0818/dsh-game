@@ -61,6 +61,7 @@ try {
   if (!genre) throw new Error('content.genre 缺失，无法定位规则模块');
   const ruleMod = await import(pathToFileURL(path.join(ROOT, 'js/rules', genre + '.js')).href);
   loaded.rule = ruleMod.createRule;
+  if (genre==='original')loaded.prove=ruleMod.proveOriginal;
   if (typeof loaded.rule !== 'function') throw new Error(`js/rules/${genre}.js 没有导出 createRule`);
 } catch (e) {
   loaded.error = String(e && e.message || e);
@@ -94,7 +95,7 @@ function checkData() {
   const sorted = [...ids].sort((a, b) => a - b);
   if (sorted.length && sorted[0] !== 1) bad.push('关卡 id 必须从 1 开始');
   for (let i = 1; i < sorted.length; i++) if (sorted[i] !== sorted[i - 1] + 1) { bad.push(`关卡 id 不连续：${sorted[i - 1]} → ${sorted[i]}`); break; }
-  if (sorted.length < 6) bad.push(`关卡太少：${sorted.length}`);
+  if (CONTENT.genre!=='original' && sorted.length < 6) bad.push(`关卡太少：${sorted.length}`);
   if (CONTENT.chapters && CONTENT.chapters.length) {
     const covered = new Set(CONTENT.chapters.flatMap((c) => c.levels || []));
     for (const id of ids) if (!covered.has(id)) bad.push(`关卡 ${id} 未归入任何章节`);
@@ -138,6 +139,7 @@ function runLevel(level, { player = true, maxSeconds = MAX_SECONDS, seed = 0 } =
     if (!Number.isFinite(frames)) break;
   }
   const dbg = rule.debug ? rule.debug() : {};
+  rule.dispose?.();
   if (nonFinite(dbg)) record('sim-nan','fail',null, `第 ${level.id} 关状态出现 NaN`);
   return { id: level.id, status: rule.status, seconds: +(frames / 60).toFixed(1), result: result || (rule.result && rule.result()) || null, debug: dbg };
 }
@@ -253,6 +255,7 @@ async function checkBrowser(built) {
   const d = hr.diag || {};
   const problems = [];
   if (!hr.flow?.ok) problems.push('触控流程未完成');
+  if (CONTENT.genre==='original' && !hr.flow?.original) problems.push('原创玩法未验证有效输入');
   if (!d.ok) problems.push('window.__game 缺失');
   if (!(d.scene === 'play' || d.scene === 'result')) problems.push('未进入战斗（scene=' + d.scene + '）');
   if (d.portrait !== portrait) problems.push(`方向不一致：game=${d.portrait ? 'portrait' : 'landscape'}，期望 ${CONTENT.orientation}`);
@@ -271,7 +274,17 @@ if (dataOk && fs.existsSync(path.join(ROOT,'game.json'))) {
   const gaps = [...(meta.plan?.gaps || []),...(meta.plan?.pendingSources || []),...(meta.plan?.unmapped || [])];
   if (gaps.length) record('source-coverage','unevaluated',{gaps},'需定制或核对的资料项 '+gaps.join('、'));
 }
-if (dataOk) await checkSim();
+if(dataOk && CONTENT.genre==='original'){
+  try{
+    const program=JSON.parse(fs.readFileSync(path.join(ROOT,'design/game-spec.json'),'utf8')).gameplay.original;
+    const proof=loaded.prove(CONTENT,{probes:program.probes});
+    const {createHash}=await import('node:crypto');
+    proof.sha256=createHash('sha256').update(JSON.stringify(CONTENT.original)).digest('hex');
+    report.stats.original=proof;
+    record('original','pass',proof);
+  }catch(e){record('original','fail',null,e.message);}
+}
+if(dataOk && (CONTENT.genre!=='original'||report.stats.original)) await checkSim();
 else record('sim','unevaluated',null,'先修复内容数据');
 const built = await checkBuild();
 await checkBrowser(built);

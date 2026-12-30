@@ -173,10 +173,16 @@ export async function quickEdit(ctx, { project, agent = null, instruction = '', 
   const model = routeLabel(chosenRoute);
   if (!chosenRoute || !llmAvailable(ctx)) return { ok: false, code: 'E_NO_LLM', error: '当前没有可用的模型路由，无法直接修改；请使用「发送给 AI 修改」由对话 Agent 完成。', ms: Date.now() - started };
   if (!String(instruction || '').trim()) return { ok: false, code: 'E_NO_INSTRUCTION', error: '请先填写修改要求。', ms: Date.now() - started };
-  const context = pickSourceContext(project, { instruction, selection, maxFiles: 10, maxBytes: 62000 });
+  const original=project.genre==='original';
+  let source;
+  if(original){
+    try{source=JSON.parse(fs.readFileSync(path.join(project.dir,'design/game-spec.json'),'utf8')).gameplay.original.source;}
+    catch(e){return {ok:false,code:'E_NO_SPEC',error:'请先恢复原创玩法规格 '+e.message};}
+  }
+  const context = original?[{rel:'game.js',text:source}]:pickSourceContext(project, { instruction, selection, maxFiles: 10, maxBytes: 62000 });
   if (!context.length) return { ok: false, code: 'E_NO_FILES', error: '没有找到可修改的源码文件。', ms: Date.now() - started };
   // LLM 上下文可能被截断（只给头尾）；编辑校验/写回/备份必须基于磁盘上的完整源文件
-  const fileMap = loadEditableFiles(project, context);
+  const fileMap = original?{'game.js':source}:loadEditableFiles(project, context);
   if (!Object.keys(fileMap).length) return { ok: false, code: 'E_NO_FILES', error: '可编辑源文件无法读取或过大。', ms: Date.now() - started };
   const contextRels = context.map((f) => f.rel);
   const facts = collectFacts(project);
@@ -249,6 +255,27 @@ export async function quickEdit(ctx, { project, agent = null, instruction = '', 
     return { ok: true, dryRun: true, summary: plan.summary, design: plan.design, edits: edits.map((e) => ({ file: e.file, find: clip(e.find, 160), replace: clip(e.replace, 160) })), files: [...new Set(edits.map((e) => e.file))], plan, model, ms: Date.now() - started };
   }
 
+  if(original){
+    // game.js is a virtual view of guest source. Edits never touch the VM,
+    // generated wrappers, or a host-executable JS file.
+    const sourceText=applyEdits(edits,fileMap,{dryRun:true}).working.get('game.js');
+    const {updateProject}=await import('../lib/forge.mjs');
+    const result=await updateProject({dir:project.dir,previousSource:source,sourceText,check:!skipVerify});
+    const info={summary:plan.summary,design:plan.design,plan,model,files:['design/game-spec.json','js/content.js'],
+      runId:result.runId,backupDir:result.runId?'delivery/archive/'+result.runId:null,delivery:result.delivery};
+    if(result.ok&&(skipVerify||result.delivery?.status==='pass'))return {...info,ok:true,ms:Date.now()-started};
+    let rolledBack=false,restore;
+    if(result.checkRun&&result.runId){
+      const file=path.join(project.dir,'delivery/latest-run.json');
+      if(JSON.parse(fs.readFileSync(file,'utf8')).runId===result.runId){
+        const r=await runCli(['restore','--dir',project.dir,'--run',result.runId]);
+        rolledBack=r.code===0;
+        if(rolledBack)restore=parseJsonOut((await runCli(['check','--dir',project.dir])).out)?.delivery;
+      }
+    }
+    return {...info,ok:false,code:result.error?.code||'E_VERIFY',error:result.error?.message||'原创规则未通过验收',
+      rolledBack,restore,ms:Date.now()-started};
+  }
   // 2) 备份并应用
   const editId = 'e' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14);
   const backupDir = path.join(project.dir, '.xiaobao', 'backups', editId);

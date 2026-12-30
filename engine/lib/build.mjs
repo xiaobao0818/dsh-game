@@ -71,6 +71,12 @@ export function writeProject({ dir, content, plan, ruleId }) {
   writeIfChanged(path.join(dir,'js/level-design.js'),read('lib/design.mjs'));
   // 2) 内容 + 规则
   writeIfChanged(path.join(dir, 'js/content.js'), contentToJs(content));
+  if(ruleId==='original') {
+    writeIfChanged(path.join(dir,'js/vendor/quickjs.js'),read('vendor/quickjs.js'));
+    writeIfChanged(path.join(dir,'docs/original-source.txt'),content.original.source+'\n');
+    if(plan.original.design)writeIfChanged(path.join(dir,'docs/creative-design.json'),JSON.stringify(plan.original.design,null,2)+'\n');
+    writeIfChanged(path.join(dir,'docs/ORIGINAL.md'),read('original-api.md'));
+  }
   const ruleSrc = read(`rules/${ruleId}.js`);
   writeIfChanged(path.join(dir, 'js/rules', ruleId + '.js'), ruleSrc);
   // 3) 工具链
@@ -104,7 +110,7 @@ export function writeProject({ dir, content, plan, ruleId }) {
     createdAt: new Date().toISOString(),
   };
   writeIfChanged(path.join(dir, 'game.json'), JSON.stringify(manifest, null, 2) + '\n');
-  const design = designFor(content.genre,content.levels.length);
+  const design = designFor(content.genre,content.levels.length,content.original);
   const campaign = content.levels.map(l => ({
     id:l.id, name:l.name, beat:design.beats.find(b => l.id <= b.to)?.goal,
     values:Object.fromEntries(design.tuning.map(t => [t.key,t.key === 'waveCount' ? l.waves.length : l[t.key]]))
@@ -128,7 +134,7 @@ function renderReadme({ content, plan, slug }) {
 
 function renderDesign({ content }) {
   const c = content;
-  const design = designFor(c.genre,c.levels.length);
+  const design = designFor(c.genre,c.levels.length,c.original);
   const rows = c.levels.map(l => '| '+l.id+' | '+l.name+' | '+design.beats.find(b => l.id<=b.to)?.goal+' | '+
     design.tuning.map(t => t.label+' '+(t.key === 'waveCount' ? l.waves.length : l[t.key])).join(' · ')+' |').join('\n');
   return `# ${c.title} · 设计说明\n\n## 主题\n\n- 题材：${c.theme.name}（${c.theme.mood}）\n- 主色：${c.theme.palette.accent} / ${c.theme.palette.accent2}\n- 货币：${(c.theme.vocab && c.theme.vocab.currency) || '金币'}\n\n## 核心循环\n\n${c.help.goal}\n\n## 内容规模\n\n- 关卡：${c.levels.length}\n- 章节：${c.chapters.map((ch) => ch.name).join(' / ')}\n- 定义表：${Object.keys(c.defs).map((k) => `${k}(${c.defs[k].length})`).join('、')}\n\n## 玩法决策与试玩\n\n- ${design.decision}\n- 引导目标　${design.firstPlay}\n- 试玩时记录　${design.playtestMetric}\n\n## 关卡节奏\n\n| 关 | 名称 | 教学目标 | 生成参数 |\n|---|---|---|---|\n${rows}\n\n## 调参入口\n\n- 数值/关卡：\`js/content.js\`\n- 玩法规则：\`js/rules/${c.genre}.js\`\n- 主题配色：\`js/content.js\` 的 \`theme.palette\`\n`;

@@ -39,6 +39,7 @@ export function buildSelectionPrompt({ project, selection, instruction }) {
   lines.push('');
   lines.push('要求：');
   lines.push('1. 先看截图与相关源码，只改与选中区域/这条指令相关的部分；不要顺手重做无关玩法、数值或美术风格，保持现有手感与已通过的门禁。');
+  if(project.genre==='original')lines.push('本工程为独立原创玩法。读取 design/game-spec.json 的 gameplay.original.source，按 docs/ORIGINAL.md 编写新源码，传给 game_spec 的 source，先 preview 再 update。保留需求测试，勿改 js/vendor 或 js/rules/original.js。');
   lines.push('2. 如果涉及关卡数值/规则参数（金币、血量、波次、目标、倍率等），走规格流程（改 design/game-spec.json 后 game_spec update），不要手改 content 里的生成字段；纯展示/文案/规则逻辑/绘制代码可以直接改对应源文件。');
   lines.push('3. 改完必须运行 game_build 与 game_check（不要跳过浏览器和审计），确认门禁通过；失败要修到通过或如实报告。');
   lines.push('4. 最后用 2–4 句总结：改了什么（文件/位置）、验收结果（runId / 门禁）、有什么需要我确认的取舍。');

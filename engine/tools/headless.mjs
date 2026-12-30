@@ -220,6 +220,47 @@ try {
     await press('←',"g.scene==='title'");
     await press('开始游戏',"g.scene==='play' && g.levelId===1");
     report.flow = {ok:true,input:'touch',steps:report.steps.length};
+    if(await evalJS("window.__game.content.genre==='original'")){
+      const hint=await evalJS('window.__game.rule.hint()');
+      if(!hint)throw Error('首关没有可用于触控验收的输入');
+      const before=await evalJS('JSON.stringify(window.__game.rule.state())');
+      await tap(...hint);
+      await waitFor('g.rule.debug().taps===1 && JSON.stringify(g.rule.state())!=='+JSON.stringify(before),'实际点击引发玩法状态变化');
+      report.flow.original={taps:1,changed:true};
+      report.steps.push({action:'tap',label:'original',point:hint});
+    }
+  }
+  if(has('original-test')) {
+    // Exercise the bundled game rather than injecting outcomes or writing a save.
+    await press('pause','g.paused');
+    await press('重开本关',"!g.paused && g.rule.debug().taps===0");
+    const attempt=async lose=>{
+      const path=lose?await evalJS('window.__game.content.original.loss'):[];
+      const started=Date.now();
+      let taps=0;
+      while(Date.now()-started<45000){
+        const s=await evalJS("(()=>{const g=window.__game;return {scene:g.scene,status:g.rule.status,win:g.result?.win,clears:g.save.data.totalClears}})()");
+        if(s.scene==='result'){
+          if(s.win===lose||s.clears!==(lose?0:1)||!taps)throw Error('结算或进度不符合预期 '+JSON.stringify(s));
+          return taps;
+        }
+        if(s.scene==='play'&&s.status==='playing'){
+          const p=lose?path[taps]:await evalJS('window.__game.rule.hint()');
+          if(p){await tap(...p);taps++;}
+        }
+        await sleep(190);
+      }
+      throw Error('原创玩法首关超时');
+    };
+    const loss=await attempt(true);
+    await press('再来一次',"g.scene==='play' && g.rule.debug().taps===0");
+    const win=await attempt(false);
+    const more=await evalJS('window.__game.content.levels.length>1');
+    if(more)await press('下一关',"g.scene==='play' && g.levelId===2");
+    else await press('查看总成绩',"g.scene==='ending'");
+    await goto();
+    await waitFor('g.save.data.unlocked===2 && g.save.data.totalClears===1','原创游戏进度持久化');
+    report.progression={lossTaps:loss,wonTaps:win,retry:true,advance:more?'next':'ending',reload:true};
   }
   if (has('prism-test')) {
     const p=await evalJS('(()=>{const g=window.__game,l=g.content.levels[0];return {n:l.n,mirrors:l.mirrors}})()');

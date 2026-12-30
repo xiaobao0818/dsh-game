@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     const NS = 'xbGame';
-    const VERSION = '3.0.0';
+    const VERSION = '4.0.0';
     const TAB_ID_PREVIEW = 'dsh-xiaobao-game-engine/preview';
     const TAB_ID_GUIDE = 'dsh-xiaobao-game-engine/guide';
     const KIND_PREVIEW = 'xb-game-preview';
@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
         'header.autoOpened': '已打开游戏工作台',
         'app.previewTitle': '游戏预览', 'app.previewSub': '小宝游戏引擎 · 实时工作台',
         'app.guideTitle': 'AI 开发引导', 'app.guideSub': '小宝游戏引擎 · 多智能体评审',
-        'app.version': 'v3.0.0 · 自研原生工作台',
+        'app.version': 'v4.0.0 · 原创游戏工作台',
         'common.refresh': '刷新', 'common.cancel': '取消', 'common.copy': '复制', 'common.copied': '已复制', 'common.retry': '重试',
         'common.close': '关闭', 'common.loading': '加载中…', 'common.details': '详情', 'common.hide': '收起',
         'common.recommended': '推荐', 'common.optional': '可选', 'common.working': '进行中…', 'common.done': '完成', 'common.doing': '进行中', 'common.wait': '等待',
@@ -159,7 +159,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI 审片', 'tour.f6.d': '多模态 AI 看海报 + 分镜 + GIF 关键帧 + 验收数据，给出评分、结论、带画面证据的问题与优先级建议。', 'tour.f6.h': '视频窗口 → AI 审片',
         'tour.sc1': '全屏 / 还原右侧栏', 'tour.sc2': '左右分屏', 'tour.sc3': '展开 / 收起右侧栏', 'tour.sc4': '退出选区 / 关闭弹层', 'tour.sc5': '选区里发送给 AI',
         'tour.note': '提示：横屏游戏建议按 ⌥⌘↩ 全屏右侧栏，预览会大很多；所有运行时数据都写在工程 .xiaobao/ 与 videos/，不会污染源码。',
-        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v3.0.0 · 自研原生工作台 · WebGL 3D · AI 引导 2.0',
+        'tour.refresh': '刷新界面（加载最新插件）', 'tour.version': '小宝游戏引擎 v4.0.0 · 原创游戏工作台 · WebGL 3D · AI 引导 2.0',
       },
       en: {
         'tab.preview': 'Game Preview', 'tab.guide': 'AI Director',
@@ -169,7 +169,7 @@ window.__ModuleLoader__.load({
         'header.autoOpened': 'Game Studio opened',
         'app.previewTitle': 'Game Preview', 'app.previewSub': 'Xiaobao Game Engine · Live Studio',
         'app.guideTitle': 'AI Director', 'app.guideSub': 'Xiaobao Game Engine · Multi-agent review',
-        'app.version': 'v3.0.0 · Native JS Studio',
+        'app.version': 'v4.0.0 · Original Game Studio',
         'common.refresh': 'Refresh', 'common.cancel': 'Cancel', 'common.copy': 'Copy', 'common.copied': 'Copied', 'common.retry': 'Retry',
         'common.close': 'Close', 'common.loading': 'Loading…', 'common.details': 'Details', 'common.hide': 'Collapse',
         'common.recommended': 'Recommended', 'common.optional': 'optional', 'common.working': 'Working…', 'common.done': 'Done', 'common.doing': 'Now', 'common.wait': 'Wait',
@@ -274,7 +274,7 @@ window.__ModuleLoader__.load({
         'tour.f6.t': 'AI review', 'tour.f6.d': 'Multimodal AI inspects poster + storyboard + GIF keyframes + check data for a score, verdict and evidence-backed issues.', 'tour.f6.h': 'Video window → AI review',
         'tour.sc1': 'Fullscreen / restore right sidebar', 'tour.sc2': 'Split panes', 'tour.sc3': 'Toggle right sidebar', 'tour.sc4': 'Exit select / close overlay', 'tour.sc5': 'Send selection to AI',
         'tour.note': 'Tip: press ⌥⌘↩ to fullscreen the right sidebar for landscape games. Runtime data lives in .xiaobao/ and videos/ without touching source.',
-        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v3.0.0 · Native JS Studio · WebGL 3D · AI Guide 2.0',
+        'tour.refresh': 'Reload UI (load latest plugin)', 'tour.version': 'Xiaobao Game Engine v4.0.0 · Original Game Studio · WebGL 3D · AI Guide 2.0',
       },
     };
     function tx(t, key, vars) {
@@ -1408,7 +1408,7 @@ body:not([data-ds-dark-theme]) .xb-root .xb-v25-score .pill.todo{color:#b3243f}
 
     /* 样式挂载：每个面板各注入一份（React 19 支持 style 标签；dangerouslySetInnerHTML 避免大段转义开销） */
     function StyleTag() {
-      return h('style', { 'data-xb-ui': '3.0.0', dangerouslySetInnerHTML: { __html: CSS } });
+      return h('style', { 'data-xb-ui': '4.0.0', dangerouslySetInnerHTML: { __html: CSS } });
     }
 
     /* ============================== 通用工具 ============================== */

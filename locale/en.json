@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaobao Game Engine",
-    "description": "v3.0.0 builds and ships games in Xiaobao’s own JavaScript runtime. Design 11 game types with 14 themes, compile levels from text or tables, test changes in the level editor and merge updates. Includes Canvas 2D, WebGL 2, offline builds and touch testing. Godot and Cocos are optional.",
+    "description": "v4.0.0 turns briefs and source materials into original games. Harness can author gameplay, visuals and playtests, then repair failures. The native JS workflow includes a level editor, independent input replay, incremental updates and offline builds. Eleven existing starter games and optional Cocos and Godot workflows remain available.",
     "detail": "docs/DETAIL.en.md"
   }
 }

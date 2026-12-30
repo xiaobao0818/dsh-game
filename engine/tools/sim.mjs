@@ -33,6 +33,7 @@ export function runLevel(level, opts = {}) {
     frames++;
   }
   const dbg = rule.debug ? rule.debug() : {};
+  rule.dispose?.();
   return {
     id: level.id, status: rule.status, seconds: +(dbg.time || frames / 60).toFixed(1),
     kills: dbg.kills || 0, result, debug: dbg,

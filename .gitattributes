@@ -1,0 +1,6 @@
+# Embedded WebAssembly lives inside JS string literals. Preserve the bytes of
+# the generated library and standalone artifacts across Git checkout settings.
+engine/vendor/quickjs.js binary linguist-generated=true
+release/tide.html binary linguist-generated=true
+release/port.html binary linguist-generated=true
+release/orbit.html binary linguist-generated=true

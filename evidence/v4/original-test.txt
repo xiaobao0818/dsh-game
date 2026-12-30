@@ -1,0 +1,13 @@
+✓ title, incidental keywords and mixed mechanics do not force a built-in genre
+✓ two previously unregistered programs pass replay from fresh state
+✓ resource names, costs, products and goals compile straight from text
+✓ VM rejects host access, unbounded code, invalid draw commands and reserved keys
+✓ a solvable game still fails when its player action contradicts a required behavior
+✓ no premature win, ghost bot victory or missing failure route
+✓ Harness session reads sources, repairs invalid JS, preserves quote and publishes once
+✓ source-only update is previewable and unsolvable changes cannot overwrite the project
+✓ studio edits guest source without touching the VM or rule adapter
+✓ malformed design, invented quote, missing model and failed repairs leave no project
+✓ standalone --ai talks only to an explicit local test endpoint and validates a single-stage game
+✓ program-only spec can be compiled, replayed and rebuilt without a model
+原创开发测试通过 12/12

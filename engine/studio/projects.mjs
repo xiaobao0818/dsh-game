@@ -296,6 +296,8 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
   if (content) {
     facts.content = {
       title: content.title, genre: content.genre, orientation: content.orientation,
+      ...(content.original ? {original:{decision:content.original.decision,win:content.original.win,lose:content.original.lose,
+        tuning:content.original.tuning,edit:'game_spec preview/update source'}} : {}),
       chapters: (content.chapters || []).map((c) => c.name || c.id).slice(0, 12),
       help: content.help ? { goal: content.help.goal || '', controls: (content.help.controls || []).slice(0, 8), tips: (content.help.tips || []).slice(0, 8) } : null,
       levelCount: (content.levels || []).length,
@@ -311,6 +313,7 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
     facts.report = {
       runId: report.runId || null, startedAt: report.startedAt || null,
       checks: normChecks,
+      ...(s.original?{original:{replayed:s.original.replayed,loss:s.original.loss,assertions:s.original.assertions}}:{}),
       failures: (report.failures || []).slice(0, 8).map((f) => ({ name: f.name || f.check || f.code || 'fail', msg: String(f.msg || f.message || f.detail || '').slice(0, 240) })), warnings: (report.warnings || []).slice(0, 8).map((w) => ({ name: w.name || w.code || 'warn', msg: String(w.msg || w.message || w.detail || '').slice(0, 200) })),
       delivery: report.delivery ? { status: report.delivery.status, missing: report.delivery.missing || [], failures: (report.delivery.failures || []).slice(0, 6) } : null,
       sim: s.sim ? { wins: s.sim.wins, total: s.sim.total, seeds: s.sim.seeds, idleWins: s.sim.idleWins, idleTotal: s.sim.idleTotal, minSec: s.sim.minSec ?? null, maxSec: s.sim.maxSec ?? null, levels: compactLevelRows(s.sim.levels, content) } : null,

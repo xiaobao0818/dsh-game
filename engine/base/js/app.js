@@ -125,6 +125,7 @@ export class App {
       this.startLevel(this.levelId || this.save.data.unlocked);
     } else {
       this.save = this.playerSave;
+      this.rule?.dispose?.();
       this.rule = null;
       this.playerSave = null;
       this.go('title');
@@ -175,6 +176,7 @@ export class App {
       replay: () => self.startLevel(self.levelId),
       next: () => self.nextLevel(),
     };
+    this.rule?.dispose?.();
     this.rule = this.createRule(svc);
     this.rule.init();
     this.scene = 'play'; this.sceneT = 0; this.buttons = [];
@@ -491,7 +493,7 @@ export class App {
     const p = res.payload || {};
     const rows = [
       ['得分', fmt(p.score || 0)],
-      [this.content.resultKillLabel || '击杀', fmt(p.kills || 0)],
+      [this.content.original ? '操作次数' : this.content.resultKillLabel || '击杀', fmt(this.content.original ? p.taps || 0 : p.kills || 0)],
       ['用时', fmtTime(p.time || this.sceneT)],
     ];
     rows.forEach(([k1, v], i) => {

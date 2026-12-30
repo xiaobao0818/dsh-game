@@ -45,7 +45,7 @@ export function contentFingerprint(content) {
   const pick = {
     genre: content.genre, title: content.title, orientation: content.orientation,
     theme: content.theme && { id: content.theme.id, palette: content.theme.palette },
-    chapters: content.chapters, levels: content.levels, defs: content.defs,
+    chapters: content.chapters, levels: content.levels, defs: content.defs, original:content.original,
   };
   return createHash('sha256').update(JSON.stringify(pick)).digest('hex').slice(0, 16);
 }
@@ -498,15 +498,15 @@ function loopFor(c) {
     hook: ['摆钩瞄准 → 发射', '钩中物件 → 回收', '价值达标 / 限时结束', '用金币升级钩爪'],
     idle: ['看当日目标 → 分配行动点', '招募/升级/节目', '日结算收益', '期限达标 → 下一关'],
   };
-  return map[c.genre] || map.horde;
+  return map[c.genre] || [c.help?.controls?.[0],c.original?.decision,c.help?.goal].filter(Boolean);
 }
 function winFor(c) {
   const map = { horde: '守住基地耐久，清完所有波次', survivor: '撑过时长并击杀 Boss', merge: '守住底线并清完波次', sort: '在步数/容量限制内完成目标', hook: '限时内达到目标分数', idle: '期限内达成现金与粉丝目标' };
-  return map[c.genre] || '完成关卡目标';
+  return c.original?.win || map[c.genre] || '完成关卡目标';
 }
 function loseFor(c) {
   const map = { horde: '基地耐久归零', survivor: '生命归零', merge: '底线被突破', sort: '队列/环道卡死且无法继续', hook: '时间结束未达标', idle: '期限到未达标' };
-  return map[c.genre] || '失败条件触发';
+  return c.original?.lose || map[c.genre] || '失败条件触发';
 }
 function arteDirection(c) {
   const p = (c.theme && c.theme.palette) || {};

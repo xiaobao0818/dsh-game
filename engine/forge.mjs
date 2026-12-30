@@ -18,13 +18,20 @@
  *
  * 退出码（与插件回执一致）：0 = 通过；2 = 完成但有未评估的必验项（未完成交付）；1 = 本次失败
  * ========================================================================= */
-import { forge, rebuild, checkProject, docsProject, planGame, listGenres, importProjectSources, buildSpec, validateSpecFile, previewHtml, updateProject, ENGINE_OPTIONS, ENGINE_GENRE_SUPPORT } from './lib/forge.mjs';
+import { forge, rebuild, checkProject, docsProject, planInputs, listGenres, importProjectSources, buildSpec, validateSpecFile, previewHtml, updateProject, ENGINE_OPTIONS, ENGINE_GENRE_SUPPORT } from './lib/forge.mjs';
 import { Run, acquireLock, errorReceipt } from './lib/run.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
+function program() {
+  if(!arg('program'))return undefined;
+  const f=path.resolve(arg('program'));
+  if(!fs.statSync(f).isDirectory())return JSON.parse(fs.readFileSync(f,'utf8'));
+  const meta=JSON.parse(fs.readFileSync(path.join(f,'program.json'),'utf8'));
+  return {...meta,source:fs.readFileSync(path.join(f,'game.js'),'utf8')};
+}
 const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const has = (k) => argv.includes('--' + k);
 const list = (k) => String(arg(k, '') || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -39,27 +46,32 @@ function fail(e, extra) { print(errorReceipt(e, extra)); process.exit(1); }
 
 try {
   if (cmd === 'genres') {
-    print({ ok: true, genres: listGenres(), engines: ['html', 'cocos', 'godot'], runtimes: ['html','cocos-native', 'cocos-bridge', 'godot-gdscript'], engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html' });
+    print({ ok: true, original:{genre:'original',format:'xiaobao.original.v1',api:'engine/original-api.md',levels:[1,60],mode:'独立实现规则、绘制和机器人，不受下列内置玩法限制'}, genres: listGenres(), engines: ['html', 'cocos', 'godot'], runtimes: ['html','cocos-native', 'cocos-bridge', 'godot-gdscript'], engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html' });
   } else if (cmd === 'plan') {
     const brief = arg('brief', '');
-    const plan = planGame(brief, { genre: arg('genre'), theme: arg('theme'), levels: arg('levels'), title: arg('title'), seed: arg('seed'), engine: arg('engine'), runtime: arg('runtime'), orientation: arg('orientation') });
+    const {plan} = planInputs(brief,list('files'),{ program:program(),genre: arg('genre'), theme: arg('theme'), levels: arg('levels'), title: arg('title'), seed: arg('seed'), engine: arg('engine'), runtime: arg('runtime'), orientation: arg('orientation') });
     if (has('full')) print({ ok: true, plan });
     else print({ ok: true, plan: {
       brief: plan.brief, seed: plan.seed, title: plan.matched ? plan.title : null, subtitle:plan.matched ? plan.subtitle : null, tagline:plan.matched ? plan.tagline : null,
       genre:plan.reason.genre, genreName:plan.matched ? plan.meta.name : '需定制', dimension:plan.dimension, renderer:plan.renderer, htmlOnly: !!plan.meta.htmlOnly, theme: plan.theme.id, themeName: plan.theme.name,
       levels: plan.levelCount, orientation: plan.orientation, orientationReason: plan.orientationReason,
-      design:plan.reason.design, supported:plan.reason.supported, gaps:plan.reason.gaps,
+      mode:plan.reason.mode || 'builtin',requiresAuthoring:!!plan.reason.requiresAuthoring,design:plan.reason.design, supported:plan.reason.supported, gaps:plan.reason.gaps,
       engine: plan.engine, runtime: plan.runtime, scope: plan.scope, reason: plan.reason,
       engineOptions: plan.reason.engineOptions, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: plan.reason.recommendedEngine,
       themes: Object.fromEntries(Object.entries(plan.scores)),
     } });
   } else if (cmd === 'forge') {
-    const r = await forge({
-      files: list('files').map(f=>path.resolve(f)), brief: arg('brief', ''), dir: arg('dir', ''), specPath: arg('spec', ''),
+    const options = {
+      program:program(), files: list('files').map(f=>path.resolve(f)), brief: arg('brief', ''), dir: arg('dir', ''), specPath: arg('spec', ''),
       genre: arg('genre'), theme: arg('theme'), levels: arg('levels'), title: arg('title'), seed: arg('seed'),
       engine: arg('engine'), runtime: arg('runtime'), orientation: arg('orientation'),
       check: !has('no-check'), overwrite: has('overwrite'), browser: !has('no-browser'),
-    });
+    };
+    let r;
+    if(has('ai')&&!options.specPath&&!options.program){
+      const {withOriginal,requestModel}=await import('./studio/original.mjs');
+      r=await withOriginal(null,options,null,extra=>forge({...options,program:extra.length?JSON.parse(fs.readFileSync(extra[1],'utf8')):undefined}),{request:requestModel});
+    }else r=await forge(options);
     print(r);
     process.exitCode = codeOf(r);
   } else if (cmd === 'build') {
@@ -71,7 +83,7 @@ try {
     print(r);
     process.exitCode = codeOf(r);
   } else if (cmd === 'update') {
-    const r = await updateProject({ dir: arg('dir', ''), specPath: arg('spec', ''), preview: has('preview'), check: !has('no-check'), browser: !has('no-browser') });
+    const r = await updateProject({ dir: arg('dir', ''), specPath: arg('spec', ''), sourcePath:arg('source',''), preview: has('preview'), check: !has('no-check'), browser: !has('no-browser') });
     print(r);
     process.exitCode = codeOf(r);
   } else if (cmd === 'docs') {
@@ -84,7 +96,7 @@ try {
     process.exitCode = codeOf(r);
   } else if (cmd === 'spec') {
     const r = await buildSpec({
-      dir: arg('dir', ''), brief: arg('brief', ''), files: list('files'), engine: arg('engine'), runtime: arg('runtime'),
+      dir: arg('dir', ''), brief: arg('brief', ''), program:program(),files: list('files').map(f=>path.resolve(f)), engine: arg('engine'), runtime: arg('runtime'),
       orientation: arg('orientation'), levels: arg('levels'), genre: arg('genre'), theme: arg('theme'), seed: arg('seed'), title: arg('title'),
     });
     print(r);

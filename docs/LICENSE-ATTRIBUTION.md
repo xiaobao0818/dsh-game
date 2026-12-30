@@ -1,5 +1,9 @@
 # 第三方方法与许可归属
 
+## v4 原创程序执行环境
+
+使用 quickjs-emscripten-core 与 @jitl/quickjs-singlefile-mjs-release-sync 0.32.0。QuickJS 与 JavaScript 绑定的完整许可文本随 [运行库](../engine/vendor/quickjs.js) 提供，也随原创工程和单文件保留。仅维护者打包时用 esbuild 0.27.2，版本固定在 `scripts/original-vm/package-lock.json`。
+
 小宝游戏引擎的「AI 游戏工作室层」（角色分工、七阶段流程、评审门禁、文档模板结构）改编自以下开源项目与其中文重写版：
 
 ## 上游项目

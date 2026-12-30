@@ -24,6 +24,7 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {withOriginal} from './engine/studio/original.mjs';
 import { createHub } from './engine/studio/hub.mjs';
 
 export const name = 'dsh-xiaobao-game-engine';
@@ -126,6 +127,7 @@ function compactForge(data) {
     singleFile: data.singleFile ?? null,
     singleFileKB: data.singleFileKB ?? null,
     plan: data.plan,
+    original:data.original, creation:data.creation,
     mapping:data.mapping, sourceWarnings:data.sourceWarnings,
     spec:data.spec,
     production: data.production || null,
@@ -159,6 +161,7 @@ const BRIEF_PARAM = {
   description: '一句话玩法描述（中文即可）：题材 + 玩法 + 规模/平台。例："做一个僵尸围山门的塔防，30关，手机横屏" / "海底钩爪打捞，24关竖屏"',
 };
 
+const PROGRAM_PARAM = {type:'string',description:'可选的 xiaobao.original.v1 独立玩法 JSON 绝对路径。已有程序时无需模型。'};
 const DIR_PARAM = {
   type: 'string',
   description: '生成到的目录（绝对路径优先，建议在工作区内新建一个英文/拼音目录名）',
@@ -181,7 +184,7 @@ export function apply(ctx) {
   const definitions = [
     {
       name: 'game_genres',
-      description: '列出小宝游戏引擎内置玩法基因（塔防/割草/合成/排序/钩爪/放置…）、支持的引擎（html / cocos / godot）与各自适配的一句话关键词、engineOptions 与 engineGenreSupport（Godot 原生当前支持 merge / hook）。做新游戏前可先看这里，或直接 game_forge。',
+      description: '支持原创游戏和现成基底两种方式。原创可直接用 game_forge({brief,dir,genre:"original"})，无须从列表选择。列出小宝游戏引擎内置玩法基因（塔防/割草/合成/排序/钩爪/放置…）、支持的引擎（html / cocos / godot）与各自适配的一句话关键词、engineOptions 与 engineGenreSupport（Godot 原生当前支持 merge / hook）。做新游戏前可先看这里，或直接 game_forge。',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
@@ -190,41 +193,42 @@ export function apply(ctx) {
     },
     {
       name: 'game_plan',
-      description: '只解析不落盘：把一句话描述映射成 题材、玩法基因、标题、关卡数、横竖屏、引擎，并解释依据。支持 engine=html（默认，自研原生 JS 开发到交付）/ cocos / godot；返回 engineOptions（谁推荐、适合什么）与 engineGenreSupport。适合在真正生成前确认选型，或用户描述模糊时先看默认决策。',
+      description: '规划资料或描述。mode=original 代表独立创作，requiresAuthoring 时继续用 game_forge 自主设计，不能拿内置玩法替代。支持 engine=html（默认，自研原生 JS 开发到交付）/ cocos / godot；返回 engineOptions（谁推荐、适合什么）与 engineGenreSupport。适合在真正生成前确认选型，或用户描述模糊时先看默认决策。',
       parameters: {
         type: 'object',
         properties: {
-          brief: BRIEF_PARAM,
-          genre: { type: 'string', description: '强制指定基因 id（可选，见 game_genres）' },
+          brief: BRIEF_PARAM,program:PROGRAM_PARAM,
+          files:{type:'string',description:'逗号分隔的资料绝对路径'},
+          genre: { type: 'string', description: 'original 表示原创，或强制指定内置玩法 id' },
           theme: { type: 'string', description: '强制指定题材 id（可选，见 game_genres 输出里的题材列表）' },
-          levels: { type: 'integer', description: '关卡数（可选，6~60）' },
+          levels: { type: 'integer', description: '关卡数（原创 1–60，内置 6–60）' },
           title: { type: 'string', description: '指定游戏名（可选）' },
           seed: { type: 'integer', description: '随机种子（可选；同种子可复现同一套关卡与标题）' },
           engine: { type: 'string', description: 'html（默认，自研原生 JS） / cocos / godot（可选）' },
           runtime: { type: 'string', description: 'cocos-native / cocos-bridge / godot-gdscript（可选）' },
           orientation: { type: 'string', description: 'portrait / landscape（可选）' },
         },
-        required: ['brief'],
+        required: [],
         additionalProperties: false,
       },
       output: { schema: outSchema, render },
       isConcurrencySafe: () => true,
       timeoutMs: 60000,
-      execute: async (args) => engineCall(['plan', '--brief', String(args.brief), ...(args.genre ? ['--genre', args.genre] : []), ...(args.theme ? ['--theme', args.theme] : []), ...(args.levels ? ['--levels', String(args.levels)] : []), ...(args.title ? ['--title', args.title] : []), ...(args.seed != null ? ['--seed', String(args.seed)] : []), ...(args.engine ? ['--engine', args.engine] : []), ...(args.runtime ? ['--runtime', args.runtime] : []), ...(args.orientation ? ['--orientation', args.orientation] : [])], 60000),
+      execute: async (args) => engineCall(['plan', '--brief', String(args.brief||''), ...(args.files?['--files',args.files]:[]),...(args.program?['--program',args.program]:[]), ...(args.genre ? ['--genre', args.genre] : []), ...(args.theme ? ['--theme', args.theme] : []), ...(args.levels ? ['--levels', String(args.levels)] : []), ...(args.title ? ['--title', args.title] : []), ...(args.seed != null ? ['--seed', String(args.seed)] : []), ...(args.engine ? ['--engine', args.engine] : []), ...(args.runtime ? ['--runtime', args.runtime] : []), ...(args.orientation ? ['--orientation', args.orientation] : [])], 60000),
     },
     {
       name: 'game_forge',
-      description: '用一句话、资料文件或规格生成游戏。默认 engine=html，全程使用小宝自研原生 JS，Canvas 2D 或 WebGL，交付源码、可编辑规格、关卡编辑器、单文件和验收证据。复杂 3D 评估 Godot，复杂组件发行评估 Cocos。Godot 和 Cocos 原生自动生成仅支持 merge/hook。查看 plan.gaps、mapping.unmapped 和 delivery，未映射内容需单独开发。',
+      description: '输入资料或游戏介绍即可创作游戏。默认按实际机制选型，支持独立发明玩法、编写规则和绘制场景、试玩、失败自动修正，不受内置列表限制。指定 genre=original 可强制原创。默认 engine=html，全程使用小宝自研原生 JS，Canvas 2D 或 WebGL，交付源码、可编辑规格、关卡编辑器、单文件和验收证据。复杂 3D 评估 Godot，复杂组件发行评估 Cocos。Godot 和 Cocos 原生自动生成仅支持 merge/hook。查看 plan.gaps、mapping.unmapped 和 delivery，未映射内容需单独开发。',
       parameters: {
         type: 'object',
         properties: {
           brief: { type: 'string', description: BRIEF_PARAM.description },
           files: { type:'string', description:'逗号分隔的资料绝对路径，支持 Markdown、TXT、CSV、JSON、参考图。可搭配 brief。' },
-          spec: SPEC_PARAM,
+          spec: SPEC_PARAM,program:PROGRAM_PARAM,
           dir: DIR_PARAM,
-          genre: { type: 'string', description: '强制玩法基因（可选）' },
+          genre: { type: 'string', description: '原创填 original，也可明确选择内置玩法。默认自动判断' },
           theme: { type: 'string', description: '强制题材（可选）' },
-          levels: { type: 'integer', description: '关卡数 6~60（可选，默认按基因）' },
+          levels: { type: 'integer', description: '关卡数（原创 1–60，内置 6–60）' },
           title: { type: 'string', description: '游戏名（可选，默认由题材+基因生成）' },
           seed: { type: 'integer', description: '随机种子（可选）' },
           engine: { type: 'string', description: '运行时：html（默认，自研原生 JS）、cocos（Cocos Creator 3.8 工程）或 godot（Godot 4.8 GDScript 原生工程）。描述里出现 Godot/Cocos 会自动选对应引擎' },
@@ -241,8 +245,9 @@ export function apply(ctx) {
       isConcurrencySafe: () => false,
       timeoutMs: 900000,
       execute: async (args, exec) => {
-        if (!args.brief && !args.spec && !args.files) throw new Error('game_forge 需要 brief、files 或 spec');
+        if (!args.brief && !args.spec && !args.files && !args.program) throw new Error('game_forge 需要 brief、files、program 或 spec');
         const argv = ['forge', '--dir', String(args.dir)];
+        if(args.program)argv.push('--program',String(args.program));
         if (args.files) argv.push('--files',String(args.files));
         if (args.brief) argv.push('--brief', String(args.brief));
         if (args.spec) argv.push('--spec', String(args.spec));
@@ -250,14 +255,14 @@ export function apply(ctx) {
         if (args.runtime) argv.push('--runtime', String(args.runtime));
         if (args.genre) argv.push('--genre', String(args.genre));
         if (args.theme) argv.push('--theme', String(args.theme));
-        if (args.levels) argv.push('--levels', String(args.levels));
+        if (args.levels!=null) argv.push('--levels', String(args.levels));
         if (args.title) argv.push('--title', String(args.title));
         if (args.seed != null) argv.push('--seed', String(args.seed));
         if (args.engine) argv.push('--engine', String(args.engine));
         if (args.check === false) argv.push('--no-check');
         if (args.browser === false) argv.push('--no-browser');
         if (args.overwrite) argv.push('--overwrite');
-        const data = await engineCall(argv, 900000);
+        const data = await withOriginal(ctx,args,exec,extra=>engineCall([...argv,...extra],900000));
         const out = compactForge(data);
         if (data && data.ok !== false) notify(exec, data.dir || String(args.dir), 'game_forge');
         return out;
@@ -288,10 +293,12 @@ export function apply(ctx) {
         type: 'object',
         properties: {
           action: { type: 'string', description: 'import | build | validate | update | preview' },
+          program:PROGRAM_PARAM,genre:{type:'string',description:'build 时指定 original 强制独立创作或指定内置玩法'},
           dir: { type: 'string', description: '工程目录（design/ 与 sources/ 所在目录）' },
           files: { type: 'string', description: '逗号分隔的资料文件（相对 dir 或绝对路径）' },
           brief: { type: 'string', description: '一句话需求（可空，资料里也可包含）' },
           notes: { type: 'string', description: '用户补充说明（可选）' },
+          source:{type:'string',description:'原创游戏 preview/update 可传改过的规则 JS 源码路径'},
           spec: { type: 'string', description: '规格文件路径（validate/update 用；update 省略则读 <dir>/design/game-spec.json）' },
           engine: { type: 'string', description: 'build 时的引擎：html / cocos / godot' },
           runtime: { type: 'string', description: 'build 时的 Cocos 目标：cocos-native（默认）/ cocos-bridge' },
@@ -308,9 +315,9 @@ export function apply(ctx) {
         const action = String(args.action || '');
         let r;
         if (action === 'import') r = await engineCall(['import', '--dir', String(args.dir), ...(args.files ? ['--files', String(args.files)] : []), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.notes ? ['--notes', String(args.notes)] : [])], 300000);
-        else if (action === 'build') r = await engineCall(['spec', '--dir', String(args.dir), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.files ? ['--files', String(args.files)] : []), ...(args.engine ? ['--engine', String(args.engine)] : []), ...(args.runtime ? ['--runtime', String(args.runtime)] : []), ...(args.orientation ? ['--orientation', String(args.orientation)] : []), ...(args.levels ? ['--levels', String(args.levels)] : [])], 600000);
+        else if (action === 'build') r = await withOriginal(ctx,args,exec,extra=>engineCall(['spec', '--dir', String(args.dir),...extra,...(args.program?['--program',args.program]:[]),...(args.genre?['--genre',args.genre]:[]), ...(args.brief ? ['--brief', String(args.brief)] : []), ...(args.files ? ['--files', String(args.files)] : []), ...(args.engine ? ['--engine', String(args.engine)] : []), ...(args.runtime ? ['--runtime', String(args.runtime)] : []), ...(args.orientation ? ['--orientation', String(args.orientation)] : []), ...(args.levels ? ['--levels', String(args.levels)] : [])], 600000),{spec:true});
         else if (action === 'validate') r = await engineCall(['validate-spec', '--spec', String(args.spec || path.join(String(args.dir), 'design', 'game-spec.json'))], 60000);
-        else if (action === 'update' || action === 'preview') r = await engineCall(['update', '--dir', String(args.dir), ...(args.spec ? ['--spec', String(args.spec)] : []), ...(action === 'preview' ? ['--preview'] : [])], 900000);
+        else if (action === 'update' || action === 'preview') r = await engineCall(['update', '--dir', String(args.dir), ...(args.spec ? ['--spec', String(args.spec)] : []), ...(args.source ? ['--source',args.source] : []),...(action === 'preview' ? ['--preview'] : [])], 900000);
         else return { ok: false, error: { code: 'E_ACTION', message: '未知 action：' + action } };
         if (r && r.ok !== false && action !== 'validate' && action !== 'preview') notify(exec, String(args.dir), 'game_spec:' + action);
         return r;

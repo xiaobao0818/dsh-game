@@ -13,6 +13,7 @@ import os from 'node:os';
 import { compileLevels, designFor, applyLevelPatch } from './design.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {buildOriginal,verifyOriginal} from './original.mjs';
 import { parseBrief, explainPlan } from './brief.mjs';
 import { loadGenreBuilders, GENRE_META } from './genres.mjs';
 import { writeProject, renderHtml, renderCss } from './build.mjs';
@@ -37,7 +38,7 @@ export const ENGINE_OPTIONS = [
   { id:'cocos', name:'Cocos Creator 3.8', label:'Cocos · 复杂工程', recommended:false, bestFor:'重度组件与 Prefab 工作流、多场景原生发行', how:'TS 组件、场景、Prefab 或兼容桥接' },
 ];
 export const ENGINE_GENRE_SUPPORT = {
-  html: Object.keys(GENRE_META), godot: GODOT_SUPPORTED_GENRES, 'godot-gdscript': GODOT_SUPPORTED_GENRES,
+  html: [...Object.keys(GENRE_META),'original'], godot: GODOT_SUPPORTED_GENRES, 'godot-gdscript': GODOT_SUPPORTED_GENRES,
   'cocos-native':['merge','hook'], 'cocos-bridge':['horde','merge','sort','survivor','hook','idle'],
 };
 function route(plan, engine, runtime) {
@@ -59,20 +60,22 @@ function route(plan, engine, runtime) {
   plan.dimension = is3d ? '3d' : '2d';
   plan.renderer = plan.engine === 'html' ? plan.meta.renderer || 'canvas2d' : plan.runtime;
   plan.scope = plan.levelCount <= 10 ? 'minimal' : plan.levelCount <= 30 ? 'standard' : 'full';
-  const supported = ENGINE_GENRE_SUPPORT[plan.runtime].includes(plan.genre) && plan.matched !== false;
+  const open=plan.genre==='original';
+  const supported = ENGINE_GENRE_SUPPORT[plan.runtime].includes(plan.genre) && (!open||!!plan.original);
   const rationale = complex3d ? '涉及模型或三维世界，需要单独实现 Godot 场景与交互' : heavy ? '复杂编辑器工作流可评估 Cocos 组件、资源与发行管线' : '自研原生 JS 可独立运行、调试和离线发布';
-  const gaps = [];
-  if (!supported) gaps.push(plan.matched === false ? '描述未匹配内置玩法，请指定接近的 genre 作为定制基底或新增规则模块' : '当前 ' + plan.runtime + ' 无 ' + plan.genre + ' 自动生成器');
+  const gaps = [...(plan.original?.gaps||[])];
+  if (!supported) gaps.push(open&&plan.engine==='html' ? '需要编写独立玩法程序。Harness 可调用当前模型，命令行可传 --program 或 --files 导入原创程序' : '当前 ' + plan.runtime + ' 无 ' + plan.genre + ' 自动生成器');
   if (complex3d || (is3d && plan.meta.dimension !== '3d')) gaps.push('3D 模型、物理世界和场景需定制开发');
   if (heavy && plan.engine !== 'cocos') gaps.push('编辑器专用组件及原生发行需额外接入');
-  plan.design = plan.matched === false ? null : designFor(plan.genre,plan.levelCount);
+  plan.design = designFor(plan.genre,plan.levelCount,plan.original);
   plan.reason = { ...plan.reason, engine:plan.engine, runtime:plan.runtime, recommendedEngine: preferred,
     engineOptions:ENGINE_OPTIONS.map(e => ({...e,recommended:e.id === preferred})),
     scope: plan.scope, dimension:plan.dimension, renderer:plan.renderer,
     architecture:plan.engine === 'html' ? 'xiaobao-native' : plan.runtime,
     supported, rationale, gaps, design:plan.engine === 'html' ? plan.design : null };
-  if (plan.matched === false) Object.assign(plan.reason,{genre:null,genreReason:'需定制玩法',title:null,
-    implementation:['按资料列出玩家操作、状态、资源、胜负、存档与失败恢复','单独开发 js/rules 下的规则模块和内容生成器，保留自研运行时','补充逐关可达性测试、无操作反例和玩家触控流程，逐条核对资料']});
+  if (open) Object.assign(plan.reason,{genreReason:'独立玩法程序',mode:'original',requiresAuthoring:!plan.original,
+    goal:plan.original?.goal,win:plan.original?.win,lose:plan.original?.lose,
+    implementation:['提取玩家的行为、关键决策、状态变化和失败条件','独立编写 init / tap / draw / outcome / bot 与调参字段','逐关重放真实输入，验证首关失败路线，核查原始要求']});
   return plan;
 }
 
@@ -90,19 +93,46 @@ export function planFromSpec(spec, opts = {}) {
 }
 function requireSupport(plan) {
   if (!plan.reason.supported) throw Object.assign(new Error(plan.reason.gaps.join('。')), {
-    code:plan.matched === false ? 'E_CUSTOM_GAME' : 'E_ENGINE_GENRE'
+    code:plan.genre==='original'&&plan.engine==='html'?'E_AUTHOR_REQUIRED':'E_ENGINE_GENRE'
   });
 }
+function planSources(sources,brief,opts) {
+  const programs=sources.items.filter(i=>i.extraction?.data?.kind==='xiaobao.original.v1');
+  if(programs.length+(opts.program?1:0)>1)throw new Error('只能指定一个原创玩法程序');
+  const program=opts.program||programs[0]?.extraction.data;
+  const text=sourcesTextOf({items:sources.items.filter(i=>!programs.includes(i)&&!['csv','brief','image'].includes(i.kind))});
+  const primary=brief||sources.brief;
+  const h1=text.match(/^#\s+(.+)$/m)?.[1];
+  return planGame([primary,text.slice(0,18000)].filter(Boolean).join('\n'),{...opts,program,title:opts.title||h1?.trim()});
+}
+
+// Read exactly the same extracted material for planning, model creation and forge.
+export function planInputs(brief,files=[],opts={},imported=null) {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'xb-inputs-'));
+  try{
+    const sources=imported || importSources({dir,brief,files:files.map(f=>path.resolve(f)),copyRaw:false});
+    if(sources.warnings?.length||sources.summary?.failed?.length)throw Object.assign(new Error('资料解析失败 '+JSON.stringify(sources.warnings)),{code:'E_SOURCE'});
+    const material=sources.items.map(i=>'['+i.id+'] '+(i.extraction.blocks||[]).map(b=>b.text).join('\n')).join('\n');
+    return {plan:planSources(sources,brief,opts),sources,material:imported&&brief?brief+'\n'+material:material};
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+}
 function sourcePlan(sources, brief, opts) {
-  const text = sourcesTextOf({items:sources.items.filter(i => !['csv','brief','image'].includes(i.kind))});
-  const primary = brief || sources.brief;
-  const h1 = text.match(/^#\s+(.+)$/m)?.[1];
-  const plan = planGame([primary,text.slice(0,6000)].filter(Boolean).join('\n'), { ...opts,title:opts.title || h1?.trim() });
+  const primary=brief||sources.brief;
+  const plan=planSources(sources,brief,opts);
   requireSupport(plan);
   const spec = buildSpecFromBrief({plan,sources,brief:primary});
   const validation = validateSpec(spec);
   if (opts.levels && Number(opts.levels) !== spec.levels.table.length) throw new Error('关卡表行数与指定的关卡数不一致');
   return {spec,plan:planFromSpec(spec),validation};
+}
+
+export async function proveDraft(sources,brief,opts,program) {
+  const {spec,plan,validation}=sourcePlan(sources,brief,{...opts,genre:'original',program});
+  if(!validation.ok)throw new Error(JSON.stringify(validation.errors));
+  const content=buildOriginal(plan);
+  const mapping=compileLevels(content,spec);
+  if(mapping.unmapped.length)throw new Error('把资料列接入 tuning 和规则 '+mapping.unmapped.join(','));
+  return verifyOriginal(content,plan.original.probes);
 }
 
 function buildContent(plan, builder) {
@@ -164,8 +194,8 @@ function publishHtml(run, built, reportPath, report) {
 export async function forge(opts) {
   const { brief, files = [], dir, genre, theme, levels, title, seed, engine, check = true, overwrite = false, browser = true, specPath = '', orientation, runtime } = opts || {};
   if (!dir) return errorReceipt(Object.assign(new Error('缺少 dir（生成目录，建议绝对路径）'), { code: 'E_ARG' }));
-  if (specPath && files.length) return errorReceipt(Object.assign(new Error('spec 与 files 不能同时提供'),{code:'E_ARG'}));
-  if (!String(brief || '').trim() && !specPath && !files.length) return errorReceipt(Object.assign(new Error('缺少 brief（一句话玩法描述）或 spec（规格文件）'), { code: 'E_ARG' }));
+  if (specPath && (files.length||opts.program)) return errorReceipt(Object.assign(new Error('spec 与 files 不能同时提供'),{code:'E_ARG'}));
+  if (!String(brief || '').trim() && !specPath && !files.length && !opts.program) return errorReceipt(Object.assign(new Error('缺少 brief（一句话玩法描述）或 spec（规格文件）'), { code: 'E_ARG' }));
   const target = path.resolve(dir);
   if (fs.existsSync(target) && isDir(target) && fs.readdirSync(target).filter((f) => f !== '.DS_Store').length > 0 && !overwrite) {
     return errorReceipt(Object.assign(new Error(`目录已存在且非空：${target}（如确认覆盖请传 overwrite=true）`), { code: 'E_DIR_NOT_EMPTY' }));
@@ -193,7 +223,7 @@ export async function forge(opts) {
       if ((genre && genre!==loaded.gameplay.genre) || (levels!=null && Number(levels)!==loaded.levels.table.length)) {
         throw Object.assign(new Error('玩法或关卡数量与规格冲突，请先修改规格'),{code:'E_SPEC_CONFLICT'});
       }
-      parseBrief(loaded.brief,{genre,theme,levels,seed,orientation});
+      parseBrief(loaded.brief,{genre:loaded.gameplay.genre,theme,levels,seed,orientation});
       spec = loaded;
       plan = planFromSpec(spec,{genre,theme,levels,title,seed,engine,runtime,orientation});
       Object.assign(spec,{title:plan.title,seed:plan.seed,engine:plan.engine,runtime:plan.runtime,orientation:plan.orientation,
@@ -203,11 +233,11 @@ export async function forge(opts) {
       if (!effective.ok) throw Object.assign(new Error(JSON.stringify(effective.errors)),{code:'E_SPEC_INVALID'});
       receipt.spec = { gameId: spec.gameId, schemaVersion: spec.schemaVersion, path: path.relative(target, path.resolve(specPath)) || specPath };
     } else {
-      const options = {genre,theme,levels,title,seed,engine,runtime,orientation};
+      const options = {genre,theme,levels,title,seed,engine,runtime,orientation,program:opts.program};
       if (!files.length) plan = planGame(brief,options);
       if (files.length || plan.engine === 'html') {
         if (plan) { receipt.plan = plan.reason; requireSupport(plan); }
-        const sources = importSources({dir:target,files,brief,runId:run.id});
+        const sources = importSources({dir:target,files,brief:brief || (!files.length&&opts.program?.goal) || '',runId:run.id});
         receipt.sourceWarnings = [...sources.warnings,...sources.summary.failed,...sources.summary.harnessRequired];
         if (sources.warnings.length || sources.summary.failed.length) throw Object.assign(new Error('资料导入失败 ' + JSON.stringify(receipt.sourceWarnings)),{code:'E_SOURCE'});
         const result = sourcePlan(sources,brief,options);
@@ -221,8 +251,8 @@ export async function forge(opts) {
     run.engine = plan.engine;
     receipt.engine = plan.engine; receipt.runtime = plan.runtime;
 
-    const builders = await loadGenreBuilders();
-    const builder = builders[plan.genre];
+    const builders = plan.original?{}:await loadGenreBuilders();
+    const builder = plan.original ? {buildContent:()=>buildOriginal(plan)} : builders[plan.genre];
     if (!builder || typeof builder.buildContent !== 'function') {
       const err = { code: 'E_GENRE', message: `玩法基因「${plan.genre}」的内容生成器尚未安装；可用基因：${Object.keys(builders).filter((k) => builders[k]).join(', ')}` };
       run.finish('fail', { error: err });
@@ -233,6 +263,7 @@ export async function forge(opts) {
     content = native ? buildNativeContent({plan,spec,genre:plan.genre}) : buildContent(plan,builder);
     if (plan.engine === 'html' && spec) {
       receipt.mapping = compileLevels(content,spec);
+      if(plan.original)receipt.original=await verifyOriginal(content,plan.original.probes);
       plan.reason.unmapped = receipt.mapping.unmapped;
       plan.reason.pendingSources = (spec.sources || []).filter(s=>['failed','harness-required'].includes(s.status)).map(s=>s.srcId);
     }
@@ -601,7 +632,7 @@ async function checkLocked(dir,browser,alreadyLocked) {
  * - preview=true 只出差异预览，不落盘
  * - check=true 更新后跑本次自检（构建 + 冒烟 + 逐关仿真）
  */
-export async function updateProject({ dir, specPath = '', preview = false, check = true, browser = true }) {
+export async function updateProject({ dir, specPath = '', sourcePath='', sourceText, previousSource, preview = false, check = true, browser = true }) {
   const target = path.resolve(dir);
   if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
   const runtime = projectRuntime(target);
@@ -621,6 +652,11 @@ export async function updateProject({ dir, specPath = '', preview = false, check
       if (specHash(base)!==previous?.specHash) throw Object.assign(new Error('工作区规格已修改，请先应用手工规格，再重新载入编辑器'),{code:'E_LEVEL_PATCH'});
       newSpec = applyLevelPatch(base,readContentSnapshot(target),newSpec,previous.contentSnapshot);
     }
+    if(sourcePath || sourceText!==undefined) {
+      if(previousSource!==undefined&&newSpec.gameplay?.original?.source!==previousSource)throw Object.assign(new Error('规则已在其他会话修改，请重新预览'),{code:'E_UPDATE_CONFLICT'});
+      if(newSpec.gameplay?.genre!=='original')throw Object.assign(new Error('规则源码更新只适用于原创程序工程'),{code:'E_RUNTIME'});
+      newSpec.gameplay.original.source=sourceText??fs.readFileSync(path.resolve(sourcePath),'utf8');
+    }
     const v = validateSpec(newSpec);
     if (!v.ok) return {ok:false,delivery:deliveryOf('fail',v.errors),error:{code:'E_SPEC_INVALID',message:'规格校验失败',issues:v.errors}};
     const prev = readManifest(target);
@@ -635,8 +671,9 @@ export async function updateProject({ dir, specPath = '', preview = false, check
     const stagedDir = path.join(run.staging,'project');
     let content;
     if (runtime === 'html') {
-      content = buildContent(plan,(await loadGenreBuilders())[plan.genre]);
+      content = plan.original?buildOriginal(plan):buildContent(plan,(await loadGenreBuilders())[plan.genre]);
       receipt.mapping = compileLevels(content,newSpec);
+      if(plan.original)receipt.original=await verifyOriginal(content,plan.original.probes);
       plan.reason.unmapped = receipt.mapping.unmapped;
       plan.reason.pendingSources = (newSpec.sources || []).filter(s=>['failed','harness-required'].includes(s.status)).map(s=>s.srcId);
       writeProject({dir:stagedDir,content,plan,ruleId:plan.genre});
@@ -748,7 +785,7 @@ export async function importProjectSources({ dir, files = [], brief = '', notes 
   finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
 }
 
-export async function buildSpec({ dir, brief = '', files = [], engine, runtime, orientation, levels, genre, theme, seed, title, fromSources = true }) {
+export async function buildSpec({ dir, brief = '', files = [], engine, runtime, orientation, levels, genre, theme, seed, title, program, fromSources = true }) {
   const target = path.resolve(dir || '.');
   fs.mkdirSync(target, { recursive: true });
   let lock;
@@ -760,7 +797,7 @@ export async function buildSpec({ dir, brief = '', files = [], engine, runtime, 
       const sf = path.join(target, 'design', 'sources.json');
       if (fs.existsSync(sf)) { try { sources = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch (e) { sources = null; } }
     }
-    if (!sources && (files.length || brief)) sources = importSources({ dir: target, files, brief, notes: '', runId: run.id });
+    if (!sources && (files.length || brief || program)) sources = importSources({ dir: target, files, brief:brief||(!files.length&&program?.goal)||'', notes: '', runId: run.id });
     if (!sources) throw new Error('缺少资料或简介');
     if (sources.warnings?.length || sources.summary?.failed?.length) throw new Error('资料未成功导入，请查看 design/sources.json');
     if (brief && sources.brief !== brief) {
@@ -769,7 +806,7 @@ export async function buildSpec({ dir, brief = '', files = [], engine, runtime, 
       const item = {id:existing?.id || 'SRC-BRIEF',kind:'brief',title:'一句话需求',path:null,bytes:Buffer.byteLength(brief),sha256:createHash('sha256').update(brief).digest('hex'),extraction:{status:'ok',blocks:[{locator:{kind:'user-input',field:'brief'},text:brief}]}};
       sources = {...sources,brief,items:[item,...sources.items.filter(i=>i!==existing)]};
     }
-    const {spec, plan, validation} = sourcePlan(sources,brief,{genre,theme,levels,title,seed,engine,runtime,orientation});
+    const {spec, plan, validation} = sourcePlan(sources,brief,{genre,theme,levels,title,seed,engine,runtime,orientation,program});
     const written = validation.ok ? writeSpecArtifacts(target,spec,{alsoSpec:true}) : null;
     const rec = run.finish(validation.ok ? 'pass' : 'fail', { spec: { gameId: spec.gameId, errors: validation.errors.length } });
     return {

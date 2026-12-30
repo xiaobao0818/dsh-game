@@ -35,24 +35,29 @@ const DECISIONS = {
   prism: ['从光源正推还是从终点倒推', '旋转一块镜面，观察光束终点变化，再接通接收器', '实际步数与最短解之差'],
 };
 
-export function designFor(genre, n) {
-  const [decision, firstPlay, playtestMetric] = DECISIONS[genre];
-  const a = Math.max(1, Math.floor(n * .2)), b = Math.floor(n * .7);
+export function fieldsFor(genre,program) {
+  if(genre!=='original')return FIELDS[genre];
+  return Object.fromEntries((program?.tuning || []).map(t=>[t.key,[t.label,t.min,t.max,t.decimal===true]]));
+}
+
+export function designFor(genre, n, program) {
+  const [decision, firstPlay, playtestMetric] = genre==='original'?[program?.decision || '从操作和反馈设计策略',program?.control || '设计第一次有效输入',program?.win || '验证胜负与重试']:DECISIONS[genre];
+  const a = Math.max(1, Math.floor(n * .2)), b = Math.max(a,Math.floor(n * .7));
   return { decision, firstPlay, playtestMetric,
-    tuning: Object.entries(FIELDS[genre]).map(([key,[label,min,max,decimal]]) => ({key,label,min,max,integer:!decimal})),
+    tuning: Object.entries(fieldsFor(genre,program)).map(([key,[label,min,max,decimal]]) => ({key,label,min,max,integer:!decimal})),
     beats: [
       { from: 1, to: a, goal: '熟悉操作', review: firstPlay },
       { from: a+1, to: b, goal: '比较策略', review: decision },
       { from: b+1, to: n, goal: '综合考验', review: '复盘失败原因，检查重试能否改善「' + playtestMetric + '」' },
-    ] };
+    ].filter(b=>b.from<=b.to) };
 }
 
-function matchField(genre, key) {
-  return Object.entries(FIELDS[genre] || {}).find(([k, [label,,,,aliases=[]]]) =>
+function matchField(genre, key, program) {
+  return Object.entries(fieldsFor(genre,program) || {}).find(([k, [label,,,,aliases=[]]]) =>
     [k,label,...aliases].some(a => a.toLowerCase() === key.toLowerCase()))?.[0];
 }
 
-export function levelSource(items, genre, native) {
+export function levelSource(items, genre, native, program) {
   const tables = [];
   for (const { id: srcId, path, extraction: x } of items) {
     let rows, prefix;
@@ -81,7 +86,7 @@ export function levelSource(items, genre, native) {
           row.boss = /^(1|true|yes|是)$/i.test(val);
           continue;
         }
-        const field = native ? matchField(genre,key) : matchField('merge',key) ||
+        const field = native ? matchField(genre,key,program) : matchField('merge',key) ||
           (/^(时限秒|timeLimit)$/.test(key) ? 'timeLimit' : /^(目标|quota)$/.test(key) ? 'quota' : null);
         if (!field) { extra.add(key); continue; }
         if (Object.hasOwn(row, field)) throw new Error('同一关卡字段重复 ' + field);
@@ -117,7 +122,7 @@ export function nativeRules(genre, requirements) {
 
 export function checkNativeSpec(spec, error, warn) {
   const genre = spec.gameplay?.genre;
-  const schema = FIELDS[genre];
+  const schema = fieldsFor(genre,spec.gameplay?.original);
   if (!schema || !Array.isArray(spec.levels?.table)) return;
   const validate = (key, v, p) => {
     const [,min,max,decimal] = schema[key];
@@ -146,7 +151,7 @@ function resizeWaves(waves, count) {
 }
 
 export function compileLevels(content, spec) {
-  const schema = FIELDS[content.genre], defaults = {};
+  const schema = fieldsFor(content.genre,content.original), defaults = {};
   const unmapped = new Set(spec.levels.source?.unmapped || []);
   const applied = [];
   for (const r of spec.gameplay.rules || []) {
@@ -163,7 +168,7 @@ export function compileLevels(content, spec) {
     const values = {...defaults};
     for (const [key,v] of Object.entries(row)) {
       if (v == null || ['id','name','raw','source','pending','boss'].includes(key)) continue;
-      const field = matchField(content.genre,key);
+      const field = matchField(content.genre,key,content.original);
       if (field) values[field] = v;
       else unmapped.add(key);
     }
@@ -204,7 +209,7 @@ export function applyLevelPatch(spec,content,patch,baseline) {
     if (!row || !current || !base || ids.has(id) || !changes || !before) fail('关卡缺失或重复 '+id);
     ids.add(id);
     for (const [key,value] of Object.entries(changes)) {
-      if (key!=='name' && !Object.hasOwn(FIELDS[content.genre],key)) fail('未知关卡字段 '+key);
+      if (key!=='name' && !Object.hasOwn(fieldsFor(content.genre,content.original),key)) fail('未知关卡字段 '+key);
       if (before[key]!==patchValue(current,key) || before[key]!==patchValue(base,key)) fail('第 '+id+' 关 '+key+' 已有其他改动，请重新载入');
       if (key==='name' && (typeof value!=='string'||!value.trim())) fail('名称为空');
       if (key!=='name' && !Number.isFinite(value)) fail('参数无效 '+key);

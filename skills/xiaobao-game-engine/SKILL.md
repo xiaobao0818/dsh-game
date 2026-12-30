@@ -6,7 +6,17 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 # 小宝游戏引擎 · 作业手册
 
 一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及实时工作台（v2.2 功能 + v2.3「星夜工作台」界面）的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
-## v3 默认开发方式
+## v4 原创游戏优先
+
+先看 `docs/ORIGINAL-GAMES.md` 和 `engine/original-api.md`。以玩家实际操作、规则和反馈为依据。题材、游戏名、相似的画面不能代替机制。遇到独立、混合或未收录玩法时直接创作，不能要求用户在 11 套基底中挑选，不能只生成策划案就停工。
+
+1. 把原始介绍传给 `game_forge({brief, files, dir})`。用户明确要求全新设计时传 `genre:"original"`。资料可用逗号分隔的绝对路径。复用旧玩法前逐项比较机制。
+2. `game_plan` 的 `requiresAuthoring=true` 表示需要创作。继续调用 `game_forge`，由当前模型生成设计、代码和测试。按资料和缺失项检查 `creation.design`、`creation.attempts`、`original.assertions` 以及 `delivery`。
+3. 若没有嵌套模型或自动修正失败，根据 `error.detail`、原文和接口文档自行编写独立项目的 `program.json` 和 `game.js`。实现新的交互、状态变换、绘制、判定、机器人、失败路径与行为测试，调用 `game_forge({brief, files, program:程序目录, dir})`。不改引擎注册表。必要时另写原生项目代码和专门测试，不能把未覆盖需求宣布完成。
+4. 已有原创工程的源码在 `design/game-spec.json` 的 `gameplay.original.source`。预览或应用规则时将新源码文件路径传给 `game_spec({action:"preview"或"update",dir,source})`。同时修改目标时用完整规格。保留手工改动。勿改共享执行器和内嵌 QuickJS。
+5. 运行 `game_check`，核对可玩单文件、触控、失败重试、逐关重放与首关体验。资料原句逐条实测，标清未验项。独立原创二维程序允许 1–60 关，已有基底 6–60 关。
+
+## 自研运行时与已有工程
 
 优先阅读 `docs/NATIVE-V3.md` 和 `docs/ENGINE-CHOICE.md`。常规游戏使用小宝自研原生 JS 贯穿玩法、界面、素材、调试、存档、验收和离线交付。保留现有游戏的技术栈和用户明确指定的运行时。
 
@@ -36,14 +46,14 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 
 | 用户说 | 动作 |
 |---|---|
-| "做一个小游戏：……" / "复刻这个玩法" | 直接 `game_forge({brief, dir})`，一句话即可；不要先写代码 |
+| "做一个小游戏：……" / "复刻这个玩法" | 调用 `game_forge({brief, dir})`。新玩法可传 `genre:"original"`，按 v4 流程补齐程序和测试 |
 | "要 Cocos 工程 / 要能打包安卓鸿蒙 / 用 Cocos 做" | `game_forge({brief, dir, engine: "cocos"})`；描述里出现 Cocos 也会自动选 Cocos |
 | "要 Godot 工程 / 用 Godot 4.8 做 / 用 GDScript" | `game_forge({brief, dir, engine: "godot"})`；描述里出现 Godot 也会自动选 Godot。当前 Godot 原生支持 merge / hook；其它基因先 HTML 后 Cocos（或等扩展） |
 | "用哪种开发方式？" | 默认 `engine=html` 到交付。复杂 3D 评估 Godot，确需复杂编辑器管线时评估 Cocos。 |
 | "补项目文档 / 设计文档 / GDD / 发布清单 / 门禁报告" | `game_docs({dir})`；`game_check` 会顺带刷新并给出 20 道门禁判定 |
 | "先看看你会做成什么" / 描述很模糊 | `game_plan({brief})` 确认题材/基因/标题/关卡数，再 forge |
 | "换个题材/换风格/改关卡数" | 重新 `game_forge`（新 dir），或改 `js/content.js` 的 theme/levels 后 `game_build` |
-| "改玩法/加机制/修 bug" | 编辑工程 `js/rules/<genre>.js` 或 `js/content.js` → `game_build` → `game_check` |
+| "改玩法/加机制/修 bug" | 原创工程用 `game_spec preview/update` 传 source，内置工程改 `js/rules/<genre>.js` 后构建并自检 |
 | "上线前检查/手机能不能玩" | `game_check({dir})`，看 `shots/` 截图与 `check-report.json` |
 | "生成的新游戏打不开/不好玩" | 先 `game_check` 拿到失败项，再按 §10 的坑排查 |
 | "打开实时预览 / 在右边看游戏 / 选一块让它改" | 顶栏「🎮 游戏」打开右侧栏工作台；或 `game_preview({action:"status"|"projects"|"select_project"|"last_selection"|"capture"})`；用户做了选区（选区卡片/配置）时按 §1.9 的选区约定处理 |
@@ -116,7 +126,7 @@ Agent 需要知道的行为约定：
 | 性能 | 60fps（本机） | 真机/有 GPU 60fps；无头约 20~26fps | 真机 ~90–145fps（本机）；无头 Chrome Web 导出约 60fps（SwiftShader）；原生截图 133–144fps |
 | 支持基因 | 全部 | 原生：merge/hook；桥接另支持 horde、sort、survivor、idle | **merge / hook**（其它基因会返回 `E_ENGINE_GENRE` 并建议 HTML/Cocos） |
 
-选型原则：**先用 HTML 验证玩法与数值**（最快、可视化验收成本最低），玩法成立后按需 `engine: "cocos"` 或 `engine: "godot"` 出原生工程。完整对比、适用场景与迁移建议见 `docs/ENGINE-CHOICE.md`；Godot 细节见 `docs/GODOT.md`。
+选型原则：**优先用自研原生 JS 开发至交付，验证玩法与数值**（最快、可视化验收成本最低），玩法成立后按需 `engine: "cocos"` 或 `engine: "godot"` 出原生工程。完整对比、适用场景与迁移建议见 `docs/ENGINE-CHOICE.md`；Godot 细节见 `docs/GODOT.md`。
 
 **Godot 档常用命令**（工作目录 = 工程 dir）：
 

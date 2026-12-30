@@ -109,4 +109,4 @@ export async function loadGenreBuilders() {
   return out;
 }
 
-export function genreMeta(id) { return GENRE_META[id] || GENRE_META.horde; }
+export function genreMeta(id) { return Object.hasOwn(GENRE_META,id) ? GENRE_META[id] : null; }

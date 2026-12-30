@@ -1,2 +1,2 @@
-42ec5e3864125ff9f0329f76bd4181b9014cbbbecdd30e231af171836b727f28  dsh-xiaobao-game-engine-3.0.0-offline.zip
-eb7ea85a1ef1300adcb15c41eef6dd3671308360bf0a26f392f003cfcefdb304  dsh-xiaobao-game-engine-3.0.0-offline.tar.gz
+12da29ceafad37a4d7c0c96a6cc26c8368b2d7fb5dfdbeaaab36532ff03e36cd  dsh-xiaobao-game-engine-4.0.0-offline.zip
+07e055a48f1e6da33a8ebb19eebe2484a6b0ffb576ca7696a251e744d1d6a131  dsh-xiaobao-game-engine-4.0.0-offline.tar.gz

@@ -3,6 +3,7 @@
  * 纯函数，不联网；同一输入永远得到同一结果（seed 可固定）。
  * ========================================================================= */
 import { THEMES, THEME_LIST } from './themes.mjs';
+import { ORIGINAL_META, needsProgram, prepareProgram } from './original.mjs';
 import { GENRE_META } from './genres.mjs';
 import { hashString } from './core-hash.mjs';
 
@@ -11,16 +12,17 @@ export function parseBrief(brief, opts = {}) {
   const text = String(brief || '').trim();
   const lower = text.toLowerCase();
   const invalid = (name) => { throw Object.assign(new Error('无效参数 ' + name + ' = ' + opts[name]), {code:'E_ARG'}); };
-  if (opts.genre && !Object.hasOwn(GENRE_META,opts.genre)) invalid('genre');
+  if (opts.program && opts.genre && opts.genre!=='original') invalid('genre');
+  if (opts.genre && opts.genre!=='original' && !Object.hasOwn(GENRE_META,opts.genre)) invalid('genre');
   if (opts.theme && !Object.hasOwn(THEMES,opts.theme)) invalid('theme');
   if (opts.seed != null && (!Number.isInteger(Number(opts.seed)) || Number(opts.seed) < 0 || Number(opts.seed) > 0xffffffff)) invalid('seed');
   if (opts.orientation && !['portrait','landscape'].includes(opts.orientation)) invalid('orientation');
-  if (opts.levels != null && (!Number.isInteger(Number(opts.levels)) || Number(opts.levels) < 6 || Number(opts.levels) > 60)) invalid('levels');
+  if (opts.levels != null && (!Number.isInteger(Number(opts.levels)) || Number(opts.levels) < 1 || Number(opts.levels) > 60)) invalid('levels');
   let matched = true;
   const seed = opts.seed != null ? Number(opts.seed) >>> 0 : (hashString(text) ^ 0x9e3779b9) >>> 0;
 
   // ---------- 玩基因：标签/提示词计分 ----------
-  let genre = opts.genre && GENRE_META[opts.genre] ? opts.genre : null;
+  let genre = opts.program ? 'original' : opts.genre || null;
   if (!genre) {
     let bestG = 0;
     for (const g of Object.values(GENRE_META)) {
@@ -29,9 +31,11 @@ export function parseBrief(brief, opts = {}) {
       for (const kw of g.tags) if (kw && !['3d','三维','立体'].includes(kw) && lower.includes(String(kw).toLowerCase())) s += 2;
       if (s > bestG) { bestG = s; genre = g.id; }
     }
-    if (!genre) { matched = false; genre = 'horde'; }
+    if (!genre || needsProgram(text,genre) || (opts.levels!=null&&+opts.levels<6)||/(?:^|[，。；、,\s]|共)[1-5]\s*(?:个?关|levels?)/i.test(text)) genre='original';
   }
-  const meta = GENRE_META[genre];
+  const open = genre==='original', original=open?prepareProgram(text,opts):null;
+  if (!open && opts.levels!=null && Number(opts.levels)<6) invalid('levels');
+  const meta = open ? {...ORIGINAL_META,summary:original?.goal||ORIGINAL_META.summary} : GENRE_META[genre];
 
   // ---------- 题材：关键词计分（0 分时用基因默认题材） ----------
   let theme = null, best = 0;
@@ -53,6 +57,7 @@ export function parseBrief(brief, opts = {}) {
     const m = text.match(/《([^》]{1,16})》/);
     if (m) title = m[1].trim();
   }
+  if (!title && original) title=original.title;
   if (!title) {
     const v = theme.vocab;
     const place = v.place[seed % Math.min(3, v.place.length)];
@@ -64,12 +69,12 @@ export function parseBrief(brief, opts = {}) {
   }
 
   // ---------- 关卡数 / 平台方向 ----------
-  let levelCount = meta.defaultLevels;
+  let levelCount = original?.count || meta.defaultLevels;
   const lv = text.match(/(\d{1,3})\s*(关|levels?|个?关卡)/i);
-  if (lv) levelCount = Math.max(6, Math.min(60, parseInt(lv[1], 10)));
-  if (opts.levels) levelCount = Math.max(6, Math.min(60, parseInt(opts.levels, 10)));
+  if (lv) levelCount = Math.max(open?1:6, Math.min(60, parseInt(lv[1], 10)));
+  if (opts.levels) levelCount = Math.max(open?1:6, Math.min(60, parseInt(opts.levels, 10)));
   // ---------- 方向：显式参数 > 描述里的横/竖屏关键词 > 基因默认 ----------
-  let orientation = meta.orientation;
+  let orientation = original?.orientation || meta.orientation;
   let orientationReason = 'genre-default(' + meta.orientation + ')';
   if (/竖屏|竖版|竖着|portrait|手机竖/i.test(text)) { orientation = 'portrait'; orientationReason = 'brief(竖屏)'; }
   else if (/横屏|横版|横着|landscape|手机横/i.test(text)) { orientation = 'landscape'; orientationReason = 'brief(横屏)'; }
@@ -79,11 +84,11 @@ export function parseBrief(brief, opts = {}) {
   // ---------- 副标题 / 一句话 ----------
   const v = theme.vocab;
   const hero = v.hero[seed % v.hero.length];
-  const subtitle = opts.subtitle || `${theme.name} · ${hero}的${genre === 'idle' ? '生意' : '冒险'}`;
+  const subtitle = opts.subtitle || (open ? '独立创作 · '+theme.name : '') || `${theme.name} · ${hero}的${genre === 'idle' ? '生意' : '冒险'}`;
   const tagline = opts.tagline || meta.summary;
 
   return {
-    brief: text, matched, seed: seed >>> 0, theme, genre, meta, title, subtitle, tagline,
+    brief: text, matched, ...(open?{original}:{}), seed: seed >>> 0, theme, genre, meta, title, subtitle, tagline,
     levelCount, orientation, portrait, orientationReason, scores,
   };
 }

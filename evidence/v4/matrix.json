@@ -1,0 +1,390 @@
+[
+  {
+    "key": "tide",
+    "title": "潮汐渡口",
+    "input": "program + brief",
+    "levels": 9,
+    "seed": 412,
+    "hash": "10f6aeaacfc5867fe935d35c4341c505f80d77775a7843c624c622bee5f69668",
+    "bytes": 980056,
+    "replay": {
+      "replayed": 9,
+      "loss": true,
+      "levels": [
+        {
+          "id": 1,
+          "taps": 6,
+          "first": [
+            160,
+            622
+          ],
+          "shapes": 293,
+          "idle": "playing"
+        },
+        {
+          "id": 2,
+          "taps": 5,
+          "first": [
+            360,
+            1110
+          ],
+          "shapes": 293,
+          "idle": "playing"
+        },
+        {
+          "id": 3,
+          "taps": 5,
+          "first": [
+            347,
+            897
+          ],
+          "shapes": 293,
+          "idle": "playing"
+        },
+        {
+          "id": 4,
+          "taps": 7,
+          "first": [
+            347,
+            897
+          ],
+          "shapes": 297,
+          "idle": "playing"
+        },
+        {
+          "id": 5,
+          "taps": 7,
+          "first": [
+            160,
+            622
+          ],
+          "shapes": 299,
+          "idle": "playing"
+        },
+        {
+          "id": 6,
+          "taps": 8,
+          "first": [
+            360,
+            1110
+          ],
+          "shapes": 295,
+          "idle": "playing"
+        },
+        {
+          "id": 7,
+          "taps": 8,
+          "first": [
+            360,
+            1110
+          ],
+          "shapes": 299,
+          "idle": "playing"
+        },
+        {
+          "id": 8,
+          "taps": 10,
+          "first": [
+            347,
+            897
+          ],
+          "shapes": 303,
+          "idle": "playing"
+        },
+        {
+          "id": 9,
+          "taps": 6,
+          "first": [
+            347,
+            897
+          ],
+          "shapes": 303,
+          "idle": "playing"
+        }
+      ],
+      "assertions": [
+        {
+          "level": 1,
+          "requirement": 0,
+          "fields": [
+            "tide"
+          ],
+          "taps": 1,
+          "ok": true
+        }
+      ]
+    },
+    "sim": {
+      "wins": 9,
+      "idleWins": 0
+    },
+    "touch": {
+      "ok": true,
+      "input": "touch",
+      "steps": 11,
+      "original": {
+        "taps": 1,
+        "changed": true
+      }
+    },
+    "progression": {
+      "lossTaps": 10,
+      "wonTaps": 6,
+      "retry": true,
+      "advance": "next",
+      "reload": true
+    },
+    "errors": [],
+    "audit": {
+      "pass": 15,
+      "fail": 0,
+      "unevaluated": 0
+    },
+    "editor": {
+      "level": 2,
+      "key": "fuel",
+      "expected": 11,
+      "actual": 11,
+      "selected": "true",
+      "exportable": true,
+      "bot": "通关 · 得分 700 · 计算用时 1 ms"
+    }
+  },
+  {
+    "key": "port",
+    "title": "星港急送",
+    "input": "Chinese text compiler + CSV",
+    "levels": 6,
+    "seed": 412,
+    "hash": "d3c23128c07f4b013d1fc5f9af657daaf2aa10f9d4879be47c38a02e3edcc91c",
+    "bytes": 978222,
+    "replay": {
+      "replayed": 6,
+      "loss": true,
+      "levels": [
+        {
+          "id": 1,
+          "taps": 5,
+          "first": [
+            360,
+            711.3333333333334
+          ],
+          "shapes": 487,
+          "idle": "playing"
+        },
+        {
+          "id": 2,
+          "taps": 8,
+          "first": [
+            360,
+            711.3333333333334
+          ],
+          "shapes": 487,
+          "idle": "playing"
+        },
+        {
+          "id": 3,
+          "taps": 11,
+          "first": [
+            360,
+            711.3333333333334
+          ],
+          "shapes": 487,
+          "idle": "playing"
+        },
+        {
+          "id": 4,
+          "taps": 14,
+          "first": [
+            360,
+            711.3333333333334
+          ],
+          "shapes": 487,
+          "idle": "playing"
+        },
+        {
+          "id": 5,
+          "taps": 17,
+          "first": [
+            360,
+            711.3333333333334
+          ],
+          "shapes": 487,
+          "idle": "playing"
+        },
+        {
+          "id": 6,
+          "taps": 20,
+          "first": [
+            360,
+            711.3333333333334
+          ],
+          "shapes": 487,
+          "idle": "playing"
+        }
+      ],
+      "assertions": [
+        {
+          "level": 1,
+          "fields": [
+            "v",
+            "left"
+          ],
+          "taps": 1,
+          "ok": true
+        }
+      ]
+    },
+    "sim": {
+      "wins": 6,
+      "idleWins": 0
+    },
+    "touch": {
+      "ok": true,
+      "input": "touch",
+      "steps": 11,
+      "original": {
+        "taps": 1,
+        "changed": true
+      }
+    },
+    "progression": {
+      "lossTaps": 8,
+      "wonTaps": 5,
+      "retry": true,
+      "advance": "next",
+      "reload": true
+    },
+    "errors": [],
+    "audit": {
+      "pass": 15,
+      "fail": 0,
+      "unevaluated": 0
+    },
+    "editor": null
+  },
+  {
+    "key": "orbit",
+    "title": "弧光信使",
+    "input": "program + brief",
+    "levels": 7,
+    "seed": 412,
+    "hash": "460d3aaad3537d856aca2aa2bd80e23aa3545fbbc6f28b53e25b59f69168f7d3",
+    "bytes": 978373,
+    "replay": {
+      "replayed": 7,
+      "loss": true,
+      "levels": [
+        {
+          "id": 1,
+          "taps": 5,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        },
+        {
+          "id": 2,
+          "taps": 4,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        },
+        {
+          "id": 3,
+          "taps": 6,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        },
+        {
+          "id": 4,
+          "taps": 5,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        },
+        {
+          "id": 5,
+          "taps": 4,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        },
+        {
+          "id": 6,
+          "taps": 7,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        },
+        {
+          "id": 7,
+          "taps": 7,
+          "first": [
+            970,
+            545
+          ],
+          "shapes": 274,
+          "idle": "playing"
+        }
+      ],
+      "assertions": [
+        {
+          "level": 1,
+          "requirement": 0,
+          "fields": [
+            "launched",
+            "lane"
+          ],
+          "taps": 2,
+          "ok": true
+        }
+      ]
+    },
+    "sim": {
+      "wins": 7,
+      "idleWins": 0
+    },
+    "touch": {
+      "ok": true,
+      "input": "touch",
+      "steps": 11,
+      "original": {
+        "taps": 1,
+        "changed": true
+      }
+    },
+    "progression": {
+      "lossTaps": 1,
+      "wonTaps": 5,
+      "retry": true,
+      "advance": "next",
+      "reload": true
+    },
+    "errors": [],
+    "audit": {
+      "pass": 15,
+      "fail": 0,
+      "unevaluated": 0
+    },
+    "editor": null
+  }
+]

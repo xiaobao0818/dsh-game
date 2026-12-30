@@ -14,7 +14,7 @@ export function writeAgentContract(dir, { content, spec, runtime, engine, runId 
   const isNative = (runtime || '').startsWith('cocos') || engine === 'cocos';
   const engineLabel = isGodot ? 'Godot 4.8（GDScript 原生工程）' : (isNative ? 'Cocos Creator 3.8（原生工程）' : '小宝自研 JS（Canvas2D / WebGL）');
   const contentFile = isGodot ? 'content.json' : (isNative ? 'assets/scripts/game/content.ts' : 'js/content.js');
-  const rulesFile = isGodot ? `scripts/rules/${genre}_rule.gd` : (isNative ? `assets/scripts/rules/${genre}.ts` : `js/rules/${genre}.js`);
+  const rulesFile = genre==='original' ? 'design/game-spec.json → gameplay.original.source' : isGodot ? `scripts/rules/${genre}_rule.gd` : (isNative ? `assets/scripts/rules/${genre}.ts` : `js/rules/${genre}.js`);
   const levels = content && content.levels ? content.levels.length : (spec && spec.levels && spec.levels.table ? spec.levels.table.length : 0);
   let text = `# Agent 协作边界契约（AGENT-CONTRACT）
 
@@ -30,7 +30,7 @@ export function writeAgentContract(dir, { content, spec, runtime, engine, runId 
 |---|---|---|
 | 数值 / 关卡 / 目标 / 材料 | \`design/game-spec.json\`（或重新导入资料后 \`game_spec build\`） | \`game_spec update\`（字段级合并，保留手改） |
 | 文案 / 内容数据 | \`${contentFile}\` | \`update\` 会把「规格生成字段」合并进你的版本，其余手改保留 |
-| 玩法规则 | \`${rulesFile}\` | \`game_build\` / \`game_check\` |
+| 玩法规则 | \`${rulesFile}\` | ${genre==='original'?'game_spec preview / update (source) → game_check':'game_build / game_check'} |
 | 场景 / Prefab / 序列化字段 | 用 Cocos Creator 编辑器或等价的序列化编辑 | 重新构建 + 冒烟；update 会保留你的版本并给候选 |
 | 美术 / 音频 | 同名同尺寸替换 \`assets/resources/\`（原生）或 \`js/art\`（HTML） | 重新构建 |
 | 发布配置 | \`game.json\` / \`settings/\` | 重新构建 |

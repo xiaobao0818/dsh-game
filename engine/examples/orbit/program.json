@@ -1,0 +1,17 @@
+{
+  "kind":"xiaobao.original.v1",
+  "title":"弧光信使",
+  "count":7,"orientation":"landscape",
+  "goal":"切换轨道传递信号，避开红色碎片",
+  "control":"轻触发射，再次轻触切换内外轨道",
+  "decision":"提前变轨，或等信标通过后再变轨",
+  "win":"完成本段航线并保留至少一格护盾",
+  "lose":"飞船经过红色碎片时失去护盾，护盾耗尽即失败",
+  "tuning":[
+    {"key":"beacons","label":"信标数","base":5,"step":1,"min":4,"max":18},
+    {"key":"period","label":"间隔秒","decimal":true,"base":2.3,"step":-0.2,"min":0.9,"max":3},
+    {"key":"shields","label":"护盾","base":2,"min":1,"max":3}
+  ],
+  "probes":[{"requirement":0,"level":1,"taps":[[970,545],[970,545]],"expect":{"launched":true,"lane":1}}],
+  "loss":[[970,545]],"gaps":[]
+}

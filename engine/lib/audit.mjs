@@ -14,7 +14,8 @@
  * 退出码：0 pass / 1 fail / 2 incomplete（缺报告/证据）
  * ========================================================================= */
 import fs from 'node:fs';
-import { FIELDS } from './design.mjs';
+import { runtimeProgram } from './original.mjs';
+import { fieldsFor } from './design.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { hashString, mulberry32 } from './core-hash.mjs';
@@ -104,6 +105,24 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
     add('A1-identity', bad.length === 0, bad.length ? '身份字段不一致：' + bad.map(([k, a, b]) => `${k}: spec=${a} content=${b}`).join('；') : 'gameId/title/runtime/orientation/theme 一致');
   }
 
+  if (content.genre==='original'||spec?.gameplay?.genre==='original') {
+    const proof=p.report?.stats?.original;
+    const body=JSON.stringify(content.original);
+    const ok=!!body && body===JSON.stringify(runtimeProgram(spec?.gameplay?.original)) && proof?.sha256===sha(body) &&
+      proof.loss===true && proof.replayed===content.levels.length && proof.levels?.length===proof.replayed &&
+      proof.levels.every((r,i)=>r.id===i+1&&r.taps>0&&r.idle!=='won');
+    add('A14-original',ok,ok?'原创规则、逐关重放和失败路径一致':'原创程序或重放证据与规格不一致');
+    const probes=spec?.gameplay?.original?.probes || [];
+    if(ok&&probes.length) {
+      try{
+        const {proveOriginal}=await import('../rules/original.js');
+        const fresh=proveOriginal(content,{probes});
+        add('A16-behavior',JSON.stringify(fresh.assertions)===JSON.stringify(proof.assertions),'独立复跑 '+probes.length+' 条行为断言');
+      }catch(e){add('A16-behavior',false,e.message);}
+    }
+    const flow=p.report?.browser?.flow;
+    add('A15-input',p.report?.browser?.status==='unevaluated'?null:!!(flow?.original?.changed && flow?.events?.some(a=>a.label==='original')),'原创规则首个触摸操作与状态变化');
+  }
   /* A2 关卡对账（按规格原始表逐项比对内容） */
   if (spec && spec.levels && Array.isArray(spec.levels.table)) {
     const rows = spec.levels.table;
@@ -117,7 +136,7 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
       if (!c) { problems.push('内容缺关卡 #' + r.id); continue; }
       if (p.engine === 'html') {
         if (r.name !== c.name) problems.push('#'+r.id+' 关卡名称与规格不符');
-        for (const key of [...Object.keys(FIELDS[content.genre] || {}),'boss']) {
+        for (const key of [...Object.keys(fieldsFor(content.genre,content.original) || {}),'boss']) {
           const value = key==='waveCount' ? c.waves?.length : c[key];
           if (r[key]!=null && r[key]!==value) problems.push('#'+r.id+' '+key+' 与规格不符');
         }

@@ -183,6 +183,8 @@ async function fixCases() {
 
   // 3.35 独立审计负向：篡改内容/产物/截图/门禁/清单/桩，审计必须抓到
   {
+    const original=await runNode(path.join(ENGINE,'tools','original-test.mjs'),[]);
+    record('fix.original','fix','原创规则、隔离执行、输入重放与模型修复',original);
     const native = await runNode(path.join(ENGINE,'tools','native-js-test.mjs'),[]);
     record('fix.native-js','fix','native-js-test（生成、调参、事务、独立审计）',native);
     const plugin = await runNode(path.join(ENGINE,'tools','plugin-mock-test.mjs'),[]);

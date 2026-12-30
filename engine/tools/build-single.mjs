@@ -76,10 +76,10 @@ function analyze(rel) {
   let src = fs.readFileSync(abs, 'utf8');
   const imports = [];
   src = src.replace(/^import\s+([\s\S]*?)\s+from\s*['"]([^'"]+)['"]\s*;?/gm, (m, clause, spec) => {
-    imports.push({ clause: clause.trim(), spec }); return '__IMP__';
+    imports.push({ clause: clause.trim(), spec }); return '\u0000IMPORT\u0000';
   });
   src = src.replace(/^import\s*['"]([^'"]+)['"]\s*;?/gm, (m, spec) => {
-    imports.push({ clause: '', spec }); return '__IMP__';
+    imports.push({ clause: '', spec }); return '\u0000IMPORT\u0000';
   });
   if (/^\s*import\s/m.test(src)) throw new Error(`${rel} 仍有未处理的 import`);
   const exportsList = [];
@@ -107,7 +107,7 @@ function analyze(rel) {
 
 function transform(rel) {
   const m = modules.get(rel);
-  const chunks = m.src.split('__IMP__');
+  const chunks = m.src.split('\u0000IMPORT\u0000');
   const out = [chunks[0]];
   for (let i = 0; i < m.imports.length; i++) {
     const im = m.imports[i];
@@ -135,13 +135,14 @@ function transform(rel) {
   }
   const body = out.join('');
   const exp = m.exports.map((e) => (e.local === e.name ? e.local : `${e.name}: ${e.local}`)).join(', ');
-  return `__m[${JSON.stringify(rel)}] = (function(){\n${body}\nreturn { ${exp} };\n})();\n`;
+  const vm=rel==='js/vendor/quickjs.js';
+  return `__m[${JSON.stringify(rel)}] = ${vm?"await (async ":"("}function(){\n${body}\nreturn { ${exp} };\n})();\n`;
 }
 
 const result = { ok: false, project: ROOT, out: OUT, file: null, bytes: 0, kb: 0, modules: 0, sha256: null, external: 0, warnings: [] };
 try {
   analyze(ENTRY);
-  let bundle = `/* ${NAME} · 单文件构建（离线可玩） */\n(function(){\n"use strict";\nconst __m = Object.create(null);\n`;
+  let bundle = `/* ${NAME} · 单文件构建（离线可玩） */\n(${modules.has("js/vendor/quickjs.js")?"async ":""}function(){\n"use strict";\nconst __m = Object.create(null);\n`;
   for (const rel of order) bundle += transform(rel);
   bundle += '})();\n';
   // 语法自检（只编译不执行）

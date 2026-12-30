@@ -102,7 +102,7 @@ function boot() {
   game=frame.contentWindow.__game;
   frame.contentDocument.getElementById('boot')?.remove();
   original=structuredClone(game.content);
-  plan=designFor(original.genre,original.levels.length);
+  plan=designFor(original.genre,original.levels.length,original.original);
   $('title').textContent=original.title;
   $('decision').textContent='核心取舍 · '+plan.decision;
   $('metric').textContent=plan.playtestMetric;
@@ -115,5 +115,9 @@ function boot() {
   }
   select(1);
 }
+// A game with a WebAssembly runtime may become ready after the iframe load event.
 frame.addEventListener('load',boot);
+let frames=0;
+const poll=()=>{boot();if(!game&&frames++<600)requestAnimationFrame(poll);};
+requestAnimationFrame(poll);
 boot();

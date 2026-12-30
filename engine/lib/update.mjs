@@ -18,8 +18,8 @@ import { isDeepStrictEqual as same } from 'node:util';
 import { contentToJs } from './build.mjs';
 
 const MANIFEST_REL = path.join('delivery', 'generation-manifest.json');
-export const GENERATOR_VERSION = '3.0.0';
-export const TEMPLATE_VERSION = 'xiaobao-v3';
+export const GENERATOR_VERSION = '4.0.0';
+export const TEMPLATE_VERSION = 'xiaobao-v4';
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 export function hashFile(file) { try { return sha(fs.readFileSync(file)); } catch (e) { return null; } }
@@ -98,6 +98,7 @@ function classify(rel) {
 function managedFieldsOf(spec) {
   if (!spec) return [];
   const out = [];
+  if(spec.gameplay?.original)out.push({path:'content.original',source:'gameplay.original'});
   for (const r of (spec.gameplay && spec.gameplay.rules) || []) out.push({ path: 'content.rules.' + r.key, source: r.origin, requirementId: r.requirementId || null });
   for (const l of (spec.levels && spec.levels.table) || []) out.push({ path: 'content.levels[' + l.id + ']', source: l.source ? 'spec' : 'default' });
   return out;
