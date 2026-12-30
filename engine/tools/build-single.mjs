@@ -68,8 +68,8 @@ function parseNamed(text) {
 }
 
 function analyze(rel) {
-  if (modules.has(rel)) return;
   if (visiting.has(rel)) throw new Error(`检测到循环依赖：${rel}`);
+  if (modules.has(rel)) return;
   visiting.add(rel);
   const abs = path.join(ROOT, rel);
   if (!fs.existsSync(abs)) throw new Error(`缺少模块：${rel}`);
@@ -145,6 +145,7 @@ try {
   for (const rel of order) bundle += transform(rel);
   bundle += '})();\n';
   // 语法自检（只编译不执行）
+  bundle = bundle.replace(/<\/script/gi, m => '<\\/' + m.slice(2));
   new Function(bundle);
   if (/^\s*import\s/m.test(bundle) || /^\s*export\s/m.test(bundle)) throw new Error('打包结果仍残留 import/export');
 

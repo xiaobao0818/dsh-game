@@ -9,6 +9,8 @@
  * 失败保留日志、旧产物原位可回退；同一工程写操作互斥。
  * ========================================================================= */
 import fs from 'node:fs';
+import os from 'node:os';
+import { compileLevels, designFor, applyLevelPatch } from './design.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseBrief, explainPlan } from './brief.mjs';
@@ -24,61 +26,89 @@ import { checkGodot, buildGodot } from './godot-check.mjs';
 import { Run, acquireLock, runProcess, errorReceipt, BusyError, isDir, readLatestRun } from './run.mjs';
 import { buildSpecFromBrief, loadSpec, writeSpecArtifacts, validateSpec, specToPlan, buildTraceability } from './spec.mjs';
 import { importSources } from './sources.mjs';
-import { buildManifest, writeManifest, planUpdate, applyUpdate, renderPlan, readManifest, specHash } from './update.mjs';
+import { readContentSnapshot, buildManifest, writeManifest, planUpdate, applyUpdate, renderPlan, readManifest, specHash } from './update.mjs';
 import { writeAgentContract } from './contract.mjs';
 
 export const ENGINES = ['html', 'cocos', 'godot'];
-export const RUNTIMES = ['cocos-native', 'cocos-bridge', 'godot-gdscript'];
+export const RUNTIMES = ['html', 'cocos-native', 'cocos-bridge', 'godot-gdscript'];
 export const ENGINE_OPTIONS = [
-  { id: 'html', name: 'HTML5 / JavaScript', label: 'JS 单文件（推荐首选）', recommended: true, bestFor: '首版原型 · 实时预览 · 选区 AI 改 · 视频审片 · 最快迭代', how: '直接写代码 / Canvas 2D + WebAudio，单文件双击即玩' },
-  { id: 'cocos', name: 'Cocos Creator 3.8', label: 'Cocos Creator 3.8', recommended: false, bestFor: 'Web / Android / iOS / 鸿蒙 多端发行 · 原生工程 + Prefab', how: 'TS 组件 + 场景/Prefab + Cocos CLI 构建' },
-  { id: 'godot', name: 'Godot 4.8', label: 'Godot 4.8 · GDScript', recommended: false, bestFor: '开源原生管线 · 轻量 GDScript · 桌面/移动导出', how: 'project.godot + .tscn + GDScript 规则/视图 + headless 仿真' },
+  { id:'html', name:'小宝自研原生 JS', label:'自研原生 · 默认', recommended:true, bestFor:'从玩法开发到离线交付，覆盖 2D 和轻量 3D', how:'独立 ES 模块、Canvas 2D / WebGL、Web Audio，零运行依赖' },
+  { id:'godot', name:'Godot 4.8', label:'Godot · 复杂 3D 评估', recommended:false, bestFor:'需要模型、骨骼、物理世界的 3D 项目可定制接入', how:'现有自动生成器提供 merge / hook 的 GDScript 工程' },
+  { id:'cocos', name:'Cocos Creator 3.8', label:'Cocos · 复杂工程', recommended:false, bestFor:'重度组件与 Prefab 工作流、多场景原生发行', how:'TS 组件、场景、Prefab 或兼容桥接' },
 ];
-export const ENGINE_GENRE_SUPPORT = { godot: GODOT_SUPPORTED_GENRES, 'cocos-native': GODOT_SUPPORTED_GENRES };
-
-/* ------------------------------------------------------------------ 选型 */
-export function planGame(brief, opts = {}) {
-  const plan = parseBrief(brief, opts);
-  plan.reason = explainPlan(plan);
-  const mentionedGodot = /godot/i.test(String(brief || ''));
-  const mentionedCocos = /cocos|creator\s*3/i.test(String(brief || ''));
-  plan.engine = ENGINES.includes(opts.engine) ? opts.engine : (mentionedGodot ? 'godot' : (mentionedCocos ? 'cocos' : 'html'));
-  // 默认/首推：HTML5 JS（首版原型与实时预览最快）。Cocos-native 仍是 Cocos 的默认；Godot 固定 GDScript。
-  if (plan.engine === 'godot') plan.runtime = opts.runtime === 'godot-gdscript' || !opts.runtime ? 'godot-gdscript' : 'godot-gdscript';
-  else if (plan.engine === 'cocos') plan.runtime = (opts.runtime === 'cocos-bridge' ? 'cocos-bridge' : (plan.meta.native === false ? 'cocos-bridge' : 'cocos-native'));
-  else plan.runtime = null;
-  plan.scope = plan.levelCount <= 10 ? 'minimal' : plan.levelCount <= 30 ? 'standard' : 'full';
-  plan.reason.engine = plan.engine;
-  plan.reason.engineOptions = ENGINE_OPTIONS.map((e) => ({ id: e.id, name: e.name, recommended: !!e.recommended, bestFor: e.bestFor }));
-  plan.reason.recommendedEngine = 'html';
-  plan.dimension = plan.meta.dimension || '2d';
-  plan.renderer = plan.meta.renderer || 'canvas2d';
-  plan.reason.dimension = plan.dimension;
-  plan.reason.renderer = plan.renderer;
-  if (plan.meta.htmlOnly) plan.reason.htmlOnly = true;
-  if (plan.meta.htmlOnly && plan.engine !== 'html') plan.reason.htmlOnlyNote = `「${plan.meta.name}」是 v2.5 的${plan.dimension === '3d' ? ' WebGL 3D ' : '新 2D '}基因，目前只支持 HTML5 直接开发（推荐 · engine=html）；Cocos / Godot 的适配在路线图中。`;
-  if (plan.runtime) plan.reason.runtime = plan.runtime;
-  plan.reason.scope = plan.scope;
-  if (plan.engine === 'godot' && !GODOT_SUPPORTED_GENRES.includes(plan.genre)) {
-    plan.reason.godotGenreSupported = false;
-    plan.reason.godotGenreNote = 'Godot 原生运行时当前支持 ' + GODOT_SUPPORTED_GENRES.join(' / ') + '；建议先用 html 做 JS 原型（推荐），或改为 cocos。';
-  } else if (plan.engine === 'godot') {
-    plan.reason.godotGenreSupported = true;
+export const ENGINE_GENRE_SUPPORT = {
+  html: Object.keys(GENRE_META), godot: GODOT_SUPPORTED_GENRES, 'godot-gdscript': GODOT_SUPPORTED_GENRES,
+  'cocos-native':['merge','hook'], 'cocos-bridge':['horde','merge','sort','survivor','hook','idle'],
+};
+function route(plan, engine, runtime) {
+  const text = plan.brief;
+  const positive = text.replace(/(?:不要|不用|不使用|无需|排除|禁止|不选|不依赖|without|no\s+)\s*(?:用|使用)?\s*(?:godot|cocos|creator)(?:\s*(?:[、和或/]|以及)\s*(?:godot|cocos|creator))*/gi,'');
+  const explicit = /自研|原生\s*(?:js|javascript)|html5?/i.test(positive) ? 'html'
+    : /godot/i.test(positive) ? 'godot' : /cocos|creator\s*3/i.test(positive) ? 'cocos' : null;
+  const is3d = plan.meta.dimension === '3d' || /3d|三维/i.test(text);
+  const complex3d = is3d && /骨骼|模型|物理世界|开放世界|寻路|三维场景|地形|PBR|glTF|碰撞体/i.test(text);
+  const heavy = /prefab|预制体|多场景|多端原生|复杂组件|原生发行/i.test(text);
+  const preferred = complex3d ? 'godot' : heavy ? 'cocos' : 'html';
+  const runtimeEngine = runtime?.startsWith('godot-') ? 'godot' : runtime?.startsWith('cocos-') ? 'cocos' : runtime;
+  plan.engine = (['native','js','xiaobao'].includes(engine) ? 'html' : engine) || runtimeEngine || explicit || 'html';
+  if (!ENGINES.includes(plan.engine) || (runtime && (!RUNTIMES.includes(runtime) || runtimeEngine !== plan.engine))) {
+    throw Object.assign(new Error('引擎和运行时不匹配 ' + plan.engine + ' / ' + runtime),{code:'E_RUNTIME'});
   }
+  plan.runtime = runtime || (plan.engine === 'godot' ? 'godot-gdscript' : plan.engine === 'html' ? 'html'
+    : ENGINE_GENRE_SUPPORT['cocos-native'].includes(plan.genre) || heavy ? 'cocos-native' : 'cocos-bridge');
+  plan.dimension = is3d ? '3d' : '2d';
+  plan.renderer = plan.engine === 'html' ? plan.meta.renderer || 'canvas2d' : plan.runtime;
+  plan.scope = plan.levelCount <= 10 ? 'minimal' : plan.levelCount <= 30 ? 'standard' : 'full';
+  const supported = ENGINE_GENRE_SUPPORT[plan.runtime].includes(plan.genre) && plan.matched !== false;
+  const rationale = complex3d ? '涉及模型或三维世界，需要单独实现 Godot 场景与交互' : heavy ? '复杂编辑器工作流可评估 Cocos 组件、资源与发行管线' : '自研原生 JS 可独立运行、调试和离线发布';
+  const gaps = [];
+  if (!supported) gaps.push(plan.matched === false ? '描述未匹配内置玩法，请指定接近的 genre 作为定制基底或新增规则模块' : '当前 ' + plan.runtime + ' 无 ' + plan.genre + ' 自动生成器');
+  if (complex3d || (is3d && plan.meta.dimension !== '3d')) gaps.push('3D 模型、物理世界和场景需定制开发');
+  if (heavy && plan.engine !== 'cocos') gaps.push('编辑器专用组件及原生发行需额外接入');
+  plan.design = plan.matched === false ? null : designFor(plan.genre,plan.levelCount);
+  plan.reason = { ...plan.reason, engine:plan.engine, runtime:plan.runtime, recommendedEngine: preferred,
+    engineOptions:ENGINE_OPTIONS.map(e => ({...e,recommended:e.id === preferred})),
+    scope: plan.scope, dimension:plan.dimension, renderer:plan.renderer,
+    architecture:plan.engine === 'html' ? 'xiaobao-native' : plan.runtime,
+    supported, rationale, gaps, design:plan.engine === 'html' ? plan.design : null };
+  if (plan.matched === false) Object.assign(plan.reason,{genre:null,genreReason:'需定制玩法',title:null,
+    implementation:['按资料列出玩家操作、状态、资源、胜负、存档与失败恢复','单独开发 js/rules 下的规则模块和内容生成器，保留自研运行时','补充逐关可达性测试、无操作反例和玩家触控流程，逐条核对资料']});
   return plan;
 }
 
-/** 由已确认规格得到生成计划（规格优先于一句话） */
+export function planGame(brief, opts = {}) {
+  const plan = parseBrief(brief,opts);
+  plan.reason = explainPlan(plan);
+  return route(plan, opts.engine, opts.runtime);
+}
 export function planFromSpec(spec, opts = {}) {
   const plan = specToPlan(spec, opts);
-  plan.reason = { ...(plan.reason || {}), spec: spec.gameId, specVersion: spec.schemaVersion };
+  plan.reason = { ...plan.reason, spec:spec.gameId, specVersion:spec.schemaVersion };
+  route(plan,plan.engine,plan.runtime);
+  plan.reason.gaps = [...new Set([...plan.reason.gaps,...(spec.designGaps || [])])];
   return plan;
 }
+function requireSupport(plan) {
+  if (!plan.reason.supported) throw Object.assign(new Error(plan.reason.gaps.join('。')), {
+    code:plan.matched === false ? 'E_CUSTOM_GAME' : 'E_ENGINE_GENRE'
+  });
+}
+function sourcePlan(sources, brief, opts) {
+  const text = sourcesTextOf({items:sources.items.filter(i => !['csv','brief','image'].includes(i.kind))});
+  const primary = brief || sources.brief;
+  const h1 = text.match(/^#\s+(.+)$/m)?.[1];
+  const plan = planGame([primary,text.slice(0,6000)].filter(Boolean).join('\n'), { ...opts,title:opts.title || h1?.trim() });
+  requireSupport(plan);
+  const spec = buildSpecFromBrief({plan,sources,brief:primary});
+  const validation = validateSpec(spec);
+  if (opts.levels && Number(opts.levels) !== spec.levels.table.length) throw new Error('关卡表行数与指定的关卡数不一致');
+  return {spec,plan:planFromSpec(spec),validation};
+}
 
-function buildContent(plan, builder, override = {}) {
+function buildContent(plan, builder) {
   const content = builder.buildContent({
     theme: plan.theme, title: plan.title, subtitle: plan.subtitle, tagline: plan.tagline,
-    levelCount: plan.levelCount, seed: plan.seed, brief: plan.brief, ...override,
+    levelCount: plan.levelCount, seed: plan.seed, brief: plan.brief,
   });
   content.title = content.title || plan.title;
   content.theme = content.theme || plan.theme;
@@ -111,29 +141,31 @@ function summarizeChecks(report) {
   };
 }
 
-function publishHtml(run, built, reportPath) {
-  const entries = [{ from: built.file, to: path.join(run.dir, 'dist', path.basename(built.file)), type: 'file' }];
-  const done = run.publish(entries);
-  // 报告 / 截图：发布到工程根（本次报告；旧值在 delivery/archive 里有归档）
-  if (fs.existsSync(reportPath)) {
-    const to = path.join(run.dir, 'check-report.json');
-    fs.copyFileSync(reportPath, to + '.next');
-    fs.renameSync(to + '.next', to);
-  }
-  const shots = path.join(path.dirname(reportPath), 'shots');
+function publishHtml(run, built, reportPath, report) {
+  const destination = path.join(run.dir,'dist',path.basename(built.file));
+  const entries = [{from:built.file,to:destination}];
+  const shots = path.join(path.dirname(reportPath),'shots');
   if (isDir(shots)) {
-    const dest = path.join(run.dir, 'shots');
-    fs.mkdirSync(dest, { recursive: true });
-    for (const f of fs.readdirSync(shots)) fs.copyFileSync(path.join(shots, f), path.join(dest, f));
+    for (const f of fs.readdirSync(shots)) {
+      const copy = path.join(run.staging,'shot-'+f);
+      fs.copyFileSync(path.join(shots,f),copy);
+      entries.push({from:copy,to:path.join(run.dir,'shots',f)});
+    }
   }
-  return done[0];
+  report.stats.singlefile.file = run.rel(destination);
+  report.evidence = {runId:run.id,runDir:run.rel(run.root),publishedAt:new Date().toISOString()};
+  const copy = path.join(run.staging,'check-report.json');
+  fs.writeFileSync(copy,JSON.stringify(report,null,2)+'\n');
+  entries.push({from:copy,to:path.join(run.dir,'check-report.json')});
+  return run.publish(entries)[0];
 }
 
 /* ------------------------------------------------------------------ forge */
 export async function forge(opts) {
-  const { brief, dir, genre, theme, levels, title, seed, engine, check = true, overwrite = false, browser = true, specPath = '', orientation, runtime } = opts || {};
+  const { brief, files = [], dir, genre, theme, levels, title, seed, engine, check = true, overwrite = false, browser = true, specPath = '', orientation, runtime } = opts || {};
   if (!dir) return errorReceipt(Object.assign(new Error('缺少 dir（生成目录，建议绝对路径）'), { code: 'E_ARG' }));
-  if (!brief && !specPath) return errorReceipt(Object.assign(new Error('缺少 brief（一句话玩法描述）或 spec（规格文件）'), { code: 'E_ARG' }));
+  if (specPath && files.length) return errorReceipt(Object.assign(new Error('spec 与 files 不能同时提供'),{code:'E_ARG'}));
+  if (!String(brief || '').trim() && !specPath && !files.length) return errorReceipt(Object.assign(new Error('缺少 brief（一句话玩法描述）或 spec（规格文件）'), { code: 'E_ARG' }));
   const target = path.resolve(dir);
   if (fs.existsSync(target) && isDir(target) && fs.readdirSync(target).filter((f) => f !== '.DS_Store').length > 0 && !overwrite) {
     return errorReceipt(Object.assign(new Error(`目录已存在且非空：${target}（如确认覆盖请传 overwrite=true）`), { code: 'E_DIR_NOT_EMPTY' }));
@@ -158,12 +190,34 @@ export async function forge(opts) {
         fs.writeFileSync(path.join(run.root, 'receipt.json'), JSON.stringify({ ...receipt, ok: false, error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors }, delivery: deliveryOf('fail', v.errors) }, null, 2));
         return { ...receipt, ok: false, error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors }, delivery: deliveryOf('fail', v.errors) };
       }
+      if ((genre && genre!==loaded.gameplay.genre) || (levels!=null && Number(levels)!==loaded.levels.table.length)) {
+        throw Object.assign(new Error('玩法或关卡数量与规格冲突，请先修改规格'),{code:'E_SPEC_CONFLICT'});
+      }
+      parseBrief(loaded.brief,{genre,theme,levels,seed,orientation});
       spec = loaded;
-      plan = planFromSpec(spec, { genre, theme, levels, title, seed, engine, runtime, orientation });
+      plan = planFromSpec(spec,{genre,theme,levels,title,seed,engine,runtime,orientation});
+      Object.assign(spec,{title:plan.title,seed:plan.seed,engine:plan.engine,runtime:plan.runtime,orientation:plan.orientation,
+        designResolution:plan.portrait ? {width:720,height:1280} : {width:1280,height:720}});
+      spec.gameplay.theme=plan.theme.id;
+      const effective = validateSpec(spec);
+      if (!effective.ok) throw Object.assign(new Error(JSON.stringify(effective.errors)),{code:'E_SPEC_INVALID'});
       receipt.spec = { gameId: spec.gameId, schemaVersion: spec.schemaVersion, path: path.relative(target, path.resolve(specPath)) || specPath };
     } else {
-      plan = planGame(brief, { genre, theme, levels, title, seed, engine, runtime, orientation });
+      const options = {genre,theme,levels,title,seed,engine,runtime,orientation};
+      if (!files.length) plan = planGame(brief,options);
+      if (files.length || plan.engine === 'html') {
+        if (plan) { receipt.plan = plan.reason; requireSupport(plan); }
+        const sources = importSources({dir:target,files,brief,runId:run.id});
+        receipt.sourceWarnings = [...sources.warnings,...sources.summary.failed,...sources.summary.harnessRequired];
+        if (sources.warnings.length || sources.summary.failed.length) throw Object.assign(new Error('资料导入失败 ' + JSON.stringify(receipt.sourceWarnings)),{code:'E_SOURCE'});
+        const result = sourcePlan(sources,brief,options);
+        if (!result.validation.ok) throw Object.assign(new Error(JSON.stringify(result.validation.errors)),{code:'E_SPEC_INVALID'});
+        ({plan,spec} = result);
+        receipt.spec = {gameId:spec.gameId,schemaVersion:spec.schemaVersion,path:'design/game-spec.json'};
+      }
     }
+    receipt.plan = plan.reason;
+    requireSupport(plan);
     run.engine = plan.engine;
     receipt.engine = plan.engine; receipt.runtime = plan.runtime;
 
@@ -176,21 +230,12 @@ export async function forge(opts) {
     }
 
     const native = (plan.engine === 'cocos' && plan.runtime === 'cocos-native') || plan.engine === 'godot';
-    if (plan.meta && plan.meta.htmlOnly && plan.engine !== 'html') {
-      const err = { code: 'E_ENGINE_GENRE', message: `「${plan.meta.name}」是 v2.5 的${plan.dimension === '3d' ? ' WebGL 3D ' : '新 2D '}基因，目前只支持 HTML5 直接开发（推荐 · engine=html）。Cocos / Godot 的原生适配还在路线图中：请改用 engine=html；如果你要的是原生工程，请选 merge / hook 基因（Godot 4.8 / Cocos 3.8 支持）。` };
-      run.finish('fail', { error: err });
-      receipt.ok = false; receipt.error = err; receipt.delivery = deliveryOf('fail', [err]);
-      return { ...receipt, ...err, delivery: receipt.delivery };
+    content = native ? buildNativeContent({plan,spec,genre:plan.genre}) : buildContent(plan,builder);
+    if (plan.engine === 'html' && spec) {
+      receipt.mapping = compileLevels(content,spec);
+      plan.reason.unmapped = receipt.mapping.unmapped;
+      plan.reason.pendingSources = (spec.sources || []).filter(s=>['failed','harness-required'].includes(s.status)).map(s=>s.srcId);
     }
-    if (plan.engine === 'godot' && !GODOT_SUPPORTED_GENRES.includes(plan.genre)) {
-      const err = { code: 'E_ENGINE_GENRE', message: `Godot 4.8 原生运行时当前支持 ${GODOT_SUPPORTED_GENRES.join(' / ')}（实际基因：${plan.genre}）。请选择 engine=html 先做 JS 原型（推荐），或 engine=cocos；Godot 支持正在扩展。` };
-      run.finish('fail', { error: err });
-      receipt.ok = false; receipt.error = err; receipt.delivery = deliveryOf('fail', [err]);
-      return { ...receipt, ...err, delivery: receipt.delivery };
-    }
-    content = native
-      ? buildNativeContent({ plan, spec, genre: plan.genre })
-      : buildContent(plan, builder, spec ? specToContentOverride(spec, plan) : {});
     Object.assign(receipt, {
       ok: true, dir: target, title: content.title, genre: plan.genre, genreName: plan.meta.name,
       theme: plan.theme.id, themeName: plan.theme.name, levels: content.levels.length,
@@ -281,7 +326,7 @@ export async function forge(opts) {
       const chk = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'check.mjs'), ...args], { cwd: target, timeout: 600000, logFile: path.join(run.logDir, 'check.log') });
       let report = null;
       try { report = JSON.parse(fs.readFileSync(stagedReport, 'utf8')); } catch (e) { report = null; }
-      if (!report) {
+      if (!report || report.runId !== run.id || chk.code !== report.exitCode) {
         const err = { code: 'E_CHECK_NO_REPORT', message: '本次自检没有产出报告（exit ' + chk.code + '）：' + ((chk.stderr || chk.stdout) || '').slice(-800) };
         receipt.ok = false; receipt.error = err;
         receipt.delivery = deliveryOf('fail', [err]);
@@ -290,12 +335,13 @@ export async function forge(opts) {
       receipt.checks = summarizeChecks(report);
       receipt.delivery = report.delivery;
       receipt.ok = report.ok;
+      receipt.traceability = writeTraceabilityEvidence(target,spec,report,run.id);
       const built = report.stats && report.stats.singlefile && report.stats.singlefile.file
         ? { file: path.join(stagedDist, path.basename(report.stats.singlefile.file)), bytes: report.stats.singlefile.bytes }
         : null;
       if (report.delivery.status !== 'fail' && built && fs.existsSync(built.file)) {
         receipt.stats = { singlefile: report.stats.singlefile, sim: report.stats.sim && { wins: report.stats.sim.wins, total: report.stats.sim.total }, browser: report.stats.browser };
-        receipt.singleFile = publishHtml(run, built, stagedReport).path;
+        receipt.singleFile = publishHtml(run, built, stagedReport,report).path;
         receipt.singleFileKB = report.stats.singlefile.kb;
       } else if (built) {
         receipt.singleFile = path.relative(target, built.file);
@@ -315,7 +361,7 @@ export async function forge(opts) {
       const published = run.publish([{ from: parsed.file, to: path.join(target, 'dist', path.basename(parsed.file)), type: 'file' }]);
       receipt.singleFile = published[0].path;
       receipt.singleFileKB = parsed.kb;
-      receipt.build = { ok: true, file: parsed.file, kb: parsed.kb, bytes: parsed.bytes };
+      receipt.build = { ok: true, file: receipt.singleFile, kb: parsed.kb, bytes: parsed.bytes };
       receipt.delivery = deliveryOf('incomplete', [], ['check']);
     }
     receipt.production = writeStudio(target, content, plan, 'html', receipt.checks, run);
@@ -340,10 +386,6 @@ function sourcesTextOf(sources) {
   return sources.items.map((it) => (it.extraction && it.extraction.blocks ? it.extraction.blocks.map((b) => b.text).join('\n') : '')).join('\n');
 }
 
-/** HTML 档从规格生成时的内容覆盖（原生档走 buildNativeContent，不需要这里） */
-function specToContentOverride(spec, plan) {
-  return {};
-}
 
 function finishForge(run, receipt, ok, failures, delivery) {
   receipt.delivery = delivery || deliveryOf('incomplete');
@@ -367,8 +409,11 @@ function writeTraceabilityEvidence(target, spec, report, runId) {
     const kindToCheck = { sim: 'sim', browser: 'browser', build: 'build', spec: 'data', perf: 'browser', manual: 'manual' };
     const evidence = {};
     for (const t of spec.tests || []) {
-      const cn = kindToCheck[t.kind] || 'browser';
-      const c = checkByName[cn] || (cn === 'browser' && (checkByName['runtime-sim'] || checkByName['flow']));
+      const cn = spec.runtime==='html' && t.kind==='build' ? 'singlefile' : kindToCheck[t.kind] || 'browser';
+      const req = spec.requirements.find(r=>r.id===t.requirementId);
+      // A generic run cannot verify a custom requirement from a designer.
+      const external = req?.custom || req?.source?.locator?.kind === 'table-row' || req?.id?.startsWith('R-');
+      const c = external || t.kind==='manual' ? null : checkByName[cn];
       evidence[t.id] = c ? { status: c.status, check: c.name, runId, evidence: c.msg || 'measured' } : { status: 'unevaluated', check: null, runId };
     }
     const doc = buildTraceability(spec, { runId, evidence });
@@ -410,7 +455,7 @@ export function projectEngine(dir) {
 export function projectRuntime(dir) {
   try {
     const g = JSON.parse(fs.readFileSync(path.join(dir, 'game.json'), 'utf8'));
-    return g.runtime || (g.engine === 'cocos' ? 'cocos-bridge' : null);
+    return g.runtime || (g.engine === 'cocos' ? 'cocos-bridge' : g.engine === 'godot' ? 'godot-gdscript' : 'html');
   } catch (e) { return null; }
 }
 
@@ -464,18 +509,23 @@ export async function rebuild(dir) {
       replaced: run.replaced, run: { id: rec.runId, status: rec.status },
     };
   } catch (e) {
-    return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) };
+    const result = errorReceipt(e); run.finish('fail',result);
+    return {...result,runId:run.id,runDir:run.rel(run.root)};
   } finally {
     try { lock && lock.release(); } catch (e) { /* ignore */ }
   }
 }
 
 /* ------------------------------------------------------------------ check */
-export async function checkProject(dir, { browser = true } = {}) {
+export async function checkProject(dir, opts = {}) {
+  return checkLocked(dir,opts.browser !== false,false);
+}
+
+async function checkLocked(dir,browser,alreadyLocked) {
   const target = path.resolve(dir);
   if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
   let lock;
-  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
+  try { if (!alreadyLocked) lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
   const engine = projectEngine(target);
   const runtime = projectRuntime(target);
   const run = new Run({ dir: target, command: 'check', engine });
@@ -501,28 +551,13 @@ export async function checkProject(dir, { browser = true } = {}) {
       if (!browser) args.push('--no-browser');
       const chk = await runProcess(process.execPath, [path.join(ENGINE_DIR(), 'tools', 'check.mjs'), ...args], { cwd: target, timeout: 600000, logFile: path.join(run.logDir, 'check.log') });
       try { report = JSON.parse(fs.readFileSync(stagedReport, 'utf8')); } catch (e) { report = null; }
-      if (!report) {
+      if (!report || report.runId !== run.id || chk.code !== report.exitCode) {
         const rec = run.finish('fail', { error: { code: 'E_CHECK_NO_REPORT', message: '自检没有产出报告（exit ' + chk.code + '）' } });
         return { ...errorReceipt({ code: 'E_CHECK_NO_REPORT', message: '自检没有产出报告（exit ' + chk.code + '）：' + ((chk.stderr || chk.stdout) || '').slice(-800) }), runId: run.id, runDir: run.rel(run.root), run: { id: rec.runId, status: rec.status } };
       }
       if (report.delivery.status !== 'fail') {
-        const sf = report.stats && report.stats.singlefile;
-        if (sf && sf.file) {
-          const staged = path.join(stagedDist, path.basename(sf.file));
-          if (fs.existsSync(staged)) run.publish([{ from: staged, to: path.join(target, 'dist', path.basename(sf.file)), type: 'file' }]);
-          const shots = path.join(path.dirname(stagedReport), 'shots');
-          if (isDir(shots)) {
-            for (const f of fs.readdirSync(shots)) { fs.copyFileSync(path.join(shots, f), path.join(target, 'shots', f)); }
-          }
-        }
-        run.publish([{ from: stagedReport, to: path.join(target, 'check-report.json'), type: 'file' }]);
-        // 报告里记录本次发布路径
-        try {
-          const published = JSON.parse(fs.readFileSync(path.join(target, 'check-report.json'), 'utf8'));
-          published.evidence = { runId: run.id, runDir: run.rel(run.root), publishedAt: new Date().toISOString() };
-          fs.writeFileSync(path.join(target, 'check-report.json'), JSON.stringify(published, null, 2) + '\n');
-          report = published;
-        } catch (e) { /* ignore */ }
+        const file = path.join(stagedDist,path.basename(report.stats.singlefile.file));
+        publishHtml(run,{file},stagedReport,report);
       }
     }
     // 有规格时把本次运行证据写回 traceability（需求 → 来源 → 测试 → 证据）
@@ -531,18 +566,7 @@ export async function checkProject(dir, { browser = true } = {}) {
       const specFile = path.join(target, 'design', 'game-spec.json');
       if (fs.existsSync(specFile) && report) {
         const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
-        const checkByName = Object.fromEntries((report.checks || []).map((c) => [c.name, c]));
-        const kindToCheck = { sim: 'sim', browser: 'browser', build: 'build', spec: 'data', perf: 'browser', manual: 'manual' };
-        const evidence = {};
-        for (const t of spec.tests || []) {
-          const cn = kindToCheck[t.kind] || 'browser';
-          const c = checkByName[cn] || (cn === 'browser' && checkByName['runtime-sim']);
-          evidence[t.id] = c ? { status: c.status, check: c.name, runId: run.id, evidence: c.msg || (c.info ? 'measured' : null) } : { status: 'unevaluated', check: null, runId: run.id };
-        }
-        const doc = buildTraceability(spec, { runId: run.id, evidence });
-        doc.evidenceSummary = { delivery: report.delivery, checks: (report.checks || []).map((c) => ({ name: c.name, status: c.status })) };
-        fs.writeFileSync(path.join(target, 'design', 'traceability.json'), JSON.stringify(doc, null, 2) + '\n');
-        traceability = { file: 'design/traceability.json', rows: doc.rows.length, mapped: Object.values(evidence).filter((e) => e.status === 'pass').length };
+        traceability = writeTraceabilityEvidence(target,spec,report,run.id);
       }
     } catch (e) { traceability = { error: String(e && e.message || e) }; }
 
@@ -563,7 +587,8 @@ export async function checkProject(dir, { browser = true } = {}) {
       latest: readLatestRun(target),
     };
   } catch (e) {
-    return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) };
+    const result = errorReceipt(e); run.finish('fail',result);
+    return {...result,runId:run.id,runDir:run.rel(run.root)};
   } finally {
     try { lock && lock.release(); } catch (e) { /* ignore */ }
   }
@@ -581,32 +606,51 @@ export async function updateProject({ dir, specPath = '', preview = false, check
   if (!isDir(target)) return errorReceipt(Object.assign(new Error('目录不存在：' + target), { code: 'E_NO_DIR' }));
   const runtime = projectRuntime(target);
   const engine = projectEngine(target);
-  if (runtime !== 'cocos-native') {
-    return errorReceipt(Object.assign(new Error('增量更新当前只支持 cocos-native 工程（实际：' + (runtime || engine) + '）'), { code: 'E_RUNTIME' }));
+  if (!['html','cocos-native'].includes(runtime)) {
+    return errorReceipt(Object.assign(new Error('增量更新支持自研 JS 和 cocos-native 工程（实际：' + (runtime || engine) + '）'), { code: 'E_RUNTIME' }));
   }
   const specFile = specPath ? path.resolve(specPath) : path.join(target, 'design', 'game-spec.json');
   if (!fs.existsSync(specFile)) return errorReceipt(Object.assign(new Error('缺少规格文件：' + specFile), { code: 'E_NO_SPEC' }));
-  const newSpec = loadSpec(specFile);
-  const v = validateSpec(newSpec);
-  if (!v.ok) return { ok: false, runId: null, delivery: deliveryOf('fail', v.errors), error: { code: 'E_SPEC_INVALID', message: '规格校验失败', issues: v.errors } };
-  const prev = readManifest(target);
-  if (!prev) return errorReceipt(Object.assign(new Error('工程没有 generation-manifest.json，无法增量更新；请先用 forge 生成一次'), { code: 'E_NO_MANIFEST' }));
-
-  let lock;
-  try { lock = acquireLock(target); } catch (e) { return errorReceipt(e); }
-  const run = new Run({ dir: target, command: 'update', engine: 'cocos' });
-  const receipt = receiptBase(run, 'update');
+  let lock, scratch, run, receipt;
   try {
-    const plan = planFromSpec(newSpec, {});
-    run.engine = 'cocos';
-    const content = buildNativeContent({ plan, spec: newSpec, genre: plan.genre });
-    const stagedDir = path.join(run.staging, 'project');
-    writeNativeProject({ dir: stagedDir, content, plan, ruleId: plan.genre, spec: newSpec });
-    syncCocosTools(stagedDir);
-    writeSpecArtifacts(stagedDir, newSpec);
-    // design/ 是输入来源：整体以新规格为准
-    const p = planUpdate({ dir: target, stagedDir, newSpec, runId: run.id });
-    for (const e of p.entries) if (e.kind === 'managed-design') e.action = 'overwrite';
+    if (!preview) lock = acquireLock(target);
+    let newSpec = loadSpec(specFile);
+    if (newSpec.kind==='xiaobao.levels.v1') {
+      const base = loadSpec(path.join(target,'design/game-spec.json'));
+      const previous = readManifest(target);
+      if (specHash(base)!==previous?.specHash) throw Object.assign(new Error('工作区规格已修改，请先应用手工规格，再重新载入编辑器'),{code:'E_LEVEL_PATCH'});
+      newSpec = applyLevelPatch(base,readContentSnapshot(target),newSpec,previous.contentSnapshot);
+    }
+    const v = validateSpec(newSpec);
+    if (!v.ok) return {ok:false,delivery:deliveryOf('fail',v.errors),error:{code:'E_SPEC_INVALID',message:'规格校验失败',issues:v.errors}};
+    const prev = readManifest(target);
+    if (!prev) throw Object.assign(new Error('工程没有 generation-manifest.json，无法增量更新'), {code:'E_NO_MANIFEST'});
+    const plan = planFromSpec(newSpec);
+    requireSupport(plan);
+    const meta = JSON.parse(fs.readFileSync(path.join(target,'game.json'),'utf8'));
+    if (plan.runtime !== runtime || plan.genre !== meta.genre) throw Object.assign(new Error('更换运行时或玩法需要另建工程'),{code:'E_MIGRATION'});
+    if (preview) scratch = fs.mkdtempSync(path.join(os.tmpdir(),'xiaobao-preview-'));
+    run = new Run({dir:scratch || target,command:'update',engine});
+    receipt = receiptBase(run,'update');
+    const stagedDir = path.join(run.staging,'project');
+    let content;
+    if (runtime === 'html') {
+      content = buildContent(plan,(await loadGenreBuilders())[plan.genre]);
+      receipt.mapping = compileLevels(content,newSpec);
+      plan.reason.unmapped = receipt.mapping.unmapped;
+      plan.reason.pendingSources = (newSpec.sources || []).filter(s=>['failed','harness-required'].includes(s.status)).map(s=>s.srcId);
+      writeProject({dir:stagedDir,content,plan,ruleId:plan.genre});
+      const gamePath = path.join(stagedDir,'game.json');
+      const game = JSON.parse(fs.readFileSync(gamePath,'utf8'));
+      game.createdAt = meta.createdAt;
+      fs.writeFileSync(gamePath,JSON.stringify(game,null,2)+'\n');
+    } else {
+      content = buildNativeContent({plan,spec:newSpec,genre:plan.genre});
+      writeNativeProject({dir:stagedDir,content,plan,ruleId:plan.genre,spec:newSpec});
+      syncCocosTools(stagedDir);
+    }
+    writeSpecArtifacts(stagedDir,newSpec);
+    const p = planUpdate({dir:target,stagedDir,newSpec,runId:run.id});
     const previewText = renderPlan(p);
     const previewFile = path.join(run.root, 'update-preview.md');
     fs.writeFileSync(previewFile, previewText);
@@ -615,23 +659,24 @@ export async function updateProject({ dir, specPath = '', preview = false, check
     receipt.contentFields = p.mergedContent ? p.mergedContent.fields.map((f) => f.path) : [];
     receipt.conflicts = p.conflicts;
     if (preview) {
+      delete receipt.diff.preview;
       const rec = run.finish('pass', { preview: receipt.diff });
-      return { ...receipt, ok: true, preview: receipt.diff, previewText, conflicts: p.conflicts, delivery: deliveryOf('incomplete', [], ['check']), run: { id: rec.runId, status: rec.status } };
+      return { ...receipt, runDir:null, dir:target, ok: true, preview: receipt.diff, previewText, conflicts: p.conflicts, delivery: deliveryOf('incomplete', [], ['check']), run: { id: rec.runId, status: rec.status } };
     }
     const applied = applyUpdate({ dir: target, stagedDir, plan: p, run });
-    // 规格与追溯：用新规格直接刷新（追溯证据稍后由 check 回填）
-    writeSpecArtifacts(target, newSpec);
+    if (applied.conflicts.length) {
+      const error = {code:'E_UPDATE_CONFLICT',message:'已输出候选，原工程与生成基线保持不变'};
+      run.finish('fail',{error,conflicts:applied.conflicts});
+      return {...receipt,...applied,ok:false,error,delivery:deliveryOf('fail',[error])};
+    }
     receipt.updated = applied.updated; receipt.added = applied.added; receipt.keptUser = applied.keptUser;
     receipt.candidates = applied.candidates; receipt.conflicts = applied.conflicts;
     receipt.manifest = applied.manifest;
     receipt.specHash = { before: prev.specHash, after: specHash(newSpec) };
     // 设计文档与门禁：整包刷新（含候选保护）
-    receipt.production = writeStudio(target, content, plan, 'cocos', null, run);
-    // 更新写操作已完成：先释放互斥锁，再做自检（自检自己会加锁）
-    try { lock && lock.release(); } catch (e) { /* ignore */ }
-    lock = null;
+    receipt.production = writeStudio(target,p.mergedContent?.content || content,plan,engine,null,run);
     if (check) {
-      const chk = await checkProject(target, { browser });
+      const chk = await checkLocked(target,browser,true);
       receipt.checks = chk.report ? summarizeChecks(chk.report) : null;
       receipt.delivery = chk.delivery;
       receipt.ok = chk.ok;
@@ -644,10 +689,13 @@ export async function updateProject({ dir, specPath = '', preview = false, check
     receipt.ok = true;
     return { ...receipt, run: { id: rec.runId, status: rec.status } };
   } catch (e) {
-    const rec = errorReceipt(e, { runId: run.id, runDir: run.rel(run.root) });
-    run.finish('fail', rec);
-    return { ...receipt, ...rec };
-  } finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
+    const rec = errorReceipt(e,run ? {runId:run.id,runDir:run.rel(run.root)} : {});
+    run?.finish('fail',rec);
+    return {...receipt,...rec};
+  } finally {
+    lock?.release();
+    if (scratch) fs.rmSync(scratch,{recursive:true,force:true});
+  }
 }
 
 /* ------------------------------------------------------------------ docs */
@@ -672,7 +720,8 @@ export async function docsProject(dir) {
       run: { id: rec.runId, status: rec.status },
     };
   } catch (e) {
-    return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) };
+    const result = errorReceipt(e); run.finish('fail',result);
+    return {...result,runId:run.id,runDir:run.rel(run.root)};
   } finally {
     try { lock && lock.release(); } catch (e) { /* ignore */ }
   }
@@ -695,7 +744,7 @@ export async function importProjectSources({ dir, files = [], brief = '', notes 
       warnings: sources.warnings, delivery: deliveryOf('incomplete', [], ['spec']),
       run: { id: rec.runId, status: rec.status },
     };
-  } catch (e) { return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) }; }
+  } catch (e) { const rec = errorReceipt(e); run.finish('fail',rec); return { ...rec, runId: run.id, runDir: run.rel(run.root) }; }
   finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
 }
 
@@ -707,19 +756,21 @@ export async function buildSpec({ dir, brief = '', files = [], engine, runtime, 
   const run = new Run({ dir: target, command: 'plan', engine: engine === 'cocos' ? 'cocos' : 'html' });
   try {
     let sources = null;
-    if (fromSources) {
+    if (fromSources && !files.length) {
       const sf = path.join(target, 'design', 'sources.json');
       if (fs.existsSync(sf)) { try { sources = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch (e) { sources = null; } }
     }
     if (!sources && (files.length || brief)) sources = importSources({ dir: target, files, brief, notes: '', runId: run.id });
-    // 从资料正文推断方向/标题/玩法关键词（资料优先于默认值；显式参数仍然最高）
-    const sourceText = sourcesTextOf(sources);
-    const h1 = (sourceText.match(/^#\s+(.+)$/m) || [])[1];
-    const planBrief = [brief || (sources && sources.brief) || '做一个塔防', sourceText.slice(0, 6000)].filter(Boolean).join('\n');
-    const plan = planGame(planBrief, { genre, theme, levels, title: title || (h1 ? h1.trim() : undefined), seed, engine, runtime, orientation });
-    const spec = buildSpecFromBrief({ plan, sources, brief: brief || (sources && sources.brief) || '' });
-    const written = writeSpecArtifacts(target, spec, { alsoSpec: true });
-    const validation = validateSpec(spec);
+    if (!sources) throw new Error('缺少资料或简介');
+    if (sources.warnings?.length || sources.summary?.failed?.length) throw new Error('资料未成功导入，请查看 design/sources.json');
+    if (brief && sources.brief !== brief) {
+      const existing = sources.items.find(i=>i.kind==='brief');
+      const {createHash} = await import('node:crypto');
+      const item = {id:existing?.id || 'SRC-BRIEF',kind:'brief',title:'一句话需求',path:null,bytes:Buffer.byteLength(brief),sha256:createHash('sha256').update(brief).digest('hex'),extraction:{status:'ok',blocks:[{locator:{kind:'user-input',field:'brief'},text:brief}]}};
+      sources = {...sources,brief,items:[item,...sources.items.filter(i=>i!==existing)]};
+    }
+    const {spec, plan, validation} = sourcePlan(sources,brief,{genre,theme,levels,title,seed,engine,runtime,orientation});
+    const written = validation.ok ? writeSpecArtifacts(target,spec,{alsoSpec:true}) : null;
     const rec = run.finish(validation.ok ? 'pass' : 'fail', { spec: { gameId: spec.gameId, errors: validation.errors.length } });
     return {
       ok: validation.ok, runId: run.id, runDir: run.rel(run.root), dir: target, plan: plan.reason,
@@ -727,7 +778,7 @@ export async function buildSpec({ dir, brief = '', files = [], engine, runtime, 
       validation, artifacts: written, delivery: deliveryOf(validation.ok ? 'incomplete' : 'fail', validation.errors, ['forge']),
       run: { id: rec.runId, status: rec.status },
     };
-  } catch (e) { return { ...errorReceipt(e), runId: run.id, runDir: run.rel(run.root) }; }
+  } catch (e) { const rec = errorReceipt(e); run.finish('fail',rec); return { ...rec, runId: run.id, runDir: run.rel(run.root) }; }
   finally { try { lock && lock.release(); } catch (e) { /* ignore */ } }
 }
 

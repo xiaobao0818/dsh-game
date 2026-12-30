@@ -14,11 +14,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { newRunId, runProcess, readLatestRun } from './run.mjs';
+import { isDeepStrictEqual as same } from 'node:util';
+import { contentToJs } from './build.mjs';
 
 const MANIFEST_REL = path.join('delivery', 'generation-manifest.json');
-export const GENERATOR_VERSION = '2.0.0';
-export const TEMPLATE_VERSION = 'native-cocos-3.8.8-v2';
+export const GENERATOR_VERSION = '3.0.0';
+export const TEMPLATE_VERSION = 'xiaobao-v3';
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 export function hashFile(file) { try { return sha(fs.readFileSync(file)); } catch (e) { return null; } }
@@ -39,7 +40,7 @@ export function specHash(spec) {
 function walkFiles(root, rel = '', out = []) {
   if (!fs.existsSync(root)) return out;
   for (const e of fs.readdirSync(root, { withFileTypes: true })) {
-    if (['library', 'temp', 'build', 'local', 'profiles', 'node_modules', 'delivery', 'shots', '.git'].includes(e.name)) continue;
+    if (['library', '.dsh-run.lock','dist', 'check-report.json', 'temp', 'build', 'local', 'profiles', 'node_modules', 'delivery', 'shots', '.git'].includes(e.name)) continue;
     const r = rel ? rel + '/' + e.name : e.name;
     const abs = path.join(root, e.name);
     if (e.isDirectory()) walkFiles(abs, r, out);
@@ -79,6 +80,8 @@ function stripForManifest(spec) {
 }
 
 function classify(rel) {
+  if (rel === 'js/content.js') return 'generated-content';
+  if (rel.startsWith('js/')) return 'generated-script';
   if (rel === 'game.json') return 'generated-meta';
   if (rel === 'assets/scripts/game/content.ts') return 'generated-content';
   if (rel === 'assets/scenes/Main.scene' || /^assets\/prefabs\//.test(rel)) return 'generated-scene';
@@ -111,14 +114,20 @@ export function writeManifest(dir, manifest) {
 
 /* ------------------------------ 内容（content.ts）读写与合并 ------------------------------ */
 export function readContentSnapshot(dir) {
-  const file = path.join(dir, 'assets/scripts/game/content.ts');
+  const js = path.join(dir,'js/content.js');
   try {
-    const text = fs.readFileSync(file, 'utf8');
-    const i = text.indexOf('{'), j = text.lastIndexOf('}');
-    return JSON.parse(text.slice(i, j + 1));
-  } catch (e) { return null; }
+    if (fs.existsSync(js)) {
+      const match = fs.readFileSync(js,'utf8').match(/^\s*(?:\/\*[\s\S]*?\*\/\s*)?export const CONTENT = (\{[\s\S]*\});?\s*$/);
+      return match ? JSON.parse(match[1]) : null;
+    }
+    const text = fs.readFileSync(path.join(dir,'assets/scripts/game/content.ts'),'utf8');
+    const match = text.match(/export const CONTENT\s*=\s*(\{[\s\S]*\});?\s*$/);
+    return match ? JSON.parse(match[1]) : null;
+  } catch { return null; }
 }
 export function writeContentSnapshot(dir, content) {
+  const js = path.join(dir,'js/content.js');
+  if (fs.existsSync(js)) return fs.writeFileSync(js,contentToJs(content));
   const file = path.join(dir, 'assets/scripts/game/content.ts');
   fs.writeFileSync(file, '// @ts-nocheck\n/* 全部玩法内容（由游戏工坊从 game-spec.json 生成；可直接手改后重新构建） */\nexport const CONTENT = ' + JSON.stringify(content, null, 2) + ';\n');
 }
@@ -136,65 +145,36 @@ export function diffObjects(a, b, prefix = '', out = []) {
   return out;
 }
 
-function indexPath(arr, key) {
-  const m = new Map();
-  (arr || []).forEach((it, i) => m.set(it && it[key] != null ? String(it[key]) : String(i), i));
-  return m;
+// A path is for display only. Keys like "combat.baseAtk" are literal object keys.
+// Match levels by identity, not position. Other arrays are atomic authored values.
+export function mergeContent(oldGen,newGen,userCur) {
+  const conflicts = [], fields = [];
+  const object = x => x && typeof x === 'object' && !Array.isArray(x);
+  function visit(old, next, user, p) {
+    if (same(next,old) || same(next,user)) return user;
+    if (p === 'levels' && [old,next,user].every(Array.isArray)) {
+      const maps = [old,next,user].map(list => new Map(list.map(row => [row.id,row])));
+      if (maps.some((m,i) => m.size !== [old,next,user][i].length)) { conflicts.push(p); return user; }
+      return [...new Set([...maps[1].keys(),...maps[2].keys()])]
+        .map(id => visit(maps[0].get(id),maps[1].get(id),maps[2].get(id),'levels['+id+']'))
+        .filter(row => row !== undefined);
+    }
+    if ([old,next,user].every(object)) {
+      const entries = [];
+      for (const key of new Set([...Object.keys(next),...Object.keys(user)])) {
+        const get = obj => Object.hasOwn(obj,key) ? obj[key] : undefined;
+        const value = visit(get(old),get(next),get(user),p ? p+'.'+key : key);
+        if (value !== undefined) entries.push([key,value]);
+      }
+      return Object.fromEntries(entries);
+    }
+    if (!same(user,old)) { conflicts.push(p); return user; }
+    fields.push({path:p,before:old,after:next});
+    return next;
+  }
+  return {content:visit(oldGen,newGen,userCur,''),fields,conflicts};
 }
 
-/** 把「旧生成内容 → 新生成内容」的变化应用到「用户当前内容」上（保留用户其他改动） */
-export function mergeContent(oldGen, newGen, userCur) {
-  const merged = JSON.parse(JSON.stringify(userCur));
-  const fields = [];
-  const apply = (pathStr, before, after) => {
-    const parts = pathStr.split('.').filter(Boolean);
-    let node = merged;
-    for (let i = 0; i < parts.length - 1; i++) {
-      const key = parts[i];
-      if (node[key] == null || typeof node[key] !== 'object') node[key] = /^\d+$/.test(parts[i + 1]) ? [] : {};
-      node = node[key];
-    }
-    node[parts[parts.length - 1]] = JSON.parse(JSON.stringify(after));
-    fields.push({ path: pathStr, before, after });
-  };
-  // levels：按 id 对齐，只更新生成侧真正变化的字段
-  const oldLevels = (oldGen.levels || []), newLevels = (newGen.levels || []), userLevels = (merged.levels || []);
-  const oldMap = new Map(oldLevels.map((l) => [l.id, l]));
-  const userMap = indexPath(userLevels, 'id');
-  for (const nl of newLevels) {
-    const ol = oldMap.get(nl.id);
-    const ui = userMap.has(String(nl.id)) ? userMap.get(String(nl.id)) : -1;
-    if (ui < 0) { merged.levels.push(JSON.parse(JSON.stringify(nl))); fields.push({ path: 'levels[' + nl.id + ']', before: null, after: 'added' }); continue; }
-    const ul = merged.levels[ui];
-    const d = ol ? diffObjects(ol, nl, '') : [{ path: '$', before: null, after: nl }];
-    for (const ch of d) {
-      if (ch.path === '$') { merged.levels[ui] = JSON.parse(JSON.stringify(Object.assign({}, ul, nl))); fields.push({ path: 'levels[' + nl.id + ']', before: 'merged', after: 'merged' }); continue; }
-      apply('levels.' + ui + '.' + ch.path, ch.before, ch.after);
-    }
-  }
-  // 规格里删掉的关卡：从内容里移除（规格是关卡表的来源）
-  const keepIds = new Set(newLevels.map((l) => String(l.id)));
-  for (let i = merged.levels.length - 1; i >= 0; i--) {
-    if (!keepIds.has(String(merged.levels[i] && merged.levels[i].id))) {
-      merged.levels.splice(i, 1);
-      fields.push({ path: 'levels[id=' + (userLevels[i] && userLevels[i].id) + ']', before: 'removed', after: null });
-    }
-  }
-
-  // 顶层生成字段（rules/config/chapters/help/title 等）
-  for (const k of ['rules', 'config', 'chapters', 'help', 'theme', 'controls', 'assets', 'saveDefaults', 'tagline', 'subtitle', 'title', 'gameId', 'slug', 'orientation', 'designResolution']) {
-    if (JSON.stringify(oldGen[k]) === JSON.stringify(newGen[k])) continue;
-    if (JSON.stringify(userCur[k]) === JSON.stringify(oldGen[k])) { merged[k] = JSON.parse(JSON.stringify(newGen[k])); fields.push({ path: k, before: oldGen[k], after: newGen[k] }); }
-    else {
-      // 用户改过同一块：尽力字段级合并
-      const d = diffObjects(oldGen[k] || {}, newGen[k] || {}, '');
-      for (const ch of d) apply(k + '.' + ch.path, ch.before, ch.after);
-    }
-  }
-  return { content: merged, fields, changed: fields.length > 0 };
-}
-
-/* ------------------------------ 等价判定与元数据合并 ------------------------------ */
 const VOLATILE_JSON = new Set(['createdAt', 'generatedAt', 'buildTime', 'updatedAt', 'exportedAt', 'savedAt']);
 
 function stripVolatile(v) {
@@ -263,10 +243,19 @@ export function planUpdate({ dir, stagedDir, newSpec, runId }) {
     const curHash = curExists ? hashFile(curPath) : null;
     const prevHash = oldFiles[rel] ? oldFiles[rel].sha256 : null;
     const kind = classify(rel);
-    if (kind === 'managed-design') continue; // 规格/追溯由 updateProject 直接写出
+    if (kind === 'managed-design') {
+      if (!plan.specChanged && curExists && rel === 'design/traceability.json') continue;
+      if (curHash !== newHash) plan.entries.push({rel,kind,action:curExists ? 'overwrite' : 'add'});
+      continue;
+    }
     if (!curExists) { plan.additions.push(rel); plan.entries.push({ rel, action: 'add', kind }); continue; }
     if (curHash === newHash || equivalent(rel, path.join(stagedDir, rel), curPath)) { plan.entries.push({ rel, action: 'unchanged', kind }); continue; }
-    const userEdited = prevHash ? curHash !== prevHash : false;
+    const userEdited = curHash !== prevHash;
+    if (userEdited && prevHash === newHash) {
+      plan.entries.push({rel,action:'keep-user',kind});
+      plan.keptUser.push(rel);
+      continue;
+    }
     if (!userEdited) { plan.entries.push({ rel, action: 'overwrite', kind }); continue; }
     // 用户改过
     if (kind === 'generated-content') {
@@ -275,6 +264,12 @@ export function planUpdate({ dir, stagedDir, newSpec, runId }) {
       const userCur = readContentSnapshot(dir);
       if (oldGen && newGen && userCur) {
         const m = mergeContent(oldGen, newGen, userCur);
+        if (m.conflicts.length) {
+          plan.conflicts.push({file:rel,fields:m.conflicts,reason:'用户与规格同时修改了 ' + m.conflicts.join('、'),candidate:'delivery/candidates/'+rel.replaceAll('/','__')});
+          plan.entries.push({rel,action:'candidate',kind});
+          plan.keptUser.push(rel);
+          continue;
+        }
         plan.mergedContent = { content: m.content, fields: m.fields };
         plan.entries.push({ rel, action: 'merge', kind, fields: m.fields.map((f) => f.path).slice(0, 40) });
         continue;
@@ -300,49 +295,29 @@ export function planUpdate({ dir, stagedDir, newSpec, runId }) {
 export function applyUpdate({ dir, stagedDir, plan, run }) {
   const candidateDir = path.join(dir, 'delivery', 'candidates');
   const report = { runId: plan.runId, updated: [], added: [], keptUser: [], candidates: [], conflicts: plan.conflicts, contentFields: plan.mergedContent ? plan.mergedContent.fields : [], specChanged: plan.specChanged };
+  const publish = [];
   for (const e of plan.entries) {
-    const from = path.join(stagedDir, e.rel);
-    const to = path.join(dir, e.rel);
-    if (e.action === 'unchanged') continue;
-    if (e.action === 'merge' && plan.mergedContent) {
-      writeContentSnapshot(dir, plan.mergedContent.content);
-      report.updated.push({ file: e.rel, action: 'field-merge', fields: e.fields });
-      continue;
-    }
-    if (e.action === 'overwrite' || e.action === 'add') {
-      fs.mkdirSync(path.dirname(to), { recursive: true });
-      if (fs.existsSync(to) && run && run.id) {
-        const archive = path.join(dir, 'delivery', 'archive', run.id, e.rel);
-        fs.mkdirSync(path.dirname(archive), { recursive: true });
-        try { fs.copyFileSync(to, archive); } catch (err) { /* 归档失败不阻塞更新 */ }
-      }
-      fs.copyFileSync(from, to);
-      (e.action === 'add' ? report.added : report.updated).push({ file: e.rel, action: e.action });
-      continue;
-    }
-    if (e.action === 'keep-user') { report.keptUser.push(e.rel); continue; }
+    const from = path.join(stagedDir,e.rel);
+    if (e.action === 'keep-user' || e.action === 'candidate') report.keptUser.push(e.rel);
     if (e.action === 'candidate') {
-      fs.mkdirSync(candidateDir, { recursive: true });
-      const cand = path.join(candidateDir, e.rel.replace(/\//g, '__'));
-      fs.copyFileSync(from, cand);
-      report.candidates.push({ file: e.rel, candidate: path.relative(dir, cand).split(path.sep).join('/') });
-      report.keptUser.push(e.rel);
+      const to = path.join(candidateDir,e.rel.replaceAll('/','__'));
+      publish.push({from,to});
+      report.candidates.push({file:e.rel,candidate:path.relative(dir,to)});
     }
+    // Prevent a mixed-version game, even when the conflict affects a single file.
+    if (plan.conflicts.length || !['merge','overwrite','add'].includes(e.action)) continue;
+    if (e.action === 'merge') writeContentSnapshot(stagedDir,plan.mergedContent.content);
+    publish.push({from,to:path.join(dir,e.rel)});
+    (e.action === 'add' ? report.added : report.updated).push({file:e.rel,action:e.action,fields:e.fields});
   }
-  // 生成清单：以暂存清单为基线，但把用户保留/候选文件的当前哈希写回
-  const manifest = JSON.parse(JSON.stringify(plan.stagedManifest));
-  for (const rel of [...report.keptUser]) {
-    const abs = path.join(dir, rel);
-    const gen = (plan.stagedManifest.files || {})[rel] || {};
-    if (fs.existsSync(abs)) {
-      // 记住「上次生成版本」的哈希，用户当前哈希单独存：
-      // 下次更新才能用生成哈希判断「用户是否改过」，而不是把用户版本当生成版本
-      manifest.files[rel] = { sha256: gen.sha256 || null, bytes: gen.bytes != null ? gen.bytes : fs.statSync(abs).size, kind: classify(rel), userOwned: true, userSha256: hashFile(abs) };
-    }
-  }
-  manifest.contentSnapshot = readContentSnapshot(dir);
-  manifest.runId = plan.runId;
-  writeManifest(dir, manifest);
+  if (plan.conflicts.length) { run.publish(publish); return report; }
+  // Keep the generated baseline, including the unmerged content. The next edit
+  // must still compare against the generator and not the user's hand changes.
+  const manifest = plan.stagedManifest;
+  for (const rel of report.keptUser) Object.assign(manifest.files[rel],{userOwned:true,userSha256:hashFile(path.join(dir,rel))});
+  writeManifest(stagedDir,manifest);
+  publish.push({from:path.join(stagedDir,MANIFEST_REL),to:path.join(dir,MANIFEST_REL)});
+  run.publish(publish);
   report.manifest = { file: MANIFEST_REL, files: Object.keys(manifest.files).length, specHash: manifest.specHash, userOwned: report.keptUser.length };
   return report;
 }

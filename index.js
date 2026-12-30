@@ -126,6 +126,8 @@ function compactForge(data) {
     singleFile: data.singleFile ?? null,
     singleFileKB: data.singleFileKB ?? null,
     plan: data.plan,
+    mapping:data.mapping, sourceWarnings:data.sourceWarnings,
+    spec:data.spec,
     production: data.production || null,
     checks,
     traceability: data.traceability || null,
@@ -142,7 +144,8 @@ function compactForge(data) {
       '改玩法/数值：' + path.join(data.dir, 'assets', 'scripts', 'game', 'content.ts') + ' 与 ' + path.join(data.dir, 'assets', 'scripts', 'game', 'rules', data.genre + '.ts') + '，再跑 game_build / game_check',
       '截图与冒烟明细：' + path.join(data.dir, 'shots') + '、' + path.join(data.dir, 'cocos-check.json'),
     ] : [
-      '打开 ' + (data.singleFile ? path.join(data.dir, String(data.singleFile).replace(/^dist[\/\\]/, '')) : path.join(data.dir, 'dist')) + ' 试玩（双击即玩）',
+      '打开 ' + (data.singleFile ? path.join(data.dir, String(data.singleFile)) : path.join(data.dir, 'dist')) + ' 试玩（双击即玩）',
+      '工作台「更多」可打开关卡编辑器，导出 JSON 后用 game_spec preview / update 应用',
       '要改玩法/数值：编辑 ' + path.join(data.dir, 'js', 'content.js') + ' 与 ' + path.join(data.dir, 'js', 'rules', data.genre + '.js') + '，再跑 game_build / game_check',
       '截图与自检明细：' + path.join(data.dir, 'shots') + '、' + path.join(data.dir, 'check-report.json'),
       '项目文档（一页纸/支柱/系统/关卡/经济/UX/无障碍/测试/发布…）：' + path.join(data.dir, 'production') + '（game_docs 可刷新）',
@@ -187,7 +190,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_plan',
-      description: '只解析不落盘：把一句话描述映射成 题材、玩法基因、标题、关卡数、横竖屏、引擎，并解释依据。支持 engine=html（默认，推荐首版原型/预览）/ cocos / godot；返回 engineOptions（谁推荐、适合什么）与 engineGenreSupport。适合在真正生成前确认选型，或用户描述模糊时先看默认决策。',
+      description: '只解析不落盘：把一句话描述映射成 题材、玩法基因、标题、关卡数、横竖屏、引擎，并解释依据。支持 engine=html（默认，自研原生 JS 开发到交付）/ cocos / godot；返回 engineOptions（谁推荐、适合什么）与 engineGenreSupport。适合在真正生成前确认选型，或用户描述模糊时先看默认决策。',
       parameters: {
         type: 'object',
         properties: {
@@ -197,7 +200,7 @@ export function apply(ctx) {
           levels: { type: 'integer', description: '关卡数（可选，6~60）' },
           title: { type: 'string', description: '指定游戏名（可选）' },
           seed: { type: 'integer', description: '随机种子（可选；同种子可复现同一套关卡与标题）' },
-          engine: { type: 'string', description: 'html（默认，首推原型/预览） / cocos / godot（可选）' },
+          engine: { type: 'string', description: 'html（默认，自研原生 JS） / cocos / godot（可选）' },
           runtime: { type: 'string', description: 'cocos-native / cocos-bridge / godot-gdscript（可选）' },
           orientation: { type: 'string', description: 'portrait / landscape（可选）' },
         },
@@ -211,11 +214,12 @@ export function apply(ctx) {
     },
     {
       name: 'game_forge',
-      description: '【核心】一句话生成一个完整可玩游戏，支持三种运行时：engine=html（默认 · 首推首版原型与预览：Canvas2D 单文件离线版，双击即玩，迭代最快）、engine=cocos（Cocos Creator 3.8 原生工程，可构建 Web/Android/iOS/鸿蒙）、engine=godot（Godot 4.8 / GDScript 原生工程：project.godot + 规则/视图脚本 + headless 逐关仿真 + 真机截图 + Web 导出预览）。流程：解析选型 → 生成内容与关卡 → 写出工程 → 自检。描述里出现 Godot / Cocos 会自动选对应引擎；未指定时默认 html（推荐先 JS 把玩法做对，再按需选 Godot / Cocos 出原生工程）。Godot 原生当前支持 merge / hook 两个基因。返回工程路径、产物、自检摘要；生成后编辑 content / rules 再用 game_build / game_check 迭代。',
+      description: '用一句话、资料文件或规格生成游戏。默认 engine=html，全程使用小宝自研原生 JS，Canvas 2D 或 WebGL，交付源码、可编辑规格、关卡编辑器、单文件和验收证据。复杂 3D 评估 Godot，复杂组件发行评估 Cocos。Godot 和 Cocos 原生自动生成仅支持 merge/hook。查看 plan.gaps、mapping.unmapped 和 delivery，未映射内容需单独开发。',
       parameters: {
         type: 'object',
         properties: {
-          brief: { type: 'string', description: BRIEF_PARAM.description + '（与 spec 二选一）' },
+          brief: { type: 'string', description: BRIEF_PARAM.description },
+          files: { type:'string', description:'逗号分隔的资料绝对路径，支持 Markdown、TXT、CSV、JSON、参考图。可搭配 brief。' },
           spec: SPEC_PARAM,
           dir: DIR_PARAM,
           genre: { type: 'string', description: '强制玩法基因（可选）' },
@@ -223,7 +227,7 @@ export function apply(ctx) {
           levels: { type: 'integer', description: '关卡数 6~60（可选，默认按基因）' },
           title: { type: 'string', description: '游戏名（可选，默认由题材+基因生成）' },
           seed: { type: 'integer', description: '随机种子（可选）' },
-          engine: { type: 'string', description: '运行时：html（默认，首推原型/预览）、cocos（Cocos Creator 3.8 工程）或 godot（Godot 4.8 GDScript 原生工程）。描述里出现 Godot/Cocos 会自动选对应引擎' },
+          engine: { type: 'string', description: '运行时：html（默认，自研原生 JS）、cocos（Cocos Creator 3.8 工程）或 godot（Godot 4.8 GDScript 原生工程）。描述里出现 Godot/Cocos 会自动选对应引擎' },
           runtime: { type: 'string', description: 'Cocos 目标：cocos-native（默认）/ cocos-bridge；Godot 固定 godot-gdscript（可省略）' },
           orientation: { type: 'string', description: '方向：portrait / landscape（默认按玩法；资料里写了横/竖屏会覆盖默认）' },
           check: { type: 'boolean', description: '是否跑完整自检（默认 true；false 时只写工程+构建，快很多）' },
@@ -237,8 +241,9 @@ export function apply(ctx) {
       isConcurrencySafe: () => false,
       timeoutMs: 900000,
       execute: async (args, exec) => {
-        if (!args.brief && !args.spec) throw new Error('game_forge 需要 brief 或 spec');
+        if (!args.brief && !args.spec && !args.files) throw new Error('game_forge 需要 brief、files 或 spec');
         const argv = ['forge', '--dir', String(args.dir)];
+        if (args.files) argv.push('--files',String(args.files));
         if (args.brief) argv.push('--brief', String(args.brief));
         if (args.spec) argv.push('--spec', String(args.spec));
         if (args.orientation) argv.push('--orientation', String(args.orientation));
@@ -278,7 +283,7 @@ export function apply(ctx) {
     },
     {
       name: 'game_spec',
-      description: '资料工程流程：导入资料 / 生成并校验游戏规格 / 增量更新。action=import：把 md/txt/json/csv/图片（docx/pdf/xlsx 需旁车 .extracted.json）索引成 design/sources.json；action=build：由资料生成 game-spec.json + game-spec.md + traceability.json；action=validate：校验规格；action=update：用改过的规格增量更新原生 Cocos 工程（字段级合并、保留手工改动、冲突候选）；action=preview：只看差异不落盘。',
+      description: '资料工程流程：导入资料 / 生成并校验游戏规格 / 增量更新。action=import：把 md/txt/json/csv/图片（docx/pdf/xlsx 需旁车 .extracted.json）索引成 design/sources.json；action=build：由资料生成 game-spec.json + game-spec.md + traceability.json；action=validate：校验规格；action=update：用改过的规格增量更新自研原生 JS 或原生 Cocos 工程（字段级合并、保留手工改动、冲突候选）；action=preview：只看差异不落盘。',
       parameters: {
         type: 'object',
         properties: {

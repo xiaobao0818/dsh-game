@@ -266,17 +266,20 @@ export class Input {
     this.active = new Map();
     this.last = { x: 0, y: 0 };
     const down = (e) => {
+      if (this.active.size || (e.button != null && e.button !== 0)) return;
       const p = this.pt(e); this.active.set(e.pointerId ?? 0, p); this.last = p;
       this.h.onDown?.(p.x, p.y, e);
       if (e.pointerId != null && canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
       e.preventDefault();
     };
     const move = (e) => {
+      if (this.active.size && !this.active.has(e.pointerId ?? 0)) return;
       const p = this.pt(e); this.last = p;
       this.h.onMove?.(p.x, p.y, e);
       e.preventDefault();
     };
     const up = (e) => {
+      if (!this.active.has(e.pointerId ?? 0)) return;
       const p = this.pt(e); this.h.onUp?.(p.x, p.y, e);
       this.active.delete(e.pointerId ?? 0);
       e.preventDefault();
@@ -288,6 +291,7 @@ export class Input {
     canvas.addEventListener('pointercancel', up, { passive: false });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     window.addEventListener('keydown', (e) => {
+      if (e.repeat && ['Escape','p','P','Enter',' '].includes(e.key)) return;
       if (this.h.onKey) this.h.onKey(e.key, e);
     });
     window.addEventListener('resize', () => layout.resize());

@@ -146,6 +146,14 @@ export function listSourceFiles(project, { limit = 220 } = {}) {
 }
 
 /** 源码/构建状态戳：用于实时预览刷新与「源码改过但还没重新构建」提示。 */
+function currentCheck(project,latest) {
+  const file = project.engine==='html' ? 'check-report.json' : project.engine==='godot' ? 'godot-check.json' : 'cocos-check.json';
+  const report = readJson(path.join(project.dir,file));
+  if (!report || !latest) return report;
+  if (['forge','update','check','build','restore'].includes(latest.command) && report.runId!==(latest.checkRun || latest.runId)) return null;
+  return report;
+}
+
 export function projectStamps(project) {
   const dir = project.dir;
   const srcFiles = [];
@@ -199,8 +207,8 @@ export function projectStamps(project) {
     }
   }
   const lastRun = readJson(path.join(dir, 'delivery/latest-run.json'));
-  const check = readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'godot-check.json')) || readJson(path.join(dir, 'check-report.json'));
-  const reportAt = (readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'godot-check.json'))) ? (check && check.startedAt) || null : (check && check.startedAt) || null;
+  const check = currentCheck(project,lastRun);
+  const reportAt = check?.startedAt || null;
   const sourceNewer = project.engine === 'godot' && buildMtime > 0 ? (() => {
     const candidates = [path.join(dir, 'content.json'), path.join(dir, 'project.godot'), path.join(dir, 'main.tscn')];
     for (const rootRel of ['scripts']) {
@@ -269,7 +277,8 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
   const facts = {
     project: { dir, name: project.name, title: project.title, engine: project.engine, runtime: project.runtime, genre: project.genre, levels: project.levels, orientation: project.orientation, theme: project.theme, version: project.version },
     brief: { subtitle: game.subtitle || '', tagline: game.tagline || '', brief: game.brief || '' },
-    factsVersion: 1,
+    factsVersion: 2, design:game.plan?.design || null,
+    gaps:[...(game.plan?.gaps || []),...(game.plan?.unmapped || []),...(game.plan?.pendingSources || [])],
   };
   // 规格
   const spec = readJson(path.join(dir, 'design/game-spec.json'));
@@ -277,7 +286,7 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
     const reqs = Array.isArray(spec.requirements) ? spec.requirements : [];
     facts.spec = {
       gameId: spec.gameId, sourceCount: (spec.sources && spec.sources.length) || 0,
-      requirements: reqs.slice(0, 40).map((r) => ({ id: r.id, title: r.title, priority: r.priority, status: r.status })),
+      requirements: reqs.slice(0, 40).map((r) => ({ id: r.id, title: r.title || r.text, priority: r.priority, status: r.status })),
       pending: (spec.pending || []).slice(0, 10).map((p) => (typeof p === 'string' ? p : p.title || p.question || JSON.stringify(p).slice(0, 160))),
       rules: (spec.gameplay && Array.isArray(spec.gameplay.rules) ? spec.gameplay.rules : []).slice(0, 44).map((r) => ({ key: r.key, value: r.value, origin: r.origin, title: r.title })),
       rulesCount: (spec.gameplay && spec.gameplay.rules ? spec.gameplay.rules.length : 0),
@@ -295,7 +304,7 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
     };
   }
   // 验收报告
-  const report = readJson(path.join(dir, 'cocos-check.json')) || readJson(path.join(dir, 'godot-check.json')) || readJson(path.join(dir, 'check-report.json'));
+  const report = currentCheck(project,readJson(path.join(dir,'delivery/latest-run.json')));
   if (report) {
     const s = report.stats || {};
     const normChecks = (report.checks || []).map((c) => ({ name: c.name, status: c.status || (c.ok === true ? 'pass' : c.ok === false ? 'fail' : 'unevaluated'), msg: c.msg || (c.error && String(c.error).slice(0, 160)) || null }));
@@ -310,8 +319,8 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
       botBatch: s.botBatch ? { ok: s.botBatch.ok, summary: s.botBatch.summary, anomalies: s.botBatch.anomalies, byPolicy: s.botBatch.byPolicy ? Object.fromEntries(Object.entries(s.botBatch.byPolicy).map(([k, v]) => [k, { winRate: v.winRate, p50Seconds: v.p50Seconds, p90Seconds: v.p90Seconds }])) : null } : null,
       audit: s.audit ? { status: s.audit.status, counts: s.audit.counts, checks: (s.audit.checks || []).filter((c) => c.status !== 'pass').slice(0, 8) } : null,
       build: s.build ? { ok: s.build.ok, ms: s.build.ms, files: s.build.files } : null,
-      browser: s.browser ? { scene: s.browser.play && s.browser.play.scene, fps: s.browser.play && s.browser.play.fps, minButtonH: s.browser.play && s.browser.play.minButtonH } : null,
-      flow: s.flow || null,
+      browser: s.browser ? { scene:s.browser.play?.scene || s.browser.scene, fps:s.browser.play?.fps ?? s.browser.fps, minButtonH:s.browser.play?.minButtonH ?? s.browser.minButtonH } : null,
+      flow: s.flow || s.browser?.flow || null,
     };
     facts.levelStats = levelStats(facts);
   }
@@ -326,7 +335,7 @@ export function collectFacts(project, { reviewLimit = true } = {}) {
   }
   // 最近运行 / 新鲜度
   const lastRun = readJson(path.join(dir, 'delivery/latest-run.json'));
-  facts.lastRun = lastRun ? { runId: lastRun.runId, kind: lastRun.kind, at: lastRun.at || lastRun.startedAt || null, ok: lastRun.ok ?? null, delivery: lastRun.delivery && lastRun.delivery.status } : null;
+  facts.lastRun = lastRun ? { runId: lastRun.runId, kind: lastRun.kind || lastRun.command, at: lastRun.at || lastRun.startedAt || null, ok: lastRun.ok ?? (lastRun.status==='pass'), delivery: lastRun.delivery?.status || lastRun.status } : null;
   // 截图 / 视频
   const shotsDir = path.join(dir, 'shots');
   let shots = [];

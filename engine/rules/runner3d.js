@@ -207,7 +207,7 @@ export function createRule(svc) {
         t: 0, time: 0, distance: 0, speed: level.baseSpeed || 14, lane: 1, x: 0, y: 0, vy: 0, jumping: false,
         hp: level.hp || 3, maxHp: level.hp || 3, coins: 0, hits: 0, invuln: 0, shake: 0, slow: 0,
         obstacles, coinList: coins, parts: [], wind: 0, status: 'playing', doneT: 0, trailT: 0,
-        botT: 0, botLaneT: 0, jumps: 0, finishSent: false, planUntil: 0,
+        botT: 0, jumps: 0, finishSent: false,
       };
       rule.status = 'playing';
       rule._glReady = false;
@@ -274,61 +274,17 @@ export function createRule(svc) {
     bot(dt) {
       const st = rule._st; if (!st || st.status !== 'playing') return;
       st.botT += dt; if (st.botT < 0.04) return; st.botT = 0;
-      const d = st.distance, sp = st.speed || 14;
-      const look = sp * 0.9 + 4.5;
-      let threat = null, tdist = 1e9;
-      for (const o of st.obstacles) {
-        if (o.done || o.d < d - 0.2) continue;
-        if (o.lane !== st.lane) continue;
-        const dd = o.d - d;
-        if (dd < 0 || dd > look) continue;
-        if (dd < tdist) { tdist = dd; threat = o; }
-      }
-      const jumpNow = () => { if (tdist >= sp * 0.06 && tdist < sp * 0.24 && st.y <= 0.03 && !st.jumping) jump(); };
-      if (threat && threat.type === 'barrier') jumpNow();
-      // 计划锁：变道后先保持在安全车道，别来回抖；但如果计划中的车道突然出现近处 block，立刻解除计划
-      const hasPlan = st.planUntil && d < st.planUntil;
-      if (hasPlan) {
-        if (threat && threat.type === 'block' && tdist < sp * 0.6) st.planUntil = 0;
-        else return;
-      }
-      if (st.planUntil && d >= st.planUntil) st.planUntil = 0;
-      if (threat) {
-        let best = -1, bestScore = -1e9;
-        for (let L = 0; L < LANES; L++) {
-          if (L === st.lane) continue;
-          // 立刻会撞上的 block 绝不能选（含「换过去之后马上遇到」的 block）
-          if (blockedByBlock(st, L, d - 1.8, threat.d + 2.4)) continue;
-          let score = -Math.abs(L - st.lane) * 0.25;
-          if (hasCoin(st, L, d, d + look + 10)) score += 0.45;
-          // 车道上有可跳过的 barrier 可以接受，但优先选完全干净的
-          if (blockedByBarrier(st, L, d - 1.0, threat.d + 2.6)) score -= 1.0;
-          // 威胁之后 8 米内还有 block 的，少选（避免刚换过去又要换）
-          if (blockedByBlock(st, L, threat.d + 2.4, threat.d + 8.0)) score -= 0.6;
-          if (score > bestScore) { bestScore = score; best = L; }
-        }
-        if (best >= 0) {
-          setLane(best); st.botLaneT = st.time;
-          st.planUntil = threat.d + 0.7;
-          return;
-        }
-        // 所有其它车道都会立刻撞 block：留在当前车道，争取在下一拍找到空隙（极少见）
-        st.planUntil = threat.d + 0.25;
-        return;
-      }
-      // 无威胁：顺路吃金币（限频，避免频繁横跳）
-      if (st.time - st.botLaneT > 0.9) {
-        let best = -1, bestD = 1e9;
-        for (let L = 0; L < LANES; L++) {
-          if (L === st.lane) continue;
-          const c = nearestCoin(st, L, d + 1, d + 14);
-          if (!c || c.d >= bestD) continue;
-          if (blockedByBlock(st, L, d - 2, d + 16)) continue;
-          if (blockedByBarrier(st, L, d - 1, d + 16)) continue;
-          best = L; bestD = c.d;
-        }
-        if (best >= 0) { setLane(best); st.botLaneT = st.time; }
-      }
+      // Resolve the next obstacle row, including its two staggered lanes,
+      // before chasing coins beyond it. Use the same one-lane input as a player.
+      const d = st.distance;
+      const next = st.obstacles.find(o => !o.done && o.d >= d-.02);
+      if (!next || next.d-d > st.speed*.9+3) return;
+      const row = st.obstacles.filter(o => !o.done && Math.abs(o.d-next.d)<.25);
+      const free = [0,1,2].filter(l => !row.some(o => o.lane===l));
+      if (free.includes(st.lane) || !free.length) return;
+      const score = l => Math.abs(l-st.lane) - (hasCoin(st,l,d,next.d) ? .3 : 0);
+      free.sort((a,b)=>score(a)-score(b));
+      setLane(st.lane + Math.sign(free[0]-st.lane));
     },
     result() {
       const st = rule._st || {};
@@ -463,10 +419,7 @@ export function createRule(svc) {
     if (st.parts.length > 100) st.parts.splice(0, st.parts.length - 100);
   }
   function safeCoinAt(coins, d, lane) { return !coins.some((c) => c.lane === lane && Math.abs(c.d - d) < 0.8); }
-  function blockedByBlock(st, lane, from, to) { for (const o of st.obstacles) if (!o.done && o.type === 'block' && o.lane === lane && o.d >= from && o.d <= to) return true; return false; }
-  function blockedByBarrier(st, lane, from, to) { for (const o of st.obstacles) if (!o.done && o.type === 'barrier' && o.lane === lane && o.d >= from && o.d <= to) return true; return false; }
   function hasCoin(st, lane, from, to) { return st.coinList.some((c) => !c.got && c.lane === lane && c.d >= from && c.d <= to); }
-  function nearestCoin(st, lane, from, to) { let best = null; for (const c of st.coinList) if (!c.got && c.lane === lane && c.d >= from && c.d <= to && (!best || c.d < best.d)) best = c; return best; }
   function finish(st) {
     st.finishSent = true;
     try { svc.finish && svc.finish(rule.result()); } catch (e) { /* ignore */ }

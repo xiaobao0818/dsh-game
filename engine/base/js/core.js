@@ -59,7 +59,7 @@ export class RNG {
 /* ---------- 版本化存档（localStorage 可缺省） ---------- */
 const LS = (() => { try { return typeof window === 'undefined' ? null : (window.localStorage || null); } catch (e) { return null; } })();
 
-export function makeSave(slug, customDefault = {}) {
+export function makeSave(slug, customDefault = {}, transient = false) {
   const KEY = 'gs_' + slug + '_v1';
   const DEFAULT = {
     v: 1,
@@ -71,14 +71,15 @@ export function makeSave(slug, customDefault = {}) {
     totalKills: 0,
     playSec: 0,
     firstRun: true,
-    settings: { music: true, sfx: true, haptic: true, lowfx: false },
     flags: {},
     ...customDefault,
+    settings: { music:true, sfx:true, haptic:true, lowfx:false, ...customDefault.settings },
   };
   const deepMerge = (base, patch) => {
     if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return patch === undefined ? base : patch;
     const out = Array.isArray(base) ? base.slice() : { ...base };
     for (const k of Object.keys(patch)) {
+      if (['__proto__','prototype','constructor'].includes(k)) continue;
       const b = base ? base[k] : undefined;
       const p = patch[k];
       out[k] = (p && typeof p === 'object' && !Array.isArray(p) && b && typeof b === 'object' && !Array.isArray(b)) ? deepMerge(b, p) : p;
@@ -90,10 +91,19 @@ export function makeSave(slug, customDefault = {}) {
     load() {
       try {
         const raw = LS && LS.getItem(KEY);
-        return raw ? deepMerge(JSON.parse(JSON.stringify(DEFAULT)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT));
+        const data = deepMerge(JSON.parse(JSON.stringify(DEFAULT)),raw ? JSON.parse(raw) : {});
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return JSON.parse(JSON.stringify(DEFAULT));
+        for (const key of ['settings','flags','stars','best']) {
+          if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key])) data[key] = {...DEFAULT[key]};
+        }
+        for (const key of ['music','sfx','haptic','lowfx']) if (typeof data.settings[key] !== 'boolean') data.settings[key] = DEFAULT.settings[key];
+        for (const key of ['coins','playSec','totalClears','totalKills','unlocked']) if (!Number.isFinite(data[key]) || data[key] < 0) data[key] = DEFAULT[key];
+        if (!Number.isSafeInteger(data.unlocked) || data.unlocked < 1) data.unlocked = 1;
+        for (const [k,v] of Object.entries(data.stars)) if (!Number.isInteger(v) || v<0 || v>3) delete data.stars[k];
+        return data;
       } catch (e) { return JSON.parse(JSON.stringify(DEFAULT)); }
     }
-    flush() { try { LS && LS.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* 配额不足时静默 */ } }
+    flush() { if (transient) return; try { LS && LS.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* 配额不足时静默 */ } }
     reset() { this.data = JSON.parse(JSON.stringify(DEFAULT)); this.flush(); }
     get settings() { return this.data.settings; }
     setSetting(k, v) { this.data.settings[k] = v; this.flush(); }

@@ -1,6 +1,5 @@
 /* 入口：创建 App；HTML 下自动绑定启动遮罩，Cocos/其它宿主通过 bootGame 复用 */
 import { App } from './app.js';
-import { GLApp } from './glapp.js';
 import { CONTENT } from './content.js';
 import * as RULE from './rules/__GENRE__.js';
 
@@ -8,10 +7,7 @@ const createRule = RULE.createRule;
 
 /** 创建一个游戏实例（宿主无关）。canvas 可为真实 canvas 或 Cocos 宿主的固定视口代理 */
 export function bootGame(canvas, opts = {}) {
-  const is3d = CONTENT.dimension === '3d' || CONTENT.renderer === 'webgl';
-  const app = is3d
-    ? new GLApp(canvas, CONTENT, createRule, { ...opts, title3D: RULE.title3D || null })
-    : new App(canvas, CONTENT, createRule, opts);
+  const app = new App(canvas, CONTENT, createRule, { ...opts, title3D: RULE.title3D || null, titleArt: RULE.titleArt || null });
   app.mount();
   return app;
 }
@@ -21,7 +17,7 @@ export function bootDom() {
   if (typeof document === 'undefined') return null;
   const canvas = document.getElementById('game');
   if (!canvas) return null;
-  const app = bootGame(canvas);
+  const app = bootGame(canvas, { transient: new URLSearchParams(window.location.search).has('draft') });
   window.__game = app;
   const boot = document.getElementById('boot');
   function hideBoot() {
@@ -31,7 +27,10 @@ export function bootDom() {
     }
     app.begin();
   }
-  if (boot) boot.addEventListener('pointerdown', hideBoot, { once: true });
+  if (boot) {
+    boot.addEventListener('pointerdown', hideBoot, { once: true });
+    window.addEventListener('keydown', hideBoot, { once: true });
+  }
   window.addEventListener('pointerdown', () => app.begin(), { once: true });
   return app;
 }

@@ -276,12 +276,8 @@ export function renderShell({ projectId, entry = '/index.html', engine = 'html',
     // 新版 HTML 运行时自带 setAuto（在游戏 step 内驱动 bot，节奏更稳）
     if (typeof g.setAuto === 'function') {
       try {
-        if (on) {
-          if (g.begin) g.begin();
-          if (level != null && g.startLevel) g.startLevel(level);
-          else if (g.scene !== 'play' && g.startLevel) g.startLevel(1);
-        }
         g.setAuto(!!on);
+        if (on && level != null && g.startLevel && g.levelId !== level) g.startLevel(level);
         return;
       } catch (e) { /* fallthrough to external driver */ }
     }

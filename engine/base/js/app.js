@@ -14,6 +14,10 @@ export class App {
   constructor(canvas, content, createRule, opts = {}) {
     this.canvas = canvas;
     this.content = content;
+    this.titleArt = opts.titleArt;
+    this.pageSize = 20;
+    this.page = 0;
+    this.ruleInput = false;
     this.createRule = createRule;
     this.cfg = content.config || {};
     this.portrait = (content.orientation || 'landscape') === 'portrait';
@@ -23,7 +27,7 @@ export class App {
     this.art = makeArt(content.theme || {});
     this.audio = new Sound(content.theme || {});
     this.fx = new Fx();
-    this.save = makeSave(content.slug || 'game', content.saveDefaults || {});
+    this.save = makeSave(content.slug || 'game', content.saveDefaults || {}, !!opts.transient);
     this.fx.setLowFx(this.save.settings.lowfx); // P0 无障碍：减少动态效果
     this.ctx = canvas.getContext('2d');
     this.scene = 'title';
@@ -48,8 +52,8 @@ export class App {
     if (!this.fixedViewport) this.layout.applyTransform(this.ctx);
     this.input = new Input(this.canvas, this.layout, {
       onDown: (x, y) => this.onDown(x, y),
-      onMove: (x, y) => { if (this.scene === 'play' && this.rule && !this.paused) this.rule.pointer('move', x, y); },
-      onUp: (x, y) => { if (this.scene === 'play' && this.rule && !this.paused) this.rule.pointer('up', x, y); },
+      onMove: (x, y) => { if (this.canPoint()) this.point('move',x,y); },
+      onUp: (x, y) => { if (this.ruleInput && this.canPoint()) this.point('up',x,y); this.ruleInput = false; },
       onKey: (k) => this.onKey(k),
     });
     if (typeof document !== 'undefined' && document.addEventListener) {
@@ -111,17 +115,32 @@ export class App {
   }
   /* 实时预览/录制用：打开或关闭机器人自动演示（不修改存档与关卡数据） */
   setAuto(v) {
+    if (this.autoPlay === !!v) return;
     this.autoPlay = !!v;
-    if (!this.autoPlay) return;
-    try { this.begin(); } catch (e) { /* ignore */ }
-    if (this.scene !== 'play') { try { this.startLevel(this.save && this.save.data && this.save.data.unlocked ? this.save.data.unlocked : 1); } catch (e) { /* ignore */ } }
+    if (this.autoPlay) {
+      this.playerSave = this.save;
+      this.save = makeSave(this.content.slug, this.content.saveDefaults || {}, true);
+      this.save.data = JSON.parse(JSON.stringify(this.playerSave.data));
+      this.begin();
+      this.startLevel(this.levelId || this.save.data.unlocked);
+    } else {
+      this.save = this.playerSave;
+      this.rule = null;
+      this.playerSave = null;
+      this.go('title');
+      this.syncSettings();
+    }
+  }
+  syncSettings() {
+    for (const k of ['music','sfx']) this.audio.setMuted(k,!this.save.settings[k]);
+    this.fx.setLowFx(this.save.settings.lowfx);
   }
   /* 测试用：用机器人策略快进 n 秒（不渲染），返回当前状态 */
   fastForward(seconds) {
-    if (this.scene !== 'play' || !this.rule) return 'no-play';
+    if (this.scene !== 'play' || this.paused || !this.rule) return 'no-play';
     const steps = Math.round((seconds || 60) * 60);
     for (let i = 0; i < steps && this.rule.status === 'playing'; i++) {
-      if (this.rule.bot) this.rule.bot(1 / 60);
+      if (!this.autoPlay && this.rule.bot) this.rule.bot(1 / 60);
       this.step(1 / 60);
     }
     return this.rule.status;
@@ -130,18 +149,25 @@ export class App {
   go(scene) {
     this.scene = scene; this.sceneT = 0; this.buttons = [];
     if (scene !== 'play') { this.paused = false; }
-    if (scene === 'title') this.audio.musicGain && this.audio.musicGain.gain.setTargetAtTime(0.26, this.audio.ctx.currentTime, 0.2);
+    if (scene === 'levels') this.page = Math.floor((Math.min(this.levelId || this.save.data.unlocked,this.content.levels.length)-1)/this.pageSize);
   }
   startLevel(id) {
     const levels = this.content.levels || [];
-    const lv = levels.find((l) => l.id === id) || levels[0];
+    const lv = levels.find((l) => l.id === id) || (id > levels.length ? levels[levels.length-1] : levels[0]);
     if (!lv) return false;
     this.levelId = lv.id;
+    this.acc = 0; this.result = null; this.ruleInput = false;
+    // Older fixed boards use a single coordinate system for drawing and hit tests.
+    const portrait = ['merge','idle','hook','sort'].includes(this.content.genre) ? true
+      : ['horde','survivor'].includes(this.content.genre) ? false : this.portrait;
+    const w = portrait ? 720 : 1280, h = portrait ? 1280 : 720;
+    const scale = Math.min(this.W/w,this.H/h);
+    this.board = {scale,x:(this.W-w*scale)/2,y:(this.H-h*scale)/2,w,h};
     this.finishing = 0; this.pendingResult = null; this.paused = false;
     const self = this;
     const svc = {
       app: this, content: this.content, level: lv, levelId: lv.id,
-      W: this.W, H: this.H, portrait: this.portrait,
+      W:w, H:h, portrait,
       rng: new RNG(this.content.slug + ':' + lv.id + ':' + (this.cfg.seed || 0)),
       save: this.save, audio: this.audio, fx: this.fx, art: this.art,
       finish: (payload) => { if (!self.pendingResult) self.pendingResult = payload || {}; },
@@ -156,6 +182,7 @@ export class App {
     return true;
   }
   finishLevel() {
+    if (this.scene !== 'play' || !this.rule || this.rule.status === 'playing') return;
     const win = this.rule && this.rule.status === 'won';
     const payload = this.pendingResult || (this.rule && this.rule.result && this.rule.result()) || {};
     const stars = win ? clamp(Math.round(payload.stars == null ? 1 : payload.stars), 1, 3) : 0;
@@ -172,10 +199,10 @@ export class App {
     const levels = this.content.levels || [];
     const i = levels.findIndex((l) => l.id === this.levelId);
     if (i >= 0 && i + 1 < levels.length) return this.startLevel(levels[i + 1].id);
-    this.go('levels');
+    this.go(this.result?.win ? 'ending' : 'levels');
     return false;
   }
-  setPaused(v) { this.paused = !!v; this.sceneT = this.sceneT; this.buttons = []; }
+  setPaused(v) { this.paused = !!v; this.ruleInput = false; this.buttons = []; }
   toast(msg) {
     if (!msg) return;
     this.toasts.push({ msg: String(msg), life: 0, max: 2.2 });
@@ -185,6 +212,14 @@ export class App {
     for (let i = this.toasts.length - 1; i >= 0; i--) { this.toasts[i].life += dt; if (this.toasts[i].life >= this.toasts[i].max) this.toasts.splice(i, 1); }
   }
   /* ---------------------------- 输入分发 ---------------------------- */
+  canPoint() { return this.scene === 'play' && this.rule && !this.paused && this.rule.status === 'playing'; }
+  point(kind,x,y) {
+    const b = this.board;
+    const dx = (x-b.x)/b.scale, dy = (y-b.y)/b.scale;
+    if (!this.ruleInput && (dx<0 || dy<0 || dx>b.w || dy>b.h)) return;
+    if (kind === 'down') this.ruleInput = true;
+    this.rule.pointer(kind,clamp(dx,0,b.w),clamp(dy,0,b.h));
+  }
   onDown(x, y) {
     this.begin();
     for (let i = this.buttons.length - 1; i >= 0; i--) {
@@ -197,11 +232,16 @@ export class App {
         return;
       }
     }
-    if (this.scene === 'play' && this.rule && !this.paused) this.rule.pointer('down', x, y);
+    if (this.canPoint()) this.point('down', x, y);
   }
   onKey(k) {
+    if (this.scene === 'ending') { this.go('title'); return; }
+    if (this.scene === 'levels' && (k === 'ArrowLeft' || k === 'ArrowRight')) {
+      this.page = clamp(this.page + (k==='ArrowLeft' ? -1 : 1),0,Math.ceil(this.content.levels.length/this.pageSize)-1);
+      return;
+    }
     if (this.scene === 'play') {
-      if (k === 'Escape' || k === 'p' || k === 'P') { this.setPaused(!this.paused); }
+      if (k === 'Escape' || k === 'p' || k === 'P') { this.setPaused(!this.paused); return; }
       if (this.rule && !this.paused) this.rule.pointer('key', 0, 0, k);
     } else if (k === 'Escape' || k === 'Backspace') {
       if (this.scene === 'levels' || this.scene === 'settings' || this.scene === 'howto') this.go('title');
@@ -220,6 +260,7 @@ export class App {
     ctx.clearRect(0, 0, W, H);
     this.buttons = [];
     if (this.scene === 'title') this.drawTitle(ctx);
+    else if (this.scene === 'ending') this.drawEnding(ctx);
     else if (this.scene === 'levels') this.drawLevels(ctx);
     else if (this.scene === 'play') this.drawPlay(ctx);
     else if (this.scene === 'result') this.drawResult(ctx);
@@ -261,7 +302,8 @@ export class App {
     pg.addColorStop(0, 'rgba(0,0,0,.10)'); pg.addColorStop(1, 'rgba(0,0,0,.55)');
     ctx.fillStyle = pg; ctx.fillRect(0, 0, W, H);
     // 角色展示（在标题与按钮之间）
-    const art = this.art, n = 4;
+    const art = this.art, n = this.titleArt ? 0 : 4;
+    if (this.titleArt) this.titleArt(ctx,W,H,t,this.content);
     for (let i = 0; i < n; i++) {
       const x = W * (0.5 + (i - (n - 1) / 2) * (P ? 0.19 : 0.15));
       const y = groundY + (i % 2 ? 0 : 8);
@@ -276,13 +318,15 @@ export class App {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const y = P ? H * 0.16 : H * 0.21;
     ctx.lineWidth = titleSize * 0.14; ctx.strokeStyle = 'rgba(8,10,20,.85)'; ctx.lineJoin = 'round';
-    ctx.strokeText(this.content.title, W / 2, y);
+    ctx.strokeText(this.content.title, W / 2, y,W*.90);
     const tg = ctx.createLinearGradient(0, y - titleSize / 2, 0, y + titleSize / 2);
     tg.addColorStop(0, '#fff6d8'); tg.addColorStop(0.5, '#ffd76a'); tg.addColorStop(1, '#ff9f43');
-    ctx.fillStyle = tg; ctx.fillText(this.content.title, W / 2, y);
+    ctx.fillStyle = tg; ctx.fillText(this.content.title, W / 2, y,W*.90);
     ctx.restore();
-    R.text(ctx, this.content.tagline || this.content.subtitle || '', W / 2, y + titleSize * 0.86, {
-      size: Math.min(P ? 20 : 23, W * 0.02), color: 'rgba(255,255,255,.85)', align: 'center', weight: 600,
+    const note = this.content.tagline || this.content.subtitle || '';
+    const noteSize = P ? 22 : 23;
+    wrapLines(ctx,note,W*.88,noteSize).slice(0,2).forEach((line,i) => {
+      R.text(ctx,line,W/2,y+titleSize*.86+i*noteSize*1.45,{size:noteSize,color:'#fff',align:'center',weight:600});
     });
     // 开始按钮
     const bw = Math.min(W * (P ? 0.62 : 0.34), 460), bh = Math.min(86, H * 0.12);
@@ -291,7 +335,7 @@ export class App {
     const label = (this.save.data.totalClears || 0) > 0 ? `继续游戏 · 第${nextId}关` : '开始游戏';
     this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, label, () => this.startLevel(nextId), { size: Math.min(30, bh * 0.38) });
     // 次级按钮
-    const sw = Math.min(W * (P ? 0.26 : 0.17), 220), sh = Math.min(58, H * 0.085), gap = 16;
+    const sw = Math.min(W * (P ? 0.26 : 0.17), 220), sh = P ? 82 : 70, gap = 16;
     const y2 = by + bh + (P ? 28 : 18);
     const labels = [['关卡', () => this.go('levels')], ['玩法', () => this.go('howto')], ['设置', () => this.go('settings')]];
     const totalW = labels.length * sw + (labels.length - 1) * gap;
@@ -301,7 +345,7 @@ export class App {
         fill1: 'rgba(255,255,255,.20)', fill2: 'rgba(255,255,255,.10)', color: '#fff', stroke: 'rgba(255,255,255,.35)', size: Math.min(22, sh * 0.4),
       });
     });
-    R.text(ctx, '程序化美术 / 合成音频 / 本地存档', W / 2, H - (P ? 40 : 20), { size: 14, color: 'rgba(255,255,255,.45)', align: 'center', weight: 500 });
+    R.text(ctx, this.content.levels.length + (this.autoPlay ? ' 关  ·  自动演示' : ' 关  ·  进度自动保存'), W / 2, H - (P ? 40 : 20), { size: 14, color: 'rgba(255,255,255,.45)', align: 'center', weight: 500 });
   }
   /* 选关 */
   drawLevels(ctx) {
@@ -315,24 +359,32 @@ export class App {
     const stars = this.save.totalStars(), maxStars = (this.content.levels || []).length * 3;
     R.text(ctx, `★ ${stars} / ${maxStars}`, W - 26, titleY, { size: 20, align: 'right', color: '#ffd76a' });
     const levels = this.content.levels || [];
-    const chapters = this.content.chapters || [{ name: '关卡', levels: levels.map((l) => l.id) }];
-    const top = this.portrait ? 120 : 104;
-    const bottomPad = 24;
-    const rowH = Math.min(this.portrait ? 200 : 108, (H - top - bottomPad) / chapters.length);
-    chapters.forEach((ch, ci) => {
-      const y0 = top + ci * rowH;
-      R.text(ctx, `${ci + 1}. ${ch.name}`, 30, y0 + 14, { size: Math.min(20, rowH * 0.22), color: 'rgba(255,255,255,.7)', weight: 700 });
-      const perRow = this.portrait ? 5 : Math.min(10, ch.levels.length);
-      const cellW = Math.min(this.portrait ? 118 : 104, (W - 60) / perRow);
-      const cellH = Math.min(cellW, rowH - 34);
-      ch.levels.forEach((id, i) => {
-        const col = i % perRow, row = Math.floor(i / perRow);
-        const x = 30 + col * ((W - 60) / perRow) + ((W - 60) / perRow - cellW) / 2;
-        const y = y0 + 28 + row * (cellH + 10);
-        this.levelCell(ctx, levels.find((l) => l.id === id) || { id, name: '第' + id + '关' }, x, y, cellW, cellH);
-      });
-      if (this.portrait && ci === 0) { /* 保持布局 */ }
-    });
+    const chapters = this.content.chapters || [];
+    const cols = this.portrait ? 4 : 5;
+    const pages = Math.ceil(levels.length / this.pageSize), start = this.page * this.pageSize;
+    const chunk = levels.slice(start,start+this.pageSize);
+    const top = this.portrait ? 210 : 142;
+    const gap = this.portrait ? 16 : 12;
+    const w = (W-80+gap)/cols, h = (H-top-116+gap)/Math.max(3,Math.ceil(chunk.length/cols));
+    const names = chapters.filter(ch => chunk.some(l => ch.levels.includes(l.id))).map(ch => ch.name);
+    const heading = names.length > 1 ? names[0] + '  —  ' + names[names.length-1] : names[0];
+    R.text(ctx,heading || '',W/2,top-42,{size:22,color:'#b3cee8',align:'center'});
+    chunk.forEach((lv,i) => this.levelCell(ctx,lv,40+i%cols*w,top+Math.floor(i/cols)*h,w-gap,h-gap));
+    if (pages > 1) {
+      if (this.page > 0) this.mkButton(ctx,{x:40,y:H-94,w:176,h:70},'上一页',()=>this.page--,{size:24});
+      if (this.page < pages-1) this.mkButton(ctx,{x:W-216,y:H-94,w:176,h:70},'下一页',()=>this.page++,{size:24});
+      R.text(ctx,(this.page+1)+' / '+pages,W/2,H-58,{size:24,align:'center',color:'#fff'});
+    }
+  }
+  drawEnding(ctx) {
+    const {W,H,save,content} = this;
+    R.gradient(ctx,W,H,['#101e38','#20334a','#102136']);
+    const text = (label,y,size,color) => R.text(ctx,label,W/2,H*y,{size,color,align:'center',weight:800});
+    text('旅程完成',.20,54,'#ffe8a3');
+    text('★  '+save.totalStars()+' / '+content.levels.length*3,.35,36,'#ffca61');
+    text('累计最高分  '+Object.values(save.data.best).reduce((a,b)=>a+Number(b||0),0),.45,26,'#daf4ff');
+    this.mkButton(ctx,{x:W/2-180,y:H*.58,w:360,h:78},'返回选关',()=>this.go('levels'),{size:26});
+    this.mkButton(ctx,{x:W/2-180,y:H*.58+100,w:360,h:78},'回到首页',()=>this.go('title'),{size:26});
   }
   levelCell(ctx, lv, x, y, w, h) {
     const unlocked = this.save.isUnlocked(lv.id);
@@ -345,10 +397,10 @@ export class App {
     });
     if (!unlocked) {
       R.icon(ctx, 'lock', x + w / 2, y + h * 0.42, Math.min(w, h) * 0.28, 'rgba(255,255,255,.3)');
-      R.text(ctx, '未解锁', x + w / 2, y + h * 0.78, { size: Math.min(13, w * 0.16), color: 'rgba(255,255,255,.35)', align: 'center' });
+      R.text(ctx, '第 '+lv.id+' 关', x + w / 2, y + h * 0.78, { size: Math.min(13, w * 0.16), color: 'rgba(255,255,255,.35)', align: 'center' });
     } else {
       R.text(ctx, String(lv.id), x + w / 2, y + h * 0.38, { size: Math.min(26, w * 0.3), color: '#fff', align: 'center', weight: 900 });
-      R.text(ctx, lv.name || '', x + w / 2, y + h * 0.64, { size: Math.min(11, w * 0.137), color: 'rgba(255,255,255,.62)', align: 'center', weight: 600 });
+      R.text(ctx, String(lv.name || '').slice(0,8), x + w / 2, y + h * 0.64, { size: Math.min(17,w/9), color: 'rgba(255,255,255,.62)', align: 'center', weight: 600 });
       for (let i = 0; i < 3; i++) R.star(ctx, x + w / 2 + (i - 1) * Math.min(17, w * 0.2), y + h * 0.84, Math.min(7, w * 0.09), i < st);
     }
     this.buttons.push({ r, fn: () => { if (unlocked) this.startLevel(lv.id); }, label: (lv.name ? lv.name + ' ' : '') + '第' + lv.id + '关', id: 'level-' + lv.id, disabled: !unlocked });
@@ -357,8 +409,13 @@ export class App {
   drawPlay(ctx) {
     const W = this.W, H = this.H, rule = this.rule;
     if (!rule) return;
+    const board = this.board;
+    ctx.save();
+    ctx.translate(board.x,board.y); ctx.scale(board.scale,board.scale);
     rule.drawWorld(ctx, this.demoT);
     this.fx.draw(ctx);
+    rule.drawHUD(ctx, this.demoT);
+    ctx.restore();
     // 关卡横幅
     const intro = clamp(1 - this.sceneT / 1.6, 0, 1);
     if (intro > 0) {
@@ -368,7 +425,6 @@ export class App {
       R.text(ctx, lv.name || '', W / 2, H * 0.16 + 34, { size: 34, align: 'center', color: '#fff', stroke: 'rgba(0,0,0,.6)' });
       ctx.globalAlpha = 1;
     }
-    rule.drawHUD(ctx, this.demoT);
     // 暂停按钮：始终最后画，保证在各玩法 HUD 之上可点
     const pr = { x: W - 74, y: 16, w: 56, h: 56 };
     R.panel(ctx, pr.x, pr.y, pr.w, pr.h, { r: 14, fill: 'rgba(10,14,24,.62)', stroke: 'rgba(255,255,255,.2)' });
@@ -377,9 +433,10 @@ export class App {
   }
   /* 暂停 */
   drawPause(ctx) {
+    this.buttons = [];
     const W = this.W, H = this.H;
     ctx.fillStyle = 'rgba(6,8,16,.66)'; ctx.fillRect(0, 0, W, H);
-    const pw = Math.min(W * 0.46, 520), ph = Math.min(H * 0.62, 520);
+    const pw = Math.min(W * 0.84, 520), ph = Math.min(H * 0.62, 520);
     const px = W / 2 - pw / 2, py = H / 2 - ph / 2;
     R.panel(ctx, px, py, pw, ph, { fill: 'rgba(20,24,44,.97)', stroke: 'rgba(255,255,255,.2)', r: 24 });
     R.text(ctx, '已暂停', W / 2, py + 58, { size: 34, align: 'center', color: '#fff' });
@@ -445,7 +502,7 @@ export class App {
     const bw = pw * 0.68, bh = 62, bx = W / 2 - bw / 2;
     let by = py + ph - 200;
     if (res.win) {
-      this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, '下一关', () => this.nextLevel(), { size: 26 });
+      this.mkButton(ctx, { x: bx, y: by, w: bw, h: bh }, this.levelId === this.content.levels.length ? '查看总成绩' : '下一关', () => this.nextLevel(), { size: 26 });
       by += bh + 12;
       this.mkButton(ctx, { x: bx, y: by, w: bw, h: 52 }, '重玩', () => this.startLevel(this.levelId), {
         fill1: 'rgba(255,255,255,.18)', fill2: 'rgba(255,255,255,.08)', color: '#fff', stroke: 'rgba(255,255,255,.25)', size: 22,
@@ -474,7 +531,7 @@ export class App {
     this.toggle(ctx, x, y, w, 62, '音效', this.save.settings.sfx, (v) => { this.save.setSetting('sfx', v); this.audio.setMuted('sfx', !v); }); y += 74;
     this.toggle(ctx, x, y, w, 62, '震动反馈', this.save.settings.haptic, (v) => this.save.setSetting('haptic', v)); y += 74;
     this.toggle(ctx, x, y, w, 62, '低动态效果', this.save.settings.lowfx, (v) => { this.save.setSetting('lowfx', v); this.fx.setLowFx(v); }); y += 90;
-    this.mkButton(ctx, { x, y, w, h: 56 }, '清除存档', () => { if (typeof confirm === 'function' && confirm('确定清空本机进度？')) { this.save.reset(); this.toast('已清除'); } }, {
+    this.mkButton(ctx, { x, y, w, h: 56 }, '清除存档', () => { if (typeof confirm === 'function' && confirm('确定清空本机进度？')) { this.save.reset(); this.syncSettings(); this.toast('已清除'); } }, {
       fill1: 'rgba(255,93,93,.35)', fill2: 'rgba(200,40,60,.35)', color: '#fff', stroke: 'rgba(255,120,120,.5)', size: 22,
     });
     y += 76;

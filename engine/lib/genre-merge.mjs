@@ -77,11 +77,14 @@ function pick(rnd, arr, i) { return arr[i % arr.length]; }
 /* ---------------------------- 关卡生成 ---------------------------- */
 function buildWaves(rnd, id, isBoss, pool, bossId, levelCount) {
   const waves = [];
-  const waveCount = id <= 4 ? 3 : id <= 10 ? 4 : id <= 18 ? 5 : 6;
-  const spacing = id <= 3 ? 12 : id <= 12 ? 11 : 10;
+  // Longer campaigns spread the authored 30-stage enemy budget over more
+  // encounters. Otherwise the spawn queue overwhelms even a full board.
+  const rank = levelCount <= 30 ? id : 1+(id-1)*29/(levelCount-1);
+  const waveCount = rank <= 4 ? 3 : rank <= 10 ? 4 : rank <= 18 ? 5 : 6;
+  const spacing = rank <= 3 ? 12 : rank <= 12 ? 11 : 10;
   for (let w = 0; w < waveCount; w++) {
     const at = 5 + w * spacing;
-    const total = Math.round(RAMP.cntBase + w * RAMP.cntWave + id * RAMP.cntLevel);
+    const total = Math.round(RAMP.cntBase + w * RAMP.cntWave + rank * RAMP.cntLevel);
     const nTypes = clamp(1 + Math.floor(w / 2), 1, pool.length);
     const groups = [];
     let left = total;
@@ -109,7 +112,7 @@ export function buildContent({ theme, title, subtitle, tagline, levelCount = 24,
   const V = T.vocab || {};
   const rnd = mulberry32((seed >>> 0) ^ hashStr(brief || 'merge') ^ 0x9e3779b9);
   // 竖屏选关一屏最多 6 章 × 5 关 = 30 格（app.js 的章节行高固定），故上限 30
-  const levelTotal = clamp(Math.round(levelCount) || meta.defaultLevels, 6, 30);
+  const levelTotal = clamp(Math.round(levelCount) || meta.defaultLevels, 6, 60);
   const chapterCount = clamp(Math.ceil(levelTotal / 5), 4, 6);
 
   const heroes = (V.hero && V.hero.length ? V.hero : ['单位']).slice();
@@ -204,7 +207,7 @@ export function buildContent({ theme, title, subtitle, tagline, levelCount = 24,
       name,
       boss: isBoss,
       baseHp: Math.round(RAMP.baseHpMin + t * RAMP.baseHpSpan),
-      startGold: Math.round(RAMP.startGold + (id - 1) * RAMP.startGoldPerLevel),
+      startGold: Math.round(RAMP.startGold + t * Math.min(29,levelTotal-1) * RAMP.startGoldPerLevel),
       summonCost: BOARD.summonCost,
       scale,
       waves,

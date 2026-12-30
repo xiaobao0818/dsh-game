@@ -1,0 +1,198 @@
+{
+  "runId": "20261230-154424-64175-6be960",
+  "startedAt": "2026-12-30T07:47:13.974Z",
+  "node": "v26.4.0",
+  "cases": [
+    {
+      "name": "plan.orientation",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 128,
+      "ok": true,
+      "note": "横屏生效"
+    },
+    {
+      "name": "spec.tower-merge",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 106,
+      "ok": true,
+      "note": "需求 17 / 关卡 8"
+    },
+    {
+      "name": "spec.hook-salvage",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 95,
+      "ok": true,
+      "note": "需求 15 / 关卡 6"
+    },
+    {
+      "name": "native-sim.merge",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 170,
+      "ok": true,
+      "note": "通关 8/8，摆烂 0/8"
+    },
+    {
+      "name": "native-sim.hook",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 138,
+      "ok": true,
+      "note": "通关 6/6，摆烂 0/6"
+    },
+    {
+      "name": "rules.assertions",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 134,
+      "ok": true,
+      "note": "21/21 通过（含属性测试）"
+    },
+    {
+      "name": "visual.assertions",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 239,
+      "ok": true,
+      "note": "16/16 通过（含随机布局）"
+    },
+    {
+      "name": "html.01-zombie-defense",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 9655,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.02-star-survivor",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 11880,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.03-hotpot-merge",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 9259,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.04-parking-sort",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 9082,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.05-deepsea-hook",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 8437,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.06-streamer-idle",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 8913,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.07-webgl-runner",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 10424,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.08-webgl-ring",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 16356,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.09-webgl-stack",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 14306,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "html.10-steam-brick",
+      "kind": "fast",
+      "exit": 0,
+      "ms": 12351,
+      "ok": true,
+      "note": "checks=data:pass,sim:pass,singlefile:pass,browser:pass delivery=pass"
+    },
+    {
+      "name": "fix.stale-report",
+      "kind": "fix",
+      "exit": 0,
+      "ms": 1340,
+      "ok": true,
+      "note": "本次失败如实报告（exit 1），旧报告没有被当成结果"
+    },
+    {
+      "name": "fix.stale-build",
+      "kind": "fix",
+      "exit": 0,
+      "ms": 595,
+      "ok": true,
+      "note": "构建未评估 / 交付未完成（exit 2），旧构建没有被当成本次产物"
+    },
+    {
+      "name": "fix.no-browser",
+      "kind": "fix",
+      "exit": 0,
+      "ms": 896,
+      "ok": true,
+      "note": "exit 2 / incomplete / browser unevaluated"
+    },
+    {
+      "name": "fix.native-js",
+      "kind": "fix",
+      "exit": 0,
+      "ms": 51999,
+      "ok": true
+    },
+    {
+      "name": "fix.plugin",
+      "kind": "fix",
+      "exit": 0,
+      "ms": 1726,
+      "ok": true
+    },
+    {
+      "name": "fix.lock",
+      "kind": "fix",
+      "exit": 0,
+      "ms": 131,
+      "ok": true,
+      "note": "第二个持锁者被拒绝（E_BUSY）、死锁可回收、并发后 latest-run 合法"
+    }
+  ],
+  "totals": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "modes": [
+    "fast",
+    "fixcases"
+  ]
+}

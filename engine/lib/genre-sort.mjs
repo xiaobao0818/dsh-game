@@ -335,7 +335,7 @@ function levelName(theme, id, boss) {
 
 export function buildContent(opts = {}) {
   const theme = opts.theme || { id: 'plain', name: '空白', palette: {}, vocab: {} };
-  const levelCount = Math.max(6, Math.min(30, opts.levelCount || meta.defaultLevels));
+  const levelCount = Math.max(6, Math.min(60, opts.levelCount || meta.defaultLevels));
   const seed = (opts.seed == null ? 20261127 : opts.seed) >>> 0;
   const base = titleOf(theme);
   const title = opts.title || base.title;

@@ -34,7 +34,7 @@ function extractMarkdown(text, relName) {
     if (/^#{1,6}\s+/.test(line)) {
       flush();
       heading = line.replace(/^#{1,6}\s+/, '').trim();
-      startLine = i + 1;
+      startLine = i;
       buf.push(line);
     } else {
       if (!buf.length) startLine = i;
@@ -42,7 +42,18 @@ function extractMarkdown(text, relName) {
     }
   });
   flush();
-  return { status: 'ok', blocks };
+  const tables = [];
+  const split = line => line.trim().replace(/^\||\|$/g,'').split('|').map(v=>v.trim());
+  for (let i=0;i<lines.length-1;i++) {
+    const header=split(lines[i]);
+    if (!header.some(h=>/^(关卡|关|level|id)$/i.test(h)) || header.some(h=>/要求|优先级|需求|priority/i.test(h))) continue;
+    if (!lines[i].includes('|') || !split(lines[i+1]).every(c=>/^:?-{2,}:?$/.test(c))) continue;
+    const table={header,rows:[],firstRow:i+3};
+    for(let k=i+2;k<lines.length && lines[k].includes('|');k++) table.rows.push(split(lines[k]));
+    tables.push(table);
+  }
+  if(tables.length>1) return {status:'failed',reason:'一份文档有多张关卡表，请合并',blocks};
+  return { status:'ok',blocks,table:tables[0] };
 }
 
 function extractText(text, relName) {
@@ -77,6 +88,7 @@ export function parseCsv(text) {
     else if (c === '\r') { /* skip */ }
     else cell += c;
   }
+  if (quoted) throw new Error('CSV 引号未闭合');
   if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
   return rows.filter((r) => r.some((v) => String(v).trim() !== ''));
 }

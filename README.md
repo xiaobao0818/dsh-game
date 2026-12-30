@@ -4,13 +4,13 @@
 
 <h1 align="center">小宝游戏引擎 · Xiaobao Game Engine</h1>
 
-<p align="center"><b>一句话，或一份资料 → 一款完整可玩、可编辑、可构建、可验收的三引擎游戏。</b></p>
+<p align="center"><b>用一句话或一份资料开始，在自研运行时里设计、试玩、调参和交付。</b></p>
 
 <p align="center">
   <a href="#install"><img alt="DeepSeek Harness plugin" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c6cff?style=flat-square"></a>
-  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-v2.6.0-ffbd68?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-v3.0.0-ffbd68?style=flat-square"></a>
   <a href="#engines"><img alt="engines" src="https://img.shields.io/badge/engines-HTML5%20%C2%B7%20Cocos%203.8%20%C2%B7%20Godot%204.8-4fa7ff?style=flat-square"></a>
-  <a href="#genres"><img alt="genres" src="https://img.shields.io/badge/genres-10%20%C3%97%20themes%2014-5ce1ff?style=flat-square"></a>
+  <a href="#genres"><img alt="genres" src="https://img.shields.io/badge/genres-11%20%C3%97%20themes%2014-5ce1ff?style=flat-square"></a>
   <a href="#quality"><img alt="gates and tools" src="https://img.shields.io/badge/delivery%20gates-24%20%C2%B7%20tools%2011-ffd76a?style=flat-square"></a>
   <a href="#license"><img alt="license" src="https://img.shields.io/badge/license-not%20declared-8b91b4?style=flat-square"></a>
 </p>
@@ -20,6 +20,21 @@
 ![星核小宝 · 把一句想法，捏成一个世界](docs/readme-hero.png)
 
 > **小宝**，我们的 icon 与吉祥物 —— **星核小宝**：卷毛是星云，星环是星夜工作台，双爪捧着的星核是正在诞生的世界。**头顶一颗灵感星，掌托一颗星核；把一句想法，捏成一个世界。** 品牌故事与规范见 [docs/BRAND.md](docs/BRAND.md)，完整品牌板见 [docs/icon-showcase.png](docs/icon-showcase.png)。
+
+## v3.0.0 · 自研原生游戏开发
+
+**普通游戏用小宝自研 JS 做到交付。** 2D 使用 Canvas，轻量 3D 使用 WebGL。涉及模型或三维物理时评估 Godot，确需复杂组件和原生发行管线时评估 Cocos。自研工程可独立编辑和运行。
+
+[原生开发手册](docs/NATIVE-V3.md) · [选型与边界](docs/ENGINE-CHOICE.md) · [下载离线插件](release/dsh-xiaobao-game-engine-3.0.0-offline.zip) · [下载可玩示例](release/night-prism.html) · [版本验收](evidence/v3/README.md)
+
+```sh
+node engine/forge.mjs forge --brief "《夜航折光》转动镜片，反射光束，18关竖屏" --seed 703 --dir games/night
+node games/night/tools/serve.mjs 8080
+```
+
+打开 [关卡编辑器](http://127.0.0.1:8080/designer.html) 或工作台的“更多 → 关卡编辑器”。可以单关调整数值、试玩或跑机器人，导出改动后用 `game_spec preview` 和 `update` 进行合并。
+
+![编辑器实测，折光解谜第二关](docs/native-editor.png)
 
 **目录** · [它是什么](#what) · [星夜工作台](#studio) · [游戏预览](#preview) · [选区 AI 改](#selection) · [AI 引导 2.0](#guide) · [视频审片](#video-review) · [效果画廊](#gallery) · [品牌：星核小宝](#brand) · [三引擎](#engines) · [基因 × 题材](#genres) · [资料工程](#spec) · [验收与门禁](#quality) · [11 个工具](#tools) · [安装](#install) · [30 秒上手](#start) · [样例库](#examples) · [仓库地图](#tree) · [文档地图](#docs) · [边界](#limits) · [更新摘要](#changelog) · [License](#license)
 
@@ -32,7 +47,7 @@
 
 在对话里说一句玩法——比如「做一个 3D 星环飞行游戏，10 关横屏，极光雪原」——或丢来一份策划资料，它会：
 
-1. **选型**：从 10 个玩法基因 × 14 套题材中确定玩法、题材、标题、关卡数、方向与引擎；
+1. **选型**：从 11 个玩法基因 × 14 套题材中确定玩法、题材、标题、关卡数、方向与引擎；
 2. **生成 + 构建**：写出完整工程并构建可玩产物 —— **HTML5 单文件**（默认）/ **Cocos Creator 3.8** / **Godot 4.8**；
 3. **真的玩一遍**：逐关机器人仿真 + 摆烂反例 + 真实无头浏览器（或 Godot 真机窗口）→ 截图 → **24 道交付门禁**；
 4. **陪你继续做**：在 DSH 右侧「星夜工作台」里实时预览、框选画面让 AI 直接改、看 5 角色 **AI 引导 2.0**、录视频 + 多模态审片。
@@ -55,11 +70,11 @@ flowchart LR
 | 只让模型写代码 | 小宝游戏引擎 |
 |---|---|
 | 只交付一段代码或一份说明 | 交付**可打开的完整工程 + 可玩产物 + 构建 + 24 门禁报告 + 本次 run 证据** |
-| “看起来能跑”就算完 | **逐关机器人**必须真操作通关；**摆烂不操作必须 0 通关**；还会测「不合成 / 乱点 / 不加速」等退化策略 |
+| “看起来能跑”就算完 | **逐关机器人**必须真操作通关；**摆烂记录不操作时的通关数**；还会测「不合成 / 乱点 / 不加速」等退化策略 |
 | 说改了一行，不知道影响什么 | 每次操作生成**唯一 runId**；自检/构建写独立暂存目录，成功才发布；旧产物可回退；未评估不冒充通过 |
 | 改一次就从头再生 | 资料 → 结构化规格（`game-spec.json` + 追溯矩阵）→ 生成 → **规格增量更新 / 预览差异 / 回滚** |
 | 单轮聊天结束 | 星夜工作台：实时预览、**选区 → AI 直接改**（失败回滚）、5 角色评审、**AI 引导 2.0**、录视频 + AI 审片 |
-| 一个引擎定死 | 同一份 `content.json`：**先用 HTML5 把玩法做对**，再出 **Cocos Creator 3.8 / Godot 4.8** 原生工程 |
+| 技术选型 | 默认使用自研原生 JS，按需评估外部引擎，保留现有工程的技术栈 |
 
 > **它不是什么**：不是通用游戏编辑器、不是美术/音效素材库、不生成联网玩法、不代签 Android/iOS 安装包。默认美术与音频是**程序生成占位**（正式素材同名同尺寸替换即可）；3D 基因目前只走 HTML5 / WebGL2；Godot 原生只覆盖 `merge` / `hook`。先看清[边界](#limits)，再决定要不要用。
 
@@ -330,16 +345,16 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 <a id="engines"></a>
 ## 三引擎：先用 HTML5 把玩法做对，再出原生工程
 
-`game_plan` / `game_forge` 的 `engine` 可选 **`html`（默认 · 推荐）**、**`cocos`**、**`godot`**。三档共用同一份 `content.json`（关卡、数值、题材、帮助文案）；**首版原型、玩法探索、实时预览、AI 闭环一律先用 HTML5**。
+新项目默认 `engine=html`，也可写 `native`。`game_plan` 分开返回生成目标和技术选型建议。各运行时保留自己的规则和内容结构。
 
 | | HTML5 / JavaScript（默认 · 首推） | Cocos Creator 3.8 | Godot 4.8 / GDScript |
 |---|---|---|---|
-| **定位** | 玩法原型 + 实时迭代；AI 闭环最完整 | Cocos 生态跨端原生工程 | 开源原生管线 · 轻量 GDScript |
+| **定位** | 自研原生 JS 设计、开发、迭代、交付 | Cocos 生态跨端原生工程 | 开源原生管线 · 轻量 GDScript |
 | **交付物** | `dist/<名>.html` 单文件，双击即玩 | 原生工程 + `build/web-mobile/index.html` | 原生工程 + `build/web/index.html` + 真机截图 |
 | **构建** | 自写零依赖单文件打包（秒级） | Cocos CLI（3.8.8）构建 | Godot 4.8 加载；Web 导出需 4.8 export templates |
-| **规则仿真** | Node 逐关 bot + 摆烂反例 + 多策略批测 | Cocos 运行时内同一份规则逐关仿真 | `tools/godot_sim.gd` headless 逐关 bot + 摆烂反例 |
+| **规则仿真** | Node 逐关仿真、无操作对照和触控测试 | Cocos 运行时内同一份规则逐关仿真 | `tools/godot_sim.gd` headless 逐关 bot + 摆烂反例 |
 | **画面验证** | 无头 Chrome 真跑 + 截图 + 视觉清单 | 无头 Chrome（WebGL）启动 / 战斗 / 结算 + 截图 | **Godot 真机窗口**截图（标题 + 战斗）+ 无头 Chrome 跑 Web 导出 |
-| **支持基因** | **全部 10 个**（2D + WebGL 3D） | 2D 系列：`cocos-native` 验证 merge / hook，其余 2D 走 `cocos-bridge` | **merge / hook**（2D） |
+| **支持基因** | **全部 11 个**（2D + WebGL 3D） | 原生 merge / hook，桥接另支持 horde / sort / survivor / idle | **merge / hook**（2D） |
 | **渲染** | Canvas2D + WebGL2（3D） | Cocos Graphics / Prefab / 序列化属性 | Godot `_draw` + 内嵌 Noto Sans SC |
 | **最小依赖** | 浏览器 | Cocos Creator 3.8.8 | Godot 4.8（Web 导出另需模板） |
 
@@ -358,7 +373,7 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 </table>
 
 <a id="genres"></a>
-## 10 个玩法基因 × 14 套题材
+## 11 个玩法基因 × 14 套题材
 
 `game_genres` 可列出全部基因与适配关键词；`game_plan({brief})` 会给出推断依据与 `engineOptions`。
 
@@ -370,6 +385,7 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 | `survivor` | 割草生存 | 2D | 横屏 24 | 走位躲弹幕、自动攻击、升级选能力，撑过时间 |
 | `hook` | 钩爪打捞 | 2D | 竖屏 24 | 摆钩、伸爪、拖回宝物：越重越慢，瞄准与时机 |
 | `idle` | 放置经营 | 2D | 竖屏 24 | 自动产资源、升级设备、扩规模，随时回来收菜 |
+| `prism` | 折光解谜 | 2D | 竖屏 18 | 转动镜片，点亮镜心和星门，支持撤回、实时求解和最短路线提示 |
 | `brick` | 弹球打砖块（v2.5 新） | 2D | 竖屏 15 | 挡板角度反弹、清空砖阵；反死球 / 反卡死 / bot 主动打斜线 |
 | `runner3d` | 3D 星轨跑酷（v2.5 新） | 3D WebGL2 | 横屏 10 | 三车道冲刺 + 跳跃路障 + 躲星柱 + 金币 + 能量 |
 | `ring3d` | 3D 星环飞行（v2.5 新） | 3D WebGL2 | 横屏 10 | 拖动 / 方向键操控星梭穿环心、连击、限时达标 |
@@ -378,13 +394,13 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 **14 套题材**：`jiangshi` 中式僵尸 · `space` 太空科幻 · `forest` 森林动物 · `city` 都市夜景 · `ocean` 海底打捞 · `kitchen` 厨房餐厅 · `cyber` 赛博朋克 · `wuxia` 武侠三国 · `candy` 糖果童话 · `wasteland` 末日废土 · `ink` 水墨山河（新）· `sakura` 樱夜和风（新）· `steampunk` 蒸汽朋克（新）· `aurora` 极光雪原（新）。
 
 - 基因与关卡数可覆盖 6–60 关（按描述里的数字），方向（横 / 竖屏）自动识别，也可显式指定。
-- **3D 基因与 `brick` 目前只支持 HTML5**；其余 2D 基因支持 Cocos / Godot 的范围见[三引擎](#engines)。
+- **3D 基因、`prism` 与 `brick` 目前只支持 HTML5**；其余 2D 基因支持 Cocos / Godot 的范围见[三引擎](#engines)。
 - 想看具体每款的截图和验收数据 → [样例库](#examples)；想加自己的玩法 / 题材 → `engine/lib/genres.mjs` / `engine/lib/themes.mjs`。
 
 <a id="spec"></a>
 ## 资料 → 规格 → 工程 → 增量更新
 
-不是只接受一句话：**已经有一份策划 / 规则 / 关卡表 / 参考图？** 走「资料工程」流程，产物可追溯，可增量更新。
+直接用 `game_forge({brief,files,dir})` 生成自研工程，或按下列步骤先审阅规格。数值优先级为关卡行、全局规则、内置曲线，支持的字段见[开发手册](docs/NATIVE-V3.md)。
 
 1. **导入资料**（`game_spec action=import`）：`md` / `txt` / `json` / `csv` / 图片；`docx` / `pdf` / `xlsx` 需旁车 `.extracted.json`。生成 `design/sources.json`：原始文件 sha256、原文定位、提取状态。
 2. **生成结构化规格**（`action=build`）：`design/game-spec.json`、人读 `game-spec.md`、`traceability.json`（需求 → 实现 → 测试 → 本次运行证据）。
@@ -396,7 +412,7 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 | [`samples/tower-merge`](samples/tower-merge/) 合成塔防·山门阵 | 简介 / 规则 / 关卡 CSV / 参考图 / DOCX / XLSX / PDF / JSON | merge · 横屏 1280×720 · 8 关；合成范围 ×1.12、相邻 +8% | Node 8/8、运行时 8/8、摆烂 0/8、玩家流程 8/8；门禁仅 G20 人工 |
 | [`samples/hook-salvage`](samples/hook-salvage/) 深海钩爪·打捞队 | 含扫描件 PDF 的多格式资料 | hook · 竖屏 720×1280 · 6 关；重量 / 体力 / 限时 | Node 6/6、运行时 6/6、摆烂 0/6、玩家流程 8/8 |
 
-**资料工程的完整链路**：`design/` → `assets/` → `build/web-mobile/` → `shots/` → `production/GATES.md` → `delivery/runs/<runId>/`。施工与验收方案见 [docs/资料到Cocos游戏_施工与验收方案.md](docs/资料到Cocos游戏_施工与验收方案.md)、[docs/NATIVE-PIPELINE.md](docs/NATIVE-PIPELINE.md)、[docs/AI-STUDIO.md](docs/AI-STUDIO.md)。
+**历史 Cocos 样例链路**：`design/` → `assets/` → `build/web-mobile/` → `shots/` → `production/GATES.md` → `delivery/runs/<runId>/`。施工与验收方案见 [docs/资料到Cocos游戏_施工与验收方案.md](docs/资料到Cocos游戏_施工与验收方案.md)、[docs/NATIVE-PIPELINE.md](docs/NATIVE-PIPELINE.md)、[docs/AI-STUDIO.md](docs/AI-STUDIO.md)。
 
 <a id="quality"></a>
 ## 验收与 24 道门禁：不认旧账
@@ -404,7 +420,7 @@ videos/<id>/           gameplay.mp4 / .gif / .webm / poster / storyboard / meta.
 **核心原则：每次运行都有唯一 `runId`；本次的构建 / 自检在独立暂存目录里做，成功才发布；旧产物归档可回退；未评估就写未评估，不冒充通过。**
 
 - **数据 / 规格**：`game-spec.json` 校验（版本、字段类型、跨表引用、关卡 id 连续、数值有限、需求 → 来源 → 测试闭环）。
-- **规则 / 关卡**：Node 逐关机器人仿真（多种子）+ **摆烂反例**（不操作必须 0 通关）；Cocos 运行时内同一份规则再跑一遍；Godot 用 `tools/godot_sim.gd` 跑同一内容。
+- **规则 / 关卡**：Node 逐关机器人仿真（多种子）+ **摆烂反例**（记录不操作时的通关数）；Cocos 运行时内同一份规则再跑一遍；Godot 用 `tools/godot_sim.gd` 跑同一内容。
 - **工程 / 构建**：Cocos CLI 构建日志 + 产物完整性；HTML5 单文件零外链；Godot headless 加载 + Web 导出。
 - **玩家路径**：真实无头 Chrome 点击：标题 → 战斗 → 暂停 → 音频 → 继续 → 结算 → 下一关 → 刷新后存档恢复；Godot 用真机窗口截图 + Web 导出。
 - **界面 / 触控 / 无障碍**：最小触控目标 ≥44px、视口、方向一致、WCAG 对比度、减少动态效果设置。
@@ -489,7 +505,7 @@ node engine/tools/playtest-pack.mjs --project samples/tower-merge
 
 ### 方式 A · 作为 DSH 插件（推荐）
 
-**要求**：DeepSeek Harness 桌面版 / Web 版，实测 **0.3.0-rc.2**（建议同版本或更新）；macOS 实机验证，Windows / Linux 未实机验证；可选 Google Chrome（浏览器自检 / 截图）；Godot / Cocos 仅在生成对应原生工程时需要。
+**要求**：DeepSeek Harness 桌面版 / Web 版，旧版插件曾实测 **0.3.0-rc.2**（建议同版本或更新）；macOS 实机验证，Windows / Linux 未实机验证；可选 Google Chrome（浏览器自检 / 截图）；Godot / Cocos 仅在生成对应原生工程时需要。
 
 ```bash
 git clone https://github.com/xiaobao0818/dsh-game.git
@@ -501,7 +517,7 @@ git clone https://github.com/xiaobao0818/dsh-game.git
 1. 打开 DSH → 左侧 **插件** → 右上 **「+ 添加插件」**。
 2. 把仓库文件夹的**绝对路径**粘进去 → **安装**（支持本地目录路径；不是只复制文件）。
 3. 在「已安装插件」里开启 **启用 小宝游戏引擎**，按 **⌘R / Ctrl+R** 重载；必要时完全退出 DSH 重开。
-4. 验证：顶栏出现 **「游戏」** 入口；插件详情是 v2.6.0 + 星核小宝图标；对话里说一句：
+4. 验证：顶栏出现 **「游戏」** 入口；插件详情是 v3.0.0 + 星核小宝图标；对话里说一句：
    > 用小宝游戏引擎做一个 3D 星轨跑酷游戏，10 关横屏，赛博朋克
 5. 或让 Agent 代装：
 
@@ -515,7 +531,7 @@ plugin_manager { action: "install_bundle", target: "<绝对路径>/dsh-game" }
 
 ### 方式 B · 不能访问 GitHub？用离线安装包
 
-[`release/dsh-xiaobao-game-engine-2.6.0-offline.zip`](release/dsh-xiaobao-game-engine-2.6.0-offline.zip)（19 MB，解压约 23 MB；[tar.gz](release/dsh-xiaobao-game-engine-2.6.0-offline.tar.gz)）—— 解压 → 添加插件 → 粘贴 `dsh-xiaobao-game-engine/` 文件夹绝对路径 → 安装 → 启用 → 刷新。无第三方依赖，运行时不访问 GitHub。
+[`release/dsh-xiaobao-game-engine-3.0.0-offline.zip`](release/dsh-xiaobao-game-engine-3.0.0-offline.zip)（[tar.gz](release/dsh-xiaobao-game-engine-3.0.0-offline.tar.gz)）—— 解压 → 添加插件 → 粘贴 `dsh-xiaobao-game-engine/` 文件夹绝对路径 → 安装 → 启用 → 刷新。无第三方依赖，运行时不访问 GitHub。
 完整步骤 / 常见问题 / 校验：[docs/INSTALL-OFFLINE.md](docs/INSTALL-OFFLINE.md) · 校验和：[release/SHA256SUMS.txt](release/SHA256SUMS.txt) · 发布目录：[release/README.md](release/README.md)。
 
 ### 方式 C · 不用 DSH，直接 CLI
@@ -523,7 +539,7 @@ plugin_manager { action: "install_bundle", target: "<绝对路径>/dsh-game" }
 只需要 **Node.js**（本机实测 v26.4；无第三方依赖），在仓库根目录：
 
 ```bash
-# 一句话 → 默认 HTML5 单文件（推荐先做原型）
+# 一句话 → 默认全程使用小宝自研原生 JS
 node engine/forge.mjs forge --brief "做一个 3D 星轨跑酷，10 关横屏，赛博朋克" --dir games/my-runner
 
 # 同题生成 Godot 4.8 / Cocos Creator 3.8 原生工程
@@ -605,7 +621,7 @@ samples/                  Cocos 3.8 / Godot 4.8 原生样例 + 2 个资料工程
 evidence/                 v2.2–v2.5 的验收截图、报告与证据索引（约 2 GB）
 docs/                     全部文档 + 新图标展示板 + 3D 概念演示封面
 skills/                   随包 skill（Agent 作业手册）
-release/                  离线安装包（19 MB zip / tar.gz + SHA-256）
+release/                  离线安装包（zip / tar.gz + SHA-256）
 ```
 
 <details>
@@ -666,6 +682,7 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 <a id="changelog"></a>
 ## 更新摘要
 
+- **v3.0.0**（2026-12-30）· [自研原生开发](docs/NATIVE-V3.md)，含关卡编辑器、规格编译、增量合并、触控验收和原创折光解谜。
 - **v2.6.0**（2026-12-16）· **品牌焕新「星核小宝」** —— 以小宝的照片为原型：卷毛是星云、星环是星夜工作台、掌心的星核是正在诞生的世界。去掉旧手柄，全案重做 icon / BrandMark / 品牌板 / README 头图 / 品牌手册。[品牌板](docs/icon-showcase.png) · [品牌手册](docs/BRAND.md) · [实拍与复盘](evidence/v2.6-brand/README.md)  
   <sub>**星核小宝**：卷毛星云 × 灵感星 × 星环 × 星核 × 条纹毛衣；36×36 透明底 SVG（31.1 KB；DSH 自绘底板）。</sub>
 - **v2.5.1** · 初代「手柄 + 星笔」icon（已被 v2.6.0 星核小宝取代，仅留作历史：[旧展示板](evidence/v2.5/icon/README.md)）
@@ -692,13 +709,13 @@ delivery/generation-manifest.json  生成清单（文件哈希、规格哈希、
 
 **Xiaobao Game Engine** is a [DeepSeek Harness](https://github.com/deepseek-ai) plugin that turns **one sentence or a folder of design materials into a complete, playable, editable and automatically verified game** — with **10 gameplay genres × 14 themes**, **3 targets** (HTML5 default, Cocos Creator 3.8, Godot 4.8), and **24 delivery gates**.
 
-- **HTML5 / JS** (recommended first): zero-dependency single-file games (`dist/<name>.html`), Canvas2D + a custom **zero-dependency WebGL2 3D renderer**; all 10 genres; real browser smoke test + screenshots; 60 fps in headless Chrome.
+- **HTML5 / JS** (recommended first): zero-dependency single-file games (`dist/<name>.html`), Canvas2D + a custom **zero-dependency WebGL2 3D renderer**; all 11 genres; real browser smoke test + screenshots; 60 fps in headless Chrome.
 - **Cocos Creator 3.8**: native scene/prefab TS project + Web Mobile build (validated for `merge`/`hook`; other 2D genres via bridge); 6 Cocos examples.
 - **Godot 4.8 / GDScript**: native project + headless per-level bot simulation + real Godot window screenshots + Web export + workbench preview (`merge`/`hook`).
 - **Verification-first**: per-level bot must clear every level while an idle bot must clear none; `game_check` runs data checks, build/single-file checks, browser (or real device) runs, player-flow checks and 24 gates; `audit` independently reconciles evidence.
 - **Workbench**: DSH right-side “Starry Studio” — live preview, select-an-area → AI code edit with rollback, 5-role **AI Director 2.0** (7-step roadmap / 6-dimension check-up / the one next thing), video recording + multimodal review.
 - **Brand**: **Xiaobao — the Star-Core Spirit**. Curls are a nebula, the orbit is the Starry Studio workbench, the star core in Xiaobao’s paws is a world being born. *Turn one idea into a playable world.* See [docs/BRAND.md](docs/BRAND.md).
-- **Install**: DSH → Plugins → Add plugin → paste the absolute path of this repo (or use the 19 MB [offline zip](release/dsh-xiaobao-game-engine-2.6.0-offline.zip)); or run `node engine/forge.mjs forge --brief "..." --dir ...` directly.
+- **Install**: DSH → Plugins → Add plugin → paste the absolute path of this repo (or use the [offline zip](release/dsh-xiaobao-game-engine-3.0.0-offline.zip)); or run `node engine/forge.mjs forge --brief "..." --dir ...` directly.
 - **Boundaries**: procedural placeholder art/audio; 3D and `brick` are HTML5-only; Godot/Cocos native 3D is roadmap; macOS + DSH 0.3.0-rc.2 tested; license not declared (all rights reserved).
 
 Start here: [`docs/ENGINE-CHOICE.md`](docs/ENGINE-CHOICE.md) · [`docs/WEBGL-3D.md`](docs/WEBGL-3D.md) · [`docs/AI-GUIDE-2.md`](docs/AI-GUIDE-2.md) · [`examples/README.md`](examples/README.md).

@@ -14,6 +14,7 @@
  * 退出码：0 pass / 1 fail / 2 incomplete（缺报告/证据）
  * ========================================================================= */
 import fs from 'node:fs';
+import { FIELDS } from './design.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { hashString, mulberry32 } from './core-hash.mjs';
@@ -63,7 +64,7 @@ export function readProject(dir) {
   const studio = readJson(path.join(dir, 'production/studio.json')) || null;
   const cocosCheck = readJson(path.join(dir, 'cocos-check.json')) || null;
   const htmlCheck = readJson(path.join(dir, 'check-report.json')) || null;
-  return { dir, gameJson, runtime, engine, isNative, content, contentFile, spec, manifest, latestRun, trace, studio, report: cocosCheck || htmlCheck, cocosCheck, htmlCheck, files: listFiles(dir, 4) };
+  return { dir, gameJson, runtime, engine, isNative, content, contentFile, spec, manifest, latestRun, trace, studio, report: engine === 'html' ? htmlCheck : cocosCheck, cocosCheck, htmlCheck, files: listFiles(dir, 4) };
 }
 
 function listFiles(root, depth = 3, rel = '', out = []) {
@@ -98,6 +99,7 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
   /* A1 身份 */
   if (spec) {
     const identity = [['gameId', spec.gameId, content.gameId], ['title', spec.title, content.title], ['runtime', spec.runtime, content.runtime], ['orientation', spec.orientation, content.orientation], ['theme', spec.gameplay && spec.gameplay.theme, content.theme && content.theme.id]];
+    if (p.engine==='html') identity.push(['genre',spec.gameplay?.genre,content.genre],['runtime',spec.runtime,p.runtime],['seed',spec.seed,content.config?.seed]);
     const bad = identity.filter(([k, a, b]) => a != null && b != null && String(a) !== String(b));
     add('A1-identity', bad.length === 0, bad.length ? '身份字段不一致：' + bad.map(([k, a, b]) => `${k}: spec=${a} content=${b}`).join('；') : 'gameId/title/runtime/orientation/theme 一致');
   }
@@ -113,13 +115,21 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
     for (const r of rows) {
       const c = cLevels.find((x) => String(x.id) === String(r.id));
       if (!c) { problems.push('内容缺关卡 #' + r.id); continue; }
+      if (p.engine === 'html') {
+        if (r.name !== c.name) problems.push('#'+r.id+' 关卡名称与规格不符');
+        for (const key of [...Object.keys(FIELDS[content.genre] || {}),'boss']) {
+          const value = key==='waveCount' ? c.waves?.length : c[key];
+          if (r[key]!=null && r[key]!==value) problems.push('#'+r.id+' '+key+' 与规格不符');
+        }
+        continue;
+      }
       const raw = r.raw || {};
       const num = (v) => (v == null || v === '' ? null : Number(String(v).replace(/[^\d.-]/g, '')));
       const pairs = [];
       if (raw['初始金币'] != null) pairs.push(['startGold', num(raw['初始金币']), c.startGold]);
       if (raw['基地生命'] != null) pairs.push(['baseHp', num(raw['基地生命']), c.baseHp]);
       if (raw['波次'] != null) pairs.push(['waves', num(raw['波次']), (c.waves || []).length]);
-      if (raw['Boss'] != null && String(raw['Boss']).trim() !== '') pairs.push(['boss', true, !!c.boss]);
+      if (raw['Boss'] != null && String(raw['Boss']).trim() !== '') pairs.push(['boss', /^(是|1|true|yes)$/i.test(raw.Boss), !!c.boss]);
       if (raw['时限秒'] != null) pairs.push(['timeLimit', num(raw['时限秒']), c.timeLimit]);
       if (raw['目标'] != null) pairs.push(['quota', num(raw['目标']), c.quota]);
       if (raw['刷新间隔'] != null) pairs.push(['refreshInterval', num(raw['刷新间隔']), c.refreshInterval]);
@@ -136,6 +146,19 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
   if (spec && spec.gameplay && Array.isArray(spec.gameplay.rules)) {
     const bad = [];
     for (const r of spec.gameplay.rules) {
+      if (p.engine === 'html') {
+        const key = r.key.replace(/^level\./,'');
+        if (!r.key.startsWith('level.')) {
+          if (r.origin!=='engine-default') bad.push('未映射 '+r.key);
+          continue;
+        }
+        for (const row of spec.levels.table) {
+          const lv=content.levels.find(l=>l.id===row.id);
+          const actual = key==='waveCount' ? lv?.waves?.length : lv?.[key];
+          if ((row[key] ?? r.value) !== actual) bad.push('#'+row.id+' '+r.key+' 与规格不符');
+        }
+        continue;
+      }
       if (r.type === 'number') {
         const v = content.rules && content.rules[r.key];
         if (v == null) bad.push(r.key + ' 内容缺失');
@@ -149,7 +172,8 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
   }
 
   /* A4 生成清单：规格哈希必须等于当前规格 */
-  if (p.manifest && spec) {
+  if (skipped.has('A4')) { /* Initial forge writes its manifest after checking. */ }
+  else if (p.manifest && spec) {
     const { specHash } = await import('./update.mjs');
     const want = specHash(spec);
     add('A4-manifest', p.manifest.specHash === want, p.manifest.specHash === want ? 'manifest.specHash 与当前规格一致' : `manifest.specHash=${String(p.manifest.specHash).slice(0, 12)}… 与当前规格 ${String(want).slice(0, 12)}… 不一致（改过规格但没 update）`);
@@ -164,18 +188,20 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
     const sf = p.report && p.report.stats && p.report.stats.singlefile;
     if (sf && sf.file) {
       const rel = String(sf.file).replace(/^.*delivery\/runs\/[^/]+\//, '');
-      buildActual = shaFile(path.join(target, rel)) || shaFile(path.join(target, sf.file));
+      buildActual = shaFile(path.join(target,'dist',path.basename(rel)));
       buildClaim = sf.sha256 || null;
     }
   }
-  if (buildActual && buildClaim) add('A5-build', buildActual === buildClaim, buildActual === buildClaim ? '构建产物 sha256 与报告一致' : `构建产物哈希与报告不一致（产物=${String(buildActual).slice(0, 12)}… 报告=${String(buildClaim).slice(0, 12)}…）`);
+  const unavailable = name => p.report?.checks?.some(c=>c.name===name && c.status==='unevaluated');
+  if (unavailable('build')) add('A5-build',null,'本次未构建，旧产物不作为证据');
+  else if (buildActual && buildClaim) add('A5-build', buildActual === buildClaim, buildActual === buildClaim ? '构建产物 sha256 与报告一致' : `构建产物哈希与报告不一致（产物=${String(buildActual).slice(0, 12)}… 报告=${String(buildClaim).slice(0, 12)}…）`);
   else if (!buildActual) add('A5-build', false, '找不到构建产物（build/web-mobile/index.html 或单文件）', 'fail');
   else add('A5-build', null, '报告没有记录构建哈希，无法核对', 'warn');
 
   /* A6 报告与 latest-run 一致 */
   if (!skipped.has('A6')) {
   const reportRun = p.report && (p.report.runId || (p.report.reportPath && /runs\/([^/]+)/.exec(p.report.reportPath) || [])[1]);
-  const latestRun = p.latestRun && p.latestRun.runId;
+  const latestRun = p.latestRun?.checkRun || p.latestRun?.runId;
   if (reportRun && latestRun) add('A6-run', reportRun === latestRun, reportRun === latestRun ? `报告与 latest-run 都是 ${reportRun}` : `报告 runId=${reportRun} 与 latest-run=${latestRun} 不一致（可能读过旧报告）`);
   else if (!p.report) add('A6-run', null, '没有自检报告（先跑 game_check）', 'fail');
   }
@@ -191,6 +217,7 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
         if (!ev) continue;
         if (ev.status === 'pass') {
           if (!ev.runId) bad.push(t.testId + ' 声称 pass 但没有 runId');
+          else if (p.report?.runId && ev.runId !== p.report.runId) bad.push(t.testId+' 引用了旧运行');
           else if (ev.check && reportChecks[ev.check] !== 'pass') bad.push(`${t.testId} 声称 ${ev.check}:pass，但报告里是 ${reportChecks[ev.check] || '缺失'}`);
           else if (!fs.existsSync(path.join(target, 'delivery/runs', ev.runId))) bad.push(t.testId + ' 引用的 run 目录不存在：' + ev.runId);
         }
@@ -211,7 +238,7 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
         if (g.id === 'G16' && !(stats.build && stats.build.ok) && !(stats.singlefile && stats.singlefile.kb)) bad.push('G16 pass 但报告无构建 stats');
         if (g.id === 'G17' && !(stats.sim && stats.sim.wins != null)) bad.push('G17 pass 但报告无逐关 stats');
         if (g.id === 'G18' && !(stats.sim && stats.sim.idleWins != null)) bad.push('G18 pass 但报告无摆烂 stats');
-        if (g.id === 'G19' && !(stats.browser && (stats.browser.ok || stats.browser.play))) bad.push('G19 pass 但报告无浏览器 stats');
+        if (g.id === 'G19' && !(stats.browser && (stats.browser.ok || stats.browser.play || stats.browser.flow?.ok))) bad.push('G19 pass 但报告无浏览器 stats');
         if (g.id === 'G21' && !(stats.visual && stats.visual.ok != null)) bad.push('G21 pass 但报告无视觉清单 stats');
         if (g.id === 'G22' && !(stats.botBatch && stats.botBatch.ok != null)) bad.push('G22 pass 但报告无 bot 批量 stats');
       }
@@ -224,11 +251,23 @@ export async function auditProject({ dir, specPath = '', write = true, reportOve
   let shots = [];
   try { shots = fs.readdirSync(shotsDir).filter((f) => /\.(png|jpg)$/i.test(f)); } catch (e) { shots = []; }
   const startedAt = p.report && p.report.startedAt ? Date.parse(p.report.startedAt) : null;
-  if (!shots.length) add('A9-shots', false, 'shots/ 没有截图（G19 不能凭口头通过）', 'fail');
+  if (unavailable('browser')) add('A9-shots',null,'本次未运行浏览器');
+  else if (!shots.length) add('A9-shots', false, 'shots/ 没有截图（G19 不能凭口头通过）', 'fail');
   else if (startedAt) {
     const stale = shots.filter((f) => { try { return fs.statSync(path.join(shotsDir, f)).mtimeMs < startedAt - 5000; } catch (e) { return true; } });
     add('A9-shots', stale.length === 0, stale.length === 0 ? `截图 ${shots.length} 张，均为本次运行之后` : `有 ${stale.length} 张截图早于本次报告（可能是旧图）：` + stale.slice(0, 4).join(','));
   } else add('A9-shots', null, '报告没有 startedAt，无法判断截图新鲜度', 'warn');
+
+  if (p.engine==='html' && p.gameJson.architecture==='xiaobao-native') {
+    const flow = p.report?.browser?.flow;
+    const actions = flow?.events || [];
+    const taps = actions.map(a=>a.label);
+    const valid = flow?.ok && flow.input==='touch' && actions.some(a=>a.action==='reload' && a.music===false)
+      && ['设置','level-1','pause','继续','开始游戏'].every(s=>taps.includes(s));
+    add('A10-touch',unavailable('browser') ? null : !!valid, valid ? '触控与刷新证据已核对' : '缺少触控或存档证据');
+    const missing = [...(p.gameJson.plan?.gaps || []),...(p.gameJson.plan?.pendingSources || []),...(p.gameJson.plan?.unmapped || [])];
+    if (missing.length) add('A13-coverage',null,'待定制列 '+missing.join(', '));
+  }
 
   /* A10 运行时探针（native）：摆烂必须输、机器人必须真的在操作 */
   if (p.isNative) {

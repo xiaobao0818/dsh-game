@@ -58,7 +58,7 @@ function vocabOf(theme) {
 /* ------------------------------------------------------------------ */
 export function buildContent({ theme = {}, title, subtitle, tagline, levelCount = 24, seed = 1, brief = '' } = {}) {
   const V = vocabOf(theme);
-  const N = Math.max(6, Math.min(48, Math.round(levelCount) || 24));
+  const N = Math.max(6, Math.min(60, Math.round(levelCount) || 24));
   const rng = new RNG((seed >>> 0) * 2654435761 + hashString('survivor:' + N));
   const off = rng.int(0, 5); // 让 seed 影响名字排列
   const pal = theme.palette || {};

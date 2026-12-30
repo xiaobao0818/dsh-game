@@ -1,0 +1,14 @@
+✓ runtime routing and invalid selections
+✓ all genres generate 60 stages and every stage belongs to a chapter
+✓ seeded optical puzzles, reachability and optimality
+✓ brief + markdown + CSV → typed editable native data
+✓ Markdown level rows and source locators
+✓ JSON → real overrides, zero values and validation
+✓ preview is read-only, unrelated user changes survive repeated updates
+✓ simultaneous edits produce candidates without partially updating the game
+✓ editor patch applies once and rejects stale replay
+✓ multi-file publish rolls back a failed rename
+✓ designer changes runtime and runs bot in browser
+✓ touch puzzle, undo, win, advance and restore progress
+✓ six independent corruptions are detected and the restored game passes
+✓ incomplete checks never count as browser passes

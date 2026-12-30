@@ -38,8 +38,7 @@ export class GLApp extends App {
     g.addColorStop(0, (pal.sky && pal.sky[0]) || '#0b1020');
     g.addColorStop(1, (pal.groundDark) || '#05070f');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    if (!this._glWarned) {
-      this._glWarned = true;
+    {
       R.text(ctx, 'WebGL2 不可用 · 3D 画面无法渲染', W / 2, H / 2, { size: 20, align: 'center', color: 'rgba(255,255,255,.6)' });
     }
   }
@@ -67,6 +66,7 @@ export class GLApp extends App {
     if (this.scene === 'title') { this._glTitle(dt); this.drawTitle3D(ctx); }
     else if (this.scene === 'play') { this._glPlay(); this.drawPlay3D(ctx); if (this.paused) this.drawPause(ctx); }
     else if (this.scene === 'result') { this._glPlay(); this.drawResult(ctx); }
+    else if (this.scene === 'ending') this.drawEnding(ctx);
     else if (this.scene === 'levels') this.drawLevels(ctx);
     else if (this.scene === 'settings') this.drawSettings(ctx);
     else if (this.scene === 'howto') this.drawHowto(ctx);

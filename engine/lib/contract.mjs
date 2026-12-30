@@ -12,13 +12,13 @@ export function writeAgentContract(dir, { content, spec, runtime, engine, runId 
   const genre = (content && content.genre) || 'game';
   const isGodot = engine === 'godot' || String(runtime || '').startsWith('godot');
   const isNative = (runtime || '').startsWith('cocos') || engine === 'cocos';
-  const engineLabel = isGodot ? 'Godot 4.8（GDScript 原生工程）' : (isNative ? 'Cocos Creator 3.8（原生工程）' : 'HTML5 单文件（Canvas2D）');
+  const engineLabel = isGodot ? 'Godot 4.8（GDScript 原生工程）' : (isNative ? 'Cocos Creator 3.8（原生工程）' : '小宝自研 JS（Canvas2D / WebGL）');
   const contentFile = isGodot ? 'content.json' : (isNative ? 'assets/scripts/game/content.ts' : 'js/content.js');
   const rulesFile = isGodot ? `scripts/rules/${genre}_rule.gd` : (isNative ? `assets/scripts/rules/${genre}.ts` : `js/rules/${genre}.js`);
   const levels = content && content.levels ? content.levels.length : (spec && spec.levels && spec.levels.table ? spec.levels.table.length : 0);
   let text = `# Agent 协作边界契约（AGENT-CONTRACT）
 
-> 生成器：dsh-game-studio v2.1 · 运行：\`${runId || '(未记录)'}\` · 运行时：${engineLabel}
+> 生成器：dsh-game-studio v3.0 · 运行：\`${runId || '(未记录)'}\` · 运行时：${engineLabel}
 > 规格：\`design/game-spec.json\` · 内容：\`${contentFile}\` · 规则：\`${rulesFile}\` · 关卡：${levels}
 
 这份文件是**边界**：人和 Agent 都按它工作。AI 上下文有限，不需要理解全部代码，
@@ -81,6 +81,14 @@ node engine/tools/bot-batch.mjs --project <本工程> --seeds 12   # 难度与�
 - [ ] 正式素材替换（当前为程序生成占位）
 - [ ] 目标平台构建（Android/iOS/鸿蒙需对应 SDK 与签名）
 `;
+  if (!isGodot && !isNative) {
+    text = text
+      .replace(/^\| 场景 \/ Prefab .*$/m,'| 画面与界面 | js/app.js 和 js/rules/ 下的视图 | 复测横竖屏与触控 |')
+      .replace(/^\| 美术 \/ 音频 .*$/m,'| 美术与音效 | js/art.js 和 js/platform.js | 重新构建与试听 |')
+      .replace(/^5\. .*\.meta.*$/m,'5. 关卡编辑器导出的 JSON 可直接用于 game_spec 的 preview 和 update。')
+      .replace(/^node engine\/tools\/bot-batch.*$/m,'node tools/check.mjs --sim-seeds 3   # 从工程目录运行，抽测三个随机种子')
+      .replace(/^.*真人盲测：.*$/m,'- 面向玩家发布前，请安排真人试玩并记录问题。');
+  }
   if (isGodot) {
     text = text
       .replace('| 场景 / Prefab / 序列化字段 | 用 Cocos Creator 编辑器或等价的序列化编辑 | 重新构建 + 冒烟；update 会保留你的版本并给候选 |', '| 场景 / 画面 / HUD | 用 Godot 编辑器，或直接改 `scripts/views/*_view.gd` / `scripts/app.gd` | `game_check`（headless 校验 + 仿真 + 截图） |')

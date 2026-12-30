@@ -71,7 +71,7 @@ const ACTUAL_PORT = srv.address().port;
 const userData = fs.mkdtempSync('/tmp/gs-chrome-');
 const proc = spawn(CHROME, [
   '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${userData}`,
-  `--window-size=${W},${H}`, '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--enable-unsafe-swiftshader',
+  `--window-size=${W},${H}`, '--hide-scrollbars', '--no-first-run', '--enable-unsafe-swiftshader',
   '--no-default-browser-check', '--mute-audio', '--autoplay-policy=no-user-gesture-required',
   'about:blank',
 ], { stdio: 'ignore' });
@@ -150,6 +150,17 @@ try {
   };
   await goto();
 
+  if (has('designer-test')) {
+    const state = await evalJS('(()=>{const f=document.querySelector("iframe"),g=f.contentWindow.__game,b=document.querySelectorAll("#levels button"); if(!g||!b.length) throw Error("编辑器载入失败");b[1].click();const key=document.querySelector("input[type=number]"),value=Number(key.value)+1;key.value=value;key.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("play").click();return {level:g.levelId,key:key.name,expected:value,actual:g.content.levels[1][key.name],selected:b[1].getAttribute("aria-current"),exportable:!document.getElementById("export").disabled};})()');
+    if (state.level!==2 || state.actual!==state.expected || !state.exportable || state.selected!=='true') fail('编辑器改动没有进入试玩关卡');
+    await sleep(1900);
+    if (SHOT) await shot(SHOT);
+    report.editor = state;
+    report.editor.bot = await evalJS('(()=>{document.getElementById("bot").click();return document.getElementById("status").textContent;})()');
+    if (!/通关|失败/.test(report.editor.bot)) fail('编辑器试跑结果缺失');
+    if (!await evalJS('(()=>{document.getElementById("reset").click();return document.getElementById("export").disabled;})()')) fail('撤销未清空改动');
+    cleanup(); finish(report.ok ? 0 : 1);
+  }
   // 调试 API 就绪（等待最多 3s）
   let ready = false;
   for (let i = 0; i < 15; i++) {
@@ -158,6 +169,82 @@ try {
     await sleep(200);
   }
   if (!ready) fail('window.__game 未就绪');
+  // Hit the displayed canvas through Chrome's input pipeline. No game callbacks
+  // are invoked here, so overlay, CSS sizing and input regressions are observable.
+  async function tap(x,y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('无效点击坐标');
+    const rect = await evalJS('(()=>{const g=window.__game,r=g.canvas.getBoundingClientRect();return [r.left,r.top,r.width/g.W,r.height/g.H]})()');
+    const point = {x:rect[0]+x*rect[2],y:rect[1]+y*rect[3]};
+    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }
+  async function waitFor(expr,label) {
+    for (let t=0;t<60;t++) {
+      if (await evalJS('(()=>{const g=window.__game;return !!(g && ('+expr+'))})()')) return;
+      await sleep(70);
+    }
+    throw new Error('交互未达到预期 ' + label);
+  }
+  async function press(label,expect) {
+    // v1 boards expose only rectangles in drawing order. Resolve their actual
+    // controls and perform the same touch and state assertions as on v3.
+    const legacy = {'设置':3,'toggle-音乐':1,'关卡':1,'level-1':1,pause:0,'继续':1,'返回选关':3,'←':0,'开始游戏':0};
+    const key = JSON.stringify(label);
+    const find = '(g.buttons.some(b=>b.id||b.label) ? g.buttons.find(b=>!b.disabled && (b.label==='+key+' || b.id==='+key+')) : g.buttons['+legacy[label]+'])';
+    await waitFor(find,label);
+    const r = await evalJS('(()=>{const g=window.__game;return (' + find + ').r})()');
+    await tap(r.x+r.w/2,r.y+r.h/2);
+    await waitFor(expect,label);
+    report.steps.push({action:'tap',label,scene:await evalJS('window.__game.scene')});
+  }
+  if (has('flow') && ready) {
+    const boot = async () => {
+      await tap(360,360);
+      await waitFor("g.started && !document.getElementById('boot')",'启动');
+    };
+    await boot();
+    await shot('title');
+    await press('设置',"g.scene==='settings'");
+    await press('toggle-音乐','g.save.settings.music===false');
+    await goto();
+    await waitFor('g.save.settings.music===false','刷新后保留静音设置');
+    report.steps.push({action:'reload',music:false});
+    await boot();
+    await press('关卡',"g.scene==='levels'");
+    await shot('levels');
+    await press('level-1',"g.scene==='play' && g.levelId===1");
+    await press('pause','g.paused');
+    await press('继续','!g.paused');
+    await press('pause','g.paused');
+    await press('返回选关',"g.scene==='levels'");
+    await press('←',"g.scene==='title'");
+    await press('开始游戏',"g.scene==='play' && g.levelId===1");
+    report.flow = {ok:true,input:'touch',steps:report.steps.length};
+  }
+  if (has('prism-test')) {
+    const p=await evalJS('(()=>{const g=window.__game,l=g.content.levels[0];return {n:l.n,mirrors:l.mirrors}})()');
+    const turn = async i=>{
+      const [x,y]=p.mirrors[i];
+      await tap(77+(x+.5)*566/p.n,318+(y+.5)*566/p.n);
+      await sleep(130);
+    };
+    const getHint=async()=>{
+      await tap(500,1084);
+      await waitFor('g.rule.debug().hint>=0','高亮提示');
+      return evalJS('window.__game.rule.debug().hint');
+    };
+    const correct=await getHint();
+    await turn(1-correct);
+    await tap(200,1084);
+    await waitFor('g.rule.debug().steps===0','撤销错误操作');
+    await turn(correct);
+    await waitFor("g.scene==='result' && g.result.win && g.save.data.unlocked===2",'首关结算');
+    await sleep(400);
+    await press('下一关',"g.scene==='play' && g.levelId===2");
+    await goto();
+    await waitFor('g.save.data.unlocked===2 && g.save.data.totalClears===1','进度持久化');
+    report.progression={win:true,undo:true,reload:true};
+  }
   // 进入关卡（可选）
   if (LEVEL && ready) {
     const boot = `(()=>{const g=window.__game; if(!g) return 'no game'; g.begin&&g.begin(); const b=document.getElementById('boot'); if(b) b.remove();`;
@@ -167,7 +254,7 @@ try {
   if (CLICKS) {
     const pts = CLICKS.split(';').map((s) => s.split(',').map((n) => parseFloat(n)));
     for (const [x, y] of pts) {
-      await evalJS(`window.__game.onDown(${x}, ${y}); window.__game.onUp(${x}, ${y});`);
+      await tap(x,y);
       await sleep(180);
     }
   }
@@ -187,7 +274,7 @@ try {
           entry.result = await evalJS(st.expression);
           if (st.expect != null && entry.result !== st.expect) throw new Error(`expect ${JSON.stringify(st.expect)} got ${JSON.stringify(entry.result)}`);
         } else if (st.action === 'click') {
-          await evalJS(`window.__game.onDown(${st.x},${st.y}); window.__game.onUp(${st.x},${st.y}); return 1;`);
+          await tap(st.x,st.y);
         } else if (st.action === 'wait') {
           await sleep(st.ms || 300);
         } else if (st.action === 'shot') {
@@ -212,6 +299,15 @@ try {
   }
   await sleep(AFTER);
   report.diag = await evalJS(DIAG_EXPR);
+  if (report.diag?.ok && has('flow')) {
+    // Sample actual frame timestamps over a full interval, not the App's last
+    // half-second (its simulation step is clamped after a slow frame).
+    const perf = await evalJS('new Promise(resolve=>{let start=0,frames=0;function tick(t){if(!start)start=t;else frames++;const ms=t-start;if(ms>=1550)resolve({ms,frames,fps:Math.round(frames*1000/ms)});else requestAnimationFrame(tick)}requestAnimationFrame(tick)})');
+    report.diag.measurement=perf;
+    report.diag.fps=perf.fps;
+    report.diag.minButtonCssH=await evalJS('(()=>{const g=window.__game;if(!g.buttons.length)return null;return Math.round(Math.min(...g.buttons.map(b=>b.r.h))*g.canvas.getBoundingClientRect().height/g.H)})()');
+  }
+  if (await evalJS('!!(window.__game?.gl3d && (!window.__game.gl3d.ok || window.__game.gl3d.error))')) fail('WebGL 渲染不可用');
   if (SHOT) await shot(SHOT);
   if (!report.diag || report.diag.ok === false) fail('运行时诊断不可用（window.__game 缺失）');
   else {

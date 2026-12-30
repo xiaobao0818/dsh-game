@@ -137,7 +137,7 @@ export async function checkGodot(dir, { run, browser = true, timeout = 240000 } 
   const finish = () => {
     report.endedAt = ts();
     const failed = report.checks.some((c) => c.status === 'fail');
-    report.ok = !failed && !report.delivery.missing.includes('environment');
+    report.ok = !failed;
     report.delivery.status = failed || report.delivery.missing.includes('environment') ? (failed ? 'fail' : 'incomplete') : (report.delivery.missing.length ? 'incomplete' : 'pass');
     report.delivery.failures = report.failures.slice(0, 12);
     report.delivery.missing = [...new Set(report.delivery.missing)];

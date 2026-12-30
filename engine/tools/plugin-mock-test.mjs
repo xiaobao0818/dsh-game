@@ -36,7 +36,7 @@ const mock = { skillsNames: null, provider: null };
 apply(ctx);
 
 /* ---------------- 1. 工具定义 ---------------- */
-const EXPECTED = ['game_genres', 'game_plan', 'game_forge', 'game_build', 'game_spec', 'game_check', 'game_docs'];
+const EXPECTED = ['game_genres', 'game_plan', 'game_forge', 'game_build', 'game_spec', 'game_check', 'game_docs','game_preview','game_director','game_video','game_ai_edit'];
 check('工具数量与名称覆盖', EXPECTED.every((n) => tools.has(n)) && tools.size === EXPECTED.length, [...tools.keys()]);
 for (const [name, def] of tools) {
   const ok = !!def.description && def.description.length > 8
@@ -46,7 +46,7 @@ for (const [name, def] of tools) {
   check('定义完整：' + name, ok, { params: Object.keys(def.parameters.properties), timeoutMs: def.timeoutMs });
 }
 check('game_spec 覆盖 import/build/validate/update/preview', /import/.test(tools.get('game_spec').description) && /update/.test(tools.get('game_spec').description) && tools.get('game_spec').parameters.properties.action);
-check('game_forge 支持 spec/runtime/orientation 参数', ['spec', 'runtime', 'orientation'].every((k) => tools.get('game_forge').parameters.properties[k]));
+check('game_forge 支持 spec/runtime/orientation 参数', ['spec','files','runtime','orientation'].every((k) => tools.get('game_forge').parameters.properties[k]));
 
 /* ---------------- 2. skill 注册 ---------------- */
 const provider = mock.provider && mock.provider();
@@ -65,12 +65,12 @@ const specFile = path.join(REPO, 'samples/tower-merge/design/game-spec.json');
 const val = await tools.get('game_spec').execute({ action: 'validate', dir: path.join(REPO, 'samples/tower-merge') });
 check('game_spec validate 回执', val && val.ok === true && val.summary && val.summary.levels === 8 && val.summary.requirements >= 10, val && val.summary);
 
-const preview = await tools.get('game_spec').execute({ action: 'preview', dir: path.join(REPO, 'samples/tower-merge') });
-check('game_spec preview 回执（差异预览）', preview && preview.ok === true && preview.preview && preview.preview.entries && Array.isArray(preview.conflicts), preview && { diff: preview.preview, conflicts: preview.conflicts && preview.conflicts.length, runId: preview.runId });
-
 const tmpDir = path.join('/tmp', 'plugin-mock-' + createHash('sha256').update(String(Date.now())).digest('hex').slice(0, 8));
 const forge = await tools.get('game_forge').execute({ brief: '做一个塔防，8关横屏', dir: tmpDir, check: false });
-check('game_forge(html, no-check) 回执结构', forge && typeof forge.ok === 'boolean' && forge.dir === tmpDir && forge.runId && forge.runDir && forge.delivery && Array.isArray(forge.nextSteps), forge && { ok: forge.ok, runId: forge.runId, delivery: forge.delivery, singleFile: forge.singleFile, files: forge.checks });
+check('game_forge(html, no-check) 回执结构', forge && forge.ok && forge.runtime==='html' && forge.plan?.architecture==='xiaobao-native' && forge.nextSteps?.[0].includes(forge.singleFile) && forge.dir === tmpDir && forge.runId && forge.runDir && forge.delivery && Array.isArray(forge.nextSteps), forge && { ok: forge.ok, runId: forge.runId, delivery: forge.delivery, singleFile: forge.singleFile, files: forge.checks });
+const preview = await tools.get('game_spec').execute({ action: 'preview', dir: tmpDir });
+check('game_spec preview 回执（差异预览）', preview && preview.ok === true && preview.preview && preview.preview.entries && Array.isArray(preview.conflicts), preview && { diff: preview.preview, conflicts: preview.conflicts && preview.conflicts.length, runId: preview.runId });
+
 if (forge && forge.dir) fs.rmSync(forge.dir, { recursive: true, force: true });
 fs.rmSync(tmpDir, { recursive: true, force: true });
 

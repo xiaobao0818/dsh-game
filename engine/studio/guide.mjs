@@ -181,6 +181,19 @@ export function buildGuide({ project = {}, facts = {}, focus = '', review = null
   const mkPrompt = (titleText, body) => `请帮我优化《${title}》${pj ? '（工程：' + pj + '）' : ''}：${titleText}。\n${body}\n做完请跑 game_build + game_check（不要跳过浏览器与审计），并用 3 句话汇报：改了什么、验证结果、我还需要确认什么。`;
   const nextStep = (() => {
     const f = String(focus || '');
+    if (facts.gaps?.length) {
+      const gaps = facts.gaps.slice(0,6).join('、');
+      return { id:'coverage',icon:'list',title:'先补齐资料里的玩法要求',plain:gaps,
+        why:'这些内容还没有进入游戏，现有测试只能证明已实现的部分。',
+        steps:['核对 design/game-spec.json 和资料原文','为未映射的数值补充关卡字段、规则和界面','验证这些改动确实影响操作结果，再刷新验收报告'],
+        doneWhen:'每条要求都有实现位置和可复现的测试记录。',prompt:mkPrompt('完成未实现的资料要求',gaps) };
+    }
+    if (facts.design && !f && !hasRep) {
+      const d=facts.design;
+      return {id:'first-session',icon:'play',title:'先验证第一局',plain:d.firstPlay,why:d.decision,
+        steps:[d.firstPlay,'观察'+d.playtestMetric,'在关卡编辑器对比两组参数，再跑 game_check'],
+        doneWhen:'新玩家可以独立完成第一局，并能说清胜负原因。',prompt:mkPrompt('测试新手第一局',d.firstPlay+'。记录'+d.playtestMetric)};
+    }
     if (f && /美术|画面|观感|UI|ui/.test(f)) return {
       id: 'look', icon: 'palette', title: '打开预览，给画面做一次「3 秒测试」',
       plain: '把游戏打开看 3 秒：第一眼是不是知道这是什么游戏？标题、按钮和 HUD 有没有挤在一起或看不清？先挑 1 个最扎眼的地方改。',
@@ -287,7 +300,7 @@ export function buildGuide({ project = {}, facts = {}, focus = '', review = null
   const summary = `《${title}》${simAll ? '能玩、机器人全通关' : (hasRep ? '能跑但还有关卡或检查没过' : '已经生成了内容，但还没跑过自检')}；${cur.completed ? '完整流程走完一轮' : '正处在「' + cur.name + '」'}。现在最值得做：${nextStep.title}。`;
 
   return {
-    version: 2, generatedAt: new Date().toISOString(),
+    version: 3, design:facts.design || null, generatedAt: new Date().toISOString(),
     stage, stages, progress, scores,
     nextStep, terms: GLOSSARY,
     summary,

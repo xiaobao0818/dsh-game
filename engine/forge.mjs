@@ -19,7 +19,7 @@
  * 退出码（与插件回执一致）：0 = 通过；2 = 完成但有未评估的必验项（未完成交付）；1 = 本次失败
  * ========================================================================= */
 import { forge, rebuild, checkProject, docsProject, planGame, listGenres, importProjectSources, buildSpec, validateSpecFile, previewHtml, updateProject, ENGINE_OPTIONS, ENGINE_GENRE_SUPPORT } from './lib/forge.mjs';
-import { errorReceipt } from './lib/run.mjs';
+import { Run, acquireLock, errorReceipt } from './lib/run.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -39,59 +39,60 @@ function fail(e, extra) { print(errorReceipt(e, extra)); process.exit(1); }
 
 try {
   if (cmd === 'genres') {
-    print({ ok: true, genres: listGenres(), engines: ['html', 'cocos', 'godot'], runtimes: ['cocos-native', 'cocos-bridge', 'godot-gdscript'], engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html' });
+    print({ ok: true, genres: listGenres(), engines: ['html', 'cocos', 'godot'], runtimes: ['html','cocos-native', 'cocos-bridge', 'godot-gdscript'], engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html' });
   } else if (cmd === 'plan') {
     const brief = arg('brief', '');
     const plan = planGame(brief, { genre: arg('genre'), theme: arg('theme'), levels: arg('levels'), title: arg('title'), seed: arg('seed'), engine: arg('engine'), runtime: arg('runtime'), orientation: arg('orientation') });
     if (has('full')) print({ ok: true, plan });
     else print({ ok: true, plan: {
-      brief: plan.brief, seed: plan.seed, title: plan.title, subtitle: plan.subtitle, tagline: plan.tagline,
-      genre: plan.genre, genreName: plan.meta.name, dimension: plan.meta.dimension || '2d', renderer: plan.meta.renderer || 'canvas2d', htmlOnly: !!plan.meta.htmlOnly, theme: plan.theme.id, themeName: plan.theme.name,
+      brief: plan.brief, seed: plan.seed, title: plan.matched ? plan.title : null, subtitle:plan.matched ? plan.subtitle : null, tagline:plan.matched ? plan.tagline : null,
+      genre:plan.reason.genre, genreName:plan.matched ? plan.meta.name : '需定制', dimension:plan.dimension, renderer:plan.renderer, htmlOnly: !!plan.meta.htmlOnly, theme: plan.theme.id, themeName: plan.theme.name,
       levels: plan.levelCount, orientation: plan.orientation, orientationReason: plan.orientationReason,
+      design:plan.reason.design, supported:plan.reason.supported, gaps:plan.reason.gaps,
       engine: plan.engine, runtime: plan.runtime, scope: plan.scope, reason: plan.reason,
-      engineOptions: ENGINE_OPTIONS, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: 'html',
+      engineOptions: plan.reason.engineOptions, engineGenreSupport: ENGINE_GENRE_SUPPORT, recommendedEngine: plan.reason.recommendedEngine,
       themes: Object.fromEntries(Object.entries(plan.scores)),
     } });
   } else if (cmd === 'forge') {
     const r = await forge({
-      brief: arg('brief', ''), dir: arg('dir', ''), specPath: arg('spec', ''),
+      files: list('files').map(f=>path.resolve(f)), brief: arg('brief', ''), dir: arg('dir', ''), specPath: arg('spec', ''),
       genre: arg('genre'), theme: arg('theme'), levels: arg('levels'), title: arg('title'), seed: arg('seed'),
       engine: arg('engine'), runtime: arg('runtime'), orientation: arg('orientation'),
       check: !has('no-check'), overwrite: has('overwrite'), browser: !has('no-browser'),
     });
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'build') {
     const r = await rebuild(arg('dir', ''));
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'check') {
     const r = await checkProject(arg('dir', ''), { browser: !has('no-browser') });
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'update') {
     const r = await updateProject({ dir: arg('dir', ''), specPath: arg('spec', ''), preview: has('preview'), check: !has('no-check'), browser: !has('no-browser') });
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'docs') {
     const r = await docsProject(arg('dir', ''));
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'import') {
     const r = await importProjectSources({ dir: arg('dir', ''), files: list('files'), brief: arg('brief', ''), notes: arg('notes', '') });
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'spec') {
     const r = await buildSpec({
       dir: arg('dir', ''), brief: arg('brief', ''), files: list('files'), engine: arg('engine'), runtime: arg('runtime'),
       orientation: arg('orientation'), levels: arg('levels'), genre: arg('genre'), theme: arg('theme'), seed: arg('seed'), title: arg('title'),
     });
     print(r);
-    process.exit(codeOf(r));
+    process.exitCode = codeOf(r);
   } else if (cmd === 'validate-spec') {
     const r = await validateSpecFile(arg('spec', ''));
     print(r);
-    process.exit(r.ok ? 0 : 1);
+    process.exitCode = r.ok ? 0 : 1;
   } else if (cmd === 'restore') {
     const dir = path.resolve(arg('dir', ''));
     const runId = arg('run', '');
@@ -100,23 +101,31 @@ try {
     const runs = fs.readdirSync(archive).filter((n) => fs.statSync(path.join(archive, n)).isDirectory()).sort();
     const useRun = runId || runs[runs.length - 1];
     if (!useRun) fail(Object.assign(new Error('没有归档运行'), { code: 'E_NO_ARCHIVE' }));
+    if (!runs.includes(useRun)) throw Object.assign(new Error('找不到该次归档'),{code:'E_NO_ARCHIVE'});
     const base = path.join(archive, useRun);
-    const restored = [];
-    const walk = (d, rel) => {
-      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-        const from = path.join(d, e.name);
-        const r2 = rel ? rel + '/' + e.name : e.name;
-        if (e.isDirectory()) walk(from, r2);
-        else {
-          const to = path.join(dir, r2);
-          fs.mkdirSync(path.dirname(to), { recursive: true });
-          fs.copyFileSync(from, to);
-          restored.push({ path: to, bytes: fs.statSync(to).size });
-        }
-      }
-    };
-    walk(base, '');
-    print({ ok: true, action: 'restore', runId: useRun, archive: path.relative(dir, base), restored });
+    const lock = acquireLock(dir);
+    try {
+      const run = new Run({dir,command:'restore'});
+      try {
+        const entries = [];
+        const walk = (folder,rel='') => {
+          for (const e of fs.readdirSync(folder,{withFileTypes:true})) {
+            const item = path.join(rel,e.name);
+            if (e.isDirectory()) walk(path.join(folder,e.name),item);
+            else if (e.isFile()) {
+              const from = path.join(run.staging,item);
+              fs.mkdirSync(path.dirname(from),{recursive:true});
+              fs.copyFileSync(path.join(folder,e.name),from);
+              entries.push({from,to:path.join(dir,item)});
+            }
+          }
+        };
+        walk(base);
+        const restored = run.publish(entries);
+        run.finish('incomplete',{restoredFrom:useRun});
+        print({ok:true,action:'restore',runId:run.id,restoredFrom:useRun,archive:path.relative(dir,base),restored,requiresCheck:true});
+      } catch(e) { run.finish('fail',errorReceipt(e)); throw e; }
+    } finally { lock.release(); }
   } else {
     console.error('用法：forge.mjs <genres|plan|forge|build|check|docs|import|spec|validate-spec|update|restore> [options]');
     process.exit(2);

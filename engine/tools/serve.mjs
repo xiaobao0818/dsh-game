@@ -31,7 +31,8 @@ function resolveTarget(rawUrl) {
   if (abs !== ROOT && !abs.startsWith(ROOT + path.sep)) return { code: 404 };
   let real;
   try { real = fs.realpathSync(abs); if (!fs.statSync(real).isFile()) return { code: 404 }; } catch (e) { return { code: 404 }; }
-  if (real !== ROOT && !real.startsWith(ROOT + path.sep)) return { code: 404 };
+  const root = fs.realpathSync(ROOT);
+  if (real !== root && !real.startsWith(root + path.sep)) return { code: 404 };
   return { code: 200, file: real, ext };
 }
 http.createServer((req, res) => {

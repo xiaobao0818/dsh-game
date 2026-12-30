@@ -63,7 +63,7 @@ export function createRule(svc) {
   const enemies = [], shots = [];
   const cells = [];
   const state = {
-    gold: level.startGold || 40, baseHp: level.baseHp || 100, baseHpMax: level.baseHp || 100,
+    gold: level.startGold ?? 40, baseHp: level.baseHp || 100, baseHpMax: level.baseHp || 100,
     time: 0, kills: 0, leaked: 0, summons: 0, merges: 0, bestTier: 1,
     spawned: 0, spawnIdx: 0, winT: 0, gateFlash: 0, summonCd: 0,
     sel: -1, drag: null, hover: -1,

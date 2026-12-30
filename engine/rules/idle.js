@@ -42,8 +42,8 @@ export function createRule(svc) { const { content, level, W, H, audio, fx, rng }
 
   /* ------------------------------ 状态 ------------------------------ */
   const st = { phase: 'plan',            // plan | biz | settle | event | over
-    day: 1, ap: apMax, coins: level.startCoins || 60, fans: 0,
-    coinsShown: level.startCoins || 60, fansShown: 0, venue: 0, staff: [], uid: 1,
+    day: 1, ap: apMax, coins: level.startCoins ?? 60, fans: 0,
+    coinsShown: level.startCoins ?? 60, fansShown: 0, venue: 0, staff: [], uid: 1,
     bizT: 0, settleT: 0, time: 0, animT: 0, today: { incomeMul: 1, fansMul: 1, wageFree: 0, showId: null, market: 1 },
     dayCoins: 0, dayFans: 0, dayIncome: 0, dayWage: 0, dayRent: 0, dayNet: 0, rev: 0, revShown: 0,
     evt: null, evtDay: 0, stars: 0, spend: 0, hires: 0, upgs: 0, showUses: 0,

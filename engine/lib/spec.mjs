@@ -10,6 +10,8 @@ import { THEMES } from './themes.mjs';
 import { GENRE_META } from './genres.mjs';
 import { parseCsv, extractRequirementTables } from './sources.mjs';
 
+import { FIELDS, levelSource as readLevels, nativeRules, checkNativeSpec } from './design.mjs';
+
 export const SPEC_SCHEMA = 1;
 export const RUNTIMES = ['cocos-native', 'cocos-bridge', 'html', 'godot-gdscript'];
 export const PRIORITIES = ['must', 'should', 'could'];
@@ -137,6 +139,7 @@ export function buildSpecFromBrief({ plan, sources, brief }) {
       const kindText = pick(/类型|类别|kind/i).toLowerCase();
       const kind = /内容|关卡/.test(kindText) ? 'content' : /界面|交互|ux/.test(kindText) ? 'ux' : /存档/.test(kindText) ? 'save' : /平台/.test(kindText) ? 'platform' : /美术|素材/.test(kindText) ? 'asset' : 'rule';
       const req = {
+        custom:true,
         id: /^R[-_]/.test(idText) ? idText : 'REQ-' + String(requirements.length + 1).padStart(3, '0'),
         priority, kind, text,
         source: { srcId: row.srcId, locator: row.locator },
@@ -148,34 +151,22 @@ export function buildSpecFromBrief({ plan, sources, brief }) {
     }
   }
 
-  /* 关卡表：优先用 CSV（表头含 关卡/id） */
-  const levelTable = [];
-  let levelSource = null;
+  const self = runtime === 'html';
   for (const it of srcItems) {
-    if (it.kind !== 'csv' || !it.extraction.table) continue;
-    const header = it.extraction.table.header.map((h) => String(h).trim());
-    const idKey = header.find((h) => /^(id|关卡|关|level)$/i.test(h));
-    if (!idKey) continue;
-    levelSource = { srcId: it.id, path: it.path, header };
-    it.extraction.table.rows.forEach((r, idx) => {
-      const obj = {};
-      header.forEach((h, j) => { obj[h] = String(r[j] == null ? '' : r[j]).trim(); });
-      const num = (v) => (v === '' || v == null ? null : Number(v));
-      levelTable.push({
-        id: parseInt(obj[idKey], 10),
-        name: obj['名称'] || obj['名字'] || obj['name'] || ('第' + obj[idKey] + '关'),
-        raw: obj,
-        source: { srcId: it.id, locator: { kind: 'row', row: idx + 2 } },
-        startGold: num(obj['初始金币'] || obj['金币'] || obj.startGold),
-        baseHp: num(obj['基地生命'] || obj['生命'] || obj.baseHp),
-        waveCount: num(obj['波次'] || obj.waves),
-        timeLimit: num(obj['时限秒'] || obj.timeLimit),
-        quota: num(obj['目标'] || obj.quota),
-        boss: /^(1|true|yes|是)$/i.test(String(obj['Boss'] || obj['boss'] || '')),
-      });
-    });
-    break;
+    if (['csv','image','json'].includes(it.kind)) continue;
+    for (const block of it.extraction?.blocks || []) {
+      for (const line of String(block.text).split('\n')) {
+        const text = line.trim().replace(/^[-*]\s+/, '');
+        if (!text || /^[#|]/.test(text) || requirements.some(r => r.text === text)) continue;
+        const id = 'REQ-' + String(requirements.length + 1).padStart(3,'0');
+        requirements.push({ id, text, kind:'rule', priority:'must', status:'confirmed',
+          source:{srcId:it.id,locator:block.locator}, testIds:[addTest(id,'manual','按原文验收 ' + text.slice(0,60))] });
+      }
+    }
   }
+  const imported = readLevels(srcItems,plan.genre,self);
+  const levelTable = imported?.table || [];
+  const levelSource = imported?.source;
   /* 没有 CSV 时按计划关卡数生成占位关卡行（标记为待确认） */
   if (!levelTable.length) {
     for (let i = 1; i <= plan.levelCount; i++) levelTable.push({ id: i, name: '第 ' + i + ' 关', raw: {}, source: null, pending: true });
@@ -200,7 +191,7 @@ export function buildSpecFromBrief({ plan, sources, brief }) {
     { kind: 'content', text: `共 ${levelTable.length} 关，关卡 id 从 1 连续`, src: levelSource ? { srcId: levelSource.srcId, locator: { kind: 'table', header: levelSource.header } } : null },
     { kind: 'ux', text: `界面方向 ${plan.orientation === 'portrait' ? '竖屏' : '横屏'}（设计分辨率 ${W}×${H}）`, src: srcFor(/竖屏|横屏|portrait|landscape/) },
     { kind: 'save', text: '版本化本地存档：通关进度、最高分、星级、音频设置，刷新后保持', src: null },
-    { kind: 'platform', text: 'Web Mobile 构建可运行；Android/iOS/鸿蒙按需在 Cocos Creator 构建', src: null },
+    { kind: 'platform', text: self ? '自研单文件离线启动，手机与桌面浏览器交互可用' : '目标平台构建可运行', src: null },
   ];
   for (const b of baseline) {
     const text = b.text;
@@ -208,7 +199,7 @@ export function buildSpecFromBrief({ plan, sources, brief }) {
     const req = {
       id: 'REQ-' + String(requirements.length + 1).padStart(3, '0'),
       priority: 'must', kind: b.kind, text,
-      source: b.src ? { srcId: b.src.srcId, locator: b.src.locator } : { srcId: 'SRC-001', locator: { kind: 'user-input', field: 'brief' } },
+      source: b.src ? { srcId: b.src.srcId, locator: b.src.locator } : { srcId: srcItems[0]?.id || 'SRC-001', locator: { kind: 'user-input', field: 'brief' } },
       status: b.src || b.kind === 'rule' ? 'confirmed' : 'pending', testIds: [],
     };
     const testKind = b.kind === 'content' || b.kind === 'rule' ? 'sim' : b.kind === 'platform' ? 'build' : b.kind === 'save' ? 'browser' : 'browser';
@@ -218,7 +209,7 @@ export function buildSpecFromBrief({ plan, sources, brief }) {
 
   const spec = {
     schemaVersion: SPEC_SCHEMA,
-    gameId,
+    gameId: gameId.length < 2 ? 'game-' + gameId : gameId.slice(0,64),
     title: plan.title,
     subtitle: plan.subtitle,
     tagline: plan.tagline,
@@ -229,18 +220,19 @@ export function buildSpecFromBrief({ plan, sources, brief }) {
     seed: plan.seed,
     platformTargets: ['web-mobile'],
     brief: brief || plan.brief,
+    designGaps: plan.reason?.gaps || [],
     sources: sourceRefs,
     requirements,
     gameplay: {
       genre: plan.genre,
       theme: theme.id,
       loop: GENRE_META[plan.genre].summary,
-      rules: extractRuleValues(plan.genre, requirements),
+      rules: self ? nativeRules(plan.genre, requirements) : extractRuleValues(plan.genre, requirements),
       controls: defaultControls(plan.genre, plan.orientation),
     },
     levels: {
       source: levelSource || null,
-      table: levelTable.map((l) => ({ id: l.id, name: l.name, boss: l.boss, startGold: l.startGold, baseHp: l.baseHp, waveCount: l.waveCount, timeLimit: l.timeLimit, quota: l.quota, raw: l.raw, source: l.source })),
+      table: levelTable,
     },
     screens: ['title', 'levels', 'play', 'pause', 'result', 'settings', 'ending'],
     assets,
@@ -267,6 +259,12 @@ export function validateSpec(spec) {
   const E = (pathStr, msg) => errors.push({ path: pathStr, message: msg });
   const W = (pathStr, msg) => warnings.push({ path: pathStr, message: msg });
   if (!spec || typeof spec !== 'object') { E('$', '规格不是对象'); return { ok: false, errors, warnings }; }
+  for (const key of ['sources','requirements','tests','assets','conflicts','pending']) {
+    if (spec[key]!=null && (!Array.isArray(spec[key]) || spec[key].some(v=>!v || typeof v!=='object'))) E(key,'需要对象数组');
+  }
+  if (spec.gameplay?.rules!=null && (!Array.isArray(spec.gameplay.rules) || spec.gameplay.rules.some(r=>typeof r?.key!=='string'))) E('gameplay.rules','需要带 key 的规则数组');
+  if (Array.isArray(spec.levels?.table) && spec.levels.table.some(r=>!r || typeof r!=='object')) E('levels.table','需要关卡对象数组');
+  if (errors.length) return {ok:false,errors,warnings};
   if (spec.schemaVersion !== SPEC_SCHEMA) E('schemaVersion', `必须是 ${SPEC_SCHEMA}，实际 ${spec.schemaVersion}`);
   if (!spec.gameId || !/^[a-z0-9\u4e00-\u9fa5][a-z0-9\u4e00-\u9fa5-]{1,63}$/i.test(String(spec.gameId))) E('gameId', '缺失或格式非法（字母/数字/中文/连字符，2~64）');
   if (!spec.title) E('title', '缺失');
@@ -275,7 +273,8 @@ export function validateSpec(spec) {
   const W0 = spec.orientation === 'portrait' ? 720 : 1280;
   const H0 = spec.orientation === 'portrait' ? 1280 : 720;
   if (!spec.designResolution || spec.designResolution.width !== W0 || spec.designResolution.height !== H0) E('designResolution', `应为 ${W0}x${H0}（与 ${spec.orientation} 一致）`);
-  if (!Number.isInteger(spec.seed)) E('seed', '必须是整数');
+  if (!Number.isInteger(spec.seed) || spec.seed<0 || spec.seed>0xffffffff) E('seed', '必须是整数');
+  if (spec.engine && (spec.runtime==='html' ? 'html' : spec.runtime==='godot-gdscript' ? 'godot' : 'cocos') !== spec.engine) E('engine','与 runtime 冲突');
   if (!Array.isArray(spec.platformTargets) || !spec.platformTargets.length) E('platformTargets', '至少一个平台');
   if (!Array.isArray(spec.sources)) E('sources', '必须是数组');
   const srcIds = new Set((spec.sources || []).map((s) => s.srcId));
@@ -317,6 +316,7 @@ export function validateSpec(spec) {
   if (!spec.levels || !Array.isArray(spec.levels.table)) E('levels.table', '必须是数组');
   else {
     const L = spec.levels.table;
+    if (L.length > 60) E('levels.table','至多 60 关');
     if (L.length < 6) E('levels.table', '至少 6 关，实际 ' + L.length);
     const ids = new Set();
     L.forEach((l, i) => {
@@ -346,8 +346,8 @@ export function validateSpec(spec) {
   });
   if (!spec.save || !Number.isInteger(spec.save.version) || spec.save.version < 1) E('save.version', '必须是 ≥1 的整数');
   if (!spec.gameplay || !spec.gameplay.genre) E('gameplay.genre', '缺失');
-  else if (!GENRE_META[spec.gameplay.genre]) E('gameplay.genre', '未知玩法基因：' + spec.gameplay.genre);
-  if (spec.gameplay && spec.gameplay.theme && !THEMES[spec.gameplay.theme]) E('gameplay.theme', '未知题材：' + spec.gameplay.theme);
+  else if (!Object.hasOwn(GENRE_META,spec.gameplay.genre)) E('gameplay.genre', '未知玩法基因：' + spec.gameplay.genre);
+  if (spec.gameplay && spec.gameplay.theme && !Object.hasOwn(THEMES,spec.gameplay.theme)) E('gameplay.theme', '未知题材：' + spec.gameplay.theme);
   if (spec.gameplay && Array.isArray(spec.gameplay.rules)) {
     const keys = new Set();
     spec.gameplay.rules.forEach((r, i) => {
@@ -361,6 +361,7 @@ export function validateSpec(spec) {
       if (r.origin === 'source' && (!r.source || !srcIds.has(r.source.srcId))) E(p + '.source', '来源缺失或不存在');
     });
   } else W('gameplay.rules', '没有类型化规则（原生生成将使用引擎默认值）');
+  if (spec.runtime === 'html') checkNativeSpec(spec,E,W);
   const conflicts = (spec.conflicts || []).filter((c) => c.status !== 'resolved');
   if (conflicts.length) W('conflicts', `${conflicts.length} 条未解决的资料冲突`);
   const pending = (spec.pending || []).length;
@@ -393,7 +394,7 @@ export function specToMarkdown(spec) {
   }
   lines.push('', '## 关卡表', '', '| 关 | 名称 | Boss | 关键参数 | 来源 |', '|---|---|---|---|---|');
   for (const l of spec.levels.table || []) {
-    const params = ['startGold', 'baseHp', 'waveCount', 'timeLimit', 'quota'].filter((k) => l[k] != null).map((k) => `${k}=${l[k]}`).join(' ');
+    const params = (spec.runtime==='html' ? Object.keys(FIELDS[spec.gameplay.genre] || {}) : ['startGold','baseHp','waveCount','timeLimit','quota']).filter((k) => l[k] != null).map((k) => `${k}=${l[k]}`).join(' ');
     lines.push(`| ${l.id} | ${l.name} | ${l.boss ? '是' : ''} | ${params || '—'} | ${l.source ? l.source.srcId : '—'} |`);
   }
   lines.push('', '## 素材', '', '| ID | 路径 | 用途 | 状态 | 授权 |', '|---|---|---|---|---|');
@@ -499,7 +500,7 @@ export function specToPlan(spec, opts = {}) {
   const levelCount = (spec.levels && spec.levels.table && spec.levels.table.length) || meta.defaultLevels;
   return {
     brief: spec.brief || (spec.title + ' 资料驱动生成'),
-    seed: spec.seed >>> 0,
+    seed: (opts.seed ?? spec.seed) >>> 0,
     theme, themeName: theme.name,
     genre, meta,
     title: opts.title || spec.title,
@@ -507,7 +508,7 @@ export function specToPlan(spec, opts = {}) {
     tagline: spec.tagline || meta.summary,
     levelCount, orientation, portrait: orientation === 'portrait',
     engine,
-    runtime: opts.runtime || spec.runtime,
+    runtime: opts.runtime || (opts.engine && opts.engine !== spec.engine ? null : spec.runtime),
     scores: { [theme.id]: 1 },
     reason: { genre, genreReason: 'spec', theme: theme.id, themeReason: 'spec', levels: levelCount, orientation, engine, runtime: spec.runtime },
   };

@@ -30,7 +30,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE_DIR = path.resolve(HERE, '..');
 const REPO_DIR = path.resolve(ENGINE_DIR, '..');
 const CLI = path.join(ENGINE_DIR, 'forge.mjs');
-const VERSION = '2.6.0';
+const VERSION = '3.0.0';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.map': 'application/json', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
@@ -466,6 +466,7 @@ export function createHub(ctx, { engineDir = ENGINE_DIR } = {}) {
           workspace: s ? s.workspace : null,
           project: {
             id: meta.id, dir: meta.dir, name: meta.name, title: meta.title, engine: meta.engine, runtime: meta.runtime, genre: meta.genre, levels: meta.levels, orientation: meta.orientation, theme: meta.theme, version: meta.version,
+            designerUrl: meta.engine==='html' && fs.existsSync(path.join(meta.dir,'designer.html')) ? state.baseUrl+'/g/'+meta.id+'/designer.html' : null,
             entry: meta.entry, hasBuild: fs.existsSync(path.join(meta.previewRoot, 'index.html')), previewUrl: `${state.baseUrl}/p/${meta.id}/`, buildUrl: `${state.baseUrl}/g/${meta.id}${meta.entry || '/index.html'}`,
             stamps: e.stamps, staleBuild: !!e.stamps.sourceNewer,
             lastCheck: e.stamps.lastRun, reportAt: e.stamps.reportAt,

@@ -10,6 +10,13 @@ import { hashString } from './core-hash.mjs';
 export function parseBrief(brief, opts = {}) {
   const text = String(brief || '').trim();
   const lower = text.toLowerCase();
+  const invalid = (name) => { throw Object.assign(new Error('无效参数 ' + name + ' = ' + opts[name]), {code:'E_ARG'}); };
+  if (opts.genre && !Object.hasOwn(GENRE_META,opts.genre)) invalid('genre');
+  if (opts.theme && !Object.hasOwn(THEMES,opts.theme)) invalid('theme');
+  if (opts.seed != null && (!Number.isInteger(Number(opts.seed)) || Number(opts.seed) < 0 || Number(opts.seed) > 0xffffffff)) invalid('seed');
+  if (opts.orientation && !['portrait','landscape'].includes(opts.orientation)) invalid('orientation');
+  if (opts.levels != null && (!Number.isInteger(Number(opts.levels)) || Number(opts.levels) < 6 || Number(opts.levels) > 60)) invalid('levels');
+  let matched = true;
   const seed = opts.seed != null ? Number(opts.seed) >>> 0 : (hashString(text) ^ 0x9e3779b9) >>> 0;
 
   // ---------- 玩基因：标签/提示词计分 ----------
@@ -19,10 +26,10 @@ export function parseBrief(brief, opts = {}) {
     for (const g of Object.values(GENRE_META)) {
       let s = 0;
       for (const kw of g.hints) if (kw && text.includes(kw)) s += 4;
-      for (const kw of g.tags) if (kw && lower.includes(String(kw).toLowerCase())) s += 2;
+      for (const kw of g.tags) if (kw && !['3d','三维','立体'].includes(kw) && lower.includes(String(kw).toLowerCase())) s += 2;
       if (s > bestG) { bestG = s; genre = g.id; }
     }
-    if (!genre) genre = 'horde';
+    if (!genre) { matched = false; genre = 'horde'; }
   }
   const meta = GENRE_META[genre];
 
@@ -58,7 +65,7 @@ export function parseBrief(brief, opts = {}) {
 
   // ---------- 关卡数 / 平台方向 ----------
   let levelCount = meta.defaultLevels;
-  const lv = text.match(/(\d{1,3})\s*(关|levels?|个?关卡|波)/i);
+  const lv = text.match(/(\d{1,3})\s*(关|levels?|个?关卡)/i);
   if (lv) levelCount = Math.max(6, Math.min(60, parseInt(lv[1], 10)));
   if (opts.levels) levelCount = Math.max(6, Math.min(60, parseInt(opts.levels, 10)));
   // ---------- 方向：显式参数 > 描述里的横/竖屏关键词 > 基因默认 ----------
@@ -76,7 +83,7 @@ export function parseBrief(brief, opts = {}) {
   const tagline = opts.tagline || meta.summary;
 
   return {
-    brief: text, seed: seed >>> 0, theme, genre, meta, title, subtitle, tagline,
+    brief: text, matched, seed: seed >>> 0, theme, genre, meta, title, subtitle, tagline,
     levelCount, orientation, portrait, orientationReason, scores,
   };
 }

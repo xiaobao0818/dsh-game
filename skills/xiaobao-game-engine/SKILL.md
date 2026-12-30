@@ -6,13 +6,14 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 # 小宝游戏引擎 · 作业手册
 
 一句话或一份资料 → 完整游戏。本技能配套 **11 个工具**：`game_genres` / `game_plan` / `game_forge` / `game_build` / `game_spec` / `game_check` / `game_docs`，以及实时工作台（v2.2 功能 + v2.3「星夜工作台」界面）的 `game_preview` / `game_director` / `game_video` / `game_ai_edit`；另有 `/xb-game` 诊断命令与右侧栏实时工作台（`client.js`）。
-**v2.5 新**：**WebGL 3D 直接开发**（`runner3d` 3D 星轨跑酷 / `ring3d` 3D 星环飞行 / `stack3d` 3D 叠叠高；零依赖 WebGL2 渲染器：实时阴影、雾、粒子、程序化几何；HTML5 独占，Cocos/Godot 原生 3D 在路线图）＋ **2D 弹球打砖块 `brick`** ＋ 4 套新题材（水墨山河 / 樱夜和风 / 蒸汽朋克 / 极光雪原，共 14 套；共 10 个基因）。**AI 引导 2.0**：`game_director` 的 review 里新增 `guide`（7 步路线定位 / 6 维全流程大白话体检 / 现在最值得做的一件事 / 术语人话）；每个方案新增 `plain / whatYouGet / time / doneWhen`。读 [`docs/WEBGL-3D.md`](../../docs/WEBGL-3D.md)、[`docs/AI-GUIDE-2.md`](../../docs/AI-GUIDE-2.md)。
+## v3 默认开发方式
 
-支持三种运行时（用 `game_plan` 可看 `engineOptions` / `engineGenreSupport` / `dimension` / `renderer`，**默认与首推都是 HTML5/JS**）：
+优先阅读 `docs/NATIVE-V3.md` 和 `docs/ENGINE-CHOICE.md`。常规游戏使用小宝自研原生 JS 贯穿玩法、界面、素材、调试、存档、验收和离线交付。保留现有游戏的技术栈和用户明确指定的运行时。
 
-- **HTML5 / JavaScript（默认 · 首推原型与实时预览）**：零依赖、零外部请求、双击即玩的单文件 HTML5 游戏（Canvas2D 程序化美术 + WebAudio 合成 + localStorage 存档；v2.5 起 3D 基因用 WebGL2，仍零外链）；最快迭代，支持完整实时预览 / 选区 AI 改 / 视频审片 / 逐关仿真。当前 7 个 2D 基因（horde / merge / sort / survivor / hook / idle / brick）＋ 3 个 3D 基因（runner3d / ring3d / stack3d）。
-- **Cocos Creator 3.8**：生成可打开的 Cocos 工程（场景/TS 脚本/项目配置齐全），与 HTML 版共用同一套内容与规则，可用 Cocos CLI 构建 Web/Android/iOS/鸿蒙（`bash tools/build-web.sh`）。
-- **Godot 4.8 / GDScript（v2.4 新）**：真实 `project.godot` + `main.tscn` + GDScript 规则/视图工程；含 headless 逐关机器人仿真（`tools/godot_sim.gd`）、真机标题/战斗截图、Godot Web 导出（`build/web/`，thread_support=false，无需 COOP/COEP；可进工作台 iframe 预览）、`godot-check.json`；**原生当前支持 merge / hook 两个基因**（与 cocos-native 对齐，其它基因请先用 HTML5）。
+- 自研 `engine=html` 支持 8 种 Canvas 2D 玩法和 3 种 WebGL 轻量 3D 玩法。`prism` 是可解的折光解谜，支持撤回和最短路线提示。
+- 有模型、骨骼、物理世界等复杂三维需求时评估 Godot。依赖复杂组件、Prefab 和发行工具时评估 Cocos。两者的原生自动生成器都仅覆盖二维 merge 和 hook，其他需求必须单独实施。
+- 对照 `game_plan` 的 `supported`、`gaps`、`design` 和 `game_forge` 的 `mapping.unmapped`。内置玩法不符时直接设计新规则、编写实现、制作内容和补测试，不能用套壳样例交差。
+- 按资料逐项核对实际游戏。独立记录程序仿真、浏览器操作、视觉效果、设备和真人试玩结果。若游戏创意尚未实现，继续研发，不能以构建通过作为完成依据。
 
 三种目标都保留可编辑的多文件工程（内容表与规则分离）；Godot 档同一份 `content.json` 直接由 `buildNativeContent` 生成。
 
@@ -38,7 +39,7 @@ description: 小宝游戏引擎：把一句玩法描述变成完整可玩的 HTM
 | "做一个小游戏：……" / "复刻这个玩法" | 直接 `game_forge({brief, dir})`，一句话即可；不要先写代码 |
 | "要 Cocos 工程 / 要能打包安卓鸿蒙 / 用 Cocos 做" | `game_forge({brief, dir, engine: "cocos"})`；描述里出现 Cocos 也会自动选 Cocos |
 | "要 Godot 工程 / 用 Godot 4.8 做 / 用 GDScript" | `game_forge({brief, dir, engine: "godot"})`；描述里出现 Godot 也会自动选 Godot。当前 Godot 原生支持 merge / hook；其它基因先 HTML 后 Cocos（或等扩展） |
-| "用哪种开发方式？JS 还是 Cocos 还是 Godot？" | 先读 `docs/ENGINE-CHOICE.md`；`game_plan` 会返回 `engineOptions` + `recommendedEngine: "html"`；推荐 **先用 JS 把玩法做对**，需要原生工程时再选 Cocos / Godot |
+| "用哪种开发方式？" | 默认 `engine=html` 到交付。复杂 3D 评估 Godot，确需复杂编辑器管线时评估 Cocos。 |
 | "补项目文档 / 设计文档 / GDD / 发布清单 / 门禁报告" | `game_docs({dir})`；`game_check` 会顺带刷新并给出 20 道门禁判定 |
 | "先看看你会做成什么" / 描述很模糊 | `game_plan({brief})` 确认题材/基因/标题/关卡数，再 forge |
 | "换个题材/换风格/改关卡数" | 重新 `game_forge`（新 dir），或改 `js/content.js` 的 theme/levels 后 `game_build` |
@@ -108,12 +109,12 @@ Agent 需要知道的行为约定：
 | | HTML5 / JS（默认 · 首推） | Cocos Creator 3.8 | Godot 4.8 / GDScript（v2.4） |
 |---|---|---|---|
 | 交付物 | `dist/<名>.html` 单文件，双击即玩 | Cocos 工程 + `build/web-mobile/index.html` | Godot 工程 + `build/web/index.html`（Web 导出，工作台可 iframe 预览） |
-| 适合 | 首版原型、实时预览、AI 选区改、视频审片、网页/小游戏/IAA | Cocos 生态、原生包、Prefab/Inspector、团队美术动效、渠道发行 | 开源原生管线、轻量 GDScript、Godot 编辑器/桌面或移动导出 |
+| 适合 | 自研开发与交付、实时预览、AI 选区改、视频审片、网页/小游戏/IAA | Cocos 生态、原生包、Prefab/Inspector、团队美术动效、渠道发行 | 开源原生管线、轻量 GDScript、Godot 编辑器/桌面或移动导出 |
 | 构建 | 自写零依赖打包器，秒级 | Cocos CLI，首次约 40~60s（缓存后 5~20s） | 免编译；`godot --headless --path . --quit-after 5` 加载校验；Web 导出 ~3s（需 4.8 export templates） |
 | 自检 | 数据 + 机器人逐关仿真 + 单文件 + 无头 Chrome | 工程结构 + Cocos CLI 构建 + 无头 Chrome(WebGL) 启动/战斗/结算 + 截图 | 结构 + headless 加载 + **逐关 bot 仿真（含摆烂反例）** + **Godot 真机标题/战斗截图** + Web 导出 + `godot-check.json` |
 | 渲染 | Canvas2D 立即模式，视觉最接近设计 | Cocos Graphics + Label 桥；径向光晕/阴影/虚线为近似 | Godot `_draw` 立即模式重画（同调色板/粒子/飘字）；内嵌 Noto Sans SC，Web 也可显示中文 |
 | 性能 | 60fps（本机） | 真机/有 GPU 60fps；无头约 20~26fps | 真机 ~90–145fps（本机）；无头 Chrome Web 导出约 60fps（SwiftShader）；原生截图 133–144fps |
-| 支持基因 | 全部 | 原生：merge/hook；桥接：全部 | **merge / hook**（其它基因会返回 `E_ENGINE_GENRE` 并建议 HTML/Cocos） |
+| 支持基因 | 全部 | 原生：merge/hook；桥接另支持 horde、sort、survivor、idle | **merge / hook**（其它基因会返回 `E_ENGINE_GENRE` 并建议 HTML/Cocos） |
 
 选型原则：**先用 HTML 验证玩法与数值**（最快、可视化验收成本最低），玩法成立后按需 `engine: "cocos"` 或 `engine: "godot"` 出原生工程。完整对比、适用场景与迁移建议见 `docs/ENGINE-CHOICE.md`；Godot 细节见 `docs/GODOT.md`。
 
@@ -272,24 +273,13 @@ docs/{DESIGN,TESTING}.md        README.md、game.json（生成记录）
 
 ---
 
-## 资料工程流程（v2 推荐路径）
+## v3 资料与迭代
 
-当用户给的是**资料**（策划案、规则表、关卡 CSV、参考图、DOCX/PDF/XLSX）而不是一句话时：
-
-1. **导入资料** → `game_spec { action: "import", dir, files }`
-   - 支持 md/txt/json/csv/png/jpg；DOCX/PDF/XLSX 由你（Harness）用解析工具抽成 `<文件>.extracted.json` 旁车（保留段落/页码/单元格），引擎会把旁车当同一来源索引；
-   - 产物 `design/sources.json`：原始文件复制到 `design/sources/raw/`（sha256 + 原文定位）；扫描件 PDF 标 `partial`，提取失败标 `failed`，不伪造内容。
-2. **形成规格** → `game_spec { action: "build", dir }`
-   - 产物 `design/game-spec.json`（纯数据：需求/关卡/素材/测试/类型化规则）、`design/game-spec.md`（人读）、`design/traceability.json`；
-   - 需求表来自资料的 Markdown 表格（编号/优先级/类型/要求/验收），数值规则（+12% 范围、+8% 增益、3 层、体力 3/5 秒…）会从需求文本抽取成 `gameplay.rules`，并标 `origin: source | engine-default`。
-3. **确认与实现**：把歧义项写进 `spec.conflicts` / `pending`；只挂起依赖该决策的工作。实现计划写进 traceability 的 implementation 列。
-4. **原生 Cocos 生成** → `game_forge { spec: "<dir>/design/game-spec.json", dir, overwrite: true }`
-   - 运行时默认 `cocos-native`：真实场景层级（Canvas/GameRoot/WorldRoot/UIRoot/7 个屏幕节点）、4 个 Prefab、序列化可调字段、纯逻辑规则层（Node 可直接跑）；
-   - 验收：`check` 会做 Node 逐关仿真 + Cocos 构建 + 运行时逐关仿真 + 无头浏览器 + 玩家流程 + 截图。
-5. **修改与再交付** → 改 `design/game-spec.json`（或再 import 新资料后 build）→ `game_spec { action: "update", dir }`
-   - 字段级合并：新规则/关卡数值写进 `content.ts`；手工改的文案保留；场景/Prefab 等不可合并文件保留用户版本并输出 `delivery/candidates/` 候选与冲突；
-   - 回滚：`node engine/forge.mjs restore --dir <工程> --run <runId>`（`delivery/archive/<runId>/`）。
-6. **证据**：每个工程 `delivery/runs/<runId>/` 有日志/报告/暂存产物；`delivery/latest-run.json` 指向最近一次；`production/GATES.md` 20 道门禁区分通过/有保留/不通过/未评估/人工。
+1. 用 `game_forge({brief,files,dir})` 直接生成，files 为逗号分隔的资料绝对路径。要先审阅规格时分步执行 `game_spec` 的 import、build、validate，再用 `game_forge({spec,dir})` 输出到新工程目录。
+2. 检查 `design/sources.json`、`design/game-spec.json` 与 `design/traceability.json`。关卡表可用 CSV、Markdown 表格或 JSON。PDF、DOCX、XLSX 需要带定位的提取旁车。补齐未实现的玩法、资源和流程。
+3. 依据 `docs/campaign.json` 找出关键决策、教学目标和试玩指标。工作台“更多 → 关卡编辑器”可以改值试玩，导出 JSON 后用 `game_spec({action:"preview",dir,spec})` 再 `game_spec({action:"update",dir,spec})`。也可直接修改已有规格再 update。
+4. 自研 JS 与 cocos-native 支持增量合并。发生冲突时原工程不动，比较 `delivery/candidates/`。禁止为消除冲突直接覆盖用户源码。旧版无基线工程在独立目录升级。
+5. 重新执行 `game_check`。核对交付状态、报告、截图和原始要求。区分自动化与人工判断。
 
 ## 交付口径（必须区分）
 

@@ -19,6 +19,14 @@ export const GENRE_META = {
     summary: '同级单位两两合成，越合越强；自动攻击来敌，守住底线。',
     defaultTheme: 'candy',
   },
+  prism: {
+    id:'prism', name:'折光解谜', orientation:'portrait', defaultLevels:18,
+    tags:['折光','镜面','光路','激光','光束','反射','prism','laser','mirror'],
+    hints:['折光','光路','镜面','激光','反射','折射','光束'],
+    suffixes:['星轨','折光塔','追光记'], defaultTheme:'space',
+    summary:'转动镜片，点亮所有镜心，把光束送入金色星门。',
+    dimension:'2d', htmlOnly:true,
+  },
   sort: {
     id: 'sort', name: '排序解谜', orientation: 'portrait', defaultLevels: 30,
     tags: ['排序', '停车', '分拣', '分类', '队列', '颜色', '解谜', 'puzzle', 'sort', 'parking'],

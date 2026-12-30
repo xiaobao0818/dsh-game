@@ -203,7 +203,7 @@ export function buildContent({ theme, title, subtitle, tagline, levelCount = 24,
   };
   if (vocab.item.length < 4) vocab.item = vocab.item.concat(['珍珠', '珊瑚', '海螺', '玉璧']).slice(0, 4);
 
-  const count = Math.max(6, Math.min(48, levelCount | 0));
+  const count = Math.max(6, Math.min(60, levelCount | 0));
   const items = buildItemDefs(vocab.item);
   const hazards = buildHazardDefs(vocab.item, vocab.enemy);
   const upgrades = buildUpgrades(vocab.currency);

@@ -16,7 +16,7 @@ function levelName(theme, id, count) {
 }
 
 export function buildContent({ theme, title, subtitle, tagline, levelCount = 15, seed = 1, brief = '' }) {
-  const count = Math.max(6, Math.min(30, Number(levelCount) || 15));
+  const count = Math.max(6, Math.min(60, Number(levelCount) || 15));
   const v = theme.vocab;
   const levels = [];
   for (let id = 1; id <= count; id++) {

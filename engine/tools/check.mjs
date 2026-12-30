@@ -68,6 +68,9 @@ try {
 const CONTENT = loaded.content;
 
 /* ------------------------------ 1. 数据 ------------------------------ */
+function nonFinite(v) {
+  return typeof v === 'number' ? !Number.isFinite(v) : !!v && typeof v === 'object' && Object.values(v).some(nonFinite);
+}
 function checkData() {
   if (loaded.error) { record('data', 'fail', null, '工程模块载入失败：' + loaded.error); return false; }
   const L = CONTENT.levels || [];
@@ -96,7 +99,8 @@ function checkData() {
     const covered = new Set(CONTENT.chapters.flatMap((c) => c.levels || []));
     for (const id of ids) if (!covered.has(id)) bad.push(`关卡 ${id} 未归入任何章节`);
   }
-  if (/NaN|Infinity/.test(JSON.stringify(L))) bad.push('关卡数据里出现 NaN/Infinity');
+  if (L.some((lv,i) => lv?.id !== i+1)) bad.push('关卡顺序必须与 id 一致');
+  if (nonFinite(L)) bad.push('关卡数据里出现 NaN/Infinity');
   if (bad.length) { record('data', 'fail', { levels: L.length }, bad.slice(0, 8).join('；')); return false; }
   record('data', 'pass', { levels: L.length, chapters: (CONTENT.chapters || []).length, defs: Object.keys(CONTENT.defs || {}).length, orientation: CONTENT.orientation, design: [W, H] });
   return true;
@@ -113,14 +117,13 @@ async function loadCore() {
 }
 function runLevel(level, { player = true, maxSeconds = MAX_SECONDS, seed = 0 } = {}) {
   const M = makeStep();
+  const portrait = ['merge','idle','hook','sort'].includes(CONTENT.genre) ? true
+    : ['horde','survivor'].includes(CONTENT.genre) ? false : CONTENT.orientation === 'portrait';
   let result = null;
   const svc = {
     content: CONTENT, level, levelId: level.id,
-    W: CONTENT.orientation === 'portrait' ? 720 : 1280,
-    H: CONTENT.orientation === 'portrait' ? 1280 : 720,
-    portrait: CONTENT.orientation === 'portrait',
-    // 与 v1 的种子保持一致（'check:'+关卡），保证 6 个既有样例的调参不被回归改变；多 seed 时追加后缀
-    rng: new M.RNG(seed === 0 ? 'check:' + level.id : 'check:' + level.id + ':' + seed),
+    W:portrait ? 720 : 1280, H:portrait ? 1280 : 720, portrait,
+    rng: new M.RNG(CONTENT.slug + ':' + level.id + ':' + (CONTENT.config?.seed || 0) + (seed ? ':'+seed : '')),
     save: { settings: {}, data: {} }, audio: M.silentAudio, fx: M.silentFx, art: null,
     finish: (p) => { if (!result) result = p; }, toast: () => {},
   };
@@ -135,7 +138,7 @@ function runLevel(level, { player = true, maxSeconds = MAX_SECONDS, seed = 0 } =
     if (!Number.isFinite(frames)) break;
   }
   const dbg = rule.debug ? rule.debug() : {};
-  if (/NaN/.test(JSON.stringify(dbg || {}))) warn('sim-nan', `第 ${level.id} 关状态出现 NaN`);
+  if (nonFinite(dbg)) record('sim-nan','fail',null, `第 ${level.id} 关状态出现 NaN`);
   return { id: level.id, status: rule.status, seconds: +(frames / 60).toFixed(1), result: result || (rule.result && rule.result()) || null, debug: dbg };
 }
 async function checkSim() {
@@ -223,7 +226,7 @@ async function checkBrowser(built) {
   const headlessReport = path.join(path.dirname(JSON_OUT), 'headless.json');
   const pageRel = path.relative(ROOT, built.file).split(path.sep).join('/');
   const r = await runNode('headless.mjs', ['--project', ROOT, '--page', pageRel, '--w', String(vw), '--h', String(vh),
-    '--level', String((CONTENT.levels[2] || CONTENT.levels[0]).id), '--afterwait', '1800',
+    '--flow','--shotdir',shotDir,'--afterwait','1800',
     '--shot', path.join(shotDir, 'play.png'), '--json', headlessReport], 180000);
   let hr = null;
   try { hr = JSON.parse(fs.readFileSync(headlessReport, 'utf8')); } catch (e) { hr = null; }
@@ -233,6 +236,7 @@ async function checkBrowser(built) {
     record('browser', 'fail', { code: r.code }, '浏览器冒烟没有产出报告（exit ' + r.code + '）：' + ((r.err || r.out) || '').slice(-900));
     return;
   }
+  report.browser.flow = hr.flow ? {...hr.flow,events:hr.steps} : null;
   report.browser.diag = hr.diag || null;
   report.browser.shots = hr.shots || null;
   report.stats.browser = hr.diag || null;
@@ -248,19 +252,27 @@ async function checkBrowser(built) {
   }
   const d = hr.diag || {};
   const problems = [];
+  if (!hr.flow?.ok) problems.push('触控流程未完成');
   if (!d.ok) problems.push('window.__game 缺失');
   if (!(d.scene === 'play' || d.scene === 'result')) problems.push('未进入战斗（scene=' + d.scene + '）');
   if (d.portrait !== portrait) problems.push(`方向不一致：game=${d.portrait ? 'portrait' : 'landscape'}，期望 ${CONTENT.orientation}`);
   if (d.viewport && d.viewport.w !== vw) warn('browser-viewport', `视口宽 ${d.viewport.w} ≠ 请求 ${vw}`);
   if (d.fps && d.fps < 30) problems.push('FPS 过低：' + d.fps);
-  report.stats.browser = { scene: d.scene, level: d.level, status: d.status, fps: d.fps, viewport: d.viewport, minButtonH: d.minButtonH, portrait: d.portrait, save: d.save };
+  report.stats.browser = { ok:!problems.length, flow:hr.flow, scene: d.scene, level: d.level, status: d.status, fps: d.fps, viewport: d.viewport, minButtonH: d.minButtonH, portrait: d.portrait, save: d.save };
   if (problems.length) { report.browser.status = 'fail'; record('browser', 'fail', report.stats.browser, problems.join('；')); }
   else { report.browser.status = 'pass'; record('browser', 'pass', report.stats.browser); }
 }
 
 /* ------------------------------ 主流程 ------------------------------ */
 const dataOk = checkData();
-await checkSim();
+// A playable base can still be missing source requirements.
+if (dataOk && fs.existsSync(path.join(ROOT,'game.json'))) {
+  const meta = JSON.parse(fs.readFileSync(path.join(ROOT,'game.json'),'utf8'));
+  const gaps = [...(meta.plan?.gaps || []),...(meta.plan?.pendingSources || []),...(meta.plan?.unmapped || [])];
+  if (gaps.length) record('source-coverage','unevaluated',{gaps},'需定制或核对的资料项 '+gaps.join('、'));
+}
+if (dataOk) await checkSim();
+else record('sim','unevaluated',null,'先修复内容数据');
 const built = await checkBuild();
 await checkBrowser(built);
 

@@ -1,0 +1,529 @@
+{
+  "summary": {
+    "ok": true,
+    "scenarios": 33,
+    "wins": 1980,
+    "idleWins": 0,
+    "touchPassed": 11,
+    "auditPassed": 11
+  },
+  "results": [
+    {
+      "genre": "horde",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 238.1,
+      "sha256": "a72eb2d1acfd93f3cd2785dc3dce2e59c7caaf2272fc05422b6cecb127c1300d",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "merge",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 237.4,
+      "sha256": "d99000ebe24cb5d03732d7911b8470d51c6fe1d17874892ff3332dcc36f0fb9d",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "prism",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 122.9,
+      "sha256": "d46e3f883db5e98c920042faa6dbf47f675683e330ebe3edccdee7e3ce2e0892",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "sort",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 184.7,
+      "sha256": "ae2b35be48f635cc01babd0f9d4d574e6c5c88516e9ff4653ef7ddde9001f9a3",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "survivor",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 159.1,
+      "sha256": "47bc7d55c87ad5e29059626cc7a3444e1e4141b41beb085f134c7d8e298532f4",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "hook",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 152.2,
+      "sha256": "97afaf1aea85f34d68ccba57968bb7e0a83d5a8481b2eb978b8ca0cc16f454b0",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "ring3d",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 152,
+      "sha256": "0b8279ee276ac47df85879cd091c4c12eeafd8b20c045a0b733cc6cb594105cb",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "stack3d",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 149,
+      "sha256": "013a529ce4775b4f387995d5ce8df75ac72ec3d2ab147e2e20e87a2f16d630a8",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "brick",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 118.6,
+      "sha256": "bcb7c164f1707ee8a897775884405d1dfeedf2b99e7aff2d329db0baf20199d8",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "runner3d",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 155.1,
+      "sha256": "227b2f0c2e639601c3d4071e7cc796fd150eabbab73f36251f6f6c23d9b85afb",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "idle",
+      "seed": 0,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 169.3,
+      "sha256": "7ab8bfb4adcab6b6ff264671e27f56b1444ced46764f08fd719397ceff7abce0",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "horde",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 238.1,
+      "sha256": "24fbb4f84cb9c40cb1673681817259fe5c8be81d80f7ceeebaff186047407bd5",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "merge",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 237.4,
+      "sha256": "c5562d40ce5609f634fe3451cf2761acc2b97ab118254658fdcacc963068055e",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "prism",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 122.9,
+      "sha256": "e41a704582c006a3a649832d2a6e4f6ac4f28acfedf20fbfdeefb04c4183f712",
+      "browser": {
+        "touch": true,
+        "fps": 58,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "sort",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 184.8,
+      "sha256": "f798baaf1542a3d4f9916e01d196ea63975e447e0711d3515e7b056b05136650",
+      "browser": {
+        "touch": true,
+        "fps": 57,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "survivor",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 159.1,
+      "sha256": "1c970bb09df0a307d1b9371d77d889aaf2c9474eee2643dc534db1b8a93119e2",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "hook",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 152.3,
+      "sha256": "81ef87d3d3793f1785a19badaf6ba413b4d5b1993f0164bcc58199ece931a614",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "ring3d",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 152,
+      "sha256": "0791743fe6fcd68bc75e316d9c66ff00b367c7f693918466925e21969944ff42",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "stack3d",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 149.1,
+      "sha256": "c39bcc9b5a4805671c1565572d3f90d6ea466fab373cecf7a52e9791479e6190",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "brick",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 118.7,
+      "sha256": "8776defa07db84c5c0766906340e5373f3a6c248be11bcaa4dee743613a06912",
+      "browser": {
+        "touch": true,
+        "fps": 58,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "runner3d",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 155.2,
+      "sha256": "e8f49456d437ba1fee10b985a10708b935c305fc0c48d01ffce8911c10c70557",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 844,
+          "h": 390,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "idle",
+      "seed": 703,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 169.2,
+      "sha256": "c2ffcaf50c9d8f618759c680d39408af3020427b921fed2e189b9821bcf1d531",
+      "browser": {
+        "touch": true,
+        "fps": 60,
+        "viewport": {
+          "w": 390,
+          "h": 844,
+          "dpr": 2
+        }
+      },
+      "audit": "pass"
+    },
+    {
+      "genre": "horde",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 238.1,
+      "sha256": "8f5548757e4e798d15fe5f7b0145e1aae97927b9ae5929b5476fc578f9122618",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "merge",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 237.4,
+      "sha256": "2b784e2c7528b2845686eb85fcad1b4cf0e7d7d57d884672cf6f4f6044303b92",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "prism",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 122.9,
+      "sha256": "37704d2d6fdb66e98c0f377a01d6bba3b49299a3614256a85cfef5f302de01de",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "sort",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 184.3,
+      "sha256": "205fa067e4101a0330a0724b714f514e65da5d8475d03bc7b87621a77c6c6dc0",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "survivor",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 159.1,
+      "sha256": "58f115a4789cbd967dfe5b3e122e8aef348015763954c09f5c6b44d975333736",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "hook",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 152.2,
+      "sha256": "9c5d80db78c41360d054783415c7a910ed341b6cea39e5ae4bd24dd74969840d",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "ring3d",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 152.1,
+      "sha256": "98b7d22565a9548bf1aa7607d947521e3e9e86bb0be3fa0f15476c9365ea2131",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "stack3d",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 149,
+      "sha256": "eb6dd3fd0420bf3da5f0527799223cf20666e8819dabd78696b5cec713acecd8",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "brick",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 118.7,
+      "sha256": "1db6531f63cc1377d2153109415352fa77339533acfe3153e38e30f13afb4f8c",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "runner3d",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 155.2,
+      "sha256": "7dea7732e3fc7cee15314038c4449f17fc119217fa06c7fed6f2bd69b64966bc",
+      "browser": null,
+      "audit": null
+    },
+    {
+      "genre": "idle",
+      "seed": 20261230,
+      "ok": true,
+      "wins": 60,
+      "total": 60,
+      "idleWins": 0,
+      "idleTotal": 60,
+      "kb": 169.1,
+      "sha256": "09874d6b9b836bd0d74c49b73942c35d51eaa473b72ebec36d8139180f5aab3d",
+      "browser": null,
+      "audit": null
+    }
+  ]
+}

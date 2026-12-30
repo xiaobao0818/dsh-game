@@ -45,7 +45,7 @@ export function pidAlive(pid) {
 
 /**
  * 工程级互斥锁。返回 release 函数（幂等）。
- * 进程崩溃后：pid 不存活或锁超过 LOCK_STALE_MS → 视为过期并回收。
+ * 进程崩溃后：进程退出后回收，活跃的长任务保留写锁。
  */
 export function acquireLock(dir, { runId = newRunId(), now = Date.now(), staleMs = LOCK_STALE_MS } = {}) {
   const root = path.resolve(dir);
@@ -71,9 +71,15 @@ export function acquireLock(dir, { runId = newRunId(), now = Date.now(), staleMs
       if (e.code !== 'EEXIST') throw e;
       let info = null;
       try { info = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (err) { info = null; }
+      // An exclusive creator may still be writing the JSON.
+      if (!info) {
+        let stat;
+        try { stat = fs.statSync(file); } catch { continue; }
+        if (now - stat.mtimeMs < Math.min(staleMs, 30000)) throw new BusyError('工程正在加锁', { dir:root,lockFile:file });
+      }
       const age = info && info.startedAt ? now - Date.parse(info.startedAt) : Infinity;
       const alive = info ? pidAlive(info.pid) : false;
-      if (!info || !alive || !(age >= 0) || age > staleMs) {
+      if (!info || !alive) {
         try { fs.unlinkSync(file); } catch (err) { /* 竞争回收 */ }
         continue;
       }
@@ -135,25 +141,41 @@ export class Run {
    */
   publish(entries) {
     const archiveRoot = path.join(this.dir, 'delivery', 'archive', this.id);
-    const done = [];
-    for (const e of entries) {
-      const from = path.resolve(e.from);
-      const to = path.resolve(e.to);
-      if (!fs.existsSync(from)) throw new Error('发布失败：暂存条目不存在 ' + this.rel(from));
-      fs.mkdirSync(path.dirname(to), { recursive: true });
-      if (fs.existsSync(to)) {
-        const keep = path.join(archiveRoot, path.relative(this.dir, to));
-        fs.mkdirSync(path.dirname(keep), { recursive: true });
-        try { fs.renameSync(to, keep); } catch (err) {
-          // 跨设备或无权限删除时退化为复制（目标仍被替换，归档可能不完整）
-          fs.cpSync(to, keep, { recursive: true });
-          fs.rmSync(to, { recursive: true, force: true });
+    const done = [], changed = [], seen = new Set();
+    const ops = entries.map(({from,to,type}) => {
+      from = path.resolve(from); to = path.resolve(to);
+      if (!fs.existsSync(from)) throw new Error('暂存条目不存在 ' + this.rel(from));
+      if (!to.startsWith(this.dir + path.sep) || seen.has(to)) throw new Error('非法或重复发布路径 ' + to);
+      seen.add(to);
+      const keep = fs.existsSync(to) ? path.join(archiveRoot, path.relative(this.dir,to)) : null;
+      if (keep && fs.existsSync(keep)) throw new Error('归档路径已存在 ' + keep);
+      return {from,to,keep,type:type || (isDir(from) ? 'dir' : 'file')};
+    });
+    try {
+      for (const op of ops) {
+        const {from,to,keep,type} = op;
+        fs.mkdirSync(path.dirname(to),{recursive:true});
+        if (keep) {
+          fs.mkdirSync(path.dirname(keep),{recursive:true});
+          fs.renameSync(to,keep);
         }
-        this.replaced.push({ path: this.rel(to), archivedAt: keep.endsWith(this.rel(to)) ? keep : null, archivedTo: path.relative(this.dir, keep).split(path.sep).join('/') });
+        changed.push(op);
+        fs.renameSync(from,to);
+        op.installed = true;
+        done.push({path:this.rel(to),type});
       }
-      fs.renameSync(from, to);
-      done.push({ path: this.rel(to), type: e.type || (isDir(to) ? 'dir' : 'file') });
+    } catch (err) {
+      const failures = [];
+      for (const {to,keep,from,installed} of changed.reverse()) {
+        try {
+          if (installed) fs.renameSync(to,from);
+          if (keep) fs.renameSync(keep,to);
+        } catch (rollback) { failures.push(rollback.message); }
+      }
+      if (failures.length) err.message += '，请核对归档 ' + archiveRoot + ' ' + failures.join(' / ');
+      throw err;
     }
+    for (const {to,keep} of ops) if (keep) this.replaced.push({path:this.rel(to),archivedAt:keep,archivedTo:this.rel(keep)});
     this.artifacts.push(...done);
     return done;
   }

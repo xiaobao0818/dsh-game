@@ -60,7 +60,7 @@ async function copySample(src, name) {
   return dst;
 }
 
-/* ------------------------------ 1. 快速用例（不依赖浏览器/Cocos） ------------------------------ */
+/* ------------------------------ 1. 快速用例（需要 Chrome，无需 Cocos） ------------------------------ */
 async function fastCases() {
   // 1.1 一句话解析：方向必须吃进描述里的横/竖屏
   let r = await runNode(path.join(ENGINE, 'forge.mjs'), ['plan', '--brief', '火锅店合成塔防，24关，手机横屏']);
@@ -103,13 +103,13 @@ async function fastCases() {
     record('visual.assertions', 'fast', 'visual-test', { ...v, code: v.code === 0 ? 0 : 1 }, { note: j ? `${j.passed}/${j.total} 通过（含随机布局）` : '无结果' });
   }
 
-  // 1.4 6 个 HTML 样例：数据/仿真/单文件（不跑浏览器，快）
-  const htmlSamples = ['01-zombie-defense', '02-star-survivor', '03-hotpot-merge', '04-parking-sort', '05-deepsea-hook', '06-streamer-idle'];
+  // 1.4 旧版工程的回归，保留原始源码和美术，用最新自检跑触控流程
+  const htmlSamples = ['01-zombie-defense', '02-star-survivor', '03-hotpot-merge', '04-parking-sort', '05-deepsea-hook', '06-streamer-idle','07-webgl-runner','08-webgl-ring','09-webgl-stack','10-steam-brick'];
   for (const s of htmlSamples) {
     const dir = await copySample('examples/' + s, 'html-' + s);
     const v = await runNode(path.join(ENGINE, 'forge.mjs'), ['check', '--dir', dir], { timeout: 300000 });
     let j = null; try { j = JSON.parse(v.out); } catch (e) { j = null; }
-    const ok = v.code === 0; // 完整通过（含无头浏览器）
+    const ok = v.code === 0 && j?.report?.delivery?.status === 'pass' && j.report.browser?.flow?.ok;
     record('html.' + s, 'fast', 'forge check --dir <copy>（含无头浏览器）', { ...v, code: ok ? 0 : 1 }, {
       note: j && j.report ? 'checks=' + (j.report.checks || []).map((c) => c.name + ':' + c.status).join(',') + ' delivery=' + (j.report.delivery || {}).status : '无回执',
       workdir: path.relative(REPO, dir),
@@ -119,7 +119,7 @@ async function fastCases() {
 
 /* ------------------------------ 2. Cocos 样例（需要 Creator） ------------------------------ */
 async function cocosCases() {
-  const samples = ['01-zombie-defense', '02-star-survivor', '03-hotpot-merge', '04-parking-sort', '05-deepsea-hook', '06-streamer-idle'];
+  const samples = ['01-zombie-defense', '02-star-survivor', '03-hotpot-merge', '04-parking-sort', '05-deepsea-hook', '06-streamer-idle','07-webgl-runner','08-webgl-ring','09-webgl-stack','10-steam-brick'];
   for (const s of samples) {
     const dir = await copySample('examples/cocos/' + s, 'cocos-' + s);
     const v = await runNode(path.join(ENGINE, 'forge.mjs'), ['check', '--dir', dir], { timeout: 600000 });
@@ -183,6 +183,14 @@ async function fixCases() {
 
   // 3.35 独立审计负向：篡改内容/产物/截图/门禁/清单/桩，审计必须抓到
   {
+    const native = await runNode(path.join(ENGINE,'tools','native-js-test.mjs'),[]);
+    record('fix.native-js','fix','native-js-test（生成、调参、事务、独立审计）',native);
+    const plugin = await runNode(path.join(ENGINE,'tools','plugin-mock-test.mjs'),[]);
+    record('fix.plugin','fix','plugin-mock-test（11 项工具）',plugin);
+  }
+  // Cocos evidence requires an actual exported build. Retain the original
+  // mutation suite on its own path in addition to the clean-clone JS tests.
+  if (wants.cocos || fs.existsSync(path.join(REPO,'samples/tower-merge/build/web-mobile/index.html'))) {
     const out = path.join(OUT, 'audit-tamper');
     const v = await runNode(path.join(ENGINE, 'tools', 'evidence-v21.mjs'), ['--project', path.join(REPO, 'samples/tower-merge'), '--out', out], { timeout: 600000 });
     let j = null; try { j = JSON.parse(fs.readFileSync(path.join(out, 'audit-tamper.json'), 'utf8')); } catch (e) { j = null; }
